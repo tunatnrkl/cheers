@@ -174,7 +174,8 @@ export function dogrula(m: Mufredat, b: Baglam = {}): string[] {
 }
 
 // Görünen metinde yasak kalıplar (iskelet prompt'u 8.4; S2): iç ders kodları ve silinen özelliklere atıflar.
-const IC_KOD = /(?<![\p{L}\p{N}])[oct]\d{1,2}-(?:d\d+|k|t|r)(?![\p{L}\p{N}])/u;
+// Ders kodu ("c5-d4") ya da ekli ünite kodu ("o1'den", "c7'de").
+const IC_KOD = /(?<![\p{L}\p{N}])(?:[oct]\d{1,2}-(?:d\d+|k|t|r)(?![\p{L}\p{N}])|[oct]\d{1,2}['’]\p{L})/u;
 const ATIF = /Range aracı|(?<!\p{L})[Ss]itenin(?!\p{L})|[Ss]itedeki|sözlükteki|src\//u;
 /** Görünen metin olmayan alanlar (kimlikler, spot bağlantısı, betikli denetim, sözlük adları, önkoşullar). */
 const METIN_DISI = new Set(["kimlik", "spotKimlik", "tip", "denetim", "terimler", "onkosul", "renk", "durum", "tur", "heroEl", "board"]);

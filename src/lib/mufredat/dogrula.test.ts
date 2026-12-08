@@ -150,6 +150,12 @@ describe("görünen metin temizliği (S2, iskelet 8.4)", () => {
     expect(h[0]).toMatch(/^o1\/dersler\/anlatim/);
   });
 
+  it("denetim ekli ünite kodunu da yakalar (kazanımlar dahil)", () => {
+    const k = kopya();
+    k.uniteler[0].dersler[0].kazanimlar = ["ortak temel ünitelerin (o1'den bu üniteye kadar) kazanımları"];
+    expect(yasakKaliplar(k, BEKLEYEN)).toHaveLength(1);
+  });
+
   it("kimlik ve denetim alanları metin sayılmaz", () => {
     const k = kopya();
     expect(yasakKaliplar(k, BEKLEYEN).length).toBe(0);

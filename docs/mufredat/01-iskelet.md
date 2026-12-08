@@ -80,7 +80,7 @@ Blind'ler, aksiyonlar, sokaklar, showdown ve pot hesabı.
 | `o2-d5` Pot nasıl büyür (11 alıştırma) | ders | Blind'ler ve bahislerden potu toplar; bir bahsi görmek için ödenecek miktarı hesaplar. | o2-d4 |
 | `o2-k` Kontrol: Masa ve el akışı (12 alıştırma) | kontrol | "Masa ve el akışı" ünitesinin kazanımlarını karışık sorularda uygular. | o2-d5 |
 | `o2-r` Tekrar: Masa ve el akışı (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | o2-k |
-| `o2-t` Temel testi: kartlar ve masa (20 alıştırma) | test | ortak temel ünitelerin (o1'den bu üniteye kadar) kazanımlarını karışık sorularda gösterir; geçilirse yalnızca bu ortak üniteler açılır; piste özgü üniteler kendi testleriyle açılır. | o2-k |
+| `o2-t` Temel testi: kartlar ve masa (20 alıştırma) | test | ortak temel ünitelerin (“Kartlar ve eller” ünitesinden bu üniteye kadar) kazanımlarını karışık sorularda gösterir; geçilirse yalnızca bu ortak üniteler açılır; piste özgü üniteler kendi testleriyle açılır. | o2-k |
 
 ### o3 · Pozisyon (seviye 2)
 
@@ -109,7 +109,7 @@ Koltuk adları ve son konuşmanın neden avantaj olduğu.
 | `o4-d5` Limp neden çoğunlukla zayıf (11 alıştırma) | ders | İlk giren oyuncu için limp'in sakıncalarını açıklar; istisnaların varlığını bilir. | o4-d4 |
 | `o4-k` Kontrol: Başlangıç elleri (12 alıştırma) | kontrol | "Başlangıç elleri" ünitesinin kazanımlarını karışık sorularda uygular. | o4-d5 |
 | `o4-r` Tekrar: Başlangıç elleri (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | o4-k |
-| `o4-t` Temel testi: pozisyon ve başlangıç elleri (20 alıştırma) | test | ortak temel ünitelerin (o1'den bu üniteye kadar) kazanımlarını karışık sorularda gösterir; geçilirse yalnızca bu ortak üniteler açılır; piste özgü üniteler kendi testleriyle açılır. | o4-k |
+| `o4-t` Temel testi: pozisyon ve başlangıç elleri (20 alıştırma) | test | ortak temel ünitelerin (“Kartlar ve eller” ünitesinden bu üniteye kadar) kazanımlarını karışık sorularda gösterir; geçilirse yalnızca bu ortak üniteler açılır; piste özgü üniteler kendi testleriyle açılır. | o4-k |
 
 ### c5 · Açılış aralıkları (seviye 3)
 

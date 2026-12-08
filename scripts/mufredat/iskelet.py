@@ -253,7 +253,7 @@ def build(icerik):
                   anlatim=[], terimler=[], ustalik=USTALIK["tekrar"], hedefAlistirma=HEDEF["tekrar"], durum="iskelet", alistirmalar=[]))
         if u["test"]:
             ortak = k.startswith("o")
-            kapsam = ("ortak temel ünitelerin (o1'den bu üniteye kadar)" if ortak else f"bu pistte seviye {u['seviye']} ve altındaki ünitelerin")
+            kapsam = ("ortak temel ünitelerin (“Kartlar ve eller” ünitesinden bu üniteye kadar)" if ortak else f"bu pistte seviye {u['seviye']} ve altındaki ünitelerin")
             acar = ("yalnızca bu ortak üniteler açılır; piste özgü üniteler kendi testleriyle açılır" if ortak else "bu pistte bu üniteye kadar olan dersler açılır")
             ekle(dict(kimlik=f"{k}-t", baslik=u["test"], tur="test", onkosul=[f"{k}-k"], seviyeAtlar=u["seviye"], kapsam=("ortak" if ortak else "pist"),
                       kazanimlar=[f"{kapsam} kazanımlarını karışık sorularda gösterir; geçilirse {acar}."],

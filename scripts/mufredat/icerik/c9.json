@@ -854,7 +854,7 @@
     "anlatim": [
       "Rakip c-bet yaptığında üç seçeneğin var: fold, call ya da raise. İlk soru fiyattır (“Pot odds” dersi): call için gereken equity = bahis / (call öncesi pot + bahis). 6 BB'lik pota 3 BB c-bet'te bu 3 / 12 = %25'tir. Küçük c-bet ucuz fiyat verir; bu yüzden küçük bahse karşı daha geniş bir aralıkla devam etmek genellikle doğaldır.",
       "Aynı durumu rakibin tarafından da oku: onun 3 BB'lik blöfünün kâra geçmesi için senin en az 3 / (6 + 3) ≈ %33 oranında fold etmen gerekir. Bundan çok daha sık fold edersen, rakibin elinde hiçbir şey olmayan c-bet'leri de kendiliğinden kâr eder.",
-      "Sonra elinin gücüne bak. Çok güçlü eller (set, iki per) ve güçlü çekişler (ör. floş + kent çekişi) raise adayıdır; check ettikten sonra gelen bahse raise'e check-raise denir (ayrıntısı “Check-raise” dersi). Çekişle yapılan raise bir semi-blöftür (yarı blöf): şu an geride olsan da sonraki kartlarda tutabilirsin. Orta güçte per'ler ve fiyatı karşılayan çekişler çoğunlukla call eder; ne per'i ne çekişi olan eller çoğunlukla fold eder. Pozisyon dışındaysan sonraki sokaklarda da önce konuşacağın için devam aralığın genellikle biraz daha sıkı olur."
+      "Sonra elinin gücüne bak. Çok güçlü eller (set, iki per) ve güçlü çekişler (ör. floş + kent çekişi) raise adayıdır; check ettikten sonra gelen bahse raise'e check-raise denir (ayrıntısı “Check-raise” dersinde). Çekişle yapılan raise bir semi-blöftür (yarı blöf): şu an geride olsan da sonraki kartlarda tutabilirsin. Orta güçte per'ler ve fiyatı karşılayan çekişler çoğunlukla call eder; ne per'i ne çekişi olan eller çoğunlukla fold eder. Pozisyon dışındaysan sonraki sokaklarda da önce konuşacağın için devam aralığın genellikle biraz daha sıkı olur."
     ],
     "terimler": [
       "Pot odds",
