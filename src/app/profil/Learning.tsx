@@ -63,6 +63,11 @@ export function Learning() {
             <dt className="text-xs text-muted">{p.baslik}</dt>
             <dd className="font-bold tabular-nums">{o.toplam ? `%${o.yuzde} · ${o.tamam}/${o.toplam} ders` : "Dersler hazırlanıyor"}</dd>
             <dd className="text-xs text-muted">Seviye {o.seviye}</dd>
+            <dd>
+              <Link href={ogrenAdresi({ adim: "seviye", pist: p.kimlik })} className="link inline-flex min-h-11 items-center text-xs">
+                {durum.seviye[p.kimlik] === null ? "Seviye seç" : "Seviyeyi değiştir"}
+              </Link>
+            </dd>
           </div>
         ))}
         <div className="rounded-xl bg-surface-2 p-3">

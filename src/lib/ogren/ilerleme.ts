@@ -1,6 +1,8 @@
-// Öğrenme yolu ilerlemesi: kilit, ustalık, XP, günlük seri, seviye, tekrar seçimi,
-// içe/dışa aktarma. Hepsi saf fonksiyon; saat dışarıdan verilir (test edilebilir).
-// Kayıt: localStorage "cheers:ogren:v1" (bkz. depo.ts). Eski pd-… anahtarlarına dokunulmaz.
+// Öğrenme yolu ilerlemesi: ders durumu (kilit yok), ustalık, XP, günlük seri, seviye ve
+// yerleştirme, tekrar seçimi, mola notu, içe/dışa aktarma. Hepsi saf fonksiyon; saat dışarıdan
+// verilir (test edilebilir).
+// Kayıt: localStorage "cheers:ogren:v2" (bkz. depo.ts). v2 yoksa "cheers:ogren:v1" yalnızca
+// okunur ve v2'ye çevrilir; v1'e ve eski pd-… anahtarlarına asla yazılmaz.
 //
 // Sabit kurallar (KARARLAR.md, karar 4): doğru cevap 10 XP, ders bitirme 20 XP.
 // Rastgele ödül, çarpan, can, rozet yok. Seri koparsa yalnızca sayaç sıfırdan başlar.
@@ -13,11 +15,19 @@ import {
   pistDersleri,
   pistUniteleri,
   tekrarHavuzu,
-  testKapsami,
 } from "./yol";
 
-export const SURUM = 1;
-export const ANAHTAR = "cheers:ogren:v1";
+export const SURUM = 2;
+export const ANAHTAR = "cheers:ogren:v2";
+/** Dalga 1 ve öncesinin anahtarı: yalnızca okunur (geçiş kaynağı), hiç yazılmaz ve silinmez. */
+export const ESKI_ANAHTAR = "cheers:ogren:v1";
+/** Hata defterinin üst sınırı (S7 bu dalgada yalnızca geçişte doldurulur). */
+export const HATA_SINIRI = 60;
+/** Mola notu: aynı oturumda bu kadar ders bitince ya da oturum bu kadar dakika sürünce. */
+export const MOLA_DERS = 4;
+export const MOLA_DK = 25;
+/** Bu kadar dakika etkinlik olmazsa yeni oturum başlar. */
+export const OTURUM_ARA_DK = 30;
 export const XP_DOGRU = 10;
 export const XP_DERS = 20;
 /** Aralıklı tekrar oturumundaki en fazla soru. */
@@ -33,7 +43,7 @@ export type DersKaydi = {
   basla?: string;
   /** İlk tamamlanma anı (ISO) */
   tamam?: string;
-  /** Seviye testiyle açıldıysa true */
+  /** Eski sürümde seviye testiyle geçildiyse true (yalnızca bilgi; kilit kalktı) */
   testle?: boolean;
   /** Son görülme anı (ISO) */
   son?: string;
@@ -55,9 +65,23 @@ export type Durum = {
   /** Aralıklı tekrarın en son yapıldığı gün */
   sonTekrar: string | null;
   dersler: Record<string, DersKaydi>;
+  /** İlk kurulum (karşılama → pist → seviye → hedef) bitti mi */
+  kurulum: { tamam: boolean };
+  /** Pist başına seçilen seviye (1–10). null: seçilmedi, yol ilk üniteden başlar. */
+  seviye: Record<PistKimlik, number | null>;
+  /** Hata defteri (S7): ders, alıştırma, gün. Bu dalgada yalnızca v1 geçişi doldurur. */
+  hata: HataKaydi[];
+  /** Aralıklı tekrar kutuları (S8). Bu dalgada yalnızca v1 geçişi doldurur. */
+  tekrar: Record<string, { kutu: number; vade: string }>;
+  /** Mola notu için oturum sayacı */
+  oturum: OturumSayaci | null;
 };
 
-export type DersDurumu = "yakinda" | "kilitli" | "acik" | "devam" | "tamam" | "usta";
+export type HataKaydi = { d: string; a: string; g: string };
+export type OturumSayaci = { gun: string; basla: string; son: string; ders: number };
+
+/** Kilit yok: "gecildi" seviyenin başlangıç ünitesinden önceki, bitmemiş derslerdir; açılır. */
+export type DersDurumu = "yakinda" | "acik" | "devam" | "gecildi" | "tamam" | "usta";
 
 // ───────────── Gün (yerel saat) ─────────────
 const iki = (n: number) => String(n).padStart(2, "0");
@@ -84,13 +108,67 @@ export function gunFarki(once: Date, sonra: Date): number {
 
 // ───────────── Durum: boş, şema denetimi, aktarma ─────────────
 export function bosDurum(): Durum {
-  return { surum: SURUM, xp: 0, hedef: 1, seri: { gun: null, sayi: 0 }, bugun: { gun: "", ders: 0, xp: 0 }, sonTekrar: null, dersler: {} };
+  return {
+    surum: SURUM,
+    xp: 0,
+    hedef: 1,
+    seri: { gun: null, sayi: 0 },
+    bugun: { gun: "", ders: 0, xp: 0 },
+    sonTekrar: null,
+    dersler: {},
+    kurulum: { tamam: false },
+    seviye: { cash: null, turnuva: null },
+    hata: [],
+    tekrar: {},
+    oturum: null,
+  };
 }
 
 const bosKayit = (): DersKaydi => ({ sonuclar: [], yanlis: [], tur: 0 });
 
-/** Sürüm geçişleri: anahtar eski sürüm, değer bir sonraki sürüme çeviren fonksiyon. v1 ilk sürüm. */
-const GECISLER: Record<number, (eski: Record<string, unknown>) => Record<string, unknown>> = {};
+/**
+ * v1 → v2 (03-plan S6 şeması). Girdi denetlenmemiş ham v1 nesnesidir; dersler, xp, seri, bugün,
+ * hedef ve sonTekrar aynen taşınır, alan denetimi v2 çözümünde yapılır. Yeni alanlar:
+ * - kurulum.tamam: herhangi bir ders tamamsa true (kayıtlı kullanıcı karşılamayı görmez);
+ * - seviye: null (başlangıç ilk ünite, yani eski davranış);
+ * - hata: v1 `yanlis` listelerinden, dersin son görülme gününe göre en yeni 60;
+ * - tekrar: tamam dersler kutu 0, vade son görülme (yoksa tamamlanma) + 1 gün.
+ */
+function v1denV2(eski: Record<string, unknown>): Record<string, unknown> {
+  const dersler = nesne(eski.dersler) ? eski.dersler : {};
+  const kayitlar = Object.entries(dersler).filter((x): x is [string, Record<string, unknown>] => nesne(x[1]));
+  const gunu = (r: Record<string, unknown>): string | null => {
+    const an = anMi(r.son) ? r.son : anMi(r.tamam) ? r.tamam : null;
+    return an ? gunAnahtari(new Date(an)) : null;
+  };
+  const hata: (HataKaydi & { t: number })[] = [];
+  const tekrar: Record<string, { kutu: number; vade: string }> = {};
+  for (const [k, r] of kayitlar) {
+    const g = gunu(r);
+    if (Array.isArray(r.yanlis) && g) {
+      const t = Date.parse((anMi(r.son) ? r.son : r.tamam) as string);
+      for (const a of r.yanlis) if (typeof a === "string" && a.length <= 40) hata.push({ d: k, a, g, t });
+    }
+    if (anMi(r.tamam) && g) {
+      const d = gunTarihi(g);
+      tekrar[k] = { kutu: 0, vade: gunAnahtari(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) };
+    }
+  }
+  // En yeni önce; aynı anda görülenler kayıt sırasını korur (sort kararlı).
+  hata.sort((a, b) => b.t - a.t);
+  return {
+    ...eski,
+    surum: 2,
+    kurulum: { tamam: kayitlar.some(([, r]) => anMi(r.tamam)) },
+    seviye: { cash: null, turnuva: null },
+    hata: hata.slice(0, HATA_SINIRI).map(({ d, a, g }) => ({ d, a, g })),
+    tekrar,
+    oturum: null,
+  };
+}
+
+/** Sürüm geçişleri: anahtar eski sürüm, değer bir sonraki sürüme çeviren fonksiyon. */
+const GECISLER: Record<number, (eski: Record<string, unknown>) => Record<string, unknown>> = { 1: v1denV2 };
 
 const nesne = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const sayma = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 1e9;
@@ -167,6 +245,39 @@ export function durumCoz(ham: unknown): { durum: Durum } | { hata: string } {
         d.dersler[k] = kayit;
       }
     }
+    if (v.kurulum !== undefined) {
+      if (!nesne(v.kurulum) || typeof v.kurulum.tamam !== "boolean") return { hata: "Kurulum kaydı geçersiz." };
+      d.kurulum = { tamam: v.kurulum.tamam };
+    }
+    if (v.seviye !== undefined) {
+      if (!nesne(v.seviye)) return { hata: "Seviye kaydı geçersiz." };
+      for (const p of ["cash", "turnuva"] as const) {
+        const n = v.seviye[p];
+        if (n === undefined || n === null) continue;
+        if (!sayma(n) || n < 1 || n > 10) return { hata: "Seviye kaydı geçersiz." };
+        d.seviye[p] = n;
+      }
+    }
+    if (v.hata !== undefined) {
+      if (!Array.isArray(v.hata)) return { hata: "Hata defteri geçersiz." };
+      for (const h of v.hata.slice(0, HATA_SINIRI)) {
+        if (!nesne(h) || typeof h.d !== "string" || typeof h.a !== "string" || h.d.length > 40 || h.a.length > 40 || !gunMu(h.g))
+          return { hata: "Hata defteri geçersiz." };
+        d.hata.push({ d: h.d, a: h.a, g: h.g });
+      }
+    }
+    if (v.tekrar !== undefined) {
+      if (!nesne(v.tekrar)) return { hata: "Tekrar kaydı geçersiz." };
+      for (const [k, t] of Object.entries(v.tekrar).slice(0, 5000)) {
+        if (!k || k.length > 40 || !nesne(t) || !sayma(t.kutu) || t.kutu > 4 || !gunMu(t.vade)) return { hata: "Tekrar kaydı geçersiz." };
+        d.tekrar[k] = { kutu: t.kutu, vade: t.vade };
+      }
+    }
+    if (v.oturum !== undefined && v.oturum !== null) {
+      const o = v.oturum;
+      if (!nesne(o) || !gunMu(o.gun) || !anMi(o.basla) || !anMi(o.son) || !sayma(o.ders)) return { hata: "Oturum kaydı geçersiz." };
+      d.oturum = { gun: o.gun, basla: o.basla, son: o.son, ders: o.ders };
+    }
     return { durum: d };
   } catch {
     return { hata: "Kayıt okunamadı." };
@@ -184,6 +295,29 @@ export function depodanOku(metin: string | null): { durum: Durum; bozuk: boolean
   }
   const s = durumCoz(ham);
   return "durum" in s ? { durum: s.durum, bozuk: false } : { durum: bosDurum(), bozuk: true };
+}
+
+export type Yukleme = {
+  durum: Durum;
+  /** v2 kaydı okunamadı: çağıran ham metni `:yedek` anahtarına kopyalar */
+  yedekle: boolean;
+  /** Kullanıcıya nötr "baştan başlıyor" notu gösterilir (kayıt vardı ama okunamadı, boş başlandı) */
+  not: boolean;
+  kaynak: "v2" | "v1" | "bos";
+};
+
+/**
+ * v2 ve v1 metinlerinden başlangıç durumunu seçer (saf; depo.ts yalnızca getItem sonucunu verir).
+ * v2 geçerliyse o. v2 yoksa ya da bozuksa v1 okunup v2'ye çevrilir. İkisi de yoksa boş durum.
+ * v1 metni hiçbir koşulda değiştirilmez: bozuksa bile yedeği zaten kendisidir.
+ */
+export function depoYukle(v2: string | null, v1: string | null): Yukleme {
+  const v2Okuma = depodanOku(v2);
+  if (v2 !== null && v2 !== "" && !v2Okuma.bozuk) return { durum: v2Okuma.durum, yedekle: false, not: false, kaynak: "v2" };
+  const yedekle = v2Okuma.bozuk;
+  const v1Okuma = depodanOku(v1);
+  if (v1 !== null && v1 !== "" && !v1Okuma.bozuk) return { durum: v1Okuma.durum, yedekle, not: false, kaynak: "v1" };
+  return { durum: bosDurum(), yedekle, not: yedekle || v1Okuma.bozuk, kaynak: "bos" };
 }
 
 const DOSYA_TURU = "ogren-ilerleme";
@@ -222,24 +356,258 @@ export function ustaMi(kayit: DersKaydi | undefined, ders: Ders): boolean {
   return n >= gereken && oran !== null && oran >= ders.ustalik.oran;
 }
 
-/** Henüz tamamlanmamış etkin önkoşullar. */
+/**
+ * Henüz tamamlanmamış etkin önkoşullar. Kilit değildir: balonda yalnızca bir öneri satırı
+ * ("önce ona bakmak isteyebilirsin") için kullanılır.
+ */
 export function eksikOnkosullar(dz: Dizin, durum: Durum, kimlik: string): string[] {
   return etkinOnkosul(dz, kimlik).filter((o) => !durum.dersler[o]?.tamam);
 }
 
-export function dersDurumu(dz: Dizin, durum: Durum, kimlik: string): DersDurumu {
+/**
+ * Ders durumu. Hiçbir ders kilitli değildir (S4). `pist` verilirse, o pistte seçilen seviyenin
+ * başlangıç ünitesinden önceki bitmemiş dersler "gecildi" olur (açılır, tamam sayılmaz).
+ * Öncelik: yakında → usta/tamam → devam → geçildi → açık.
+ */
+export function dersDurumu(dz: Dizin, durum: Durum, kimlik: string, pist?: PistKimlik | null): DersDurumu {
   const d = dz.dersler.get(kimlik);
   if (!d || !icerikVar(dz, d)) return "yakinda";
   const k = durum.dersler[kimlik];
   if (k?.tamam) return ustaMi(k, d) ? "usta" : "tamam";
-  // Seviye testi kilitliyken de girilebilir: önkoşul aranmaz.
-  if (d.tur !== "test" && eksikOnkosullar(dz, durum, kimlik).length) return "kilitli";
-  return k?.basla ? "devam" : "acik";
+  if (k?.basla) return "devam";
+  if (pist && seviyeyleGecildi(dz, durum, pist, kimlik)) return "gecildi";
+  return "acik";
 }
 
+/** İçeriği olan her ders açılır; kilit yok. */
 export function acilabilir(dz: Dizin, durum: Durum, kimlik: string): boolean {
-  const s = dersDurumu(dz, durum, kimlik);
-  return s !== "yakinda" && s !== "kilitli";
+  return dersDurumu(dz, durum, kimlik) !== "yakinda";
+}
+
+// ───────────── Seviye ve yerleştirme (S6; iskelet §4) ─────────────
+/** Seviye grup adları (1–10). */
+export const SEVIYE_GRUBU: Record<number, string> = {
+  1: "Yeni başlıyorum",
+  2: "Yeni başlıyorum",
+  3: "Temelleri biliyorum",
+  4: "Temelleri biliyorum",
+  5: "Düzenli oynuyorum",
+  6: "Düzenli oynuyorum",
+  7: "Deneyimliyim",
+  8: "Deneyimliyim",
+  9: "İleri seviye",
+  10: "İleri seviye",
+};
+
+/** Ayrılma (-den) eki, iskelet §4: 1'den, 2'den, 3'ten, 4'ten, 5'ten, 6'dan, 7'den, 8'den, 9'dan, 10'dan. */
+const AYRILMA: Record<number, string> = { 1: "den", 2: "den", 3: "ten", 4: "ten", 5: "ten", 6: "dan", 7: "den", 8: "den", 9: "dan", 10: "dan" };
+export const ayrilmaEki = (n: number): string => AYRILMA[n] ?? "den";
+/** "Seviye 5'ten" */
+export const seviyeden = (n: number): string => `Seviye ${n}'${ayrilmaEki(n)}`;
+
+/**
+ * Serbest yazıdan seviye (iskelet §4): 1–10 arası bir sayı geçiyorsa o; yoksa anahtar kelime.
+ * "hiç/yeni/başla/acemi" → 1, "temel/kural" → 3, "orta/düzenli" → 5, "deneyim" → 7, "ileri/uzman/pro" → 9.
+ */
+export function seviyeOku(metin: string): number | null {
+  const s = metin.toLocaleLowerCase("tr");
+  const m = s.match(/\d+/);
+  if (m) {
+    const n = Number(m[0]);
+    if (n >= 1 && n <= 10) return n;
+  }
+  if (/hiç|yeni|başla|acemi/.test(s)) return 1;
+  if (/temel|kural/.test(s)) return 3;
+  if (/orta|düzenli/.test(s)) return 5;
+  if (/deneyim/.test(s)) return 7;
+  if (/ileri|uzman|pro/.test(s)) return 9;
+  return null;
+}
+
+/** Başlangıç ünitesi: pistin sırasında seviyesi ≥ N olan ilk ünite; yoksa son ünite. Seviye yoksa ilk ünite. */
+export function baslangicSirasi(dz: Dizin, pist: PistKimlik, seviye: number | null): number {
+  const us = pistUniteleri(dz, pist);
+  if (!us.length || seviye === null) return 0;
+  const i = us.findIndex((u) => u.seviye >= seviye);
+  return i < 0 ? us.length - 1 : i;
+}
+
+/** Dersin bulunduğu ünite, pistin başlangıç ünitesinden önce mi ve ders bitmemiş mi? */
+function seviyeyleGecildi(dz: Dizin, durum: Durum, pist: PistKimlik, kimlik: string): boolean {
+  const seviye = durum.seviye[pist];
+  if (seviye === null) return false;
+  const us = pistUniteleri(dz, pist);
+  const ui = us.findIndex((u) => u.kimlik === dz.dersUnite.get(kimlik));
+  return ui >= 0 && ui < baslangicSirasi(dz, pist, seviye) && !durum.dersler[kimlik]?.tamam;
+}
+
+export type Yerlesim = {
+  seviye: number | null;
+  /** Başlangıç ünitesinin pistteki sırası (0'dan) */
+  baslangic: number;
+  baslangicUnite: string | null;
+  /** Önerilen ders; hazır derslerin hepsi bittiyse null */
+  oneri: string | null;
+  /** Başlangıç ünitesinin içeriği henüz yok: "Seviye N üniteleri hazırlanıyor" uyarısı */
+  hazirlaniyor: boolean;
+};
+
+/**
+ * Yerleştirme kuralı (iskelet §4.1). Önerilen ders: içeriği olan, tamamlanmamış zorunlu ders
+ * (ders ya da ünite kontrolü; isteğe bağlı tekrar ve ünite sonu testi öneri olmaz). Arama:
+ * başlangıç ünitesinden ileri; yoksa geriye doğru en yakın hazır ünitenin İLK uygun dersi;
+ * yoksa pistin başından. `haric` (ör. az önce bitirilen ders) öneri olmaz.
+ */
+export function yerlestir(dz: Dizin, durum: Durum, pist: PistKimlik, haric?: string): Yerlesim {
+  const seviye = durum.seviye[pist] ?? null;
+  const us = pistUniteleri(dz, pist);
+  const bi = baslangicSirasi(dz, pist, seviye);
+  const uygun = (d: Ders) => zorunluMu(d) && icerikVar(dz, d) && !durum.dersler[d.kimlik]?.tamam && d.kimlik !== haric;
+  const sirali = us.flatMap((u, ui) => u.dersler.map((d) => ({ d, ui })));
+  let oneri = sirali.find((x) => x.ui >= bi && uygun(x.d));
+  if (!oneri) {
+    const yakin = [...sirali].reverse().find((x) => x.ui < bi && uygun(x.d));
+    oneri = (yakin && sirali.find((x) => x.ui === yakin.ui && uygun(x.d))) || sirali.find((x) => uygun(x.d));
+  }
+  const bu = us[bi];
+  return {
+    seviye,
+    baslangic: bi,
+    baslangicUnite: bu?.kimlik ?? null,
+    oneri: oneri?.d.kimlik ?? null,
+    hazirlaniyor: seviye !== null && !!bu && !bu.dersler.some((d) => icerikVar(dz, d)),
+  };
+}
+
+/** Seviye kaydeder (tamamlanan dersler silinmez, iskelet §4.1/5). */
+export function seviyeAyarla(durum: Durum, pist: PistKimlik, seviye: number): Durum {
+  const n = Math.min(10, Math.max(1, Math.round(seviye) || 1));
+  return { ...durum, seviye: { ...durum.seviye, [pist]: n } };
+}
+
+/**
+ * Ana ekran yerine karşılama gösterilsin mi? Kurulum bitmedi ve hiç ders tamamlanmadı.
+ * (Doğrudan ders adresinden gelip ders bitiren kullanıcı karşılamaya geri itilmez.)
+ */
+export function kurulumGerekli(durum: Durum): boolean {
+  return !durum.kurulum.tamam && !Object.values(durum.dersler).some((r) => r.tamam);
+}
+
+/** İlk kurulumun son adımı: günlük hedef seçilir ve kurulum biter. */
+export function kurulumBitir(durum: Durum, hedef: number): Durum {
+  return { ...hedefAyarla(durum, hedef), kurulum: { tamam: true } };
+}
+
+// ───────────── Kısa seviye testi (iskelet §4.2) ─────────────
+/** Kısa testte en fazla soru. */
+export const KISA_TEST_EN_FAZLA = 8;
+
+/**
+ * Bantlar: pistte içeriği olan seviyeler sıralanır, ikişer atlanarak seçilir, son seviye her zaman
+ * banttır, en fazla 4 bant. Bugün Cash: 1, 3, 5, 7; Turnuva: 1, 3, 5, 6.
+ */
+export function kisaTestBantlari(dz: Dizin, pist: PistKimlik): number[] {
+  const sv = [...new Set(pistUniteleri(dz, pist).filter((u) => u.dersler.some((d) => icerikVar(dz, d))).map((u) => u.seviye))].sort((a, b) => a - b);
+  const b: number[] = [];
+  for (let i = 0; i < sv.length; i += 2) b.push(sv[i]);
+  if (sv.length && b.at(-1) !== sv.at(-1)) b.push(sv.at(-1)!);
+  return b.slice(0, 4);
+}
+
+/** Tohumdan deterministik sözde rastgele sayı üreteci (mulberry32 + FNV). */
+function rastgele(tohum: string): () => number {
+  let h = 2166136261;
+  for (let i = 0; i < tohum.length; i++) h = Math.imul(h ^ tohum.charCodeAt(i), 16777619);
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Bandın soruları: [alt, üst) seviyeli ünitelerin "ders" ve "kontrol" derslerinden, yalnızca seçmeli
+ * ve doğru/yanlış alıştırmalarından tohumla 2 soru.
+ */
+export function bantSorulari(dz: Dizin, pist: PistKimlik, alt: number, ust: number, tohum: string): OturumSorusu[] {
+  const havuz: OturumSorusu[] = [];
+  for (const u of pistUniteleri(dz, pist)) {
+    if (u.seviye < alt || u.seviye >= ust) continue;
+    for (const d of u.dersler) {
+      if ((d.tur !== "ders" && d.tur !== "kontrol") || !icerikVar(dz, d)) continue;
+      for (const a of d.alistirmalar) if (a.tip === "secmeli" || a.tip === "dogruYanlis") havuz.push({ ders: d.kimlik, a });
+    }
+  }
+  const r = rastgele(`${tohum}/${pist}/${alt}`);
+  for (let i = havuz.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [havuz[i], havuz[j]] = [havuz[j], havuz[i]];
+  }
+  return havuz.slice(0, 2);
+}
+
+export type KisaTest = {
+  pist: PistKimlik;
+  tohum: string;
+  bantlar: number[];
+  /** Şu anki bandın sırası */
+  bi: number;
+  /** Şu anki bandın ilk sorusunun sırası */
+  bantBasi: number;
+  sorular: OturumSorusu[];
+  /** Her sorunun sonucu (doğru ya da kabul edilebilir: true) */
+  sonuclar: boolean[];
+  /** Test bitince önerilen seviye */
+  oneri: number | null;
+};
+
+export function kisaTestBaslat(dz: Dizin, pist: PistKimlik, tohum: string): KisaTest {
+  const bantlar = kisaTestBantlari(dz, pist);
+  const t: KisaTest = { pist, tohum, bantlar, bi: 0, bantBasi: 0, sorular: [], sonuclar: [], oneri: null };
+  if (!bantlar.length) return { ...t, oneri: 1 };
+  const sorular = bantSorulari(dz, pist, bantlar[0], bantlar[1] ?? 11, tohum);
+  return sorular.length ? { ...t, sorular } : { ...t, oneri: bantlar[0] };
+}
+
+/**
+ * Bir cevabı işler. Bandın iki sorusu da doğruysa sonraki banda geçilir; bir yanlış varsa test
+ * o bantta durur ve öneri o bandın seviyesidir; son bant da geçilirse öneri son bandın seviyesidir.
+ * Bandın soru havuzu boşsa öneri o bant olur. Soru sayısı en fazla 8.
+ */
+export function kisaTestCevapla(dz: Dizin, t: KisaTest, dogru: boolean): KisaTest {
+  if (t.oneri !== null) return t;
+  const sonuclar = [...t.sonuclar, dogru];
+  if (sonuclar.length < t.sorular.length) return { ...t, sonuclar };
+  const gecti = sonuclar.slice(t.bantBasi).every(Boolean);
+  if (gecti && t.bi < t.bantlar.length - 1 && t.sorular.length + 2 <= KISA_TEST_EN_FAZLA) {
+    const bi = t.bi + 1;
+    const yeni = bantSorulari(dz, t.pist, t.bantlar[bi], t.bantlar[bi + 1] ?? 11, t.tohum);
+    if (yeni.length) return { ...t, bi, bantBasi: t.sorular.length, sonuclar, sorular: [...t.sorular, ...yeni] };
+    return { ...t, bi, sonuclar, oneri: t.bantlar[bi] };
+  }
+  return { ...t, sonuclar, oneri: t.bantlar[t.bi] };
+}
+
+// ───────────── Mola notu (F18) ─────────────
+/**
+ * Oturum sayacını günceller (ders açılınca ve bitince). Gün değiştiyse ya da son etkinlikten bu yana
+ * 30 dakikadan fazla geçtiyse yeni oturum başlar.
+ */
+export function oturumSay(o: OturumSayaci | null, simdi: Date, dersBitti: boolean): OturumSayaci {
+  const gun = gunAnahtari(simdi);
+  const an = simdi.toISOString();
+  const yeni = !o || o.gun !== gun || simdi.getTime() - Date.parse(o.son) > OTURUM_ARA_DK * 60_000 || simdi.getTime() < Date.parse(o.basla);
+  const t = yeni ? { gun, basla: an, son: an, ders: 0 } : { ...o, son: an };
+  return dersBitti ? { ...t, ders: t.ders + 1 } : t;
+}
+
+/** Ders sonunda: aynı oturumda 4. ders bittiyse ya da oturum başlangıcından 25 dakika geçtiyse. */
+export function molaGerekli(o: OturumSayaci | null, simdi: Date): boolean {
+  if (!o || o.gun !== gunAnahtari(simdi)) return false;
+  return o.ders >= MOLA_DERS || simdi.getTime() - Date.parse(o.basla) >= MOLA_DK * 60_000;
 }
 
 // ───────────── Seri ─────────────
@@ -270,9 +638,9 @@ export type PistOzeti = {
   yuzde: number;
   tamam: number;
   toplam: number;
-  /** Bulunulan ünitenin seviyesi (1–10) */
+  /** Seçilen seviye; seçilmediyse bulunulan ünitenin seviyesi (1–10) */
   seviye: number;
-  /** Sıradaki ders: açık ya da devam eden ilk zorunlu ders */
+  /** Sıradaki ders: yerleştirme kuralının önerisi (bkz. yerlestir) */
   siradaki: string | null;
   /** Pistte içeriği henüz yazılmamış zorunlu ders var mı */
   hazirlaniyor: boolean;
@@ -284,10 +652,10 @@ export function pistOzeti(dz: Dizin, durum: Durum, pist: PistKimlik): PistOzeti 
   const zorunlu = pistDersleri(dz, pist).filter(zorunluMu);
   const yazili = zorunlu.filter((d) => icerikVar(dz, d));
   const biten = yazili.filter((d) => durum.dersler[d.kimlik]?.tamam);
-  const siradaki = yazili.find((d) => ["acik", "devam"].includes(dersDurumu(dz, durum, d.kimlik)))?.kimlik ?? null;
+  const siradaki = yerlestir(dz, durum, pist).oneri;
   const uniteler = pistUniteleri(dz, pist);
   const yer = siradaki ?? biten.at(-1)?.kimlik;
-  const seviye = (yer ? dz.uniteler.get(dz.dersUnite.get(yer) ?? "")?.seviye : uniteler[0]?.seviye) ?? 1;
+  const seviye = durum.seviye[pist] ?? (yer ? dz.uniteler.get(dz.dersUnite.get(yer) ?? "")?.seviye : uniteler[0]?.seviye) ?? 1;
   return {
     yuzde: yazili.length ? Math.round((100 * biten.length) / yazili.length) : 0,
     tamam: biten.length,
@@ -366,6 +734,11 @@ export function oturumSorulari(dz: Dizin, durum: Durum, kimlik: string, mod: Otu
   return sirali.slice(0, adet);
 }
 
+/** Mola notu sayacı: ders açılınca oturum sürer ya da yenisi başlar. */
+export function oturumAc(durum: Durum, simdi: Date): Durum {
+  return { ...durum, oturum: oturumSay(durum.oturum, simdi, false) };
+}
+
 /** Dersi "devam ediyor" olarak işaretler (ilk soru açıldığında). */
 export function dersBaslat(durum: Durum, kimlik: string, simdi: Date): Durum {
   const k = durum.dersler[kimlik] ?? bosKayit();
@@ -384,10 +757,10 @@ export type OturumOzeti = {
   seriSonra: number;
   /** Bugünün ilk oturumu mu (seri bugün işlendi) */
   seriIslendi: boolean;
-  /** Yalnızca testte: geçti mi */
+  /** Yalnızca ünite sonu testinde: hedef doğruluğa ulaşıldı mı (hiçbir dersi açıp kapatmaz) */
   testGecti: boolean | null;
-  /** Testle açılan ders sayısı */
-  acilan: number;
+  /** Ders sonunda "Biraz ara vermek iyi gelebilir." notu */
+  mola: boolean;
   ustaOldu: boolean;
   ilkTamamlama: boolean;
   hedefTamam: boolean;
@@ -438,20 +811,10 @@ export function oturumUygula(
   hedef.tur += 1;
   const tamamOnce = !!hedef.tamam;
   let testGecti: boolean | null = null;
-  let acilan = 0;
   if (ders?.tur === "test") {
+    // Ünite sonu testi (S4): yalnızca kendi kaydı değişir; başka hiçbir dersin `tamam` alanına dokunmaz.
     testGecti = oran >= ders.ustalik.oran;
-    if (testGecti) {
-      hedef.tamam ??= an;
-      for (const k of testKapsami(dz, oturum.kimlik)) {
-        if (dersler[k]?.tamam) continue;
-        const r = al(k);
-        r.tamam = an;
-        r.testle = true;
-        r.son ??= an;
-        acilan++;
-      }
-    }
+    if (testGecti) hedef.tamam ??= an;
   } else {
     hedef.tamam ??= an;
   }
@@ -467,6 +830,7 @@ export function oturumUygula(
     bugun: { gun: bugun, ders: onceki.ders + 1, xp: onceki.xp + xp },
     sonTekrar: oturum.mod === "tekrar" ? bugun : durum.sonTekrar,
     dersler,
+    oturum: oturumSay(durum.oturum, simdi, true),
   };
   return {
     durum: yeni,
@@ -480,7 +844,7 @@ export function oturumUygula(
       seriSonra: seri.sayi,
       seriIslendi: durum.seri.gun !== bugun,
       testGecti,
-      acilan,
+      mola: molaGerekli(yeni.oturum, simdi),
       ustaOldu: !!ders && !ustaOnce && ustaMi(dersler[oturum.kimlik], ders),
       ilkTamamlama: !tamamOnce && !!hedef.tamam,
       hedefTamam: onceki.ders < durum.hedef && onceki.ders + 1 >= durum.hedef,

@@ -181,6 +181,11 @@
 .og-dugum[data-durum="yakinda"] {
   border-style: dotted;
 }
+/* Seviyenle geçildi (Dalga 2): varsayılan soluk düğüm + "yakında"daki kesikli çerçeve dili; yeni renk yok. */
+.og-dugum[data-durum="gecildi"],
+.og-durum[data-durum="gecildi"] {
+  border-style: dashed;
+}
 .og-dugum[data-simdiki="true"]::after {
   content: "";
   position: absolute;

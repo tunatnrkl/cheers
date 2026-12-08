@@ -4,7 +4,6 @@ import type { DersDurumu } from "@/lib/ogren/ilerleme";
 // Öğrenme yolunda kullanılan küçük çizgi simgeleri. Hepsi dekoratiftir (aria-hidden);
 // anlam her zaman yanındaki yazıyla da verilir.
 const YOL = {
-  kilit: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z",
   oynat: "M8 5.5v13l11-6.5z",
   tik: "M4.5 12.5l5 5 10-11",
   tac: "M4 18h16M4.5 16 3 7l5 4 4-6 4 6 5-4-1.5 9z",
@@ -48,8 +47,8 @@ export function Simge({ ad, boyut = 24, kalin = 2.2, className }: { ad: SimgeAdi
 
 export const DURUM_YAZI: Record<DersDurumu, string> = {
   yakinda: "Yakında",
-  kilitli: "Kilitli",
   acik: "Açık",
+  gecildi: "Seviyenle geçildi",
   devam: "Devam ediyor",
   tamam: "Tamamlandı",
   usta: "Ustalaştı",
@@ -58,7 +57,7 @@ export const DURUM_YAZI: Record<DersDurumu, string> = {
 export const TUR_YAZI: Record<DersTuru, string> = {
   ders: "Ders",
   kontrol: "Ünite kontrolü",
-  test: "Seviye atlama testi",
+  test: "Ünite sonu testi",
   tekrar: "Tekrar",
 };
 
@@ -66,7 +65,7 @@ export const TUR_YAZI: Record<DersTuru, string> = {
 export function dugumSimgesi(durum: DersDurumu, tur: DersTuru): SimgeAdi {
   if (durum === "usta") return "tac";
   if (durum === "tamam") return "tik";
-  if (durum === "kilitli") return "kilit";
+  if (durum === "gecildi") return "merdiven";
   if (durum === "yakinda") return "saat";
   if (tur === "kontrol") return "bayrak";
   if (tur === "test") return "merdiven";
