@@ -357,7 +357,7 @@ const CURATED: Hand[] = [
     id: "t13", title: "88 ile açtın, SB 14 BB all-in", game: "turnuva", street: "preflop", heroPos: "HJ", stackBB: 14,
     hero: "8d8c", potBB: 18.2, seq: ["HJ r2.2", "SB a", "BB f"],
     ante: 1, stacks: {HJ: 25},
-    note: "Varsayım: SB'nin bu derinlikte resteal aralığı 22+, A2s+, A8o+, KTs+, KQo ve QJs (ellerin yaklaşık %16'sı). ICM baskısı yok.",
+    note: "Varsayım: SB'nin bu derinlikte resteal aralığı 22+, A2s+, A8o+, KTs+, KQo ve QJs (ellerin yaklaşık %17'si). ICM baskısı yok.",
     options: ["Fold", "Call (11,8 BB daha)"], correct: 1, topic: "pushfold", level: 2,
     reasoning: "30 BB'lik toplam pota 11,8 BB ödüyorsun: gereken equity yaklaşık %39. Nottaki resteal aralığına karşı 88'in equity'si %55 civarındadır; aralık 55+, A9s+, ATo+ ve KQs kadar daralsa bile %48 dolayında kalır. Kaybetsen de 11 BB ile oyunda kalırsın. Ortada özel bir ICM baskısı yoksa call.",
   },
