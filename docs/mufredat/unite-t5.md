@@ -30,3 +30,10 @@ Nash ve fold equity kavram soruları, "push'ta oynanabilirlik neden önemsiz", "
 
 - Aralıkların "temkinli, yaklaşık çalışma aralıkları; Nash tablosu değil" olduğu t5-d3, d7 ve kontrol/tekrarda yazılı. Nash dersi (t5-d7) kavramsaldır: denge, sömürülemezlik, varsayımlar (ICM yok, rakip de dengede, ante yapısı, yalnızca all-in/fold) ve sınırlar; kesin Nash yüzdesi verilmedi. ICM'e t7'ye atıfla bırakıldı.
 - Push aralığı, Call aralığı ve Nash dengesi sözlüğe eklendi.
+
+## Onay Ajanı düzeltmeleri
+
+- "Nash mantığı" dersinde sömürülemezlik iki oyunculu durumla sınırlandı: rakip, beklenen kazancını denge değerinin altına düşüremez; arkanda birden çok oyuncu varken bu garanti tam değildir.
+- Suited connector'lar (76s, 54s) için not eklendi: Cheers'ın aralığında dar; Nash tablolarında çoğunlukla daha geniş itilir (doğrulama gerekli). İki eşleştirmedeki "54s → Fold" çifti açıkça aralık dışındaki 83o ile değiştirildi.
+- 15 BB dersi: Cheers'ın 15 BB push aralığının salt push/fold modeli olduğu (AA gibi küçük açılışla oynanabilecek elleri de içerdiği) ve push örneklerinin "özellikle geç pozisyonda" geçerli olduğu yazıldı. t02 (8 BB SB K6o) gerekçesi "push/fold çerçevesinde" diye sınırlandı.
+- Metinde iç ders kodları ders adlarına çevrildi; "site" yerine "Cheers'ın" denildi.

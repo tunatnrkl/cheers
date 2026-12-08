@@ -12,9 +12,9 @@ Kaynak: `scripts/mufredat/icerik/t6.json`. 9 ders (6 normal + kontrol + tekrar +
 | `t6-d6` Açılışına all-in gelirse | ders | 11 | dogruYanlis 3, secmeli 4, sayi 3, spot 1 | 5 | Resteal, Pot odds, Equity, Call aralığı |
 | `t6-k` Kontrol | kontrol | 12 | dogruYanlis 3, sayi 4, siralama 1, secmeli 2, spot 2 | 8 | — |
 | `t6-r` Tekrar | tekrar | 8 | sayi 1, dogruYanlis 2, secmeli 3, spot 2 | 5 | — |
-| `t6-t` Seviye 5-6 testi | test | 20 | secmeli 5, sayi 9, siralama 1, spot 2, dogruYanlis 3 | 15 | — |
+| `t6-t` Seviye 5-6 testi | test | 20 | sayi 11, secmeli 4, dogruYanlis 2, spot 2, siralama 1 | 17 | — |
 
-**Toplam tip dağılımı:** seçmeli 31, sayı 26, doğru/yanlış 25, spot 18, sıralama 4, eşleştirme 2. **Betikle denetlenen:** 63 / 106.
+**Toplam tip dağılımı:** seçmeli 30, sayı 28, doğru/yanlış 24, spot 18, sıralama 4, eşleştirme 2. **Betikle denetlenen:** 65 / 106.
 
 ## Betik neyi doğruluyor
 
@@ -31,3 +31,9 @@ Dominasyon ve multiway kavram soruları, "arkanda oyuncu varken call aralığı 
 
 - Aralıkların temkinli ve yaklaşık olduğu t6-d2, d3 ve test girişinde yazılı. Rakip push aralığı hep "varsayım".
 - Yakın kararlar (eşiğe < 3,5 puan) spot olarak kullanılmadı; t6-d4/a11 bunu bir ilke olarak anlatır.
+
+## Seviye 5-6 testi (`t6-t`): kaynaklar
+
+İlk sürümde 10 soru `t4-t`'den birebir kopyalanmıştı ve 3 soru ders/kontrol sorularıyla aynıydı; Onay Ajanı düzeltmesiyle bunların hepsi yeniden yazıldı. Artık hiçbir soru başka bir dersten birebir kopya değil; önceki ünitelerin konuları (el yazımı, kombinasyon, ante'li pot, M, gereken equity, çalma ve resteal başabaşı, efektif stack, SPR, ödül farkı) farklı sayılarla soruluyor. Aynı spotla eşleşen soru da yok (p10-BTN-JTo ve s15-BTN-66 yalnızca testte). 20 sorunun 17'si betikle denetlenir; denetimsiz 3 soru kavram sorusudur (push/fold tanımı, Nash tablosunun ICM'i hesaba katmaması, açılışa all-in gelince batık maliyet).
+
+`t6-d6/a2` (call için eklenecek miktar) artık gerçek işlemle denetlenir: 14 − 2,2 = 11,8.
