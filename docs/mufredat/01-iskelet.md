@@ -4,7 +4,7 @@ Bu dosya `scripts/mufredat/iskelet.py` tarafından `src/data/mufredat.json` ile 
 
 **Toplam:** 23 ünite (4 ortak), 187 ders, hedef 1980 alıştırma.
 
-**Dolu:** 96 ders, 1075 alıştırma.
+**Dolu:** 130 ders, 1450 alıştırma.
 
 ## Cash pisti
 
@@ -80,7 +80,7 @@ Blind'ler, aksiyonlar, sokaklar, showdown ve pot hesabı.
 | `o2-d5` Pot nasıl büyür (11 alıştırma) | ders | Blind'ler ve bahislerden potu toplar; bir bahsi görmek için ödenecek miktarı hesaplar. | o2-d4 |
 | `o2-k` Kontrol: Masa ve el akışı (12 alıştırma) | kontrol | "Masa ve el akışı" ünitesinin kazanımlarını karışık sorularda uygular. | o2-d5 |
 | `o2-r` Tekrar: Masa ve el akışı (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | o2-k |
-| `o2-t` Temel testi: kartlar ve masa (20 alıştırma) | test | ortak temel ünitelerin (o1'den bu üniteye kadar) kazanımlarını karışık sorularda gösterir; geçilirse yalnızca bu ortak üniteler açılır; piste özgü üniteler kendi testleriyle açılır. | o2-k |
+| `o2-t` Temel testi: kartlar ve masa (20 alıştırma) | test | ortak temel ünitelerin (“Kartlar ve eller” ünitesinden bu üniteye kadar) kazanımlarını karışık sorularda gösterir; geçilirse yalnızca bu ortak üniteler açılır; piste özgü üniteler kendi testleriyle açılır. | o2-k |
 
 ### o3 · Pozisyon (seviye 2)
 
@@ -109,7 +109,7 @@ Koltuk adları ve son konuşmanın neden avantaj olduğu.
 | `o4-d5` Limp neden çoğunlukla zayıf (11 alıştırma) | ders | İlk giren oyuncu için limp'in sakıncalarını açıklar; istisnaların varlığını bilir. | o4-d4 |
 | `o4-k` Kontrol: Başlangıç elleri (12 alıştırma) | kontrol | "Başlangıç elleri" ünitesinin kazanımlarını karışık sorularda uygular. | o4-d5 |
 | `o4-r` Tekrar: Başlangıç elleri (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | o4-k |
-| `o4-t` Temel testi: pozisyon ve başlangıç elleri (20 alıştırma) | test | ortak temel ünitelerin (o1'den bu üniteye kadar) kazanımlarını karışık sorularda gösterir; geçilirse yalnızca bu ortak üniteler açılır; piste özgü üniteler kendi testleriyle açılır. | o4-k |
+| `o4-t` Temel testi: pozisyon ve başlangıç elleri (20 alıştırma) | test | ortak temel ünitelerin (“Kartlar ve eller” ünitesinden bu üniteye kadar) kazanımlarını karışık sorularda gösterir; geçilirse yalnızca bu ortak üniteler açılır; piste özgü üniteler kendi testleriyle açılır. | o4-k |
 
 ### c5 · Açılış aralıkları (seviye 3)
 
@@ -180,14 +180,14 @@ Board dokusu, range avantajı ve c-bet kararları.
 
 | Ders | Tür | Kazanım | Önkoşul |
 |---|---|---|---|
-| `c9-d1` Board dokusu | ders | Kuru, ıslak, paired ve monotone board'ları tanır. | c8-k, o1-d5 |
-| `c9-d2` Range avantajı ve nut avantajı | ders | Verilen board'un açana mı savunana mı daha çok yaradığını değerlendirir. | c9-d1, c5-d3, c6-d2 |
-| `c9-d3` C-bet: ne zaman | ders | Range avantajı ve board dokusuna göre c-bet ya da check seçer. | c9-d2 |
-| `c9-d4` C-bet boyutu | ders | Kuru board'da küçük, ıslak board'da daha büyük boyutun gerekçesini açıklar. | c9-d3 |
-| `c9-d5` C-bet'e karşı savunma | ders | Fiyat ve el gücüne göre fold, call ya da raise seçer. | c9-d4, c8-d4 |
-| `c9-d6` Pozisyonun postflop değeri | ders | Aynı elin IP ve OOP oynanışındaki farkı açıklar. | c9-d5, o3-d3 |
-| `c9-k` Kontrol: Flop: board ve c-bet | kontrol | "Flop: board ve c-bet" ünitesinin kazanımlarını karışık sorularda uygular. | c9-d6 |
-| `c9-r` Tekrar: Flop: board ve c-bet | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | c9-k |
+| `c9-d1` Board dokusu (11 alıştırma) | ders | Kuru, ıslak, paired ve monotone board'ları tanır. | c8-k, o1-d5 |
+| `c9-d2` Range avantajı ve nut avantajı (11 alıştırma) | ders | Verilen board'un açana mı savunana mı daha çok yaradığını değerlendirir. | c9-d1, c5-d3, c6-d2 |
+| `c9-d3` C-bet: ne zaman (11 alıştırma) | ders | Range avantajı ve board dokusuna göre c-bet ya da check seçer. | c9-d2 |
+| `c9-d4` C-bet boyutu (11 alıştırma) | ders | Kuru board'da küçük, ıslak board'da daha büyük boyutun gerekçesini açıklar. | c9-d3 |
+| `c9-d5` C-bet'e karşı savunma (11 alıştırma) | ders | Fiyat ve el gücüne göre fold, call ya da raise seçer. | c9-d4, c8-d4 |
+| `c9-d6` Pozisyonun postflop değeri (11 alıştırma) | ders | Aynı elin IP ve OOP oynanışındaki farkı açıklar. | c9-d5, o3-d3 |
+| `c9-k` Kontrol: Flop: board ve c-bet (12 alıştırma) | kontrol | "Flop: board ve c-bet" ünitesinin kazanımlarını karışık sorularda uygular. | c9-d6 |
+| `c9-r` Tekrar: Flop: board ve c-bet (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | c9-k |
 
 ### c10 · Value ve blöf (seviye 7)
 
@@ -195,14 +195,14 @@ Value bet, boyut, blöf seçimi, check-raise, donk bet ve pot kontrolü.
 
 | Ders | Tür | Kazanım | Önkoşul |
 |---|---|---|---|
-| `c10-d1` Value bet | ders | "Daha zayıf hangi eller görür?" sorusuyla value bet kararını verir. | c9-k |
-| `c10-d2` Value boyutlandırma | ders | Rakibin görecek aralığına göre boyut seçer. | c10-d1, c9-d4 |
-| `c10-d3` Blöf seçimi | ders | Yarı blöfü saf blöften ayırır; equity ve bloker taşıyan elleri blöf adayı seçer. | c10-d2, c8-d1, c7-d3 |
-| `c10-d4` Check-raise | ders | Value ve yarı blöf amaçlı check-raise adaylarını seçer. | c10-d3, c9-d5 |
-| `c10-d5` Donk bet | ders | Donk bet'i tanımlar; neden seyrek kullanıldığını ve hangi board'larda anlam kazandığını açıklar. | c10-d4, c9-d2 |
-| `c10-d6` Pot kontrolü | ders | Orta güçteki elle potu küçük tutmanın gerekçesini SPR ile ilişkilendirir. | c10-d5, c8-d6 |
-| `c10-k` Kontrol: Value ve blöf | kontrol | "Value ve blöf" ünitesinin kazanımlarını karışık sorularda uygular. | c10-d6 |
-| `c10-r` Tekrar: Value ve blöf | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | c10-k |
+| `c10-d1` Value bet (11 alıştırma) | ders | "Daha zayıf hangi eller görür?" sorusuyla value bet kararını verir. | c9-k |
+| `c10-d2` Value boyutlandırma (11 alıştırma) | ders | Rakibin görecek aralığına göre boyut seçer. | c10-d1, c9-d4 |
+| `c10-d3` Blöf seçimi (11 alıştırma) | ders | Yarı blöfü saf blöften ayırır; equity ve bloker taşıyan elleri blöf adayı seçer. | c10-d2, c8-d1, c7-d3 |
+| `c10-d4` Check-raise (11 alıştırma) | ders | Value ve yarı blöf amaçlı check-raise adaylarını seçer. | c10-d3, c9-d5 |
+| `c10-d5` Donk bet (11 alıştırma) | ders | Donk bet'i tanımlar; neden seyrek kullanıldığını ve hangi board'larda anlam kazandığını açıklar. | c10-d4, c9-d2 |
+| `c10-d6` Pot kontrolü (11 alıştırma) | ders | Orta güçteki elle potu küçük tutmanın gerekçesini SPR ile ilişkilendirir. | c10-d5, c8-d6 |
+| `c10-k` Kontrol: Value ve blöf (12 alıştırma) | kontrol | "Value ve blöf" ünitesinin kazanımlarını karışık sorularda uygular. | c10-d6 |
+| `c10-r` Tekrar: Value ve blöf (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | c10-k |
 
 ### c11 · Turn ve 3-bet potları (seviye 8)
 
@@ -315,15 +315,15 @@ Kısa stack: all-in ya da fold, pozisyona göre push aralıkları.
 
 | Ders | Tür | Kazanım | Önkoşul |
 |---|---|---|---|
-| `t5-d1` Neden all-in ya da fold | ders | Kısa stack'te küçük açılışın sakıncalarını açıklar. | t4-k, t4-d1 |
-| `t5-d2` Fold equity | ders | All-in'in iki kazanma yolunu ayırır; stack kısaldıkça fold equity'nin azaldığını açıklar. | t5-d1 |
-| `t5-d3` 10 BB: pozisyona göre push | ders | 10 BB ile pozisyona göre push aralığının genişliğini sıralar ve örnek elleri sınıflar. | t5-d2, o4-d2 |
-| `t5-d4` 6 BB ve altı | ders | Çok kısa stack'te aralığın neden iyice genişlediğini açıklar. | t5-d3 |
-| `t5-d5` 15 BB: push mu, açılış mı | ders | 15 BB'de iki seçeneğin hangi ellerde öne çıktığını ayırır. | t5-d4 |
-| `t5-d6` SB'den BB'ye karşı | ders | Tek rakibe karşı push aralığının neden en geniş olduğunu açıklar. | t5-d5 |
-| `t5-d7` Nash mantığı | ders | Denge push/fold tablolarının varsayımlarını ve sınırlarını sayar: ödül yapısını hesaba katmaz (ayrıntısı ICM ünitesinde), rakibin de dengede oynadığını varsayar. | t5-d6 |
-| `t5-k` Kontrol: Push/fold | kontrol | "Push/fold" ünitesinin kazanımlarını karışık sorularda uygular. | t5-d7 |
-| `t5-r` Tekrar: Push/fold | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | t5-k |
+| `t5-d1` Neden all-in ya da fold (11 alıştırma) | ders | Kısa stack'te küçük açılışın sakıncalarını açıklar. | t4-k, t4-d1 |
+| `t5-d2` Fold equity (11 alıştırma) | ders | All-in'in iki kazanma yolunu ayırır; stack kısaldıkça fold equity'nin azaldığını açıklar. | t5-d1 |
+| `t5-d3` 10 BB: pozisyona göre push (11 alıştırma) | ders | 10 BB ile pozisyona göre push aralığının genişliğini sıralar ve örnek elleri sınıflar. | t5-d2, o4-d2 |
+| `t5-d4` 6 BB ve altı (11 alıştırma) | ders | Çok kısa stack'te aralığın neden iyice genişlediğini açıklar. | t5-d3 |
+| `t5-d5` 15 BB: push mu, açılış mı (11 alıştırma) | ders | 15 BB'de iki seçeneğin hangi ellerde öne çıktığını ayırır. | t5-d4 |
+| `t5-d6` SB'den BB'ye karşı (11 alıştırma) | ders | Tek rakibe karşı push aralığının neden en geniş olduğunu açıklar. | t5-d5 |
+| `t5-d7` Nash mantığı (11 alıştırma) | ders | Denge push/fold tablolarının varsayımlarını ve sınırlarını sayar: ödül yapısını hesaba katmaz (ayrıntısı ICM ünitesinde), rakibin de dengede oynadığını varsayar. | t5-d6 |
+| `t5-k` Kontrol: Push/fold (12 alıştırma) | kontrol | "Push/fold" ünitesinin kazanımlarını karışık sorularda uygular. | t5-d7 |
+| `t5-r` Tekrar: Push/fold (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | t5-k |
 
 ### t6 · All-in'e call (seviye 6)
 
@@ -331,15 +331,15 @@ Fiyat, rakibin itme aralığı ve aralığa karşı equity.
 
 | Ders | Tür | Kazanım | Önkoşul |
 |---|---|---|---|
-| `t6-d1` Fiyat: gereken equity | ders | All-in'e call için gereken equity'yi ante ve blind'lerle hesaplar. | t5-k, t3-d5 |
-| `t6-d2` Rakibin itme aralığı | ders | Pozisyon ve stack'ten rakibin push aralığının genişliğini tahmin eder. | t6-d1, t5-d3 |
-| `t6-d3` Aralığa karşı equity | ders | Çiftlerin, as'lı ellerin ve bağlantılı ellerin geniş ve dar aralığa karşı durumunu sıralar. | t6-d2 |
-| `t6-d4` BB'den call | ders | Fiyat ile equity'yi karşılaştırarak BB'de call ya da fold kararı verir. | t6-d3 |
-| `t6-d5` Arkanda oyuncu varken | ders | Arkada konuşacak oyuncu varken call aralığının neden daraldığını açıklar. | t6-d4 |
-| `t6-d6` Açılışına all-in gelirse | ders | Açtıktan sonra gelen all-in'e fiyat ve aralıkla karar verir. | t6-d5, t4-d3 |
-| `t6-k` Kontrol: All-in'e call | kontrol | "All-in'e call" ünitesinin kazanımlarını karışık sorularda uygular. | t6-d6 |
-| `t6-r` Tekrar: All-in'e call | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | t6-k |
-| `t6-t` Turnuva seviye 5-6 testi | test | bu pistte seviye 6 ve altındaki ünitelerin kazanımlarını karışık sorularda gösterir; geçilirse bu pistte bu üniteye kadar olan dersler açılır. | t6-k |
+| `t6-d1` Fiyat: gereken equity (11 alıştırma) | ders | All-in'e call için gereken equity'yi ante ve blind'lerle hesaplar. | t5-k, t3-d5 |
+| `t6-d2` Rakibin itme aralığı (11 alıştırma) | ders | Pozisyon ve stack'ten rakibin push aralığının genişliğini tahmin eder. | t6-d1, t5-d3 |
+| `t6-d3` Aralığa karşı equity (11 alıştırma) | ders | Çiftlerin, as'lı ellerin ve bağlantılı ellerin geniş ve dar aralığa karşı durumunu sıralar. | t6-d2 |
+| `t6-d4` BB'den call (11 alıştırma) | ders | Fiyat ile equity'yi karşılaştırarak BB'de call ya da fold kararı verir. | t6-d3 |
+| `t6-d5` Arkanda oyuncu varken (11 alıştırma) | ders | Arkada konuşacak oyuncu varken call aralığının neden daraldığını açıklar. | t6-d4 |
+| `t6-d6` Açılışına all-in gelirse (11 alıştırma) | ders | Açtıktan sonra gelen all-in'e fiyat ve aralıkla karar verir. | t6-d5, t4-d3 |
+| `t6-k` Kontrol: All-in'e call (12 alıştırma) | kontrol | "All-in'e call" ünitesinin kazanımlarını karışık sorularda uygular. | t6-d6 |
+| `t6-r` Tekrar: All-in'e call (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | t6-k |
+| `t6-t` Turnuva seviye 5-6 testi (20 alıştırma) | test | bu pistte seviye 6 ve altındaki ünitelerin kazanımlarını karışık sorularda gösterir; geçilirse bu pistte bu üniteye kadar olan dersler açılır. | t6-k |
 
 ### t7 · ICM temeli (seviye 7)
 

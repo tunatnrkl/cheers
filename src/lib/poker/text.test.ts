@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HANDS } from "@/data/hands";
 import { pctSuffixProblem, pctWithSuffix } from "@/lib/trSuffix";
-import { POSTS } from "@/data/blog";
 import { cardFromString, evaluate7 } from "./evaluator";
 import { replay } from "./replay";
 import ranges from "@/data/ranges.json";
@@ -32,8 +31,8 @@ describe("spot metinleri", () => {
     expect(bad).toEqual([]);
   });
 
-  it("bütün spotlarda ve blogda yüzdeye gelen ek okunuşa uyuyor (Y-1)", () => {
-    const texts = [...HANDS.flatMap((h) => visible(h).map((t) => [h.id, t])), ...POSTS.map((p) => [p.slug, JSON.stringify(p)])];
+  it("bütün spotlarda yüzdeye gelen ek okunuşa uyuyor (Y-1)", () => {
+    const texts = [...HANDS.flatMap((h) => visible(h).map((t) => [h.id, t]))];
     const bad: string[] = [];
     let checked = 0;
     for (const [id, t] of texts)

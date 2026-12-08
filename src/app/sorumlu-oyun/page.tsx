@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Sorumlu Oyun",
@@ -52,10 +51,6 @@ export default function Page() {
         </div>
         <p className="mt-3 text-sm text-muted">Acil bir durumda 112'yi arayabilirsin.</p>
       </section>
-
-      <p className="text-sm text-muted">
-        Konuyla ilgili yazımız: <Link href="/blog/tilt-ve-sorumlu-oyun" className="link">Tilt, varyans ve sorumlu oyun</Link>
-      </p>
     </article>
   );
 }

@@ -4,7 +4,7 @@ import { Profile } from "./Profile";
 
 export const metadata: Metadata = {
   title: "Profil ve İlerleme",
-  description: "Tamamlanan alıştırmalar, doğruluk oranı, kaydedilen eller ve notlar. Verilerini CSV ya da JSON olarak indir.",
+  description: "Öğrenme yolundaki ilerlemen: biten dersler, seri ve zayıf kalan dersler. İlerlemeni dışa ve içe aktar.",
   robots: { index: false },
 };
 

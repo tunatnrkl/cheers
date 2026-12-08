@@ -9,7 +9,7 @@ import { SITE_DESC, SITE_NAME, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: `${SITE_NAME} — Texas Hold'em alıştırma masası`, template: `%s · ${SITE_NAME}` },
+  title: { default: `${SITE_NAME} — Texas Hold'em öğrenme yolu`, template: `%s · ${SITE_NAME}` },
   description: SITE_DESC,
   applicationName: SITE_NAME,
   openGraph: { type: "website", locale: "tr_TR", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESC },
@@ -54,11 +54,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {[
                 ["/sorumlu-oyun", "Sorumlu oyun"],
                 ["/gizlilik", "Gizlilik ve KVKK"],
-                ["/sozluk", "Sözlük"],
-                ["/blog", "Blog"],
-                ["/araclar", "Hesap makineleri"],
-                ["/range", "Range matrisi"],
-                ["/ogren", "Öğren"],
               ].map(([href, label]) => (
                 <Link key={href} href={href} className="inline-flex min-h-11 items-center underline underline-offset-2">
                   {label}

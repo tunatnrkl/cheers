@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import veri from "@/data/mufredat.json";
 import { GLOSSARY } from "@/data/glossary";
 import { HANDS } from "@/data/hands";
-import { dogrula } from "./dogrula";
+import { dogrula, yasakKaliplar } from "./dogrula";
 import type { Alistirma, Mufredat } from "./tipler";
 
 const m = veri as unknown as Mufredat;
@@ -132,5 +132,41 @@ describe("doğrulayıcı hataları yakalar", () => {
     const h = dogrula(k).join("\n");
     expect(h).toMatch(/a1: sayı sorusunda tolerans/);
     expect(h).toMatch(/a2: doğru cevap seçeneklerden birinin sırası olmalı/);
+  });
+});
+
+describe("görünen metin temizliği (S2, iskelet 8.4)", () => {
+  const BEKLEYEN = new Set<string>();
+
+  it("iç ders kodu ve silinen özelliklere atıf yok", () => {
+    expect(yasakKaliplar(m, BEKLEYEN)).toEqual([]);
+  });
+
+  it("denetim yasak kalıbı yakalar", () => {
+    const k = kopya();
+    k.uniteler[0].dersler[0].anlatim = ["Bunu c5-d4'te göreceksin; sitenin Range aracındaki aralıklar."];
+    const h = yasakKaliplar(k, BEKLEYEN);
+    expect(h).toHaveLength(2);
+    expect(h[0]).toMatch(/^o1\/dersler\/anlatim/);
+  });
+
+  it("denetim ekli ünite kodunu da yakalar (kazanımlar dahil)", () => {
+    const k = kopya();
+    k.uniteler[0].dersler[0].kazanimlar = ["ortak temel ünitelerin (o1'den bu üniteye kadar) kazanımları"];
+    expect(yasakKaliplar(k, BEKLEYEN)).toHaveLength(1);
+  });
+
+  it("kimlik ve denetim alanları metin sayılmaz", () => {
+    const k = kopya();
+    expect(yasakKaliplar(k, BEKLEYEN).length).toBe(0);
+    expect(JSON.stringify(k.uniteler[0].dersler[0].kimlik)).toMatch(/o1-d1/);
+  });
+
+  it("ders içi terimler: dersin bütün terimleri sözlükte var (152 terim)", () => {
+    const terimler = new Set(m.uniteler.flatMap((u) => u.dersler.flatMap((d) => d.terimler ?? [])));
+    const sozluk = new Set(GLOSSARY.map((g) => g.term));
+    expect([...terimler].filter((t) => !sozluk.has(t))).toEqual([]);
+    expect(terimler.size).toBeGreaterThanOrEqual(152);
+    for (const g of GLOSSARY) expect(g.def.trim().length, g.term).toBeGreaterThan(10);
   });
 });

@@ -219,7 +219,7 @@ Bütün alıştırmalar `dogrulamaGerekli: false`. Strateji iddiaları bu ünite
 
 ## c7 · 3-bet ve ötesi, c8 · Postflop matematiği
 
-Bütün alıştırmalar `dogrulamaGerekli: false`. Sayısal iddialar betikle; strateji iddiaları "genellikle / çoğunlukla / yaygın" diliyle yazıldı.
+214 alıştırmadan 211'i `dogrulamaGerekli: false`. Üç spot alıştırması (c09: c7-d6/a11, c7-r/a7; c24: c8-d6/a11) docs/ekip/2026-11-11/01-spot-denetimi.md, B-1 gereği `kabulEdilebilir` (call) ve `dogrulamaGerekli: true` taşır (c9–c10 kapısında tutarlılık için eklendi). Sayısal iddialar betikle; strateji iddiaları "genellikle / çoğunlukla / yaygın" diliyle yazıldı.
 
 ### Kesin olan (kural ya da aritmetik)
 
@@ -265,3 +265,77 @@ Bütün alıştırmalar `dogrulamaGerekli: false`. Sayısal iddialar betikle; st
 - 214 alıştırmadan 121'i `denetle.mts` ile denetlenir (c7 50, c8 71). Yeni türler: `blokerKombo`, `outs`, `kazandiranKart`, `tutma`, `tutmaKart`, `equityEle`, `impliedBasabas`, `spotFiyat`; her biri için bozuk cevap testi `denetle.test.ts`'te (bloker etkisini unutmak, çifte sayılan outs, kirli out'u saymak, turn'de 47'ye bölmek, 4 kuralını kesin sanmak, implied hesabında potu düşmemek, preflop Monte Carlo'yu sayı sorusunda kullanmak, spotla uyuşmayan fiyat).
 - Pot, boyut ve risk girdileri senaryodan elle girilir: **betik işlemi doğrular, senaryonun sayılara çevrilmesi elle kontrol edildi.** Outs, bloker ve el ele equity'de ise girdi yalnızca kartlardır; sayım betikte yapılır.
 - Kalan 93 alıştırma ilke ve tanım sorusudur; yukarıdaki listeyle elle karşılaştırıldı.
+
+## c9 · Flop: board ve c-bet, c10 · Value ve blöf
+
+172 alıştırmadan 168'i `dogrulamaGerekli: false`. Dört spot alıştırması `kabulEdilebilir` ve `dogrulamaGerekli: true` taşır: c26 (c9-d5 ve c10-d4), c23 (c10-d4), c24 (c10-d6); hepsinde ikinci seçenek savunulabilir, solver yok (docs/ekip/2026-11-11/01-spot-denetimi.md, B-1, ve spot gerekçeleri).
+
+### Kesin olan (tanım, kural ya da aritmetik)
+
+- Board dokusu tanımları (müfredatın kendi tanımı, c9-d1'de açık): monoton = üç kart aynı renk; çiftli = iki kart aynı değer; floş çekişi = tam iki kart aynı renk; kent çekişi = bazı iki kartlık eller kent ya da en az 8 out'luk kent çekişi yapabiliyor (backdoor sayılmaz); kuru = gökkuşağı + çiftsiz + kent çekişi yok; ıslak = çiftsiz + floş çekişi + kent çekişi. Arada kalan board'lar sınıflanmaz.
+- C-bet, agresör, donk bet, check-raise, pot kontrolü tanımları; check-raise ve donk bet kurallara uygundur.
+- Gereken equity = bahis / (call öncesi pot + bahis) = B / (P + 2B); blöfün başabaş fold oranı = B / (P + B) (görülürse hiç kazanmama varsayımıyla); 1/3, 1/2, 2/3 ve pot kadar bahiste %20 / %25, %25 / %33,3, ≈ %28,6 / %40, ≈ %33,3 / %50.
+- Her sokakta yarım pot bahis ve call potu ikiye katlar (10 → 20 → 40 → 80); SPR = kalan efektif stack / pot.
+- Kombinasyon sayımı (KQ 8, K8 6, AK 9 ve 8, KK set 3 ve 1, QQ 1, 98 16) desteden kartlar çıkarılarak.
+- River'da, rakibin raise etmeyeceği varsayımıyla, bir bahsin value getirmesi için görüldüğünde %50'den sık önde olmak gerekir (bahis B: kazanılan B × önde olma payı, kaybedilen B × geride olma payı).
+
+### Genel kabul görmüş ilkeler (yumuşatılmış)
+
+- Yüksek kartlı kuru board'ların genellikle açana, küçük bağlantılı board'ların savunana (özellikle sıkı açılışa karşı) yaradığı; BB'nin AA/KK/AK'nın çoğunu 3-bet ettiği için call aralığında bunların az olduğu.
+- Kuru board'da range avantajıyla küçük ve sık c-bet'in, ıslak board'da daha büyük ve daha seçici c-bet'in yaygın olduğu ("çoğunlukla", "yaygın başlangıç noktası"); multiway ve OOP'de c-bet'in daha seçici olduğu.
+- Küçük bahse karşı daha geniş savunma; raise adaylarının çok güçlü eller ve güçlü çekişler olduğu; OOP'de devam aralığının biraz daha sıkı olduğu.
+- Value boyutunun rakibin görecek aralığına göre seçildiği; calling station'a karşı büyük value, az blöf.
+- Saf blöf adaylarının showdown değeri olmayan eller olduğu; iyi blokerin rakibin call edeceği elleri azaltan kart olduğu.
+- Check-raise ve donk bet'in genellikle seyrek olduğu; check-raise boyutunun "bahsin 3–4 katı civarı" olduğu (c23 ≈ 3,5x, c26 ≈ 4,4x); kuru board'da set ile bazen slow play.
+- Pot kontrolü: yüksek SPR'de orta güçteki elle potu küçük tutmak; düşük SPR'de (kabaca 3 ve altı) top pair/overpair ile stack koymanın çoğunlukla doğal olduğu (c8-d6 ile aynı).
+
+### Bilinçli basitleştirmeler
+
+- Hiçbir c-bet sıklığı, savunma yüzdesi, value/blöf oranı ya da alpha verilmedi. MDF anılmadı (c12-d3). Savunma tarafında yalnızca gereken equity ve rakibin blöfünün başabaş oranı kullanıldı.
+- c10-d1 ve c10-d2'deki kombinasyon ve görme sıklıkları (12/4, 6/8, 9/3; 20 kombinasyonun 12'si ve 5'i) öğretim örneğidir; soruda öyle yazılı ve ölçülmüş değer değildir.
+- Board dokusunda turn ve river'ın birlikte getireceği backdoor çekişler ve "dinamik / statik" ayrımı yok.
+- Rake yok.
+
+### Emin olunmayan noktalar
+
+- "UTG'ye karşı 6♥ 5♥ 4♣'te nut avantajı savunana kayabilir" yaygın öğretim ilkesi; BB'nin call aralığı ranges.json'da olmadığı için sayılmadı ("kayabilir" diye yazıldı).
+- Check-raise boyutu ("3–4 katı civarı") ve kuru board'da küçük c-bet boyutunun "1/3 pot" örneği yaygın başlangıç noktalarıdır; solver çıktısıyla doğrulanmadı.
+- c9-d5/a6'da 9♥ 4♥'ün K♠ 7♦ 2♣'te 1/3 pot c-bet'e karşı "fold için en doğal" el olduğu: diğer seçenekler (top pair, orta per, as yüksek + backdoor floş) açıkça daha iyi devam adayları; ama BB'nin 94s'yi hiç savunmadığı iddia edilmedi.
+- Spot cevapları (c15–c17, c20, c23, c24, c26, c28–c30, c32) spotların kendi gerekçelerine dayanır; board'lu aralık equity'si betikte hesaplanmadı. Gerekçelerde görülen kesin dil ve küçük ifade sorunları (c20, c23, c26, c28, c32) Onay Ajanı'nın metinleriyle hands.ts'te düzeltildi (yalnızca `reasoning`; seçenek ve cevaplar aynı).
+
+### Doğrulama (c9–c10)
+
+- 172 alıştırmadan 66'sı `denetle.mts` ile denetlenir (c9 39, c10 27). Yeni türler: `boardDoku`, `boardSec`, `boardDokuEsleme`, `boyutEsleme`; bozuk cevap testleri `denetle.test.ts`'te (yanlış aile, ara board'u kuru/ıslak sormak, pratik kurala uymayan board, görünmeyen kart, iki doğru cevaplı seçim, yanlış eşleştirme, formül karıştırmak, gereksiz yuvarlama).
+- **Board sınıflandırıcısının sınırı:** betik board'un derste verilen tanıma göre hangi aileye girdiğini doğrular; o board'da hangi stratejinin doğru olduğunu doğrulamaz.
+- Pot, bahis ve stack girdileri senaryodan elle girilir: **betik işlemi doğrular, senaryonun sayılara çevrilmesi elle kontrol edildi.**
+- Kalan 106 alıştırma ilke ve tanım sorusudur; yukarıdaki listeyle elle karşılaştırıldı.
+
+
+## t5 · Push/fold, t6 · All-in'e call
+
+Bütün alıştırmalar `dogrulamaGerekli: false`. Uydurma solver sonucu, Nash yüzdesi ya da kaynak yoktur.
+
+### Kesin olan (aritmetik)
+
+- Pot toplamı, ödenecek miktar ve gereken equity = call / (pot + call). BB ante tek ante: el başında pot 2,5 BB (SB 0,5 + BB 1 + ante 1). Örnekler: SB 6/10/15 BB all-in'ine BB'den %38,5 / %42,9 / %45,2; BTN 10 BB all-in'ine (SB fold) %41,9; BTN'den CO'nun 10 BB all-in'ine %44,4; açılışına all-in gelince %39,3 ve %41,6.
+- Başabaş fold oranı = risk / (risk + pot): 6 BB %70,6; 8 BB %76,2; 10 BB %80; 15 BB %85,7; SB'den 9,5 BB risk %79,2. Hepsi "call edildiğinde hiç kazanmadığını varsayar" kaydıyla yazıldı.
+- Push aralıklarının yüzdeleri ranges.json listelerindeki kombinasyonlar sayılarak bulundu (10 BB: UTG %13,3, HJ %17,3, CO %24,1, BTN %36,2, SB %54,1; 15 BB: %9,4 / 12,4 / 17,3 / 26,4 / 40,3; 6 BB: %20,4 / 25,3 / 33,2 / 48,1 / 68,3).
+
+### Yaklaşık (kendi hesabımız; solver çıktısı değil)
+
+- **Push aralıkları.** ranges.json: 169 elin rastgele ele karşı Monte Carlo equity'si (60.000 deneme) ve push için yarıya indirilmiş oynanabilirlik düzeltmesiyle sıralanır; pozisyon başına hedef yüzdeye kadar el alınır. Aralıklar temkinli ve yaklaşık çalışma aralıklarıdır; **Nash tablosu ya da solver çıktısı değildir** ve bununla karşılaştırılmadı (docs/ekip/2026-11-11/04-callshove-duyarlilik.md). Bu t5-d3, d7, t6-d2, d3 ve test girişinde söyleniyor. Sınırdaki eller (aralığın son ~%4'ü) soru olarak kullanılmadı.
+- **Aralığa karşı equity.** Projenin el değerlendiricisiyle Monte Carlo, 40.000 deneme, sabit tohum; metindeki değerler en fazla 1,5 puan sapabilir ve yalnızca seçmeli sorularda kullanıldı. Örnekler (SB 10 BB aralığına karşı): 72o ~%30, 54s ~%39, JTs ~%49, 22 ~%48, A5o ~%52, AKo ~%65; UTG 10 BB aralığına karşı 22 ~%39, AJo ~%47.
+- **callshove spotları.** Spot kimliğindeki stack ve koltuğun push aralığına karşı kahramanın kartlarıyla Monte Carlo; eşiğe 3,5 puandan yakın olan ve gerekçesi aralığa duyarlı olarak işaretli spotlar kullanılmadı. Rakip aralığının gerçek rakiple aynı olduğu iddia edilmedi.
+
+### Genel kabul görmüş ilkeler (yumuşatılmış dille)
+
+- Kısa stack'te push/fold'un sade bir başlangıç stratejisi olması; 15 BB'de iki seçeneğin de kullanılması (hangi ellerin hangisiyle oynandığına sayısal liste verilmedi).
+- Push aralığının koltuk ve stack'le değişimi; fold equity'nin stack kısaldıkça azalması.
+- Arkanda oyuncu varken call aralığının çoğunlukla daha dar olması: **çok oyunculu all-in equity'si hesaplanmadı**, yalnızca yön ve fiyat farkı verildi.
+- Nash: kavramsal (denge, sömürülemezlik, varsayımlar, sınırlar); tablolar kaynağa göre değişir.
+
+### Emin olunmayan noktalar
+
+- t13 spotunun notundaki "yaklaşık %16" resteal aralığı yüzdesi 02 raporunda (sayım %17,0); t6-d6'da %17 yazıldı.
+- t5-d3'teki "sınır" ellerinin kenarı betiğin açılıştaki kenar payı (53 kombinasyon) kuralıyla belirlendi; push için aynı pay varsayımdır.
+- t6-d3 ve d5'te "dar aralıkta as'lı eller daha çok kaybeder" ve "arkada oyuncu varken daha dar" yönleri tek tek MC değerleriyle ve ilkelerle desteklidir, kesin bir oran iddiası yoktur.

@@ -111,7 +111,7 @@ export function Learning() {
         <div role="alertdialog" aria-labelledby="ogren-onay" className="mt-3 flex flex-col gap-2 rounded-xl border border-line bg-surface-2 p-3 sm:flex-row sm:items-center">
           <p id="ogren-onay" className="flex-1 text-sm">
             {onay === "sifirla"
-              ? "Öğrenme yolundaki bütün ilerleme silinsin mi? Alıştırma masası kayıtların etkilenmez. Önce dışa aktarmak isteyebilirsin."
+              ? "Öğrenme yolundaki bütün ilerleme silinsin mi? Önce dışa aktarmak isteyebilirsin."
               : `"${onay.ad}" mevcut öğrenme ilerlemesinin yerine geçsin mi?`}
           </p>
           <div className="flex gap-2">

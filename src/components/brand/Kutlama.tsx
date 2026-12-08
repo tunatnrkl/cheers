@@ -3,14 +3,11 @@
 // "Şerefe!" kutlaması: iki bira bardağı birbirine yaklaşır ve tokuşur, köpük ve küçük kıvılcımlar
 // dağılır, "Şerefe!" belirir. Yalnızca transform ve opacity; CSS keyframes (globals.css, kt-*).
 //
-// - <TokusanIsaret>: logonun tokuşma animasyonu (ana sayfa hero'su, ders sonu, kutlama katmanı).
-// - <Kutlama>: oyunu kesmeyen kısa katman. pointer-events yok, odak çalmaz; ekran okuyucuya
-//   aria-live="polite" ile tek cümle duyurulur. Hareket azaltma açıkken yalnızca kısa bir solma.
-// - useSeriKutlamasi(): alıştırma serisini dinler; 5 ve 10'da, oturumda her eşik bir kez (kutlama.ts).
-// - <DersSonuIsareti>: Öğren ders sonunda aynı dilin sakin sürümü.
-import { type CSSProperties, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+// - <TokusanIsaret>: logonun tokuşma animasyonu (ders sonu).
+// - <DersSonuIsareti>: Öğren ders sonunda aynı dilin sakin sürümü. Hareket azaltma açıkken yalnızca solma.
+// (Alıştırma masasının 5/10'luk seri kutlaması, masa silinince kaldırıldı.)
+import type { CSSProperties } from "react";
 import { CheersMark } from "./CheersMark";
-import { kutlamaDuyurusu, kutlamaEsigi } from "./kutlama";
 
 export type Kivilcim = "tam" | "az" | "yok";
 
@@ -59,54 +56,6 @@ export function TokusanIsaret({
       ))}
     </span>
   );
-}
-
-export type KutlamaOlayi = { id: number; metin: string; duyuru: string };
-
-/** Katmanın ekranda kaldığı süre (CSS'teki kt-kutu ile aynı) */
-export const KUTLAMA_MS = 1700;
-
-export function Kutlama({ olay, sakin = false }: { olay: KutlamaOlayi | null; sakin?: boolean }) {
-  const [gorunen, setGorunen] = useState<KutlamaOlayi | null>(null);
-  useEffect(() => {
-    if (!olay) return;
-    setGorunen(olay);
-    const t = setTimeout(() => setGorunen((g) => (g?.id === olay.id ? null : g)), KUTLAMA_MS + 80);
-    return () => clearTimeout(t);
-  }, [olay]);
-
-  return (
-    <>
-      {/* Canlı bölge her zaman yerinde: içerik değişince duyurulur, odak yerinden oynamaz */}
-      <p className="sr-only" aria-live="polite" aria-atomic="true">
-        {gorunen?.duyuru ?? ""}
-      </p>
-      {gorunen && (
-        <div key={gorunen.id} className={`kt-katman${sakin ? " kt-sakin" : ""}`} aria-hidden="true" data-kutlama="">
-          <div className="kt-kutu">
-            <TokusanIsaret kivilcim={sakin ? "az" : "tam"} />
-            <p className="kt-yazi">{gorunen.metin}</p>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-
-/**
- * Alıştırma serisi kutlaması. Döndürdüğü düğüm sayfaya bir kez yerleştirilir; `bildir(seri)`
- * her yeni seri değerinde çağrılır. Eşikler bu bileşen yaşadığı sürece (oturum) bir kez kutlanır.
- */
-export function useSeriKutlamasi(): [ReactNode, (seri: number) => void] {
-  const gorulen = useRef(new Set<number>());
-  const [olay, setOlay] = useState<KutlamaOlayi | null>(null);
-  const bildir = useCallback((seri: number) => {
-    const esik = kutlamaEsigi(seri, gorulen.current);
-    if (esik === null) return;
-    gorulen.current.add(esik);
-    setOlay({ id: Date.now(), metin: "Şerefe!", duyuru: kutlamaDuyurusu(esik) });
-  }, []);
-  return [<Kutlama key="kutlama" olay={olay} />, bildir];
 }
 
 /**
