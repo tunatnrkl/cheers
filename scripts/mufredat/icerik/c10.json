@@ -1,7 +1,7 @@
 {
   "c10-d1": {
     "anlatim": [
-      "Value bet: daha kötü ellerin görmesini umarak güçlü elle yapılan bahis (c7-d1). Bir bahsin value bet olup olmadığını tek bir soru belirler: bu bahsi daha zayıf hangi eller görür? Yeterince daha kötü el görecekse bahis value'dur; bahsi yalnızca daha iyi eller görecek, daha kötüler fold edecekse bahis value getirmez.",
+      "Value bet: daha kötü ellerin görmesini umarak güçlü elle yapılan bahis (“3-bet nedir, neden yapılır” dersi). Bir bahsin value bet olup olmadığını tek bir soru belirler: bu bahsi daha zayıf hangi eller görür? Yeterince daha kötü el görecekse bahis value'dur; bahsi yalnızca daha iyi eller görecek, daha kötüler fold edecekse bahis value getirmez.",
       "Soruyu somut ellerle sor. River'da board K♦ 8♠ 4♣ 2♥ 6♦, elin A♣ K♥ (top pair, en iyi kicker). Rakibin görebileceği daha kötü eller: KQ, KJ, KT gibi daha zayıf kicker'lı papazlar ve bazı 8'li per'ler. Seni yenenler: set'ler, iki per'ler ve river'daki 6 ile tamamlanan kentler (75, 53). Kombinasyonları da sayabilirsin: board'da K♦, elinde K♥ olduğu için rakipte kalan papaz yalnızca K♠ ve K♣'tır; KQ 2 × 4 = 8 kombinasyondur.",
       "River'da kabaca şu ölçü kullanılır: rakibin raise etmeyeceğini varsayarsan, bahsin görüldüğünde %50'den sık önde olmalısın. Öğretim örneği: rakibin göreceği eller 12 kombinasyon daha kötü, 4 kombinasyon daha iyi ise görüldüğünde 12 / 16 = %75 öndesin. Raise ve sonraki sokaklar hesaba katılınca hesap karmaşıklaşır, ama soru aynı kalır."
     ],
@@ -204,7 +204,7 @@
   },
   "c10-d2": {
     "anlatim": [
-      "Value bet'in boyutunu rakibin görecek aralığı belirler. Bahis büyüdükçe rakibin call için gereken equity'si artar (c9-d4): river'da 20 BB'lik pota 10 BB bahis %25, 20 BB bahis yaklaşık %33 ister. Büyük bahis görüldüğünde daha çok kazandırır ama daha az el görür.",
+      "Value bet'in boyutunu rakibin görecek aralığı belirler. Bahis büyüdükçe rakibin call için gereken equity'si artar (“C-bet boyutu” dersi): river'da 20 BB'lik pota 10 BB bahis %25, 20 BB bahis yaklaşık %33 ister. Büyük bahis görüldüğünde daha çok kazandırır ama daha az el görür.",
       "İki etkiyi birlikte tart. Öğretim örneği: rakibin aralığı, hepsi senden zayıf 20 kombinasyon. 10 BB'lik bahsi 12'si görür, 20 BB'lik bahsi 5'i görür. Ortalama kazanç küçük bahiste 12 / 20 × 10 = 6 BB, büyük bahiste 5 / 20 × 20 = 5 BB'dir: bu varsayımlarla küçük bahis daha çok kazandırır. Rakip her bahsi gören bir oyuncuysa (calling station) büyük bahis öne geçer.",
       "Genel eğilim: rakibin görecek aralığı geniş ve zayıfsa küçük ya da orta boyut; rakip çok call ediyorsa ya da senden zayıf ama güçlü ellerle devam ediyorsa daha büyük boyut. Calling station'ın aralığı da zayıftır ama büyük bahsi de görür; fark buradadır. River'da kaçmış çekişler çoğunlukla hiçbir boyutu görmez; boyutu, görebilecek ellere göre seç. Bu bir başlangıç noktasıdır, kesin kural değildir."
     ],
@@ -402,7 +402,7 @@
   "c10-d3": {
     "anlatim": [
       "Blöf: daha iyi elleri fold ettirmek için zayıf elle yapılan bahis. İki türü vardır. Saf blöf: görülürse neredeyse hiç kazanamayan, sonraki kartlarda gelişme şansı da çok az olan elle yapılır; yalnızca fold equity'den kazanır. Yarı blöf (semi-blöf): şu an geride ama çekişi olan elle yapılır; rakip fold etmezse de sonraki kartlarda tutarak kazanabilir. Flop ve turn'de yarı blöfler bu yüzden en doğal blöf adaylarıdır.",
-      "Bir blöf adayında üç şeye bak. Equity (c8-d1): görüldüğünde ne kadar şansın var? Showdown değeri: check edersen kazanabiliyor musun? Kazanabiliyorsan o eli blöfe çevirmek çoğunlukla gereksizdir; en iyi saf blöf adayları showdown değeri olmayan ellerdir. Blokerler (c7-d3): elindeki kart rakibin bahsi görecek güçlü ellerini azaltıyor mu? Ör. elinde bir as varken rakibin AK kombinasyonu 16'dan 12'ye iner.",
+      "Bir blöf adayında üç şeye bak. Equity (“Equity nedir” dersi): görüldüğünde ne kadar şansın var? Showdown değeri: check edersen kazanabiliyor musun? Kazanabiliyorsan o eli blöfe çevirmek çoğunlukla gereksizdir; en iyi saf blöf adayları showdown değeri olmayan ellerdir. Blokerler (“Blokerler” dersi): elindeki kart rakibin bahsi görecek güçlü ellerini azaltıyor mu? Ör. elinde bir as varken rakibin AK kombinasyonu 16'dan 12'ye iner.",
       "Blöfün maliyeti boyuta bağlıdır: görülürse hiç kazanamayacağını varsayarsan başabaş fold oranı bahis / (pot + bahis); 12 BB'lik pota 8 BB blöf için %40. Neredeyse hiç fold etmeyen bir rakibe (calling station) karşı bu orana ulaşmak zordur; ona karşı blöf genellikle azaltılır."
     ],
     "terimler": [
@@ -804,7 +804,7 @@
   "c10-d5": {
     "anlatim": [
       "Agresör, bir sokakta son bet ya da raise'i yapan oyuncudur. Donk bet: önceki sokakta agresör olmayan oyuncunun, agresöre sıra gelmeden öne bahis yapması. Örnek: BTN açtı, BB call etti; flop'ta BB check etmeden bahis yaparsa bu bir donk bet'tir. Kurallara uygun bir hamledir; adı yalnızca alışılmadık olmasından gelir.",
-      "Donk bet genellikle seyrek kullanılır. Agresörün çoğu board'da range avantajı vardır (c9-d2) ve sık c-bet yapar; savunan oyuncu check edip onun bahsine call, check-raise ya da fold ile tepki vererek çoğu zaman yeterince iyi oynar. Bütün aralığını check'te tutmak, hangi ellerle bahis yapıp hangileriyle check edeceğini ayrı ayrı dengelemekten de kolaydır.",
+      "Donk bet genellikle seyrek kullanılır. Agresörün çoğu board'da range avantajı vardır (“Range avantajı ve nut avantajı” dersi) ve sık c-bet yapar; savunan oyuncu check edip onun bahsine call, check-raise ya da fold ile tepki vererek çoğu zaman yeterince iyi oynar. Bütün aralığını check'te tutmak, hangi ellerle bahis yapıp hangileriyle check edeceğini ayrı ayrı dengelemekten de kolaydır.",
       "Donk bet, board savunanın aralığına çok uyduğunda anlam kazanabilir: ör. UTG açtı, BB call etti, flop 6♥ 5♥ 4♣ gibi küçük ve bağlantılı bir board'da nut avantajı savunana kayabilir. Turn'de board'u savunanın lehine değiştiren bir kart geldiğinde de benzer bir mantık vardır. Bunlar istisnadır; temel plan çoğunlukla check'tir."
     ],
     "terimler": [
@@ -993,7 +993,7 @@
   "c10-d6": {
     "anlatim": [
       "Pot kontrolü: orta güçte elle potu küçük tutmak için check ya da küçük bahis tercih etmek. Orta güçte bir el (ör. board'daki en yüksek karttan küçük bir cep çifti) şu sorunu yaşar: bahis yaparsan daha kötü eller çoğunlukla fold eder, daha iyiler görür ya da raise eder. Bu tür eller büyük pottan çok, showdown'a ucuza gitmekten kazanır; bunlara showdown değeri olan eller denir.",
-      "SPR (c8-d6) bunun neden önemli olduğunu gösterir. Her sokakta yarım pot bahis ve call potu ikiye katlar: 10 BB'lik pot flop'tan sonra 20, turn'den sonra 40, river'dan sonra 80 BB olur. Yani yüksek SPR'de bile birkaç bahis stack'lerin önemli bir kısmını ortaya getirebilir (80 BB'lik stack'te üç yarım pot bahis 35 BB eder). Yüksek SPR'de orta güçte elle her sokakta bahis yapmak, çoğunlukla kaybedeceğin büyük potlara yol açar; check ile potu küçük tutmak bu riski azaltır.",
+      "SPR (“SPR” dersi) bunun neden önemli olduğunu gösterir. Her sokakta yarım pot bahis ve call potu ikiye katlar: 10 BB'lik pot flop'tan sonra 20, turn'den sonra 40, river'dan sonra 80 BB olur. Yani yüksek SPR'de bile birkaç bahis stack'lerin önemli bir kısmını ortaya getirebilir (80 BB'lik stack'te üç yarım pot bahis 35 BB eder). Yüksek SPR'de orta güçte elle her sokakta bahis yapmak, çoğunlukla kaybedeceğin büyük potlara yol açar; check ile potu küçük tutmak bu riski azaltır.",
       "Düşük SPR'de durum değişir: pot kalan stack'e göre zaten büyükse (kabaca 3 ve altı), top pair ya da overpair ile stack koymak çoğunlukla doğaldır ve pot kontrolüne pek yer kalmaz. Pozisyon da yardım eder: IP oyuncu turn'de check ederek potu küçük tutar ve river'da rakibin blöflerini ucuza yakalayabilir."
     ],
     "terimler": [
@@ -1112,7 +1112,7 @@
         "zorluk": 3,
         "soru": "Düşük SPR'de (kabaca 3 ve altı) top pair ya da overpair ile stack koymak çoğunlukla doğaldır.",
         "dogru": true,
-        "neden": "Pot kalan stack'e göre büyükse fold etmek pahalıdır ve rakibin aralığında geride olan çok el bulunur (c8-d6).",
+        "neden": "Pot kalan stack'e göre büyükse fold etmek pahalıdır ve rakibin aralığında geride olan çok el bulunur (“SPR” dersi).",
         "yanilgi": "Düşük SPR'de de pot kontrolüne çalışmak.",
         "dogrulamaGerekli": false
       },

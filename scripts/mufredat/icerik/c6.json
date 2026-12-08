@@ -2,7 +2,7 @@
  "c6-d1": {
   "anlatim": [
    "Equity, elinin potu kazanma payıdır: kartlar sonuna kadar açılsaydı potun ne kadarını alacağını yüzdeyle söyler. %30 equity, aynı durum çok kez tekrarlansa potun ortalama %30'unu alacağın anlamına gelir; bölünen potlar yarım sayılır.",
-   "Bir bahsi call ettiğinde ödediğin miktar karşılığında, call sonrası oluşacak potun bir payını almayı umarsın. Call'un uzun vadede zarar ettirmemesi için equity'n en az şu kadar olmalıdır: gereken equity = ödeyeceğin miktar / (call öncesi pot + ödeyeceğin miktar). Bu orana pot odds da denir. Bu eşik, sonrasında bahis olmayacağını varsayar; bahislerin etkisini c6-d3'te göreceksin.",
+   "Bir bahsi call ettiğinde ödediğin miktar karşılığında, call sonrası oluşacak potun bir payını almayı umarsın. Call'un uzun vadede zarar ettirmemesi için equity'n en az şu kadar olmalıdır: gereken equity = ödeyeceğin miktar / (call öncesi pot + ödeyeceğin miktar). Bu orana pot odds da denir. Bu eşik, sonrasında bahis olmayacağını varsayar; bahislerin etkisini “Equity realization” dersinde göreceksin.",
    "Örnek: BTN 2,5 BB açtı, SB fold etti, BB'desin. Potta 0,5 + 1 + 2,5 = 4 BB var. Call için 1,5 BB ödersin ve pot 5,5 BB olur: 1,5 / 5,5 ≈ %27,3.",
    "Koyduğun blind artık potun parçasıdır; karar yalnızca ödeyeceğin ek miktara göre verilir. Açılış küçüldükçe fiyat iyileşir: 2 BB'lik bir açılışa karşı 1 / 4,5 ≈ %22,2 yeter."
   ],
@@ -187,7 +187,7 @@
   "anlatim": [
    "Aynı fiyatta bile karar, açan oyuncunun kim olduğuna göre değişir. Çünkü elinin equity'si tek bir ele karşı değil, rakibin aralığına karşı hesaplanır. UTG'nin aralığı (yaklaşık %15) BTN'ninkinden (yaklaşık %43) çok daha güçlüdür.",
    "Örnek: J4o, UTG'nin aralığına karşı yaklaşık %29, BTN'nin aralığına karşı yaklaşık %35 equity taşır. İki durumda da 2,5 BB'lik açılışa gereken %27,3. UTG'ye karşı eşiğin ancak biraz üstündesin; üstelik vale ile per yaptığında rakipte sık sık daha iyi kicker olur, yani domine durumdasın.",
-   "Genel ilke: açan oyuncu ne kadar erken pozisyondaysa BB'deki savunma aralığın (blind savunmasında oynadığın eller) o kadar daralır; geç pozisyon açılışlarına karşı daha geniş savunursun. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle (çok sayıda rastgele dağıtımın ortalaması) hesaplandı ve yaklaşıktır."
+   "Genel ilke: açan oyuncu ne kadar erken pozisyondaysa BB'deki savunma aralığın (blind savunmasında oynadığın eller) o kadar daralır; geç pozisyon açılışlarına karşı daha geniş savunursun. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle (çok sayıda rastgele dağıtımın ortalaması) hesaplandı ve yaklaşıktır."
   ],
   "terimler": [
    "Range (aralık)",
@@ -371,7 +371,7 @@
    "Equity hesabı iki elin de beş ortak kartı sonuna kadar gördüğünü varsayar. Gerçekte flop'tan sonra bahis olur; bazen elin önde olsa bile bir bahse dayanamayıp fold edersin. Elin ham equity'sinin ne kadarını gerçekten kullanabildiğine equity realization (equity'yi gerçekleştirme) denir.",
    "Pozisyon dışında oynamak, offsuit ve bağlantısız olmak genellikle realization'ı düşürür; pozisyonda oynamak, suited ve bağlantılı olmak artırır. Suited ve bağlantılı eller floş ve kent yaptığında büyük pot kazanır; offsuit ve kopuk eller çoğu flop'u ıskalar ve ilk bahiste bırakır.",
    "Bir elin equity'sinin ne kadarını gerçekleştirdiğine dair kesin oranlar kaynaktan kaynağa değişir; bu yüzden burada sayı vermiyoruz. Bunun yerine şu aritmetiği yaparız: call'un kârlı olması için ham equity'nin ne kadarı kullanılmalı? gereken equity / ham equity. BTN'nin 2,5 BB açılışına karşı 72o'nun ham equity'si yaklaşık %30'dur; %27,3'e ulaşmak için bunun %90'ından fazlası gerekir. T8s'in ham equity'si yaklaşık %41'dir; üçte ikisi kadarı yeter.",
-   "Pozisyon dışında, çoğu flop'u ıskalayan bir elin ham equity'sinin %90'ından fazlasını kullanmasını beklemek gerçekçi değildir; bu yüzden çoğu çalışma kaynağı burada 72o ile fold önerir. T8s ise rahatça savunulur. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
+   "Pozisyon dışında, çoğu flop'u ıskalayan bir elin ham equity'sinin %90'ından fazlasını kullanmasını beklemek gerçekçi değildir; bu yüzden çoğu çalışma kaynağı burada 72o ile fold önerir. T8s ise rahatça savunulur. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
   ],
   "terimler": [
    "Equity",
@@ -544,7 +544,7 @@
   "anlatim": [
    "3-bet, preflop'ta bir açılışın üzerine yapılan yeniden raise'dir. Adı sayımdan gelir: blind birinci bahis, açılış ikinci, onun üstüne gelen raise üçüncü bahistir.",
    "SB'de bir açılışa karşı call etmek iki sorun getirir. Birincisi, el boyunca pozisyon dışında kalırsın: postflop'ta açan oyuncudan önce konuşursun. İkincisi, arkanda BB vardır; sen call ettikten sonra o da pota girebilir ya da raise yapabilir. Fiyatın da BB'ninkinden kötüdür: 2,5 BB'lik açılışa SB 2 BB öder, BB 1,5 BB.",
-   "Bu yüzden SB'de açılışlara karşı yaygın yaklaşım çoğunlukla 3-bet ya da fold'dur; call daha seyrek kullanılır. 3-bet ile potu preflop'ta hemen alma şansın olur ve BB'yi elden çıkarabilirsin. Hangi ellerle 3-bet yapılacağı c7'nin konusudur; burada yalnızca yönü öğreniyoruz."
+   "Bu yüzden SB'de açılışlara karşı yaygın yaklaşım çoğunlukla 3-bet ya da fold'dur; call daha seyrek kullanılır. 3-bet ile potu preflop'ta hemen alma şansın olur ve BB'yi elden çıkarabilirsin. Hangi ellerle 3-bet yapılacağı “3-bet ve ötesi” ünitesinin konusudur; burada yalnızca yönü öğreniyoruz."
   ],
   "terimler": [
    "3-bet",
@@ -916,7 +916,7 @@
  },
  "c6-k": {
   "anlatim": [
-   "Bu kontrol, ünitenin beş dersinden karışık sorular içerir. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
+   "Bu kontrol, ünitenin beş dersinden karışık sorular içerir. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
   ],
   "terimler": [],
   "alistirmalar": [
@@ -1276,7 +1276,7 @@
  },
  "c6-t": {
   "anlatim": [
-   "Bu test, cash pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler (o1–o4), açılış aralıkları ve blind savunması. 20 soru. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
+   "Bu test, cash pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler, açılış aralıkları ve blind savunması. 20 soru. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
   ],
   "terimler": [],
   "alistirmalar": [

@@ -15,7 +15,7 @@ describe("müfredat olgu denetimi (scripts/mufredat/denetle.mts)", () => {
     expect(s.hatalar).toEqual([]);
     expect(s.eksik).toEqual([]);
     expect(s.denetlenen).toBeGreaterThan(0);
-  });
+  }, 30_000); // tam sayımlı hesaplar; yüklü makinede 5 sn'yi aşabiliyor
 
   it("src/data/mufredat.json içerik dosyalarından üretilmiş ve güncel", () => {
     // --kontrol dosya yazmaz; çıktı güncel değilse 1 ile çıkar (execFileSync fırlatır).

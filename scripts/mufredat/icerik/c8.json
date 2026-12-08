@@ -1,9 +1,9 @@
 {
   "c8-d1": {
     "anlatim": [
-      "Equity'yi c6-d1'de tanıdın: kartlar sonuna kadar açılsa potun ortalama ne kadarını alacağın. İki türlü hesaplanır. Ele karşı equity, iki somut elin birbirine karşı payıdır. Masada rakibin kartlarını göremezsin; bu yüzden ele karşı örnekler burada yalnızca öğretim örneği olarak, kavramı göstermek için kullanılır.",
+      "Equity'yi “Fiyat: gereken equity” dersinde tanıdın: kartlar sonuna kadar açılsa potun ortalama ne kadarını alacağın. İki türlü hesaplanır. Ele karşı equity, iki somut elin birbirine karşı payıdır. Masada rakibin kartlarını göremezsin; bu yüzden ele karşı örnekler burada yalnızca öğretim örneği olarak, kavramı göstermek için kullanılır.",
       "Öğretim örneği (preflop, yaklaşık): büyük çift küçük çifte karşı yaklaşık %80'in üstünde (A♠ A♥ – K♣ K♦ ≈ %81). Çift, kendisinden yüksek iki karta karşı yazı-tura civarında hafif önde (Q♠ Q♥ – A♣ K♦ ≈ %57). Aynı ası paylaşıp kicker'ı kötü olan el domine durumda (A♠ K♣ – A♦ J♥: AK ≈ %74). Öğretim örneğindeki preflop equity'leri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır.",
-      "Gerçek kararlarda rakibin tek bir eli değil, bir aralığı vardır. Aralığa karşı equity, elinin bu aralıktaki bütün kombinasyonlara karşı ortalama payıdır; kombinasyonu çok olan eller ortalamayı daha çok etkiler. Sitedeki pot odds spotlarında rakibin kartlarını görmezsin; equity'n, notta yazan aralık varsayımına karşı hesaplanır.",
+      "Gerçek kararlarda rakibin tek bir eli değil, bir aralığı vardır. Aralığa karşı equity, elinin bu aralıktaki bütün kombinasyonlara karşı ortalama payıdır; kombinasyonu çok olan eller ortalamayı daha çok etkiler. Derslerdeki pot odds spotlarında rakibin kartlarını görmezsin; equity'n, notta yazan aralık varsayımına karşı hesaplanır.",
       "Flop'tan sonra equity çok değişebilir. Öğretim örneği: board K♥ 9♥ 3♣, elinde A♥ 5♥, rakipte K♠ Q♦ (top pair: board'daki en yüksek kartla yapılan per). Kalan iki kartın bütün ihtimalleri sayıldığında equity'n yaklaşık %45,9'dur: henüz hiçbir şey yapmamış bir çekiş, top pair'e karşı neredeyse yazı-tura durumundadır."
     ],
     "terimler": [
@@ -158,7 +158,7 @@
           "%65"
         ],
         "dogru": 1,
-        "neden": "Yaklaşık %34,8 (c6-d2). Aralık sitenin yaklaşık çalışma aralığıdır, solver çıktısı değildir.",
+        "neden": "Yaklaşık %34,8 (“BB savunması ve açanın pozisyonu” dersi). Aralık Cheers'ın yaklaşık çalışma aralığıdır, solver çıktısı değildir.",
         "yanilgi": "Zayıf eli aralığa karşı sıfır saymak.",
         "dogrulamaGerekli": false,
         "denetim": {
@@ -640,9 +640,9 @@
   },
   "c8-d4": {
     "anlatim": [
-      "c6-d1'de preflop için gereken equity'yi hesapladın; postflop'ta da aynıdır: gereken equity = ödeyeceğin / (call öncesi pot + ödeyeceğin). Call öncesi pot, rakibin bahsini de içerir. Pot 6 BB'ydi, rakip 3 BB bahis yaptı: pot 9 BB, call 3 BB, gereken 3 / 12 = %25. Aynı fiyat oranla da söylenir: 9'a 3, yani 3'e 1. Bu orana pot odds denir.",
+      "“Fiyat: gereken equity” dersinde preflop için gereken equity'yi hesapladın; postflop'ta da aynıdır: gereken equity = ödeyeceğin / (call öncesi pot + ödeyeceğin). Call öncesi pot, rakibin bahsini de içerir. Pot 6 BB'ydi, rakip 3 BB bahis yaptı: pot 9 BB, call 3 BB, gereken 3 / 12 = %25. Aynı fiyat oranla da söylenir: 9'a 3, yani 3'e 1. Bu orana pot odds denir.",
       "Çekişle kararda equity'ni fiyatla karşılaştırırsın. Turn'de 9 out ile river'da tutma ≈ %19,6. Rakip 10 BB'lik pota 5 BB bahis yaparsa gereken 5 / 20 = %25: fiyat tek başına yetmez. 2,5 BB bahis yaparsa 2,5 / 15 ≈ %16,7: yeter.",
-      "Flop'ta call ediyorsan turn'de yeni bir bahis gelebilir; bu yüzden çoğunlukla yalnızca bir sonraki kartın oranıyla (outs / 47) karşılaştırırsın. Çekişin tutmadığında da bazen kazanabilirsin, tuttuğunda bazen kaybedebilirsin (kirli outs). Sitedeki pot odds spotlarında rakibin kartlarını görmezsin: equity'n, notta yazan aralık varsayımına karşı hesaplanır."
+      "Flop'ta call ediyorsan turn'de yeni bir bahis gelebilir; bu yüzden çoğunlukla yalnızca bir sonraki kartın oranıyla (outs / 47) karşılaştırırsın. Çekişin tutmadığında da bazen kazanabilirsin, tuttuğunda bazen kaybedebilirsin (kirli outs). Derslerdeki pot odds spotlarında rakibin kartlarını görmezsin: equity'n, notta yazan aralık varsayımına karşı hesaplanır."
     ],
     "terimler": [
       "Pot odds",
@@ -764,7 +764,7 @@
           "Hayır: %50 gerekiyor"
         ],
         "dogru": 0,
-        "neden": "Gereken 5 / 20 = %25; tek kart kaldığı için çekişin ≈ %19,6. Yalnızca pot odds'la call yetmez; sonradan kazanılacak chip'ler c8-d5'in konusu.",
+        "neden": "Gereken 5 / 20 = %25; tek kart kaldığı için çekişin ≈ %19,6. Yalnızca pot odds'la call yetmez; sonradan kazanılacak chip'ler “Implied ve reverse implied odds” dersinin konusu.",
         "yanilgi": "Turn'de 4 kuralı kullanmak.",
         "dogrulamaGerekli": false
       },
@@ -949,7 +949,7 @@
         "kimlik": "a7",
         "tip": "sayi",
         "zorluk": 4,
-        "soru": "UTG 2,5 BB açtı, sana kadar herkes fold etti; blind'lerin de fold edeceğini varsay. 44 ile call: 2,5 BB ödeyip 4 BB'lik pot için oynuyorsun. Flop'ta set ya da daha iyisi ihtimali ≈ %11,8 (c6'da sayıldı). Set yapınca hep kazandığını, yapamayınca eli bıraktığını varsayarsan, başabaş için set yaptığında sonradan en az kaç BB kazanman gerekir? (bir ondalık basamak)",
+        "soru": "UTG 2,5 BB açtı, sana kadar herkes fold etti; blind'lerin de fold edeceğini varsay. 44 ile call: 2,5 BB ödeyip 4 BB'lik pot için oynuyorsun. Flop'ta set ya da daha iyisi ihtimali ≈ %11,8 (“Blind savunması” ünitesinde sayıldı). Set yapınca hep kazandığını, yapamayınca eli bıraktığını varsayarsan, başabaş için set yaptığında sonradan en az kaç BB kazanman gerekir? (bir ondalık basamak)",
         "dogru": 14.8,
         "tolerans": 0.1,
         "birim": "BB",
@@ -1045,7 +1045,7 @@
     "anlatim": [
       "SPR (stack-to-pot ratio): flop başında kalan efektif stack'in flop'taki pota oranı. BTN 2,5 BB açtı, BB call etti: flop'ta pot 5,5 BB (SB'nin 0,5'i dahil), kalan stack 97,5 BB, SPR ≈ 17,7. 3-bet potunda (CO 2,5 açtı, BTN 8'e 3-bet, CO call) pot 17,5 BB, kalan 92 BB: SPR ≈ 5,3. 4-bet potunda (20 BB'ye 4-bet ve call) pot 41,5, kalan 80: SPR ≈ 1,9.",
       "SPR, hangi elle bütün stack'i koymaya razı olacağını önceden düşünmeni sağlar. Düşük SPR'de (kabaca 3 ve altı) top pair ya da overpair (board'daki bütün kartlardan yüksek cep çifti) ile all-in'e gitmek çoğunlukla doğaldır: pot zaten büyük, kalan chip azdır. Yüksek SPR'de (ör. 10 ve üstü) tek per büyük potları genellikle kazanamaz; stack'in tamamını koymak için iki per, set gibi daha güçlü eller gerekir.",
-      "SPR'yi preflop kararlarınla da yönetirsin: 3-bet ve 4-bet potu büyütüp SPR'yi düşürür. Bu yüzden 3-bet potlarında el değerleri değişir; ayrıntısı c11-d4'te. Eşikler (3, 10) yön bildirir, kesin sınır değildir."
+      "SPR'yi preflop kararlarınla da yönetirsin: 3-bet ve 4-bet potu büyütüp SPR'yi düşürür. Bu yüzden 3-bet potlarında el değerleri değişir; ayrıntısı “3-bet potlarında düşük SPR” dersinde. Eşikler (3, 10) yön bildirir, kesin sınır değildir."
     ],
     "terimler": [
       "SPR",
@@ -1289,7 +1289,7 @@
         "zorluk": 1,
         "soru": "Gereken equity = ödeyeceğin / (call öncesi pot + ödeyeceğin).",
         "dogru": true,
-        "neden": "c6-d1 ve c8-d4'teki formül.",
+        "neden": "“Fiyat: gereken equity” ve “Pot odds” derslerindeki formül.",
         "yanilgi": "Paydaya yalnızca potu yazmak.",
         "dogrulamaGerekli": false
       },
@@ -1620,7 +1620,7 @@
   },
   "c8-t": {
     "anlatim": [
-      "Bu test, cash pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler (o1–o4), açılış aralıkları, blind savunması, 3-bet ve ötesi, postflop matematiği. 20 soru. Aralıklar sitenin yaklaşık çalışma aralıklarıdır, solver çıktısı değildir; equity değerleri projenin el değerlendiricisiyle hesaplandı ve yaklaşıktır."
+      "Bu test, cash pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler, açılış aralıkları, blind savunması, 3-bet ve ötesi, postflop matematiği. 20 soru. Aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır, solver çıktısı değildir; equity değerleri projenin el değerlendiricisiyle hesaplandı ve yaklaşıktır."
     ],
     "terimler": [],
     "alistirmalar": [

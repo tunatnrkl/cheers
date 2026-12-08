@@ -3779,7 +3779,7 @@
      "anlatim": [
       "Bu müfredatta cash oyunları (turnuva olmayan, blind'ların sabit kaldığı oyunlar) 6-max masada oynanır: masada en fazla altı oyuncu oturur. Her koltuğun bir adı vardır ve bu ad butona göre belirlenir. Buton her elden sonra bir koltuk sola kaydığı için adlar da her elde bir koltuk kayar.",
       "Butondan saat yönünde (sola doğru) koltuklar şöyle dizilir: BTN (buton), SB (küçük blind), BB (büyük blind), UTG, HJ ve CO. UTG \"under the gun\" demektir: preflop'ta ilk kararı veren koltuktur. HJ (hijack) UTG'nin solunda, CO (cutoff) HJ'nin solunda ve butonun hemen sağında oturur.",
-      "Konuşma sırasını o2'den biliyorsun; şimdi adlarıyla söyleyelim. Preflop: UTG, HJ, CO, BTN, SB, BB. Postflop, elde kalanlar arasında: SB, BB, UTG, HJ, CO, BTN.",
+      "Konuşma sırasını “Masa ve el akışı” ünitesinden biliyorsun; şimdi adlarıyla söyleyelim. Preflop: UTG, HJ, CO, BTN, SB, BB. Postflop, elde kalanlar arasında: SB, BB, UTG, HJ, CO, BTN.",
       "Dokuz ya da on kişilik masalara full ring denir; orada UTG ile HJ arasına başka koltuklar eklenir. Adların mantığı aynıdır: hepsi butona göre sayılır."
      ],
      "terimler": [
@@ -7437,8 +7437,8 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Herkes sana kadar fold ettiğinde pota ilk giren raise'e açılış dendiğini o4'te gördün. Bu pistte varsayılan açılış boyutu 2,5 BB'dir: pota toplam 2,5 BB koyarsın. Potta blind'lerden gelen 1,5 BB zaten vardır; herkes fold ederse bu 1,5 BB'yi kazanırsın.",
-      "Neden daha büyük değil? Açılış büyüdükçe her başarısız denemede daha çok chip riske atarsın, ama herkes fold ettiğinde kazancın yine 1,5 BB'dir. Neden en küçük raise (min-raise, 2 BB) değil? Blind'lere daha ucuz bir fiyat verir; yine de bazı oyuncular geç pozisyonda 2 BB'yi tercih eder. Uygulamada 2 ile 3 BB arasındaki boyutlar yaygındır; bu müfredat 2,5 BB'yi varsayar. SB'den açılış biraz daha büyüktür (3 BB); nedenini c5-d4'te göreceksin.",
+      "Herkes sana kadar fold ettiğinde pota ilk giren raise'e açılış dendiğini “Başlangıç elleri” ünitesinde gördün. Bu pistte varsayılan açılış boyutu 2,5 BB'dir: pota toplam 2,5 BB koyarsın. Potta blind'lerden gelen 1,5 BB zaten vardır; herkes fold ederse bu 1,5 BB'yi kazanırsın.",
+      "Neden daha büyük değil? Açılış büyüdükçe her başarısız denemede daha çok chip riske atarsın, ama herkes fold ettiğinde kazancın yine 1,5 BB'dir. Neden en küçük raise (min-raise, 2 BB) değil? Blind'lere daha ucuz bir fiyat verir; yine de bazı oyuncular geç pozisyonda 2 BB'yi tercih eder. Uygulamada 2 ile 3 BB arasındaki boyutlar yaygındır; bu müfredat 2,5 BB'yi varsayar. SB'den açılış biraz daha büyüktür (3 BB); nedenini “SB'den açılış” dersinde göreceksin.",
       "Açılışın bahis boyutu, elinin gücünden bağımsız olmalıdır. Güçlü ellerle büyük, zayıf ellerle küçük açarsan dikkatli rakipler boyuta bakarak elini tahmin eder. Aynı koltuktan bütün açılışlarını aynı boyutla yapmak bu bilgiyi saklar."
      ],
      "terimler": [
@@ -7642,7 +7642,7 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Herkes sana kadar fold ettiğinde hangi ellerle açacağın, arkanda kaç oyuncu kaldığına bağlıdır (o3-d4). Bu ünitedeki aralıklar sitenin Range aracındaki yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Bu aralıklarda erken pozisyonlardan UTG ellerin yaklaşık %15'iyle, HJ yaklaşık %19'uyla açar.",
+      "Herkes sana kadar fold ettiğinde hangi ellerle açacağın, arkanda kaç oyuncu kaldığına bağlıdır (“Erken, geç pozisyon ve blind'ler” dersi). Bu ünitedeki aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Bu aralıklarda erken pozisyonlardan UTG ellerin yaklaşık %15'iyle, HJ yaklaşık %19'uyla açar.",
       "UTG aralığı kabaca şunlardan oluşur: yüksek ve orta çiftler, suited asların çoğu, güçlü suited broadway'ler (KQs, KJs, QJs, JTs gibi) ve en güçlü offsuit eller (AKo, AQo; kenarda KQo ve AJo). Offsuit eller azdır: domine edilmeye yatkındırlar ve her biri 12 kombinasyon eklediği için aralığı hızla büyütürler.",
       "HJ, UTG'nin açtığı her eli açar ve birkaç el ekler: küçük bir çift, KJo ve ATo gibi offsuit broadway'ler, birkaç suited el. Arkada bir oyuncu daha az kaldığı için aralık biraz genişler.",
       "Bu aralıklarda limp yoktur: aralıktaki el 2,5 BB'lik bir açılışla oynanır, aralığın dışındaki el fold edilir."
@@ -7903,7 +7903,7 @@
       "Geç pozisyonda arkanda daha az oyuncu kalır: CO'da üç (BTN, SB, BB), BTN'de iki. İçlerinden birinin güçlü el tutma ihtimali azalır; pota girdiğinde de blind'lere karşı postflop'ta pozisyonda olursun. Bu yüzden aralık genişler: çalışma aralıklarımızda CO ellerin yaklaşık %27'siyle, BTN yaklaşık %43'üyle açar.",
       "Eklenen eller: küçük çiftler, daha zayıf suited aslar ve papazlar, suited connector'lar (98s, 87s gibi), offsuit broadway'ler ve BTN'de en zayıf offsuit aslara kadar (A2o) eller.",
       "Geç pozisyondan yapılan ve asıl amacı blind'leri almak olan açılışa blind çalma (steal) denir. Blind'ler fold ederse 1,5 BB'yi alırsın; call ederlerse postflop'ta pozisyonda oynarsın.",
-      "Geniş aralık \"her eli aç\" demek değildir: BTN'den bile 72o, J4o, K4o gibi eller fold edilir. Bu ünitedeki aralıklar sitenin Range aracındaki yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
+      "Geniş aralık \"her eli aç\" demek değildir: BTN'den bile 72o, J4o, K4o gibi eller fold edilir. Bu ünitedeki aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
      ],
      "terimler": [
       "Geç pozisyon",
@@ -8148,7 +8148,7 @@
      "anlatim": [
       "Herkes SB'ye kadar fold ettiyse karşında yalnızca BB vardır. Tek rakip olduğu için aralık geniştir: çalışma aralıklarımızda SB ellerin yaklaşık %38'iyle açar. Yine de BTN'den (%43) biraz dardır, çünkü SB el boyunca BB'ye karşı pozisyon dışında oynar.",
       "Bu müfredatta SB açılışı 3 BB varsayılır. SB pota zaten 0,5 BB koymuştur; açmak için 2,5 BB daha ekler. Pozisyon dışında oynayacağı için BB'ye ucuz bir fiyat vermemek amacıyla diğer koltuklardan biraz büyük açılır: 3 BB'lik açılışa BB call için 2 BB öder.",
-      "Bazı oyuncular SB'de limp de kullanır (eksik 0,5 BB'yi tamamlamak). Bu ünitede yalnızca aç ya da fold öğretiyoruz. Bu ünitedeki aralıklar sitenin Range aracındaki yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
+      "Bazı oyuncular SB'de limp de kullanır (eksik 0,5 BB'yi tamamlamak). Bu ünitede yalnızca aç ya da fold öğretiyoruz. Bu ünitedeki aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
      ],
      "terimler": [
       "SB (Small Blind)",
@@ -8365,8 +8365,8 @@
      "sureDk": 5,
      "anlatim": [
       "Her aralığın bir kenarı vardır. Aralığa en son giren eller ile hemen dışında kalanlar arasındaki fark küçüktür; bu ellerde açmak da fold etmek de çoğu zaman yakın kararlardır. Çalışma aralığımız da yaklaşık olduğu için bu ellere \"kesin aç\" ya da \"kesin fold\" demeyiz.",
-      "Bu müfredatın aralıklarında kenara yakın örnekler: UTG'de AJo, KQo ve 44; HJ'de ATo ve KJo; CO'da 22 ve 87s; BTN'de 65s ve 54s. Bu ellerde karar masaya göre değişir: arkadaki oyuncular sık sık yeniden raise yapıyorsa fold, blind'ler çok sıkıysa açmak genellikle daha kârlıdır (c5-d6).",
-      "Kenardaki eller arasında suited ve bağlantılı olanlar genellikle offsuit ve kopuk olanlardan daha kolay oynanır. Bu dersin alıştırmalarında sınırdaki ellerde iki cevabı da kabul ediyoruz. Bu ünitedeki aralıklar sitenin Range aracındaki yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
+      "Bu müfredatın aralıklarında kenara yakın örnekler: UTG'de AJo, KQo ve 44; HJ'de ATo ve KJo; CO'da 22 ve 87s; BTN'de 65s ve 54s. Bu ellerde karar masaya göre değişir: arkadaki oyuncular sık sık yeniden raise yapıyorsa fold, blind'ler çok sıkıysa açmak genellikle daha kârlıdır (“Rakibe göre küçük ayar” dersi).",
+      "Kenardaki eller arasında suited ve bağlantılı olanlar genellikle offsuit ve kopuk olanlardan daha kolay oynanır. Bu dersin alıştırmalarında sınırdaki ellerde iki cevabı da kabul ediyoruz. Bu ünitedeki aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
      ],
      "terimler": [
       "Range (aralık)"
@@ -8788,7 +8788,7 @@
      ],
      "sureDk": 6,
      "anlatim": [
-      "Bu kontrol, ünitenin altı dersinden karışık sorular içerir. Aralıklar sitenin yaklaşık çalışma aralıklarıdır; solver çıktısı değildir."
+      "Bu kontrol, ünitenin altı dersinden karışık sorular içerir. Aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır; solver çıktısı değildir."
      ],
      "terimler": [],
      "ustalik": {
@@ -9226,7 +9226,7 @@
      "sureDk": 5,
      "anlatim": [
       "Equity, elinin potu kazanma payıdır: kartlar sonuna kadar açılsaydı potun ne kadarını alacağını yüzdeyle söyler. %30 equity, aynı durum çok kez tekrarlansa potun ortalama %30'unu alacağın anlamına gelir; bölünen potlar yarım sayılır.",
-      "Bir bahsi call ettiğinde ödediğin miktar karşılığında, call sonrası oluşacak potun bir payını almayı umarsın. Call'un uzun vadede zarar ettirmemesi için equity'n en az şu kadar olmalıdır: gereken equity = ödeyeceğin miktar / (call öncesi pot + ödeyeceğin miktar). Bu orana pot odds da denir. Bu eşik, sonrasında bahis olmayacağını varsayar; bahislerin etkisini c6-d3'te göreceksin.",
+      "Bir bahsi call ettiğinde ödediğin miktar karşılığında, call sonrası oluşacak potun bir payını almayı umarsın. Call'un uzun vadede zarar ettirmemesi için equity'n en az şu kadar olmalıdır: gereken equity = ödeyeceğin miktar / (call öncesi pot + ödeyeceğin miktar). Bu orana pot odds da denir. Bu eşik, sonrasında bahis olmayacağını varsayar; bahislerin etkisini “Equity realization” dersinde göreceksin.",
       "Örnek: BTN 2,5 BB açtı, SB fold etti, BB'desin. Potta 0,5 + 1 + 2,5 = 4 BB var. Call için 1,5 BB ödersin ve pot 5,5 BB olur: 1,5 / 5,5 ≈ %27,3.",
       "Koyduğun blind artık potun parçasıdır; karar yalnızca ödeyeceğin ek miktara göre verilir. Açılış küçüldükçe fiyat iyileşir: 2 BB'lik bir açılışa karşı 1 / 4,5 ≈ %22,2 yeter."
      ],
@@ -9428,7 +9428,7 @@
      "anlatim": [
       "Aynı fiyatta bile karar, açan oyuncunun kim olduğuna göre değişir. Çünkü elinin equity'si tek bir ele karşı değil, rakibin aralığına karşı hesaplanır. UTG'nin aralığı (yaklaşık %15) BTN'ninkinden (yaklaşık %43) çok daha güçlüdür.",
       "Örnek: J4o, UTG'nin aralığına karşı yaklaşık %29, BTN'nin aralığına karşı yaklaşık %35 equity taşır. İki durumda da 2,5 BB'lik açılışa gereken %27,3. UTG'ye karşı eşiğin ancak biraz üstündesin; üstelik vale ile per yaptığında rakipte sık sık daha iyi kicker olur, yani domine durumdasın.",
-      "Genel ilke: açan oyuncu ne kadar erken pozisyondaysa BB'deki savunma aralığın (blind savunmasında oynadığın eller) o kadar daralır; geç pozisyon açılışlarına karşı daha geniş savunursun. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle (çok sayıda rastgele dağıtımın ortalaması) hesaplandı ve yaklaşıktır."
+      "Genel ilke: açan oyuncu ne kadar erken pozisyondaysa BB'deki savunma aralığın (blind savunmasında oynadığın eller) o kadar daralır; geç pozisyon açılışlarına karşı daha geniş savunursun. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle (çok sayıda rastgele dağıtımın ortalaması) hesaplandı ve yaklaşıktır."
      ],
      "terimler": [
       "Range (aralık)",
@@ -9628,7 +9628,7 @@
       "Equity hesabı iki elin de beş ortak kartı sonuna kadar gördüğünü varsayar. Gerçekte flop'tan sonra bahis olur; bazen elin önde olsa bile bir bahse dayanamayıp fold edersin. Elin ham equity'sinin ne kadarını gerçekten kullanabildiğine equity realization (equity'yi gerçekleştirme) denir.",
       "Pozisyon dışında oynamak, offsuit ve bağlantısız olmak genellikle realization'ı düşürür; pozisyonda oynamak, suited ve bağlantılı olmak artırır. Suited ve bağlantılı eller floş ve kent yaptığında büyük pot kazanır; offsuit ve kopuk eller çoğu flop'u ıskalar ve ilk bahiste bırakır.",
       "Bir elin equity'sinin ne kadarını gerçekleştirdiğine dair kesin oranlar kaynaktan kaynağa değişir; bu yüzden burada sayı vermiyoruz. Bunun yerine şu aritmetiği yaparız: call'un kârlı olması için ham equity'nin ne kadarı kullanılmalı? gereken equity / ham equity. BTN'nin 2,5 BB açılışına karşı 72o'nun ham equity'si yaklaşık %30'dur; %27,3'e ulaşmak için bunun %90'ından fazlası gerekir. T8s'in ham equity'si yaklaşık %41'dir; üçte ikisi kadarı yeter.",
-      "Pozisyon dışında, çoğu flop'u ıskalayan bir elin ham equity'sinin %90'ından fazlasını kullanmasını beklemek gerçekçi değildir; bu yüzden çoğu çalışma kaynağı burada 72o ile fold önerir. T8s ise rahatça savunulur. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
+      "Pozisyon dışında, çoğu flop'u ıskalayan bir elin ham equity'sinin %90'ından fazlasını kullanmasını beklemek gerçekçi değildir; bu yüzden çoğu çalışma kaynağı burada 72o ile fold önerir. T8s ise rahatça savunulur. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
      ],
      "terimler": [
       "Equity",
@@ -9817,7 +9817,7 @@
      "anlatim": [
       "3-bet, preflop'ta bir açılışın üzerine yapılan yeniden raise'dir. Adı sayımdan gelir: blind birinci bahis, açılış ikinci, onun üstüne gelen raise üçüncü bahistir.",
       "SB'de bir açılışa karşı call etmek iki sorun getirir. Birincisi, el boyunca pozisyon dışında kalırsın: postflop'ta açan oyuncudan önce konuşursun. İkincisi, arkanda BB vardır; sen call ettikten sonra o da pota girebilir ya da raise yapabilir. Fiyatın da BB'ninkinden kötüdür: 2,5 BB'lik açılışa SB 2 BB öder, BB 1,5 BB.",
-      "Bu yüzden SB'de açılışlara karşı yaygın yaklaşım çoğunlukla 3-bet ya da fold'dur; call daha seyrek kullanılır. 3-bet ile potu preflop'ta hemen alma şansın olur ve BB'yi elden çıkarabilirsin. Hangi ellerle 3-bet yapılacağı c7'nin konusudur; burada yalnızca yönü öğreniyoruz."
+      "Bu yüzden SB'de açılışlara karşı yaygın yaklaşım çoğunlukla 3-bet ya da fold'dur; call daha seyrek kullanılır. 3-bet ile potu preflop'ta hemen alma şansın olur ve BB'yi elden çıkarabilirsin. Hangi ellerle 3-bet yapılacağı “3-bet ve ötesi” ünitesinin konusudur; burada yalnızca yönü öğreniyoruz."
      ],
      "terimler": [
       "3-bet",
@@ -10221,7 +10221,7 @@
      ],
      "sureDk": 6,
      "anlatim": [
-      "Bu kontrol, ünitenin beş dersinden karışık sorular içerir. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
+      "Bu kontrol, ünitenin beş dersinden karışık sorular içerir. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
      ],
      "terimler": [],
      "ustalik": {
@@ -10616,7 +10616,7 @@
      ],
      "sureDk": 10,
      "anlatim": [
-      "Bu test, cash pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler (o1–o4), açılış aralıkları ve blind savunması. 20 soru. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
+      "Bu test, cash pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler, açılış aralıkları ve blind savunması. 20 soru. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir. Equity değerleri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır."
      ],
      "terimler": [],
      "ustalik": {
@@ -11048,7 +11048,7 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "3-bet'i c6-d4'te tanıdın: preflop'ta bir açılışın üstüne yapılan yeniden raise. Bu ünite, ne zaman ve neden 3-bet yapıldığını çalışır. Bir 3-bet'in iki amacı vardır ve her 3-bet bunlardan en az birine hizmet eder.",
+      "3-bet'i “SB stratejisi” dersinde tanıdın: preflop'ta bir açılışın üstüne yapılan yeniden raise. Bu ünite, ne zaman ve neden 3-bet yapıldığını çalışır. Bir 3-bet'in iki amacı vardır ve her 3-bet bunlardan en az birine hizmet eder.",
       "Birinci amaç value'dur: elin rakibin devam edeceği ellerin çoğundan güçlüyse potu büyütüp daha kötü ellerden chip almak istersin. Postflop'taki value bet'in (daha kötü bir elin görmesini umarak güçlü elle yapılan bahis) preflop karşılığıdır. AA ve KK gibi eller bu yüzden çoğunlukla 3-bet edilir.",
       "İkinci amaç fold equity'dir: bahis ya da raise'inin rakibi fold ettirerek kazandırdığı pay. Rakip fold ederse potu kartlara bakmadan hemen alırsın. Elin zayıfken bu amaçla yapılan 3-bet'e blöf 3-bet denir; blöf, daha iyi elleri fold ettirmek için zayıf elle yapılan bahistir.",
       "Fold equity basit bir hesapla ölçülür. CO 2,5 BB açtı, BTN'desin ve toplamı 7,5 BB'ye çıkarıyorsun. Potta 0,5 + 1 + 2,5 = 4 BB var. Görülürse hiç kazanamayacağını varsayarsan 3-bet'in kâra geçmesi için rakiplerin en az 7,5 / (7,5 + 4) ≈ %65,2 oranında fold etmesi gerekir. Görüldüğünde de bazen kazandığın için gerçek eşik bunun altındadır."
@@ -11260,7 +11260,7 @@
      "sureDk": 5,
      "anlatim": [
       "Bir açılışa karşı eller kabaca üç gruba ayrılır. En güçlü eller (AA, KK gibi) value için 3-bet edilir. Açılışa karşı iyi oynayan ama 3-bet'e devam edecek ellere karşı zayıf kalan orta eller çoğunlukla call edilir; pota henüz para koymamışken bir raise'i görmeye cold call denir. Kalan ellerin bir kısmı blöf 3-bet adayıdır, çoğu ise fold edilir.",
-      "Blöf 3-bet için genellikle şu özellikler aranır: görülürse oynanabilir olmak (suited, bağlantılı), rakibin güçlü ellerini azaltan bir kart taşımak (c7-d3) ve call için yeterince iyi olmamak. A5s gibi suited küçük aslar bu yüzden sık seçilir. Hangi ellerin seçileceği pozisyona, rakibe ve stack'e göre değişir; burada bir liste vermiyoruz.",
+      "Blöf 3-bet için genellikle şu özellikler aranır: görülürse oynanabilir olmak (suited, bağlantılı), rakibin güçlü ellerini azaltan bir kart taşımak (“Blokerler” dersi) ve call için yeterince iyi olmamak. A5s gibi suited küçük aslar bu yüzden sık seçilir. Hangi ellerin seçileceği pozisyona, rakibe ve stack'e göre değişir; burada bir liste vermiyoruz.",
       "3-bet aralığı iki biçimde kurulabilir. Lineer aralık en iyi ellerden aşağı doğru kesintisiz iner; sık call eden rakiplere karşı sık öğretilen biçimdir. Call seçeneğinin zayıf olduğu SB'de 3-bet aralığı geniştir ve lineere yakındır; yine de A5s gibi blöf adaylarını içerebilir. Polarize aralık çok güçlü eller ve blöflerden oluşur, ortadaki eller call'a ayrılır; genellikle pozisyondayken, call iyi bir seçenekken kullanılır.",
       "Value ve blöf 3-bet'lerin birbirine oranı önemlidir. Yalnızca value ile 3-bet yaparsan rakipler bunu okur, en güçlü elleri dışında fold eder ve AA bile az kazanır. Çok fazla blöf yaparsan rakipler daha geniş call ya da 4-bet eder ve blöfler chip kaybettirir. Dengeli bir oran, rakibin hem fold'unun hem devamının bir bedeli olmasını sağlar. Kesin oran duruma göre değişir; ilkeyi bilmek yeter."
      ],
@@ -11463,7 +11463,7 @@
         "3-bet 11 BB"
        ],
        "dogru": 1,
-       "neden": "Gereken equity 1,5 / 5,5 ≈ %27,3; T8s butonun geniş aralığına karşı yaklaşık %41 equity taşır. Call için yeterince iyi ama 3-bet'e devam edecek ellere karşı zayıf: ortadaki eller grubunda, call. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir.",
+       "neden": "Gereken equity 1,5 / 5,5 ≈ %27,3; T8s butonun geniş aralığına karşı yaklaşık %41 equity taşır. Call için yeterince iyi ama 3-bet'e devam edecek ellere karşı zayıf: ortadaki eller grubunda, call. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir.",
        "yanilgi": "Oynanabilir her eli 3-bet'e çevirmek.",
        "spotKimlik": "c05",
        "dogrulamaGerekli": false,
@@ -11489,7 +11489,7 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "o4-d1'de kombinasyon saymayı öğrendin: bir cep çifti 6, suited bir el 4, offsuit bir el 12 kombinasyondur. Bu sayılar bütün desteye göredir. Senin elindeki kart rakibin elinde olamaz; bu yüzden elindeki kartlar rakibin bazı ellerinin kombinasyonlarını azaltır. Buna bloker (blocker) etkisi denir.",
+      "“El kategorileri” dersinde kombinasyon saymayı öğrendin: bir cep çifti 6, suited bir el 4, offsuit bir el 12 kombinasyondur. Bu sayılar bütün desteye göredir. Senin elindeki kart rakibin elinde olamaz; bu yüzden elindeki kartlar rakibin bazı ellerinin kombinasyonlarını azaltır. Buna bloker (blocker) etkisi denir.",
       "Örnek: elinde A♠ var. Rakibin AA yapabilmesi için kalan üç astan ikisi gerekir: 3 kombinasyon (6 yerine). AK için 3 as × 4 papaz = 12 kombinasyon kalır (16 yerine). Elinde hem as hem papaz varsa (A♠ K♦), AK 3 × 3 = 9 kombinasyona, AA ve KK 3'er kombinasyona iner.",
       "Blokerler en çok blöf 3-bet seçiminde işe yarar. A5s gibi bir el, rakibin 3-bet'e en güçlü cevapları olan AA ve AK'nın bir kısmını elinden alır; rakibin devam edeceği eller azalır. Etki gerçektir ama sınırlıdır: bloker tek başına bir eli 3-bet adayı yapmaz, elin oynanabilirliğiyle birlikte düşünülür."
      ],
@@ -11527,7 +11527,7 @@
         "16"
        ],
        "dogru": 1,
-       "neden": "Dört astan ikisi: 6 kombinasyon (o4-d1).",
+       "neden": "Dört astan ikisi: 6 kombinasyon (“El kategorileri” dersi).",
        "yanilgi": "AA'yı 4 kombinasyon saymak.",
        "dogrulamaGerekli": false,
        "denetim": {
@@ -11718,10 +11718,10 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "3-bet boyutu genellikle açılışın katı olarak düşünülür. Yaygın başlangıç noktaları: pozisyondayken (postflop'ta açan oyuncudan sonra konuşacaksan) açılışın yaklaşık 3 katı, pozisyon dışındayken (blind'lerden) yaklaşık 4 katı. 2,5 BB'lik açılışa IP yaklaşık 7,5 BB, OOP yaklaşık 10 BB; sitedeki spotlarda SB'den 11 BB de kullanılır.",
-      "Neden fark var? Pozisyon dışında oynamak zordur (o3-d2): postflop'ta önce konuşursun. Büyük 3-bet rakibe call için daha kötü fiyat verir, onu daha sık fold'a iter ve görülürse geriye kalan, pozisyonsuz oynanacak chip'leri azaltır. Pozisyondayken küçük boyut yeter; aynı fold equity'yi daha az riskle ararsın ve görülmekten çekinmezsin.",
+      "3-bet boyutu genellikle açılışın katı olarak düşünülür. Yaygın başlangıç noktaları: pozisyondayken (postflop'ta açan oyuncudan sonra konuşacaksan) açılışın yaklaşık 3 katı, pozisyon dışındayken (blind'lerden) yaklaşık 4 katı. 2,5 BB'lik açılışa IP yaklaşık 7,5 BB, OOP yaklaşık 10 BB; derslerdeki spotlarda SB'den 11 BB de kullanılır.",
+      "Neden fark var? Pozisyon dışında oynamak zordur (“Pozisyonda ve pozisyonsuz” dersi): postflop'ta önce konuşursun. Büyük 3-bet rakibe call için daha kötü fiyat verir, onu daha sık fold'a iter ve görülürse geriye kalan, pozisyonsuz oynanacak chip'leri azaltır. Pozisyondayken küçük boyut yeter; aynı fold equity'yi daha az riskle ararsın ve görülmekten çekinmezsin.",
       "Rakibin fiyatı nasıl değişir: CO 2,5 BB açtı, BTN 7,5 BB'ye 3-bet yaptı, blind'ler fold etti. CO call için 5 BB öder; pot 0,5 + 1 + 2,5 + 7,5 = 11,5 BB'dir; gereken equity 5 / 16,5 ≈ %30,3. BTN 10 BB'ye 3-bet yapsaydı 7,5 / 21,5 ≈ %34,9 gerekirdi.",
-      "Bunlar kural değil, yaygın başlangıç noktalarıdır. Açılış büyürse 3-bet de büyür; araya call eden oyuncu varsa boyut büyür (c7-d7). Büyük boyutun bir bedeli de vardır: blöf 3-bet'te daha çok chip riske atarsın."
+      "Bunlar kural değil, yaygın başlangıç noktalarıdır. Açılış büyürse 3-bet de büyür; araya call eden oyuncu varsa boyut büyür (“Squeeze” dersi). Büyük boyutun bir bedeli de vardır: blöf 3-bet'te daha çok chip riske atarsın."
      ],
      "terimler": [
       "3-bet",
@@ -11812,7 +11812,7 @@
         "Küçük 3-bet kurallara aykırıdır"
        ],
        "dogru": 0,
-       "neden": "Pozisyonsuz oynamak zordur (o3-d2). Büyük boyut rakibin fiyatını kötüleştirir, onu daha sık fold'a iter ve görülürse geriye kalan, pozisyonsuz oynanacak chip'leri azaltır.",
+       "neden": "Pozisyonsuz oynamak zordur (“Pozisyonda ve pozisyonsuz” dersi). Büyük boyut rakibin fiyatını kötüleştirir, onu daha sık fold'a iter ve görülürse geriye kalan, pozisyonsuz oynanacak chip'leri azaltır.",
        "yanilgi": "Boyutu kural sanmak.",
        "dogrulamaGerekli": false
       },
@@ -11936,7 +11936,7 @@
      "anlatim": [
       "Açtın ve 3-bet yedin. Üç seçeneğin var: fold, call ya da 4-bet (3-bet'in üstüne yapılan yeniden raise). Önce fiyata bak: CO'dan 2,5 BB açtın, BTN 8 BB'ye 3-bet yaptı, blind'ler fold etti. Pot 0,5 + 1 + 2,5 + 8 = 12 BB, call 5,5 BB; gereken equity 5,5 / 17,5 ≈ %31,4.",
       "Fiyat tek başına yetmez. 3-bet aralığı açılış aralığından çok daha güçlüdür ve çoğu zaman pozisyon dışında oynarsın. Açılışta rahat olan offsuit ve domine olmaya yatkın eller (AJo, KQo gibi) 3-bet'in value kısmına (AK, AQ, büyük çiftler) karşı sık sık domine durumdadır; bu eller 3-bet'e karşı genellikle fold edilir. Açılış aralığının bir kısmını 3-bet'e bırakmak normaldir.",
-      "Call için genellikle iyi oynanan eller seçilir: orta çiftler, bazı suited broadway'ler ve suited connector'lar, özellikle pozisyondaysan. En güçlü eller (QQ ve üstü, AK gibi) çoğunlukla 4-bet ile devam eder (c7-d6). Rakibe göre ayar yap: çok sıkı 3-bet yapan birine karşı daha sık fold, çok sık 3-bet yapan birine karşı daha sık devam edilir."
+      "Call için genellikle iyi oynanan eller seçilir: orta çiftler, bazı suited broadway'ler ve suited connector'lar, özellikle pozisyondaysan. En güçlü eller (QQ ve üstü, AK gibi) çoğunlukla 4-bet ile devam eder (“4-bet ve 5-bet” dersi). Rakibe göre ayar yap: çok sıkı 3-bet yapan birine karşı daha sık fold, çok sık 3-bet yapan birine karşı daha sık devam edilir."
      ],
      "terimler": [
       "3-bet",
@@ -12567,7 +12567,7 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Önündeki bir oyuncu limp etti (o4-d5: raise yapmadan yalnızca BB'yi görmek). Raise yaparak onu izole edebilirsin: diğerlerini, özellikle blind'leri fold ettirip limp eden oyuncuyla, çoğunlukla pozisyonda, baş başa kalmak. Buna izolasyon raise'i (iso-raise) denir.",
+      "Önündeki bir oyuncu limp etti (“Limp neden çoğunlukla zayıf” dersi: raise yapmadan yalnızca BB'yi görmek). Raise yaparak onu izole edebilirsin: diğerlerini, özellikle blind'leri fold ettirip limp eden oyuncuyla, çoğunlukla pozisyonda, baş başa kalmak. Buna izolasyon raise'i (iso-raise) denir.",
       "Amaç şudur: limp aralığı çoğu zaman zayıftır, çünkü çoğu oyuncu güçlü elleriyle raise yapar. Elin bu aralığa karşı iyi durumdaysa potu büyütüp pozisyonda oynamak genellikle kârlıdır; limp eden fold ederse de pottaki chip'leri alırsın. Pasif ve çok el oynayan oyunculara karşı izolasyon daha değerlidir.",
       "Boyut: limp ile pota giren her chip rakiplere call için daha iyi fiyat verir; bu yüzden iso-raise normal açılıştan büyüktür. Basit bir başlangıç kuralı: yaklaşık 3 BB'lik bir tabana her limp için 1 BB ekle; pozisyon dışındaysan (ör. SB'den) biraz daha büyük aç. Bir limp'e 4 BB, iki limp'e 5 BB. Bu kesin bir değer değil, bir başlangıç noktasıdır."
      ],
@@ -12605,7 +12605,7 @@
        "zorluk": 1,
        "soru": "Limp, preflop'ta raise yapmadan yalnızca BB'yi görerek pota girmektir.",
        "dogru": true,
-       "neden": "o4-d5'te gördüğün tanım.",
+       "neden": "“Limp neden çoğunlukla zayıf” dersinde gördüğün tanım.",
        "yanilgi": "Limp'i küçük bir raise sanmak.",
        "dogrulamaGerekli": false
       },
@@ -13172,9 +13172,9 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Equity'yi c6-d1'de tanıdın: kartlar sonuna kadar açılsa potun ortalama ne kadarını alacağın. İki türlü hesaplanır. Ele karşı equity, iki somut elin birbirine karşı payıdır. Masada rakibin kartlarını göremezsin; bu yüzden ele karşı örnekler burada yalnızca öğretim örneği olarak, kavramı göstermek için kullanılır.",
+      "Equity'yi “Fiyat: gereken equity” dersinde tanıdın: kartlar sonuna kadar açılsa potun ortalama ne kadarını alacağın. İki türlü hesaplanır. Ele karşı equity, iki somut elin birbirine karşı payıdır. Masada rakibin kartlarını göremezsin; bu yüzden ele karşı örnekler burada yalnızca öğretim örneği olarak, kavramı göstermek için kullanılır.",
       "Öğretim örneği (preflop, yaklaşık): büyük çift küçük çifte karşı yaklaşık %80'in üstünde (A♠ A♥ – K♣ K♦ ≈ %81). Çift, kendisinden yüksek iki karta karşı yazı-tura civarında hafif önde (Q♠ Q♥ – A♣ K♦ ≈ %57). Aynı ası paylaşıp kicker'ı kötü olan el domine durumda (A♠ K♣ – A♦ J♥: AK ≈ %74). Öğretim örneğindeki preflop equity'leri projenin el değerlendiricisiyle Monte Carlo yöntemiyle hesaplandı ve yaklaşıktır.",
-      "Gerçek kararlarda rakibin tek bir eli değil, bir aralığı vardır. Aralığa karşı equity, elinin bu aralıktaki bütün kombinasyonlara karşı ortalama payıdır; kombinasyonu çok olan eller ortalamayı daha çok etkiler. Sitedeki pot odds spotlarında rakibin kartlarını görmezsin; equity'n, notta yazan aralık varsayımına karşı hesaplanır.",
+      "Gerçek kararlarda rakibin tek bir eli değil, bir aralığı vardır. Aralığa karşı equity, elinin bu aralıktaki bütün kombinasyonlara karşı ortalama payıdır; kombinasyonu çok olan eller ortalamayı daha çok etkiler. Derslerdeki pot odds spotlarında rakibin kartlarını görmezsin; equity'n, notta yazan aralık varsayımına karşı hesaplanır.",
       "Flop'tan sonra equity çok değişebilir. Öğretim örneği: board K♥ 9♥ 3♣, elinde A♥ 5♥, rakipte K♠ Q♦ (top pair: board'daki en yüksek kartla yapılan per). Kalan iki kartın bütün ihtimalleri sayıldığında equity'n yaklaşık %45,9'dur: henüz hiçbir şey yapmamış bir çekiş, top pair'e karşı neredeyse yazı-tura durumundadır."
      ],
      "terimler": [
@@ -13335,7 +13335,7 @@
         "%65"
        ],
        "dogru": 1,
-       "neden": "Yaklaşık %34,8 (c6-d2). Aralık sitenin yaklaşık çalışma aralığıdır, solver çıktısı değildir.",
+       "neden": "Yaklaşık %34,8 (“BB savunması ve açanın pozisyonu” dersi). Aralık Cheers'ın yaklaşık çalışma aralığıdır, solver çıktısı değildir.",
        "yanilgi": "Zayıf eli aralığa karşı sıfır saymak.",
        "dogrulamaGerekli": false,
        "denetim": {
@@ -13861,9 +13861,9 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "c6-d1'de preflop için gereken equity'yi hesapladın; postflop'ta da aynıdır: gereken equity = ödeyeceğin / (call öncesi pot + ödeyeceğin). Call öncesi pot, rakibin bahsini de içerir. Pot 6 BB'ydi, rakip 3 BB bahis yaptı: pot 9 BB, call 3 BB, gereken 3 / 12 = %25. Aynı fiyat oranla da söylenir: 9'a 3, yani 3'e 1. Bu orana pot odds denir.",
+      "“Fiyat: gereken equity” dersinde preflop için gereken equity'yi hesapladın; postflop'ta da aynıdır: gereken equity = ödeyeceğin / (call öncesi pot + ödeyeceğin). Call öncesi pot, rakibin bahsini de içerir. Pot 6 BB'ydi, rakip 3 BB bahis yaptı: pot 9 BB, call 3 BB, gereken 3 / 12 = %25. Aynı fiyat oranla da söylenir: 9'a 3, yani 3'e 1. Bu orana pot odds denir.",
       "Çekişle kararda equity'ni fiyatla karşılaştırırsın. Turn'de 9 out ile river'da tutma ≈ %19,6. Rakip 10 BB'lik pota 5 BB bahis yaparsa gereken 5 / 20 = %25: fiyat tek başına yetmez. 2,5 BB bahis yaparsa 2,5 / 15 ≈ %16,7: yeter.",
-      "Flop'ta call ediyorsan turn'de yeni bir bahis gelebilir; bu yüzden çoğunlukla yalnızca bir sonraki kartın oranıyla (outs / 47) karşılaştırırsın. Çekişin tutmadığında da bazen kazanabilirsin, tuttuğunda bazen kaybedebilirsin (kirli outs). Sitedeki pot odds spotlarında rakibin kartlarını görmezsin: equity'n, notta yazan aralık varsayımına karşı hesaplanır."
+      "Flop'ta call ediyorsan turn'de yeni bir bahis gelebilir; bu yüzden çoğunlukla yalnızca bir sonraki kartın oranıyla (outs / 47) karşılaştırırsın. Çekişin tutmadığında da bazen kazanabilirsin, tuttuğunda bazen kaybedebilirsin (kirli outs). Derslerdeki pot odds spotlarında rakibin kartlarını görmezsin: equity'n, notta yazan aralık varsayımına karşı hesaplanır."
      ],
      "terimler": [
       "Pot odds",
@@ -13991,7 +13991,7 @@
         "Hayır: %50 gerekiyor"
        ],
        "dogru": 0,
-       "neden": "Gereken 5 / 20 = %25; tek kart kaldığı için çekişin ≈ %19,6. Yalnızca pot odds'la call yetmez; sonradan kazanılacak chip'ler c8-d5'in konusu.",
+       "neden": "Gereken 5 / 20 = %25; tek kart kaldığı için çekişin ≈ %19,6. Yalnızca pot odds'la call yetmez; sonradan kazanılacak chip'ler “Implied ve reverse implied odds” dersinin konusu.",
        "yanilgi": "Turn'de 4 kuralı kullanmak.",
        "dogrulamaGerekli": false
       },
@@ -14192,7 +14192,7 @@
        "kimlik": "a7",
        "tip": "sayi",
        "zorluk": 4,
-       "soru": "UTG 2,5 BB açtı, sana kadar herkes fold etti; blind'lerin de fold edeceğini varsay. 44 ile call: 2,5 BB ödeyip 4 BB'lik pot için oynuyorsun. Flop'ta set ya da daha iyisi ihtimali ≈ %11,8 (c6'da sayıldı). Set yapınca hep kazandığını, yapamayınca eli bıraktığını varsayarsan, başabaş için set yaptığında sonradan en az kaç BB kazanman gerekir? (bir ondalık basamak)",
+       "soru": "UTG 2,5 BB açtı, sana kadar herkes fold etti; blind'lerin de fold edeceğini varsay. 44 ile call: 2,5 BB ödeyip 4 BB'lik pot için oynuyorsun. Flop'ta set ya da daha iyisi ihtimali ≈ %11,8 (“Blind savunması” ünitesinde sayıldı). Set yapınca hep kazandığını, yapamayınca eli bıraktığını varsayarsan, başabaş için set yaptığında sonradan en az kaç BB kazanman gerekir? (bir ondalık basamak)",
        "dogru": 14.8,
        "tolerans": 0.1,
        "birim": "BB",
@@ -14299,7 +14299,7 @@
      "anlatim": [
       "SPR (stack-to-pot ratio): flop başında kalan efektif stack'in flop'taki pota oranı. BTN 2,5 BB açtı, BB call etti: flop'ta pot 5,5 BB (SB'nin 0,5'i dahil), kalan stack 97,5 BB, SPR ≈ 17,7. 3-bet potunda (CO 2,5 açtı, BTN 8'e 3-bet, CO call) pot 17,5 BB, kalan 92 BB: SPR ≈ 5,3. 4-bet potunda (20 BB'ye 4-bet ve call) pot 41,5, kalan 80: SPR ≈ 1,9.",
       "SPR, hangi elle bütün stack'i koymaya razı olacağını önceden düşünmeni sağlar. Düşük SPR'de (kabaca 3 ve altı) top pair ya da overpair (board'daki bütün kartlardan yüksek cep çifti) ile all-in'e gitmek çoğunlukla doğaldır: pot zaten büyük, kalan chip azdır. Yüksek SPR'de (ör. 10 ve üstü) tek per büyük potları genellikle kazanamaz; stack'in tamamını koymak için iki per, set gibi daha güçlü eller gerekir.",
-      "SPR'yi preflop kararlarınla da yönetirsin: 3-bet ve 4-bet potu büyütüp SPR'yi düşürür. Bu yüzden 3-bet potlarında el değerleri değişir; ayrıntısı c11-d4'te. Eşikler (3, 10) yön bildirir, kesin sınır değildir."
+      "SPR'yi preflop kararlarınla da yönetirsin: 3-bet ve 4-bet potu büyütüp SPR'yi düşürür. Bu yüzden 3-bet potlarında el değerleri değişir; ayrıntısı “3-bet potlarında düşük SPR” dersinde. Eşikler (3, 10) yön bildirir, kesin sınır değildir."
      ],
      "terimler": [
       "SPR",
@@ -14565,7 +14565,7 @@
        "zorluk": 1,
        "soru": "Gereken equity = ödeyeceğin / (call öncesi pot + ödeyeceğin).",
        "dogru": true,
-       "neden": "c6-d1 ve c8-d4'teki formül.",
+       "neden": "“Fiyat: gereken equity” ve “Pot odds” derslerindeki formül.",
        "yanilgi": "Paydaya yalnızca potu yazmak.",
        "dogrulamaGerekli": false
       },
@@ -14925,7 +14925,7 @@
      ],
      "sureDk": 10,
      "anlatim": [
-      "Bu test, cash pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler (o1–o4), açılış aralıkları, blind savunması, 3-bet ve ötesi, postflop matematiği. 20 soru. Aralıklar sitenin yaklaşık çalışma aralıklarıdır, solver çıktısı değildir; equity değerleri projenin el değerlendiricisiyle hesaplandı ve yaklaşıktır."
+      "Bu test, cash pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler, açılış aralıkları, blind savunması, 3-bet ve ötesi, postflop matematiği. 20 soru. Aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır, solver çıktısı değildir; equity değerleri projenin el değerlendiricisiyle hesaplandı ve yaklaşıktır."
      ],
      "terimler": [],
      "ustalik": {
@@ -15781,7 +15781,7 @@
        "dogru": 1,
        "tolerans": 0,
        "birim": "kombinasyon",
-       "neden": "Board'da K♠, elinde K♥ var; kalan iki papazdan (K♦ K♣) tek kombinasyon kurulur. Elindeki papaz, rakibin set'ini bloke eder (c7-d3).",
+       "neden": "Board'da K♠, elinde K♥ var; kalan iki papazdan (K♦ K♣) tek kombinasyon kurulur. Elindeki papaz, rakibin set'ini bloke eder (“Blokerler” dersi).",
        "yanilgi": "Yalnızca board'daki papazı düşüp 3 demek.",
        "dogrulamaGerekli": false,
        "denetim": {
@@ -15807,9 +15807,9 @@
      "sureDk": 5,
      "anlatim": [
       "C-bet (continuation bet, devam bahsi): preflop'ta son raise'i yapan oyuncunun, yani preflop agresörünün, flop'ta bahse devam etmesi. Preflop'ta raise yapan oyuncu inisiyatifi taşır: son agresif hamleyi o yaptığı için rakip çoğunlukla ona check eder ve onun bahsi güçlü bir aralığı temsil eder.",
-      "C-bet ya da check kararında iki soru sorulur: board kimin aralığına daha çok yarıyor (c9-d2) ve board kuru mu ıslak mı (c9-d1)? Range avantajın varsa ve board kuruysa, heads-up potta sık c-bet yaygındır: rakibin ıskaladığı elleri fold ettirirsin, kendin ıskalasan da sonraki kartlarda gelişme şansın vardır.",
+      "C-bet ya da check kararında iki soru sorulur: board kimin aralığına daha çok yarıyor (“Range avantajı ve nut avantajı” dersi) ve board kuru mu ıslak mı (“Board dokusu” dersi)? Range avantajın varsa ve board kuruysa, heads-up potta sık c-bet yaygındır: rakibin ıskaladığı elleri fold ettirirsin, kendin ıskalasan da sonraki kartlarda gelişme şansın vardır.",
       "Board savunanın aralığına uygunsa, ıslaksa, pozisyon dışındaysan ya da potta birden çok rakip varsa (multiway), c-bet genellikle daha seçici olur: güçlü eller ve iyi çekişler bahse devam eder, elinde hiçbir şey olmayan ellerin çoğu check eder. Rakip sayısı arttıkça birinin board'u yakalamış olma ihtimali de artar.",
-      "Bir c-bet blöfünün kaç fold'a ihtiyaç duyduğunu c7-d1'deki formülle ölçersin: görülürse hiç kazanamayacağını varsayarsan rakip en az bahis / (pot + bahis) oranında fold etmeli. 6 BB'lik pota 2 BB c-bet için bu 2 / 8 = %25'tir. Görüldüğünde de bazen kazandığın için gerçek eşik bunun biraz altındadır."
+      "Bir c-bet blöfünün kaç fold'a ihtiyaç duyduğunu “3-bet nedir, neden yapılır” dersindeki formülle ölçersin: görülürse hiç kazanamayacağını varsayarsan rakip en az bahis / (pot + bahis) oranında fold etmeli. 6 BB'lik pota 2 BB c-bet için bu 2 / 8 = %25'tir. Görüldüğünde de bazen kazandığın için gerçek eşik bunun biraz altındadır."
      ],
      "terimler": [
       "C-bet (continuation bet)",
@@ -15851,7 +15851,7 @@
        "zorluk": 1,
        "soru": "BTN 2,5 BB açtı, BB call etti. Flop'ta BB, BTN'ye sıra gelmeden bahis yaptı. BB'nin bahsi bir c-bet'tir.",
        "dogru": false,
-       "neden": "C-bet yalnızca preflop agresörünün (burada BTN) devam bahsidir. BB'nin bu hamlesinin adı c10-d5'te ele alınacak.",
+       "neden": "C-bet yalnızca preflop agresörünün (burada BTN) devam bahsidir. BB'nin bu hamlesinin adı “Donk bet” dersinde ele alınacak.",
        "yanilgi": "Flop'taki ilk bahsi otomatik olarak c-bet saymak.",
        "dogrulamaGerekli": false
       },
@@ -16249,9 +16249,9 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Rakip c-bet yaptığında üç seçeneğin var: fold, call ya da raise. İlk soru fiyattır (c8-d4): call için gereken equity = bahis / (call öncesi pot + bahis). 6 BB'lik pota 3 BB c-bet'te bu 3 / 12 = %25'tir. Küçük c-bet ucuz fiyat verir; bu yüzden küçük bahse karşı daha geniş bir aralıkla devam etmek genellikle doğaldır.",
+      "Rakip c-bet yaptığında üç seçeneğin var: fold, call ya da raise. İlk soru fiyattır (“Pot odds” dersi): call için gereken equity = bahis / (call öncesi pot + bahis). 6 BB'lik pota 3 BB c-bet'te bu 3 / 12 = %25'tir. Küçük c-bet ucuz fiyat verir; bu yüzden küçük bahse karşı daha geniş bir aralıkla devam etmek genellikle doğaldır.",
       "Aynı durumu rakibin tarafından da oku: onun 3 BB'lik blöfünün kâra geçmesi için senin en az 3 / (6 + 3) ≈ %33 oranında fold etmen gerekir. Bundan çok daha sık fold edersen, rakibin elinde hiçbir şey olmayan c-bet'leri de kendiliğinden kâr eder.",
-      "Sonra elinin gücüne bak. Çok güçlü eller (set, iki per) ve güçlü çekişler (ör. floş + kent çekişi) raise adayıdır; check ettikten sonra gelen bahse raise'e check-raise denir (ayrıntısı c10-d4). Çekişle yapılan raise bir semi-blöftür (yarı blöf): şu an geride olsan da sonraki kartlarda tutabilirsin. Orta güçte per'ler ve fiyatı karşılayan çekişler çoğunlukla call eder; ne per'i ne çekişi olan eller çoğunlukla fold eder. Pozisyon dışındaysan sonraki sokaklarda da önce konuşacağın için devam aralığın genellikle biraz daha sıkı olur."
+      "Sonra elinin gücüne bak. Çok güçlü eller (set, iki per) ve güçlü çekişler (ör. floş + kent çekişi) raise adayıdır; check ettikten sonra gelen bahse raise'e check-raise denir (ayrıntısı “Check-raise” dersi). Çekişle yapılan raise bir semi-blöftür (yarı blöf): şu an geride olsan da sonraki kartlarda tutabilirsin. Orta güçte per'ler ve fiyatı karşılayan çekişler çoğunlukla call eder; ne per'i ne çekişi olan eller çoğunlukla fold eder. Pozisyon dışındaysan sonraki sokaklarda da önce konuşacağın için devam aralığın genellikle biraz daha sıkı olur."
      ],
      "terimler": [
       "Pot odds",
@@ -16461,9 +16461,9 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Pozisyonda (IP) olan oyuncu her postflop sokağında rakibinden sonra konuşur (o3-d2, o3-d3). Bu, aynı eli daha kolay oynatır: rakibin check mi bahis mi yaptığını gördükten sonra karar verirsin.",
+      "Pozisyonda (IP) olan oyuncu her postflop sokağında rakibinden sonra konuşur (“Pozisyonda ve pozisyonsuz” ve “Son konuşmanın değeri” dersleri). Bu, aynı eli daha kolay oynatır: rakibin check mi bahis mi yaptığını gördükten sonra karar verirsin.",
       "IP oyuncunun üç somut avantajı vardır. Rakip check ederse sen de check ederek sonraki kartı bahis ödemeden görebilirsin (bedava kart): turn'de 8 out'lu bir çekişle river'ı bedava görmek, 46 karttan 8'ini, yani yaklaşık %17'lik bir şansı ücretsiz verir. Orta güçte elle (showdown değeri olan, yani bahis yapmadan showdown'a gidildiğinde kazanabilecek el) potu küçük tutabilirsin. Blöflerini de rakibin zayıflık gösterdiği anlara göre seçebilirsin.",
-      "Pozisyon dışında (OOP) önce konuşursun: check edersen rakibe bahis ya da bedava kart fırsatı verirsin, bahis yaparsan raise yiyebilirsin. Bu yüzden aynı ham equity'ye sahip bir el, OOP'de genellikle equity'sinin daha azını kullanabilir (c6-d3). OOP'de ıslak bir board'da per'siz ve çekişsiz bir elle check, çoğu zaman en az chip kaybettiren yoldur."
+      "Pozisyon dışında (OOP) önce konuşursun: check edersen rakibe bahis ya da bedava kart fırsatı verirsin, bahis yaparsan raise yiyebilirsin. Bu yüzden aynı ham equity'ye sahip bir el, OOP'de genellikle equity'sinin daha azını kullanabilir (“Equity realization” dersi). OOP'de ıslak bir board'da per'siz ve çekişsiz bir elle check, çoğu zaman en az chip kaybettiren yoldur."
      ],
      "terimler": [
       "IP (pozisyonda)",
@@ -16611,7 +16611,7 @@
        "zorluk": 4,
        "soru": "Aynı ham equity'ye sahip bir el, OOP'de IP'ye göre equity'sinin genellikle daha azını kullanabilir.",
        "dogru": true,
-       "neden": "OOP oyuncu daha sık bahis karşısında kalır ve kartları bedava göremez; bu, equity realization'ı düşürür (c6-d3).",
+       "neden": "OOP oyuncu daha sık bahis karşısında kalır ve kartları bedava göremez; bu, equity realization'ı düşürür (“Equity realization” dersi).",
        "yanilgi": "Ham equity'nin pozisyondan bağımsız olarak tamamen kullanıldığını sanmak.",
        "dogrulamaGerekli": false
       },
@@ -17080,7 +17080,7 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Value bet: daha kötü ellerin görmesini umarak güçlü elle yapılan bahis (c7-d1). Bir bahsin value bet olup olmadığını tek bir soru belirler: bu bahsi daha zayıf hangi eller görür? Yeterince daha kötü el görecekse bahis value'dur; bahsi yalnızca daha iyi eller görecek, daha kötüler fold edecekse bahis value getirmez.",
+      "Value bet: daha kötü ellerin görmesini umarak güçlü elle yapılan bahis (“3-bet nedir, neden yapılır” dersi). Bir bahsin value bet olup olmadığını tek bir soru belirler: bu bahsi daha zayıf hangi eller görür? Yeterince daha kötü el görecekse bahis value'dur; bahsi yalnızca daha iyi eller görecek, daha kötüler fold edecekse bahis value getirmez.",
       "Soruyu somut ellerle sor. River'da board K♦ 8♠ 4♣ 2♥ 6♦, elin A♣ K♥ (top pair, en iyi kicker). Rakibin görebileceği daha kötü eller: KQ, KJ, KT gibi daha zayıf kicker'lı papazlar ve bazı 8'li per'ler. Seni yenenler: set'ler, iki per'ler ve river'daki 6 ile tamamlanan kentler (75, 53). Kombinasyonları da sayabilirsin: board'da K♦, elinde K♥ olduğu için rakipte kalan papaz yalnızca K♠ ve K♣'tır; KQ 2 × 4 = 8 kombinasyondur.",
       "River'da kabaca şu ölçü kullanılır: rakibin raise etmeyeceğini varsayarsan, bahsin görüldüğünde %50'den sık önde olmalısın. Öğretim örneği: rakibin göreceği eller 12 kombinasyon daha kötü, 4 kombinasyon daha iyi ise görüldüğünde 12 / 16 = %75 öndesin. Raise ve sonraki sokaklar hesaba katılınca hesap karmaşıklaşır, ama soru aynı kalır."
      ],
@@ -17300,7 +17300,7 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Value bet'in boyutunu rakibin görecek aralığı belirler. Bahis büyüdükçe rakibin call için gereken equity'si artar (c9-d4): river'da 20 BB'lik pota 10 BB bahis %25, 20 BB bahis yaklaşık %33 ister. Büyük bahis görüldüğünde daha çok kazandırır ama daha az el görür.",
+      "Value bet'in boyutunu rakibin görecek aralığı belirler. Bahis büyüdükçe rakibin call için gereken equity'si artar (“C-bet boyutu” dersi): river'da 20 BB'lik pota 10 BB bahis %25, 20 BB bahis yaklaşık %33 ister. Büyük bahis görüldüğünde daha çok kazandırır ama daha az el görür.",
       "İki etkiyi birlikte tart. Öğretim örneği: rakibin aralığı, hepsi senden zayıf 20 kombinasyon. 10 BB'lik bahsi 12'si görür, 20 BB'lik bahsi 5'i görür. Ortalama kazanç küçük bahiste 12 / 20 × 10 = 6 BB, büyük bahiste 5 / 20 × 20 = 5 BB'dir: bu varsayımlarla küçük bahis daha çok kazandırır. Rakip her bahsi gören bir oyuncuysa (calling station) büyük bahis öne geçer.",
       "Genel eğilim: rakibin görecek aralığı geniş ve zayıfsa küçük ya da orta boyut; rakip çok call ediyorsa ya da senden zayıf ama güçlü ellerle devam ediyorsa daha büyük boyut. Calling station'ın aralığı da zayıftır ama büyük bahsi de görür; fark buradadır. River'da kaçmış çekişler çoğunlukla hiçbir boyutu görmez; boyutu, görebilecek ellere göre seç. Bu bir başlangıç noktasıdır, kesin kural değildir."
      ],
@@ -17516,7 +17516,7 @@
      "sureDk": 5,
      "anlatim": [
       "Blöf: daha iyi elleri fold ettirmek için zayıf elle yapılan bahis. İki türü vardır. Saf blöf: görülürse neredeyse hiç kazanamayan, sonraki kartlarda gelişme şansı da çok az olan elle yapılır; yalnızca fold equity'den kazanır. Yarı blöf (semi-blöf): şu an geride ama çekişi olan elle yapılır; rakip fold etmezse de sonraki kartlarda tutarak kazanabilir. Flop ve turn'de yarı blöfler bu yüzden en doğal blöf adaylarıdır.",
-      "Bir blöf adayında üç şeye bak. Equity (c8-d1): görüldüğünde ne kadar şansın var? Showdown değeri: check edersen kazanabiliyor musun? Kazanabiliyorsan o eli blöfe çevirmek çoğunlukla gereksizdir; en iyi saf blöf adayları showdown değeri olmayan ellerdir. Blokerler (c7-d3): elindeki kart rakibin bahsi görecek güçlü ellerini azaltıyor mu? Ör. elinde bir as varken rakibin AK kombinasyonu 16'dan 12'ye iner.",
+      "Bir blöf adayında üç şeye bak. Equity (“Equity nedir” dersi): görüldüğünde ne kadar şansın var? Showdown değeri: check edersen kazanabiliyor musun? Kazanabiliyorsan o eli blöfe çevirmek çoğunlukla gereksizdir; en iyi saf blöf adayları showdown değeri olmayan ellerdir. Blokerler (“Blokerler” dersi): elindeki kart rakibin bahsi görecek güçlü ellerini azaltıyor mu? Ör. elinde bir as varken rakibin AK kombinasyonu 16'dan 12'ye iner.",
       "Blöfün maliyeti boyuta bağlıdır: görülürse hiç kazanamayacağını varsayarsan başabaş fold oranı bahis / (pot + bahis); 12 BB'lik pota 8 BB blöf için %40. Neredeyse hiç fold etmeyen bir rakibe (calling station) karşı bu orana ulaşmak zordur; ona karşı blöf genellikle azaltılır."
      ],
      "terimler": [
@@ -17952,7 +17952,7 @@
      "sureDk": 5,
      "anlatim": [
       "Agresör, bir sokakta son bet ya da raise'i yapan oyuncudur. Donk bet: önceki sokakta agresör olmayan oyuncunun, agresöre sıra gelmeden öne bahis yapması. Örnek: BTN açtı, BB call etti; flop'ta BB check etmeden bahis yaparsa bu bir donk bet'tir. Kurallara uygun bir hamledir; adı yalnızca alışılmadık olmasından gelir.",
-      "Donk bet genellikle seyrek kullanılır. Agresörün çoğu board'da range avantajı vardır (c9-d2) ve sık c-bet yapar; savunan oyuncu check edip onun bahsine call, check-raise ya da fold ile tepki vererek çoğu zaman yeterince iyi oynar. Bütün aralığını check'te tutmak, hangi ellerle bahis yapıp hangileriyle check edeceğini ayrı ayrı dengelemekten de kolaydır.",
+      "Donk bet genellikle seyrek kullanılır. Agresörün çoğu board'da range avantajı vardır (“Range avantajı ve nut avantajı” dersi) ve sık c-bet yapar; savunan oyuncu check edip onun bahsine call, check-raise ya da fold ile tepki vererek çoğu zaman yeterince iyi oynar. Bütün aralığını check'te tutmak, hangi ellerle bahis yapıp hangileriyle check edeceğini ayrı ayrı dengelemekten de kolaydır.",
       "Donk bet, board savunanın aralığına çok uyduğunda anlam kazanabilir: ör. UTG açtı, BB call etti, flop 6♥ 5♥ 4♣ gibi küçük ve bağlantılı bir board'da nut avantajı savunana kayabilir. Turn'de board'u savunanın lehine değiştiren bir kart geldiğinde de benzer bir mantık vardır. Bunlar istisnadır; temel plan çoğunlukla check'tir."
      ],
      "terimler": [
@@ -18158,7 +18158,7 @@
      "sureDk": 5,
      "anlatim": [
       "Pot kontrolü: orta güçte elle potu küçük tutmak için check ya da küçük bahis tercih etmek. Orta güçte bir el (ör. board'daki en yüksek karttan küçük bir cep çifti) şu sorunu yaşar: bahis yaparsan daha kötü eller çoğunlukla fold eder, daha iyiler görür ya da raise eder. Bu tür eller büyük pottan çok, showdown'a ucuza gitmekten kazanır; bunlara showdown değeri olan eller denir.",
-      "SPR (c8-d6) bunun neden önemli olduğunu gösterir. Her sokakta yarım pot bahis ve call potu ikiye katlar: 10 BB'lik pot flop'tan sonra 20, turn'den sonra 40, river'dan sonra 80 BB olur. Yani yüksek SPR'de bile birkaç bahis stack'lerin önemli bir kısmını ortaya getirebilir (80 BB'lik stack'te üç yarım pot bahis 35 BB eder). Yüksek SPR'de orta güçte elle her sokakta bahis yapmak, çoğunlukla kaybedeceğin büyük potlara yol açar; check ile potu küçük tutmak bu riski azaltır.",
+      "SPR (“SPR” dersi) bunun neden önemli olduğunu gösterir. Her sokakta yarım pot bahis ve call potu ikiye katlar: 10 BB'lik pot flop'tan sonra 20, turn'den sonra 40, river'dan sonra 80 BB olur. Yani yüksek SPR'de bile birkaç bahis stack'lerin önemli bir kısmını ortaya getirebilir (80 BB'lik stack'te üç yarım pot bahis 35 BB eder). Yüksek SPR'de orta güçte elle her sokakta bahis yapmak, çoğunlukla kaybedeceğin büyük potlara yol açar; check ile potu küçük tutmak bu riski azaltır.",
       "Düşük SPR'de durum değişir: pot kalan stack'e göre zaten büyükse (kabaca 3 ve altı), top pair ya da overpair ile stack koymak çoğunlukla doğaldır ve pot kontrolüne pek yer kalmaz. Pozisyon da yardım eder: IP oyuncu turn'de check ederek potu küçük tutar ve river'da rakibin blöflerini ucuza yakalayabilir."
      ],
      "terimler": [
@@ -18283,7 +18283,7 @@
        "zorluk": 3,
        "soru": "Düşük SPR'de (kabaca 3 ve altı) top pair ya da overpair ile stack koymak çoğunlukla doğaldır.",
        "dogru": true,
-       "neden": "Pot kalan stack'e göre büyükse fold etmek pahalıdır ve rakibin aralığında geride olan çok el bulunur (c8-d6).",
+       "neden": "Pot kalan stack'e göre büyükse fold etmek pahalıdır ve rakibin aralığında geride olan çok el bulunur (“SPR” dersi).",
        "yanilgi": "Düşük SPR'de de pot kontrolüne çalışmak.",
        "dogrulamaGerekli": false
       },
@@ -20885,9 +20885,9 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "o3'te stack'i BB'ye çevirmeyi öğrendin: stack (BB) = stack (chip) / büyük blind. Turnuvada chip sayısı tek başına bir şey söylemez: 20.000 chip, büyük blind 100 iken 200 BB, büyük blind 1.000 iken 20 BB'dir. Kararların çoğu BB cinsinden derinliğe göre değişir.",
+      "“Pozisyon” ünitesinde stack'i BB'ye çevirmeyi öğrendin: stack (BB) = stack (chip) / büyük blind. Turnuvada chip sayısı tek başına bir şey söylemez: 20.000 chip, büyük blind 100 iken 200 BB, büyük blind 1.000 iken 20 BB'dir. Kararların çoğu BB cinsinden derinliğe göre değişir.",
       "Bu müfredat turnuva stack'lerini üç bölgeye ayırır: derin stack 40 BB ve üstü, orta stack 20 BB ve üstü ama 40 BB'nin altı, kısa stack 20 BB'nin altı. Sınırlar kaynağa göre değişir; bunlar çalışma için seçilmiş yaklaşık sınırlardır.",
-      "Bölgeler ileride göreceğin oyun planlarına karşılık gelir: derin stack'te el oynamaya daha çok yer vardır (t3), orta stack'te seçenekler daralır (t4), kısa stack'te seçenekler en çok daralır; stack küçüldükçe kararlar all-in ya da fold'a yaklaşır, en kısa stack'lerde (kabaca 10–12 BB altı) çoğunlukla bu ikisine iner (t5). All-in, önündeki bütün chip'leri ortaya koymaktır.",
+      "Bölgeler ileride göreceğin oyun planlarına karşılık gelir: derin stack'te el oynamaya daha çok yer vardır (“Derin stack oyunu” ünitesi), orta stack'te seçenekler daralır (“Orta stack oyunu” ünitesi), kısa stack'te seçenekler en çok daralır; stack küçüldükçe kararlar all-in ya da fold'a yaklaşır, en kısa stack'lerde (kabaca 10–12 BB altı) çoğunlukla bu ikisine iner (“Push/fold” ünitesi). All-in, önündeki bütün chip'leri ortaya koymaktır.",
       "Ante'li masada da stack'i büyük blind'e bölerek BB'ye çevirirsin; ante bu hesaba girmez. Ante'nin etkisini bir sonraki derste M oranıyla göreceksin."
      ],
      "terimler": [
@@ -21354,7 +21354,7 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "o3'te gördüğün gibi iki oyuncu arasında oynanabilecek en fazla miktar küçük stack'tir: efektif stack. Turnuvada bunun ikinci bir anlamı var: bütün chip'lerini kaybedersen elenirsin. Stack'i seninkine eşit ya da ondan büyük olan rakip seni kapsar (cover); ona karşı bütün chip'lerini kaybedebilirsin, yani o elde turnuvan da risktedir.",
+      "“Pozisyon” ünitesinde gördüğün gibi iki oyuncu arasında oynanabilecek en fazla miktar küçük stack'tir: efektif stack. Turnuvada bunun ikinci bir anlamı var: bütün chip'lerini kaybedersen elenirsin. Stack'i seninkine eşit ya da ondan büyük olan rakip seni kapsar (cover); ona karşı bütün chip'lerini kaybedebilirsin, yani o elde turnuvan da risktedir.",
       "Senden kısa stack'li rakip seni eleyemez: ona karşı en fazla onun stack'i kadar kaybedersin. Örnek: büyük blind 500; sen 20.000 chip (40 BB), rakibin 7.500 chip (15 BB). Efektif stack 15 BB'dir. İkiniz de all-in olsanız ve kaybetsen 25 BB ile oyunda kalırsın; rakip kaybederse elenir.",
       "Elde birden fazla rakip varsa, en fazla kaybedebileceğin miktar senin stack'in ile en büyük rakip stack'inden küçük olanıdır. Her rakip yalnızca kendi stack'i kadarını karşılayabilir; bahsinin kimsenin karşılamadığı kısmı sana geri döner. Bu yüzden tek elde ancak seni kapsayan bir rakip varsa elenebilirsin.",
       "Turnuvada yalnızca efektif stack'e değil, kimin kimi kapsadığına da bakılır: seni kapsayan rakibe karşı kaybettiğin bir all-in turnuvanı bitirir, senden kısa olana karşı kaybettiğin bitirmez."
@@ -21804,7 +21804,7 @@
       "Cash game'de kazandığın her chip ile kaybettiğin her chip aynı değerdedir. Turnuvada öyle değildir, çünkü ödül chip sayına göre değil, bitirdiğin sıraya göre dağıtılır. Chip'lerin, sıranı yükseltmeye yardım ettikleri ölçüde değerlidir.",
       "Örnek: final masasında üç kişi kaldınız, ödül payları %50, %30 ve %20. Üçünüz de en az %20'yi garantilediniz ve bütün chip'leri toplayan oyuncu bile %50'den fazlasını alamaz. Yani chip'lerini iki katına çıkarmak ödül payını iki katına çıkarmaz; ama bütün chip'lerini kaybedersen %20 ile kalırsın.",
       "Bu yüzden turnuvada kaybedilen chip, çoğu zaman kazanılan aynı sayıda chip'ten daha değerlidir: kaybetmek seni elenmeye ve sonraki bütün fırsatları kaçırmaya yaklaştırır, kazanmak ise ödül payını aynı oranda büyütmez. Bu etki turnuvanın başında genellikle küçüktür; ödül sıralarına yaklaştıkça, özellikle bubble'da ve final masasında büyür. İki kişi kaldığında ortadan kalkar.",
-      "Bunun hesabı t7'de yapılacak. Şimdilik sezgi yeter: aynı sayıda chip'i kazanma ve kaybetme ihtimalin eşitse, bu risk turnuvada ödül payın açısından çoğu zaman kötü bir anlaşmadır."
+      "Bunun hesabı “ICM temeli” ünitesinde yapılacak. Şimdilik sezgi yeter: aynı sayıda chip'i kazanma ve kaybetme ihtimalin eşitse, bu risk turnuvada ödül payın açısından çoğu zaman kötü bir anlaşmadır."
      ],
      "terimler": [
       "Cash game",
@@ -22814,10 +22814,10 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Turnuvanın erken aşamasında stack'ler derindir: blind'ler stack'lere göre küçüktür ve çoğu oyuncunun önünde çok sayıda BB vardır. Ödül sıraları uzakta olduğu için chip'in değeri cash game'deki değerine yakındır (t2-d5). Bu yüzden erken aşamada oyun cash game'e benzer; öncelik, iyi seçilmiş ellerle ve mümkünse pozisyonda oynamaktır.",
-      "Derin stack'te bir el bitmeden çok chip el değiştirebilir. Pozisyon dışında, zayıf ya da domine olmaya yatkın bir elle büyük pota girmek pahalıdır. Erken pozisyonda sıkı, geç pozisyonda daha geniş oynamak (o3, o4) burada da temel ilkedir.",
+      "Turnuvanın erken aşamasında stack'ler derindir: blind'ler stack'lere göre küçüktür ve çoğu oyuncunun önünde çok sayıda BB vardır. Ödül sıraları uzakta olduğu için chip'in değeri cash game'deki değerine yakındır (“Chip'in değeri sabit değil” dersi). Bu yüzden erken aşamada oyun cash game'e benzer; öncelik, iyi seçilmiş ellerle ve mümkünse pozisyonda oynamaktır.",
+      "Derin stack'te bir el bitmeden çok chip el değiştirebilir. Pozisyon dışında, zayıf ya da domine olmaya yatkın bir elle büyük pota girmek pahalıdır. Erken pozisyonda sıkı, geç pozisyonda daha geniş oynamak (“Pozisyon” ve “Başlangıç elleri” üniteleri) burada da temel ilkedir.",
       "Derin stack'te küçük çiftler ve suited connector'lar gibi spekülatif eller (çoğu zaman tutmayan ama tuttuğunda güçlü el yapan eller) genellikle değer kazanır. Cep çifti flop'ta yaklaşık %11,8 ihtimalle set yapar (cep çiftinle board'daki bir kartın üçlüsü) ya da daha iyisini; yani yaklaşık 7,5 kez tutmaz, 1 kez tutar. Bu eller, tuttuğunda rakipten çok chip alabileceğin derin stack'te karşılığını bulur. Elin tutarsa sonraki sokaklarda kazanmayı beklediğin bu ek chip'lere implied odds denir.",
-      "Elenmemek için yalnızca en güçlü ellerle oynamak da bir çözüm değildir: blind'ler büyüdükçe stack'in BB cinsinden erir (t1-d3). Dengeli plan: pozisyona saygı, marjinal ellerle pozisyon dışında büyük potlardan kaçınmak ve iyi fiyatlı spekülatif oyunlar."
+      "Elenmemek için yalnızca en güçlü ellerle oynamak da bir çözüm değildir: blind'ler büyüdükçe stack'in BB cinsinden erir (“Blind seviyeleri” dersi). Dengeli plan: pozisyona saygı, marjinal ellerle pozisyon dışında büyük potlardan kaçınmak ve iyi fiyatlı spekülatif oyunlar."
      ],
      "terimler": [
       "Derin stack",
@@ -23016,10 +23016,10 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "Herkes sana kadar fold ettiğinde hangi ellerle açacağın, arkanda kaç oyuncu kaldığına bağlıdır (o3-d4). Bu müfredat sitenin Range aracındaki yaklaşık çalışma aralıklarını kullanır. Bu aralıklar 6 kişilik masa ve derin stack için kendi hesabımızla üretildi; solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Bu aralıklarda UTG ellerin yaklaşık %15'iyle, HJ %19'uyla, CO %27'siyle, BTN %43'üyle, SB %38'iyle açar.",
-      "Aralıklar cash game için hazırlandı; turnuvada derin stack'te kabaca benzer biçimde kullanılabilir. Ante potu büyüttüğü için (t1-d4) özellikle geç pozisyonda biraz daha geniş açmak yaygındır. Turnuva masaları çoğunlukla 8–9 kişiliktir ve fazladan erken koltuklardan daha da sıkı açılır; bu ünitede masa 6 kişilik varsayılır.",
+      "Herkes sana kadar fold ettiğinde hangi ellerle açacağın, arkanda kaç oyuncu kaldığına bağlıdır (“Erken, geç pozisyon ve blind'ler” dersi). Bu müfredat Cheers'ın yaklaşık çalışma aralıklarını kullanır. Bu aralıklar 6 kişilik masa ve derin stack için kendi hesabımızla üretildi; solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Bu aralıklarda UTG ellerin yaklaşık %15'iyle, HJ %19'uyla, CO %27'siyle, BTN %43'üyle, SB %38'iyle açar.",
+      "Aralıklar cash game için hazırlandı; turnuvada derin stack'te kabaca benzer biçimde kullanılabilir. Ante potu büyüttüğü için (“Ante ve BB ante” dersi) özellikle geç pozisyonda biraz daha geniş açmak yaygındır. Turnuva masaları çoğunlukla 8–9 kişiliktir ve fazladan erken koltuklardan daha da sıkı açılır; bu ünitede masa 6 kişilik varsayılır.",
       "UTG aralığı kabaca 44 ve üstü çiftlerden, suited asların çoğundan, güçlü suited broadway'lerden ve AKo, AQo gibi en güçlü offsuit ellerden oluşur. Geç pozisyonda aralık genişler, çünkü arkada daha az oyuncu kalır ve postflop'ta çoğunlukla pozisyonda oynarsın: BTN aralığı küçük çiftleri, offsuit asların hepsini ve K9o, Q9o, T9o gibi elleri de içerir.",
-      "Aralığın kenarındaki eller masaya ve rakiplere göre açılabilir ya da fold edilebilir; kenardaki eller için tek doğru cevap yoktur. Bu ünitenin sorularında kenardaki eller kullanılmaz. Range sorularında elleri range matrisinde (o4-d2) işaretlersin. Aralıktaki el limp ile değil açılışla oynanır (o4-d5)."
+      "Aralığın kenarındaki eller masaya ve rakiplere göre açılabilir ya da fold edilebilir; kenardaki eller için tek doğru cevap yoktur. Bu ünitenin sorularında kenardaki eller kullanılmaz. Range sorularında elleri range matrisinde (“Range matrisini okumak” dersi) işaretlersin. Aralıktaki el limp ile değil açılışla oynanır (“Limp neden çoğunlukla zayıf” dersi)."
      ],
      "terimler": [
       "Range (aralık)",
@@ -23043,7 +23043,7 @@
        "soru": "Bu müfredatın açılış aralıkları solver çıktısıdır.",
        "dogru": false,
        "neden": "Aralıklar kendi hesabımızla üretilmiş yaklaşık çalışma aralıklarıdır.",
-       "yanilgi": "Sitedeki aralıkları kesin doğru sanmak.",
+       "yanilgi": "Cheers'ın aralıklarını kesin doğru sanmak.",
        "dogrulamaGerekli": false
       },
       {
@@ -23097,7 +23097,7 @@
        "zorluk": 2,
        "soru": "Ante'li potta, özellikle geç pozisyonda, aralığı biraz genişletmek yaygındır.",
        "dogru": true,
-       "neden": "Ante potu büyütür; çalma girişimi daha az fold'la kâra geçer (t3-d4).",
+       "neden": "Ante potu büyütür; çalma girişimi daha az fold'la kâra geçer (“Ante'li potta çalma” dersi).",
        "yanilgi": "Ante'nin açılış kararını etkilemediğini sanmak.",
        "dogrulamaGerekli": false
       },
@@ -23593,7 +23593,7 @@
        "kimlik": "a7",
        "tip": "spot",
        "zorluk": 3,
-       "soru": "Butondasın, 35 BB, herkes sana kadar fold etti. Blind'lerdeki oyuncular sıkı oynuyor (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack t4'te). Hamlen?",
+       "soru": "Butondasın, 35 BB, herkes sana kadar fold etti. Blind'lerdeki oyuncular sıkı oynuyor (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack oyunu” ünitesinde). Hamlen?",
        "secenekler": [
         "Fold",
         "2,1 BB'ye aç",
@@ -23838,7 +23838,7 @@
        "kimlik": "a9",
        "tip": "spot",
        "zorluk": 4,
-       "soru": "BB ante 1 BB. Buton 2,2 BB açtı (geniş açan bir oyuncu), SB fold etti. BB'desin, 30 BB (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack t4'te). Hamlen?",
+       "soru": "BB ante 1 BB. Buton 2,2 BB açtı (geniş açan bir oyuncu), SB fold etti. BB'desin, 30 BB (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack oyunu” ünitesinde). Hamlen?",
        "secenekler": [
         "Fold",
         "Call (1,2 BB daha)",
@@ -23904,7 +23904,7 @@
       "3-bet, preflop'ta açılışın üzerine yapılan yeniden raise'dir. Adı sayımdan gelir: büyük blind birinci bahis, açılış ikinci, onun üstündeki raise üçüncü bahistir. 3-bet'in üstüne yapılan raise'e 4-bet denir.",
       "3-bet iki amaçla yapılır. Value 3-bet'te elin, rakibin devam edeceği ellerin çoğundan güçlüdür ve potu büyütmek istersin; AA, KK, QQ ve AK en açık örneklerdir. Blöf 3-bet'te elin call için zayıf kalır ama rakibin daha iyi ellerini fold ettirerek potu almayı umarsın; çoğu oyuncu bunun için, call edildiğinde de oynayabilen elleri (ör. suited bir as) seçer.",
       "Derin stack'te 3-bet boyutu genellikle açılışın birkaç katıdır ve pozisyon dışındayken daha büyük tutulur. Örnek: BB ante 1 BB, CO 2 BB'ye açtı, SB fold etti, BB 7 BB'ye 3-bet yaptı. Pot artık 0,5 + 1 (ante) + 2 + 7 = 10,5 BB'dir; CO call etmek için 5 BB ekler.",
-      "3-bet'e karşı rakip fold, call ya da 4-bet ile cevap verebilir. Stack kısaldıkça bu seçenekler değişir; bunu t4'te göreceksin. Bu derste amaç iki 3-bet türünü ayırt etmektir."
+      "3-bet'e karşı rakip fold, call ya da 4-bet ile cevap verebilir. Stack kısaldıkça bu seçenekler değişir; bunu “Orta stack oyunu” ünitesinde göreceksin. Bu derste amaç iki 3-bet türünü ayırt etmektir."
      ],
      "terimler": [
       "3-bet",
@@ -24110,7 +24110,7 @@
      ],
      "sureDk": 6,
      "anlatim": [
-      "Bu kontrol, ünitenin altı dersinden karışık sorular içerir. Aksi yazılmadıkça BB ante 1 BB, açılış 2,2 BB ve masa 6 kişiliktir. Açılış aralıkları sitenin yaklaşık çalışma aralıklarıdır; solver çıktısı değildir. Equity değerleri Monte Carlo ile hesaplandı ve yaklaşıktır."
+      "Bu kontrol, ünitenin altı dersinden karışık sorular içerir. Aksi yazılmadıkça BB ante 1 BB, açılış 2,2 BB ve masa 6 kişiliktir. Açılış aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır; solver çıktısı değildir. Equity değerleri Monte Carlo ile hesaplandı ve yaklaşıktır."
      ],
      "terimler": [],
      "ustalik": {
@@ -24218,7 +24218,7 @@
        "kimlik": "a6",
        "tip": "spot",
        "zorluk": 3,
-       "soru": "Butondasın, 25 BB, herkes sana kadar fold etti. Elin KTs (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack t4'te). Hangi boyutu seçersin?",
+       "soru": "Butondasın, 25 BB, herkes sana kadar fold etti. Elin KTs (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack oyunu” ünitesinde). Hangi boyutu seçersin?",
        "secenekler": [
         "2,2 BB'ye aç",
         "3,5 BB'ye aç",
@@ -24501,10 +24501,10 @@
      ],
      "sureDk": 5,
      "anlatim": [
-      "20 BB ve üstü ama 40 BB'nin altı orta stack'tir (t2-d1). Stack kısaldıkça el bitmeden oynanabilecek chip azalır ve bu, ellerin değerini değiştirir.",
+      "20 BB ve üstü ama 40 BB'nin altı orta stack'tir (“Stack kaç BB” dersi). Stack kısaldıkça el bitmeden oynanabilecek chip azalır ve bu, ellerin değerini değiştirir.",
       "Spekülatif eller değer kaybeder: set ya da floş yaptıklarında kazanabilecekleri miktar arkadaki stack'le sınırlıdır. 20 BB'lik bir rakibin 2,2 BB'lik açılışına blind'de değilken call edersen, set yaptığında kazanabileceğin en fazla 17,8 BB'dir: call'unun yaklaşık 8 katı. Set yaklaşık 7,5'e 1 aleyhine tuttuğu ve her tuttuğunda bütün stack'i alamayacağın için bu pay incedir. 100 BB'lik rakibe karşı aynı call'un karşılığı çok daha büyüktür.",
       "Yüksek kartlı eller (as'lı eller, broadway'ler) değer kazanır: orta stack'te potlar all-in'e daha çabuk döner ve böyle potlarda elin ham gücü (equity'si) ve yüksek bir per yapabilmesi öne çıkar. Bu yüzden orta stack'te değişen çoğunlukla aralığın içeriğidir: küçük çiftler ve suited connector'lar, özellikle erken pozisyonda, aralıkta daha az yer alır; yüksek kartlı eller daha çok.",
-      "Bu bir yöndür, kesin bir el listesi değildir; kenardaki eller rakiplere ve masaya göre değişir. Kısa stack için ayrı aralıkları t5'te göreceksin."
+      "Bu bir yöndür, kesin bir el listesi değildir; kenardaki eller rakiplere ve masaya göre değişir. Kısa stack için ayrı aralıkları “Push/fold” ünitesinde göreceksin."
      ],
      "terimler": [
       "Implied odds",
@@ -24712,8 +24712,8 @@
      "anlatim": [
       "Orta stack'te bir açılışa call etmek derin stack'e göre zorlaşır. Call ettiğinde stack'inin önemli bir kısmı pota girmiştir ama el bitmemiştir: flop'ta kalan stack pota göre küçüktür ve zor kararlar sık gelir. Arkanda oyuncu varsa onlardan biri de yeniden raise yapabilir. Pozisyon dışındaysan (OOP) bu sorunlar büyür.",
       "Bu yüzden blind'ler dışındaki koltuklarda, orta stack'te bir açılışa karşı birçok oyuncu call yerine sık sık 3-bet ya da fold seçer. 3-bet/fold, 3-bet yapıp rakip 4-bet ya da all-in ile karşılık verirse fold etmek demektir. 3-bet potu hemen alma şansı verir ve son bahsi yapan sen olursun.",
-      "3-bet/fold'un bir bedeli vardır: 25 BB'lik stack'le 6 BB'ye 3-bet yapıp fold edersen stack'inin %24'ünü kaybedersin. Stack kısaldıkça 3-bet'ten sonra fold etmek pahalılaşır; daha kısa stack'te 3-bet çoğunlukla doğrudan all-in olarak yapılır (t4-d3).",
-      "BB bir istisnadır: iyi fiyat aldığı için açılışa call etmek orta stack'te de çoğu zaman mantıklıdır (t3-d5). Hangi ellerin 3-bet'e uygun olduğu rakiplere ve masaya göre değişir; bu derste ilkeyi öğreniyorsun."
+      "3-bet/fold'un bir bedeli vardır: 25 BB'lik stack'le 6 BB'ye 3-bet yapıp fold edersen stack'inin %24'ünü kaybedersin. Stack kısaldıkça 3-bet'ten sonra fold etmek pahalılaşır; daha kısa stack'te 3-bet çoğunlukla doğrudan all-in olarak yapılır (“Resteal: 3-bet all-in” dersi).",
+      "BB bir istisnadır: iyi fiyat aldığı için açılışa call etmek orta stack'te de çoğu zaman mantıklıdır (“Ante ile BB savunması” dersi). Hangi ellerin 3-bet'e uygun olduğu rakiplere ve masaya göre değişir; bu derste ilkeyi öğreniyorsun."
      ],
      "terimler": [
       "3-bet",
@@ -25068,7 +25068,7 @@
         "All-in her zaman kazanır"
        ],
        "dogru": 0,
-       "neden": "3-bet/fold'un bedeli stack kısaldıkça büyür (t4-d2).",
+       "neden": "3-bet/fold'un bedeli stack kısaldıkça büyür (“3-bet ya da fold” dersi).",
        "yanilgi": "Strateji tercihini kural sanmak.",
        "dogrulamaGerekli": false
       },
@@ -25925,7 +25925,7 @@
      ],
      "sureDk": 10,
      "anlatim": [
-      "Bu test, turnuva pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler (o1–o4), turnuva nedir, stack'i ölçmek, derin stack ve orta stack oyunu. 20 soru. Aksi yazılmadıkça BB ante 1 BB ve açılış 2,2 BB'dir. Açılış aralıkları sitenin yaklaşık çalışma aralıklarıdır; equity değerleri Monte Carlo ile hesaplandı ve yaklaşıktır."
+      "Bu test, turnuva pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler, turnuva nedir, stack'i ölçmek, derin stack ve orta stack oyunu. 20 soru. Aksi yazılmadıkça BB ante 1 BB ve açılış 2,2 BB'dir. Açılış aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır; equity değerleri Monte Carlo ile hesaplandı ve yaklaşıktır."
      ],
      "terimler": [],
      "ustalik": {
@@ -26274,7 +26274,7 @@
        "zorluk": 5,
        "soru": "Bubble'da chip'lerini iki katına çıkarmak ödül payını da iki katına çıkarır.",
        "dogru": false,
-       "neden": "Ödül sıraya göre dağıtılır; chip ile ödül payı orantılı değildir (t2-d5).",
+       "neden": "Ödül sıraya göre dağıtılır; chip ile ödül payı orantılı değildir (“Chip'in değeri sabit değil” dersi).",
        "yanilgi": "Chip'i doğrudan ödül payı sanmak.",
        "dogrulamaGerekli": false
       },

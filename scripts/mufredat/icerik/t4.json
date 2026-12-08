@@ -1,10 +1,10 @@
 {
  "t4-d1": {
   "anlatim": [
-   "20 BB ve üstü ama 40 BB'nin altı orta stack'tir (t2-d1). Stack kısaldıkça el bitmeden oynanabilecek chip azalır ve bu, ellerin değerini değiştirir.",
+   "20 BB ve üstü ama 40 BB'nin altı orta stack'tir (“Stack kaç BB” dersi). Stack kısaldıkça el bitmeden oynanabilecek chip azalır ve bu, ellerin değerini değiştirir.",
    "Spekülatif eller değer kaybeder: set ya da floş yaptıklarında kazanabilecekleri miktar arkadaki stack'le sınırlıdır. 20 BB'lik bir rakibin 2,2 BB'lik açılışına blind'de değilken call edersen, set yaptığında kazanabileceğin en fazla 17,8 BB'dir: call'unun yaklaşık 8 katı. Set yaklaşık 7,5'e 1 aleyhine tuttuğu ve her tuttuğunda bütün stack'i alamayacağın için bu pay incedir. 100 BB'lik rakibe karşı aynı call'un karşılığı çok daha büyüktür.",
    "Yüksek kartlı eller (as'lı eller, broadway'ler) değer kazanır: orta stack'te potlar all-in'e daha çabuk döner ve böyle potlarda elin ham gücü (equity'si) ve yüksek bir per yapabilmesi öne çıkar. Bu yüzden orta stack'te değişen çoğunlukla aralığın içeriğidir: küçük çiftler ve suited connector'lar, özellikle erken pozisyonda, aralıkta daha az yer alır; yüksek kartlı eller daha çok.",
-   "Bu bir yöndür, kesin bir el listesi değildir; kenardaki eller rakiplere ve masaya göre değişir. Kısa stack için ayrı aralıkları t5'te göreceksin."
+   "Bu bir yöndür, kesin bir el listesi değildir; kenardaki eller rakiplere ve masaya göre değişir. Kısa stack için ayrı aralıkları “Push/fold” ünitesinde göreceksin."
   ],
   "terimler": [
    "Implied odds",
@@ -195,8 +195,8 @@
   "anlatim": [
    "Orta stack'te bir açılışa call etmek derin stack'e göre zorlaşır. Call ettiğinde stack'inin önemli bir kısmı pota girmiştir ama el bitmemiştir: flop'ta kalan stack pota göre küçüktür ve zor kararlar sık gelir. Arkanda oyuncu varsa onlardan biri de yeniden raise yapabilir. Pozisyon dışındaysan (OOP) bu sorunlar büyür.",
    "Bu yüzden blind'ler dışındaki koltuklarda, orta stack'te bir açılışa karşı birçok oyuncu call yerine sık sık 3-bet ya da fold seçer. 3-bet/fold, 3-bet yapıp rakip 4-bet ya da all-in ile karşılık verirse fold etmek demektir. 3-bet potu hemen alma şansı verir ve son bahsi yapan sen olursun.",
-   "3-bet/fold'un bir bedeli vardır: 25 BB'lik stack'le 6 BB'ye 3-bet yapıp fold edersen stack'inin %24'ünü kaybedersin. Stack kısaldıkça 3-bet'ten sonra fold etmek pahalılaşır; daha kısa stack'te 3-bet çoğunlukla doğrudan all-in olarak yapılır (t4-d3).",
-   "BB bir istisnadır: iyi fiyat aldığı için açılışa call etmek orta stack'te de çoğu zaman mantıklıdır (t3-d5). Hangi ellerin 3-bet'e uygun olduğu rakiplere ve masaya göre değişir; bu derste ilkeyi öğreniyorsun."
+   "3-bet/fold'un bir bedeli vardır: 25 BB'lik stack'le 6 BB'ye 3-bet yapıp fold edersen stack'inin %24'ünü kaybedersin. Stack kısaldıkça 3-bet'ten sonra fold etmek pahalılaşır; daha kısa stack'te 3-bet çoğunlukla doğrudan all-in olarak yapılır (“Resteal: 3-bet all-in” dersi).",
+   "BB bir istisnadır: iyi fiyat aldığı için açılışa call etmek orta stack'te de çoğu zaman mantıklıdır (“Ante ile BB savunması” dersi). Hangi ellerin 3-bet'e uygun olduğu rakiplere ve masaya göre değişir; bu derste ilkeyi öğreniyorsun."
   ],
   "terimler": [
    "3-bet",
@@ -529,7 +529,7 @@
      "All-in her zaman kazanır"
     ],
     "dogru": 0,
-    "neden": "3-bet/fold'un bedeli stack kısaldıkça büyür (t4-d2).",
+    "neden": "3-bet/fold'un bedeli stack kısaldıkça büyür (“3-bet ya da fold” dersi).",
     "yanilgi": "Strateji tercihini kural sanmak.",
     "dogrulamaGerekli": false
    },
@@ -1309,7 +1309,7 @@
  },
  "t4-t": {
   "anlatim": [
-   "Bu test, turnuva pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler (o1–o4), turnuva nedir, stack'i ölçmek, derin stack ve orta stack oyunu. 20 soru. Aksi yazılmadıkça BB ante 1 BB ve açılış 2,2 BB'dir. Açılış aralıkları sitenin yaklaşık çalışma aralıklarıdır; equity değerleri Monte Carlo ile hesaplandı ve yaklaşıktır."
+   "Bu test, turnuva pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler, turnuva nedir, stack'i ölçmek, derin stack ve orta stack oyunu. 20 soru. Aksi yazılmadıkça BB ante 1 BB ve açılış 2,2 BB'dir. Açılış aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır; equity değerleri Monte Carlo ile hesaplandı ve yaklaşıktır."
   ],
   "terimler": [],
   "alistirmalar": [
@@ -1652,7 +1652,7 @@
     "zorluk": 5,
     "soru": "Bubble'da chip'lerini iki katına çıkarmak ödül payını da iki katına çıkarır.",
     "dogru": false,
-    "neden": "Ödül sıraya göre dağıtılır; chip ile ödül payı orantılı değildir (t2-d5).",
+    "neden": "Ödül sıraya göre dağıtılır; chip ile ödül payı orantılı değildir (“Chip'in değeri sabit değil” dersi).",
     "yanilgi": "Chip'i doğrudan ödül payı sanmak.",
     "dogrulamaGerekli": false
    },

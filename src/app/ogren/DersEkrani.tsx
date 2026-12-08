@@ -318,17 +318,22 @@ function Giris({
             </section>
           )}
           {terimler.length > 0 && (
-            <p className="text-sm text-muted">
-              Terimler (sözlükte, yeni sekmede):{" "}
-              {terimler.map((g, n) => (
-                <span key={g.slug}>
-                  {n > 0 && ", "}
-                  <Link href={`/sozluk#${g.slug}`} target="_blank" className="link inline-flex min-h-11 items-center">
-                    {g.term}
-                  </Link>
-                </span>
-              ))}
-            </p>
+            <section aria-labelledby="ders-terimler" className="text-sm">
+              <h3 id="ders-terimler" className="font-sans text-sm font-bold">
+                Bu derste geçen terimler
+              </h3>
+              {/* Tanımlar ders içinde açılır; ders iletişim kutusundan çıkılmaz (sözlük sayfası kaldırıldı). */}
+              <ul className="flex flex-wrap gap-x-3">
+                {terimler.map((g) => (
+                  <li key={g.slug} className="has-[details[open]]:basis-full">
+                    <details>
+                      <summary className="link inline-flex min-h-11 min-w-11 cursor-pointer items-center">{g.term}</summary>
+                      <p className="pb-2 text-muted">{g.def}</p>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
           <p className="text-sm text-muted">
             {soru} soru · yaklaşık {d.sureDk} dk

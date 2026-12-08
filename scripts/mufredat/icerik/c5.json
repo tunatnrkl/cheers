@@ -1,8 +1,8 @@
 {
  "c5-d1": {
   "anlatim": [
-   "Herkes sana kadar fold ettiğinde pota ilk giren raise'e açılış dendiğini o4'te gördün. Bu pistte varsayılan açılış boyutu 2,5 BB'dir: pota toplam 2,5 BB koyarsın. Potta blind'lerden gelen 1,5 BB zaten vardır; herkes fold ederse bu 1,5 BB'yi kazanırsın.",
-   "Neden daha büyük değil? Açılış büyüdükçe her başarısız denemede daha çok chip riske atarsın, ama herkes fold ettiğinde kazancın yine 1,5 BB'dir. Neden en küçük raise (min-raise, 2 BB) değil? Blind'lere daha ucuz bir fiyat verir; yine de bazı oyuncular geç pozisyonda 2 BB'yi tercih eder. Uygulamada 2 ile 3 BB arasındaki boyutlar yaygındır; bu müfredat 2,5 BB'yi varsayar. SB'den açılış biraz daha büyüktür (3 BB); nedenini c5-d4'te göreceksin.",
+   "Herkes sana kadar fold ettiğinde pota ilk giren raise'e açılış dendiğini “Başlangıç elleri” ünitesinde gördün. Bu pistte varsayılan açılış boyutu 2,5 BB'dir: pota toplam 2,5 BB koyarsın. Potta blind'lerden gelen 1,5 BB zaten vardır; herkes fold ederse bu 1,5 BB'yi kazanırsın.",
+   "Neden daha büyük değil? Açılış büyüdükçe her başarısız denemede daha çok chip riske atarsın, ama herkes fold ettiğinde kazancın yine 1,5 BB'dir. Neden en küçük raise (min-raise, 2 BB) değil? Blind'lere daha ucuz bir fiyat verir; yine de bazı oyuncular geç pozisyonda 2 BB'yi tercih eder. Uygulamada 2 ile 3 BB arasındaki boyutlar yaygındır; bu müfredat 2,5 BB'yi varsayar. SB'den açılış biraz daha büyüktür (3 BB); nedenini “SB'den açılış” dersinde göreceksin.",
    "Açılışın bahis boyutu, elinin gücünden bağımsız olmalıdır. Güçlü ellerle büyük, zayıf ellerle küçük açarsan dikkatli rakipler boyuta bakarak elini tahmin eder. Aynı koltuktan bütün açılışlarını aynı boyutla yapmak bu bilgiyi saklar."
   ],
   "terimler": [
@@ -189,7 +189,7 @@
  },
  "c5-d2": {
   "anlatim": [
-   "Herkes sana kadar fold ettiğinde hangi ellerle açacağın, arkanda kaç oyuncu kaldığına bağlıdır (o3-d4). Bu ünitedeki aralıklar sitenin Range aracındaki yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Bu aralıklarda erken pozisyonlardan UTG ellerin yaklaşık %15'iyle, HJ yaklaşık %19'uyla açar.",
+   "Herkes sana kadar fold ettiğinde hangi ellerle açacağın, arkanda kaç oyuncu kaldığına bağlıdır (“Erken, geç pozisyon ve blind'ler” dersi). Bu ünitedeki aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Bu aralıklarda erken pozisyonlardan UTG ellerin yaklaşık %15'iyle, HJ yaklaşık %19'uyla açar.",
    "UTG aralığı kabaca şunlardan oluşur: yüksek ve orta çiftler, suited asların çoğu, güçlü suited broadway'ler (KQs, KJs, QJs, JTs gibi) ve en güçlü offsuit eller (AKo, AQo; kenarda KQo ve AJo). Offsuit eller azdır: domine edilmeye yatkındırlar ve her biri 12 kombinasyon eklediği için aralığı hızla büyütürler.",
    "HJ, UTG'nin açtığı her eli açar ve birkaç el ekler: küçük bir çift, KJo ve ATo gibi offsuit broadway'ler, birkaç suited el. Arkada bir oyuncu daha az kaldığı için aralık biraz genişler.",
    "Bu aralıklarda limp yoktur: aralıktaki el 2,5 BB'lik bir açılışla oynanır, aralığın dışındaki el fold edilir."
@@ -434,7 +434,7 @@
    "Geç pozisyonda arkanda daha az oyuncu kalır: CO'da üç (BTN, SB, BB), BTN'de iki. İçlerinden birinin güçlü el tutma ihtimali azalır; pota girdiğinde de blind'lere karşı postflop'ta pozisyonda olursun. Bu yüzden aralık genişler: çalışma aralıklarımızda CO ellerin yaklaşık %27'siyle, BTN yaklaşık %43'üyle açar.",
    "Eklenen eller: küçük çiftler, daha zayıf suited aslar ve papazlar, suited connector'lar (98s, 87s gibi), offsuit broadway'ler ve BTN'de en zayıf offsuit aslara kadar (A2o) eller.",
    "Geç pozisyondan yapılan ve asıl amacı blind'leri almak olan açılışa blind çalma (steal) denir. Blind'ler fold ederse 1,5 BB'yi alırsın; call ederlerse postflop'ta pozisyonda oynarsın.",
-   "Geniş aralık \"her eli aç\" demek değildir: BTN'den bile 72o, J4o, K4o gibi eller fold edilir. Bu ünitedeki aralıklar sitenin Range aracındaki yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
+   "Geniş aralık \"her eli aç\" demek değildir: BTN'den bile 72o, J4o, K4o gibi eller fold edilir. Bu ünitedeki aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
   ],
   "terimler": [
    "Geç pozisyon",
@@ -663,7 +663,7 @@
   "anlatim": [
    "Herkes SB'ye kadar fold ettiyse karşında yalnızca BB vardır. Tek rakip olduğu için aralık geniştir: çalışma aralıklarımızda SB ellerin yaklaşık %38'iyle açar. Yine de BTN'den (%43) biraz dardır, çünkü SB el boyunca BB'ye karşı pozisyon dışında oynar.",
    "Bu müfredatta SB açılışı 3 BB varsayılır. SB pota zaten 0,5 BB koymuştur; açmak için 2,5 BB daha ekler. Pozisyon dışında oynayacağı için BB'ye ucuz bir fiyat vermemek amacıyla diğer koltuklardan biraz büyük açılır: 3 BB'lik açılışa BB call için 2 BB öder.",
-   "Bazı oyuncular SB'de limp de kullanır (eksik 0,5 BB'yi tamamlamak). Bu ünitede yalnızca aç ya da fold öğretiyoruz. Bu ünitedeki aralıklar sitenin Range aracındaki yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
+   "Bazı oyuncular SB'de limp de kullanır (eksik 0,5 BB'yi tamamlamak). Bu ünitede yalnızca aç ya da fold öğretiyoruz. Bu ünitedeki aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
   ],
   "terimler": [
    "SB (Small Blind)",
@@ -864,8 +864,8 @@
  "c5-d5": {
   "anlatim": [
    "Her aralığın bir kenarı vardır. Aralığa en son giren eller ile hemen dışında kalanlar arasındaki fark küçüktür; bu ellerde açmak da fold etmek de çoğu zaman yakın kararlardır. Çalışma aralığımız da yaklaşık olduğu için bu ellere \"kesin aç\" ya da \"kesin fold\" demeyiz.",
-   "Bu müfredatın aralıklarında kenara yakın örnekler: UTG'de AJo, KQo ve 44; HJ'de ATo ve KJo; CO'da 22 ve 87s; BTN'de 65s ve 54s. Bu ellerde karar masaya göre değişir: arkadaki oyuncular sık sık yeniden raise yapıyorsa fold, blind'ler çok sıkıysa açmak genellikle daha kârlıdır (c5-d6).",
-   "Kenardaki eller arasında suited ve bağlantılı olanlar genellikle offsuit ve kopuk olanlardan daha kolay oynanır. Bu dersin alıştırmalarında sınırdaki ellerde iki cevabı da kabul ediyoruz. Bu ünitedeki aralıklar sitenin Range aracındaki yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
+   "Bu müfredatın aralıklarında kenara yakın örnekler: UTG'de AJo, KQo ve 44; HJ'de ATo ve KJo; CO'da 22 ve 87s; BTN'de 65s ve 54s. Bu ellerde karar masaya göre değişir: arkadaki oyuncular sık sık yeniden raise yapıyorsa fold, blind'ler çok sıkıysa açmak genellikle daha kârlıdır (“Rakibe göre küçük ayar” dersi).",
+   "Kenardaki eller arasında suited ve bağlantılı olanlar genellikle offsuit ve kopuk olanlardan daha kolay oynanır. Bu dersin alıştırmalarında sınırdaki ellerde iki cevabı da kabul ediyoruz. Bu ünitedeki aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır: kendi hesabımızla üretildi, solver çıktısı değildir."
   ],
   "terimler": [
    "Range (aralık)"
@@ -1255,7 +1255,7 @@
  },
  "c5-k": {
   "anlatim": [
-   "Bu kontrol, ünitenin altı dersinden karışık sorular içerir. Aralıklar sitenin yaklaşık çalışma aralıklarıdır; solver çıktısı değildir."
+   "Bu kontrol, ünitenin altı dersinden karışık sorular içerir. Aralıklar Cheers'ın yaklaşık çalışma aralıklarıdır; solver çıktısı değildir."
   ],
   "terimler": [],
   "alistirmalar": [
