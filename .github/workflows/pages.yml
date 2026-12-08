@@ -32,6 +32,8 @@ jobs:
           STATIC_EXPORT: "1"
           NEXT_PUBLIC_STATIC: "1"
           NEXT_PUBLIC_SITE_URL: https://tunatnrkl.github.io/cheers
+      # Kırık bağlantı, kaldırılan adreslere bağlantı ve harici kaynak taraması
+      - run: node scripts/baglanti-tara.mjs out
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
