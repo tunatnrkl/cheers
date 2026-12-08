@@ -1,5 +1,7 @@
 # Proje hafızası — Cheers AI ekibi
 
+> **Kapsam değişti (2026-12-08).** Ürün artık yalnızca Duolingo mantığındaki öğrenme yolu (`/ogren`). Alıştırma masası, range aracı, hesap makineleri, sözlük sayfası, blog, rehberler, yapay zeka koçu, hesap, API ve veritabanı kaldırıldı; eski adresler `/ogren/`'e yönlendirir. Aşağıdaki hafıza bu değişiklikten önceki dönemi anlatır, geçmiş kayıt olarak korunur. Güncel kararlar: [`docs/ekip/KARARLAR.md`](docs/ekip/KARARLAR.md) ("Kapsam değişikliği" kaydı), plan: [`docs/gelistirme/03-plan.md`](docs/gelistirme/03-plan.md).
+
 > **Geçici kural (2026-11-12'den itibaren, yeniden tasarım bitince kalkar).** Site "Cheers" olarak baştan kuruluyor (alıştırma motoru, Öğren yolu, tasarım). Bu süre boyunca zamanlanmış ekip çalışmaları **yalnızca `docs/` altına yazar**, `src/`, `scripts/` ve `.github/` dosyalarına dokunmaz; kod gerektiren bulgularını rapora yazıp devreder. Gerekçe: paralel commit'ler 2026-11-11'de 9 dosyada çakışma üretti. Kararlar ve aşama onayları: [`docs/ekip/KARARLAR.md`](docs/ekip/KARARLAR.md), [`docs/ekip/ONAY-AJANI.md`](docs/ekip/ONAY-AJANI.md).
 
 Zamanlanmış "CEO Agent" çalışmalarının ortak hafızası. Her çalışma önce bu dosyayı okur, sonunda günceller. Ürünün teknik dokümantasyonu `README.md`'de. Çalışma çıktıları `docs/ekip/<tarih>/`, analiz betikleri `docs/ekip/arac/`, spot denetimleri `docs/denetim/` altında.

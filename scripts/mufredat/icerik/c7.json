@@ -1,7 +1,7 @@
 {
   "c7-d1": {
     "anlatim": [
-      "3-bet'i c6-d4'te tanıdın: preflop'ta bir açılışın üstüne yapılan yeniden raise. Bu ünite, ne zaman ve neden 3-bet yapıldığını çalışır. Bir 3-bet'in iki amacı vardır ve her 3-bet bunlardan en az birine hizmet eder.",
+      "3-bet'i “SB stratejisi” dersinde tanıdın: preflop'ta bir açılışın üstüne yapılan yeniden raise. Bu ünite, ne zaman ve neden 3-bet yapıldığını çalışır. Bir 3-bet'in iki amacı vardır ve her 3-bet bunlardan en az birine hizmet eder.",
       "Birinci amaç value'dur: elin rakibin devam edeceği ellerin çoğundan güçlüyse potu büyütüp daha kötü ellerden chip almak istersin. Postflop'taki value bet'in (daha kötü bir elin görmesini umarak güçlü elle yapılan bahis) preflop karşılığıdır. AA ve KK gibi eller bu yüzden çoğunlukla 3-bet edilir.",
       "İkinci amaç fold equity'dir: bahis ya da raise'inin rakibi fold ettirerek kazandırdığı pay. Rakip fold ederse potu kartlara bakmadan hemen alırsın. Elin zayıfken bu amaçla yapılan 3-bet'e blöf 3-bet denir; blöf, daha iyi elleri fold ettirmek için zayıf elle yapılan bahistir.",
       "Fold equity basit bir hesapla ölçülür. CO 2,5 BB açtı, BTN'desin ve toplamı 7,5 BB'ye çıkarıyorsun. Potta 0,5 + 1 + 2,5 = 4 BB var. Görülürse hiç kazanamayacağını varsayarsan 3-bet'in kâra geçmesi için rakiplerin en az 7,5 / (7,5 + 4) ≈ %65,2 oranında fold etmesi gerekir. Görüldüğünde de bazen kazandığın için gerçek eşik bunun altındadır."
@@ -197,7 +197,7 @@
   "c7-d2": {
     "anlatim": [
       "Bir açılışa karşı eller kabaca üç gruba ayrılır. En güçlü eller (AA, KK gibi) value için 3-bet edilir. Açılışa karşı iyi oynayan ama 3-bet'e devam edecek ellere karşı zayıf kalan orta eller çoğunlukla call edilir; pota henüz para koymamışken bir raise'i görmeye cold call denir. Kalan ellerin bir kısmı blöf 3-bet adayıdır, çoğu ise fold edilir.",
-      "Blöf 3-bet için genellikle şu özellikler aranır: görülürse oynanabilir olmak (suited, bağlantılı), rakibin güçlü ellerini azaltan bir kart taşımak (c7-d3) ve call için yeterince iyi olmamak. A5s gibi suited küçük aslar bu yüzden sık seçilir. Hangi ellerin seçileceği pozisyona, rakibe ve stack'e göre değişir; burada bir liste vermiyoruz.",
+      "Blöf 3-bet için genellikle şu özellikler aranır: görülürse oynanabilir olmak (suited, bağlantılı), rakibin güçlü ellerini azaltan bir kart taşımak (“Blokerler” dersi) ve call için yeterince iyi olmamak. A5s gibi suited küçük aslar bu yüzden sık seçilir. Hangi ellerin seçileceği pozisyona, rakibe ve stack'e göre değişir; burada bir liste vermiyoruz.",
       "3-bet aralığı iki biçimde kurulabilir. Lineer aralık en iyi ellerden aşağı doğru kesintisiz iner; sık call eden rakiplere karşı sık öğretilen biçimdir. Call seçeneğinin zayıf olduğu SB'de 3-bet aralığı geniştir ve lineere yakındır; yine de A5s gibi blöf adaylarını içerebilir. Polarize aralık çok güçlü eller ve blöflerden oluşur, ortadaki eller call'a ayrılır; genellikle pozisyondayken, call iyi bir seçenekken kullanılır.",
       "Value ve blöf 3-bet'lerin birbirine oranı önemlidir. Yalnızca value ile 3-bet yaparsan rakipler bunu okur, en güçlü elleri dışında fold eder ve AA bile az kazanır. Çok fazla blöf yaparsan rakipler daha geniş call ya da 4-bet eder ve blöfler chip kaybettirir. Dengeli bir oran, rakibin hem fold'unun hem devamının bir bedeli olmasını sağlar. Kesin oran duruma göre değişir; ilkeyi bilmek yeter."
     ],
@@ -394,7 +394,7 @@
           "3-bet 11 BB"
         ],
         "dogru": 1,
-        "neden": "Gereken equity 1,5 / 5,5 ≈ %27,3; T8s butonun geniş aralığına karşı yaklaşık %41 equity taşır. Call için yeterince iyi ama 3-bet'e devam edecek ellere karşı zayıf: ortadaki eller grubunda, call. Rakip aralıkları sitenin yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir.",
+        "neden": "Gereken equity 1,5 / 5,5 ≈ %27,3; T8s butonun geniş aralığına karşı yaklaşık %41 equity taşır. Call için yeterince iyi ama 3-bet'e devam edecek ellere karşı zayıf: ortadaki eller grubunda, call. Rakip aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır (UTG %15, CO %27, BTN %43); solver çıktısı değildir.",
         "yanilgi": "Oynanabilir her eli 3-bet'e çevirmek.",
         "spotKimlik": "c05",
         "dogrulamaGerekli": false,
@@ -409,7 +409,7 @@
   },
   "c7-d3": {
     "anlatim": [
-      "o4-d1'de kombinasyon saymayı öğrendin: bir cep çifti 6, suited bir el 4, offsuit bir el 12 kombinasyondur. Bu sayılar bütün desteye göredir. Senin elindeki kart rakibin elinde olamaz; bu yüzden elindeki kartlar rakibin bazı ellerinin kombinasyonlarını azaltır. Buna bloker (blocker) etkisi denir.",
+      "“El kategorileri” dersinde kombinasyon saymayı öğrendin: bir cep çifti 6, suited bir el 4, offsuit bir el 12 kombinasyondur. Bu sayılar bütün desteye göredir. Senin elindeki kart rakibin elinde olamaz; bu yüzden elindeki kartlar rakibin bazı ellerinin kombinasyonlarını azaltır. Buna bloker (blocker) etkisi denir.",
       "Örnek: elinde A♠ var. Rakibin AA yapabilmesi için kalan üç astan ikisi gerekir: 3 kombinasyon (6 yerine). AK için 3 as × 4 papaz = 12 kombinasyon kalır (16 yerine). Elinde hem as hem papaz varsa (A♠ K♦), AK 3 × 3 = 9 kombinasyona, AA ve KK 3'er kombinasyona iner.",
       "Blokerler en çok blöf 3-bet seçiminde işe yarar. A5s gibi bir el, rakibin 3-bet'e en güçlü cevapları olan AA ve AK'nın bir kısmını elinden alır; rakibin devam edeceği eller azalır. Etki gerçektir ama sınırlıdır: bloker tek başına bir eli 3-bet adayı yapmaz, elin oynanabilirliğiyle birlikte düşünülür."
     ],
@@ -441,7 +441,7 @@
           "16"
         ],
         "dogru": 1,
-        "neden": "Dört astan ikisi: 6 kombinasyon (o4-d1).",
+        "neden": "Dört astan ikisi: 6 kombinasyon (“El kategorileri” dersi).",
         "yanilgi": "AA'yı 4 kombinasyon saymak.",
         "dogrulamaGerekli": false,
         "denetim": {
@@ -621,10 +621,10 @@
   },
   "c7-d4": {
     "anlatim": [
-      "3-bet boyutu genellikle açılışın katı olarak düşünülür. Yaygın başlangıç noktaları: pozisyondayken (postflop'ta açan oyuncudan sonra konuşacaksan) açılışın yaklaşık 3 katı, pozisyon dışındayken (blind'lerden) yaklaşık 4 katı. 2,5 BB'lik açılışa IP yaklaşık 7,5 BB, OOP yaklaşık 10 BB; sitedeki spotlarda SB'den 11 BB de kullanılır.",
-      "Neden fark var? Pozisyon dışında oynamak zordur (o3-d2): postflop'ta önce konuşursun. Büyük 3-bet rakibe call için daha kötü fiyat verir, onu daha sık fold'a iter ve görülürse geriye kalan, pozisyonsuz oynanacak chip'leri azaltır. Pozisyondayken küçük boyut yeter; aynı fold equity'yi daha az riskle ararsın ve görülmekten çekinmezsin.",
+      "3-bet boyutu genellikle açılışın katı olarak düşünülür. Yaygın başlangıç noktaları: pozisyondayken (postflop'ta açan oyuncudan sonra konuşacaksan) açılışın yaklaşık 3 katı, pozisyon dışındayken (blind'lerden) yaklaşık 4 katı. 2,5 BB'lik açılışa IP yaklaşık 7,5 BB, OOP yaklaşık 10 BB; derslerdeki spotlarda SB'den 11 BB de kullanılır.",
+      "Neden fark var? Pozisyon dışında oynamak zordur (“Pozisyonda ve pozisyonsuz” dersi): postflop'ta önce konuşursun. Büyük 3-bet rakibe call için daha kötü fiyat verir, onu daha sık fold'a iter ve görülürse geriye kalan, pozisyonsuz oynanacak chip'leri azaltır. Pozisyondayken küçük boyut yeter; aynı fold equity'yi daha az riskle ararsın ve görülmekten çekinmezsin.",
       "Rakibin fiyatı nasıl değişir: CO 2,5 BB açtı, BTN 7,5 BB'ye 3-bet yaptı, blind'ler fold etti. CO call için 5 BB öder; pot 0,5 + 1 + 2,5 + 7,5 = 11,5 BB'dir; gereken equity 5 / 16,5 ≈ %30,3. BTN 10 BB'ye 3-bet yapsaydı 7,5 / 21,5 ≈ %34,9 gerekirdi.",
-      "Bunlar kural değil, yaygın başlangıç noktalarıdır. Açılış büyürse 3-bet de büyür; araya call eden oyuncu varsa boyut büyür (c7-d7). Büyük boyutun bir bedeli de vardır: blöf 3-bet'te daha çok chip riske atarsın."
+      "Bunlar kural değil, yaygın başlangıç noktalarıdır. Açılış büyürse 3-bet de büyür; araya call eden oyuncu varsa boyut büyür (“Squeeze” dersi). Büyük boyutun bir bedeli de vardır: blöf 3-bet'te daha çok chip riske atarsın."
     ],
     "terimler": [
       "3-bet",
@@ -709,7 +709,7 @@
           "Küçük 3-bet kurallara aykırıdır"
         ],
         "dogru": 0,
-        "neden": "Pozisyonsuz oynamak zordur (o3-d2). Büyük boyut rakibin fiyatını kötüleştirir, onu daha sık fold'a iter ve görülürse geriye kalan, pozisyonsuz oynanacak chip'leri azaltır.",
+        "neden": "Pozisyonsuz oynamak zordur (“Pozisyonda ve pozisyonsuz” dersi). Büyük boyut rakibin fiyatını kötüleştirir, onu daha sık fold'a iter ve görülürse geriye kalan, pozisyonsuz oynanacak chip'leri azaltır.",
         "yanilgi": "Boyutu kural sanmak.",
         "dogrulamaGerekli": false
       },
@@ -823,7 +823,7 @@
     "anlatim": [
       "Açtın ve 3-bet yedin. Üç seçeneğin var: fold, call ya da 4-bet (3-bet'in üstüne yapılan yeniden raise). Önce fiyata bak: CO'dan 2,5 BB açtın, BTN 8 BB'ye 3-bet yaptı, blind'ler fold etti. Pot 0,5 + 1 + 2,5 + 8 = 12 BB, call 5,5 BB; gereken equity 5,5 / 17,5 ≈ %31,4.",
       "Fiyat tek başına yetmez. 3-bet aralığı açılış aralığından çok daha güçlüdür ve çoğu zaman pozisyon dışında oynarsın. Açılışta rahat olan offsuit ve domine olmaya yatkın eller (AJo, KQo gibi) 3-bet'in value kısmına (AK, AQ, büyük çiftler) karşı sık sık domine durumdadır; bu eller 3-bet'e karşı genellikle fold edilir. Açılış aralığının bir kısmını 3-bet'e bırakmak normaldir.",
-      "Call için genellikle iyi oynanan eller seçilir: orta çiftler, bazı suited broadway'ler ve suited connector'lar, özellikle pozisyondaysan. En güçlü eller (QQ ve üstü, AK gibi) çoğunlukla 4-bet ile devam eder (c7-d6). Rakibe göre ayar yap: çok sıkı 3-bet yapan birine karşı daha sık fold, çok sık 3-bet yapan birine karşı daha sık devam edilir."
+      "Call için genellikle iyi oynanan eller seçilir: orta çiftler, bazı suited broadway'ler ve suited connector'lar, özellikle pozisyondaysan. En güçlü eller (QQ ve üstü, AK gibi) çoğunlukla 4-bet ile devam eder (“4-bet ve 5-bet” dersi). Rakibe göre ayar yap: çok sıkı 3-bet yapan birine karşı daha sık fold, çok sık 3-bet yapan birine karşı daha sık devam edilir."
     ],
     "terimler": [
       "3-bet",
@@ -1405,7 +1405,7 @@
   },
   "c7-d8": {
     "anlatim": [
-      "Önündeki bir oyuncu limp etti (o4-d5: raise yapmadan yalnızca BB'yi görmek). Raise yaparak onu izole edebilirsin: diğerlerini, özellikle blind'leri fold ettirip limp eden oyuncuyla, çoğunlukla pozisyonda, baş başa kalmak. Buna izolasyon raise'i (iso-raise) denir.",
+      "Önündeki bir oyuncu limp etti (“Limp neden çoğunlukla zayıf” dersi: raise yapmadan yalnızca BB'yi görmek). Raise yaparak onu izole edebilirsin: diğerlerini, özellikle blind'leri fold ettirip limp eden oyuncuyla, çoğunlukla pozisyonda, baş başa kalmak. Buna izolasyon raise'i (iso-raise) denir.",
       "Amaç şudur: limp aralığı çoğu zaman zayıftır, çünkü çoğu oyuncu güçlü elleriyle raise yapar. Elin bu aralığa karşı iyi durumdaysa potu büyütüp pozisyonda oynamak genellikle kârlıdır; limp eden fold ederse de pottaki chip'leri alırsın. Pasif ve çok el oynayan oyunculara karşı izolasyon daha değerlidir.",
       "Boyut: limp ile pota giren her chip rakiplere call için daha iyi fiyat verir; bu yüzden iso-raise normal açılıştan büyüktür. Basit bir başlangıç kuralı: yaklaşık 3 BB'lik bir tabana her limp için 1 BB ekle; pozisyon dışındaysan (ör. SB'den) biraz daha büyük aç. Bir limp'e 4 BB, iki limp'e 5 BB. Bu kesin bir değer değil, bir başlangıç noktasıdır."
     ],
@@ -1437,7 +1437,7 @@
         "zorluk": 1,
         "soru": "Limp, preflop'ta raise yapmadan yalnızca BB'yi görerek pota girmektir.",
         "dogru": true,
-        "neden": "o4-d5'te gördüğün tanım.",
+        "neden": "“Limp neden çoğunlukla zayıf” dersinde gördüğün tanım.",
         "yanilgi": "Limp'i küçük bir raise sanmak.",
         "dogrulamaGerekli": false
       },

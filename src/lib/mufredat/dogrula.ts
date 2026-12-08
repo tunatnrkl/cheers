@@ -172,3 +172,30 @@ export function dogrula(m: Mufredat, b: Baglam = {}): string[] {
   }
   return h;
 }
+
+// Görünen metinde yasak kalıplar (iskelet prompt'u 8.4; S2): iç ders kodları ve silinen özelliklere atıflar.
+const IC_KOD = /(?<![\p{L}\p{N}])[oct]\d{1,2}-(?:d\d+|k|t|r)(?![\p{L}\p{N}])/u;
+const ATIF = /Range aracı|(?<!\p{L})[Ss]itenin(?!\p{L})|[Ss]itedeki|sözlükteki|src\//u;
+/** Görünen metin olmayan alanlar (kimlikler, spot bağlantısı, betikli denetim, sözlük adları, önkoşullar). */
+const METIN_DISI = new Set(["kimlik", "spotKimlik", "tip", "denetim", "terimler", "onkosul", "renk", "durum", "tur", "heroEl", "board"]);
+
+/**
+ * Görünen metinlerdeki yasak kalıpları "ünite / ders: alan: parça" olarak döndürür.
+ * `haric`: denetimden geçici olarak çıkarılan ünite kimlikleri.
+ */
+export function yasakKaliplar(m: Mufredat, haric: ReadonlySet<string> = new Set()): string[] {
+  const h: string[] = [];
+  const gez = (v: unknown, yer: string): void => {
+    if (typeof v === "string") {
+      for (const rx of [IC_KOD, ATIF]) {
+        const e = v.match(rx);
+        if (e) h.push(`${yer}: "${v.slice(Math.max(0, e.index! - 30), e.index! + e[0].length + 10)}"`);
+      }
+    } else if (Array.isArray(v)) v.forEach((x) => gez(x, yer));
+    else if (v && typeof v === "object")
+      for (const [k, x] of Object.entries(v)) if (!METIN_DISI.has(k)) gez(x, `${yer}/${k}`);
+  };
+  for (const p of m.pistler) gez({ baslik: p.baslik, aciklama: p.aciklama }, p.kimlik);
+  for (const u of m.uniteler) if (!haric.has(u.kimlik)) gez(u, u.kimlik);
+  return h;
+}

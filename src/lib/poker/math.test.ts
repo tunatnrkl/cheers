@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { icm, outsProbability, requiredEquity, spr, bluffBreakEven } from "./math";
+import { icm, outsProbability, requiredEquity, spr, bluffBreakEven } from "../../../scripts/math";
 import { cardFromString, evaluate7 } from "./evaluator";
 import { matrixLabel, rangePercent } from "./cards";
 

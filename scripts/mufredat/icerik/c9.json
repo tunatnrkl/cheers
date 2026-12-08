@@ -427,7 +427,7 @@
         "dogru": 1,
         "tolerans": 0,
         "birim": "kombinasyon",
-        "neden": "Board'da K♠, elinde K♥ var; kalan iki papazdan (K♦ K♣) tek kombinasyon kurulur. Elindeki papaz, rakibin set'ini bloke eder (c7-d3).",
+        "neden": "Board'da K♠, elinde K♥ var; kalan iki papazdan (K♦ K♣) tek kombinasyon kurulur. Elindeki papaz, rakibin set'ini bloke eder (“Blokerler” dersi).",
         "yanilgi": "Yalnızca board'daki papazı düşüp 3 demek.",
         "dogrulamaGerekli": false,
         "denetim": {
@@ -443,9 +443,9 @@
   "c9-d3": {
     "anlatim": [
       "C-bet (continuation bet, devam bahsi): preflop'ta son raise'i yapan oyuncunun, yani preflop agresörünün, flop'ta bahse devam etmesi. Preflop'ta raise yapan oyuncu inisiyatifi taşır: son agresif hamleyi o yaptığı için rakip çoğunlukla ona check eder ve onun bahsi güçlü bir aralığı temsil eder.",
-      "C-bet ya da check kararında iki soru sorulur: board kimin aralığına daha çok yarıyor (c9-d2) ve board kuru mu ıslak mı (c9-d1)? Range avantajın varsa ve board kuruysa, heads-up potta sık c-bet yaygındır: rakibin ıskaladığı elleri fold ettirirsin, kendin ıskalasan da sonraki kartlarda gelişme şansın vardır.",
+      "C-bet ya da check kararında iki soru sorulur: board kimin aralığına daha çok yarıyor (“Range avantajı ve nut avantajı” dersi) ve board kuru mu ıslak mı (“Board dokusu” dersi)? Range avantajın varsa ve board kuruysa, heads-up potta sık c-bet yaygındır: rakibin ıskaladığı elleri fold ettirirsin, kendin ıskalasan da sonraki kartlarda gelişme şansın vardır.",
       "Board savunanın aralığına uygunsa, ıslaksa, pozisyon dışındaysan ya da potta birden çok rakip varsa (multiway), c-bet genellikle daha seçici olur: güçlü eller ve iyi çekişler bahse devam eder, elinde hiçbir şey olmayan ellerin çoğu check eder. Rakip sayısı arttıkça birinin board'u yakalamış olma ihtimali de artar.",
-      "Bir c-bet blöfünün kaç fold'a ihtiyaç duyduğunu c7-d1'deki formülle ölçersin: görülürse hiç kazanamayacağını varsayarsan rakip en az bahis / (pot + bahis) oranında fold etmeli. 6 BB'lik pota 2 BB c-bet için bu 2 / 8 = %25'tir. Görüldüğünde de bazen kazandığın için gerçek eşik bunun biraz altındadır."
+      "Bir c-bet blöfünün kaç fold'a ihtiyaç duyduğunu “3-bet nedir, neden yapılır” dersindeki formülle ölçersin: görülürse hiç kazanamayacağını varsayarsan rakip en az bahis / (pot + bahis) oranında fold etmeli. 6 BB'lik pota 2 BB c-bet için bu 2 / 8 = %25'tir. Görüldüğünde de bazen kazandığın için gerçek eşik bunun biraz altındadır."
     ],
     "terimler": [
       "C-bet (continuation bet)",
@@ -481,7 +481,7 @@
         "zorluk": 1,
         "soru": "BTN 2,5 BB açtı, BB call etti. Flop'ta BB, BTN'ye sıra gelmeden bahis yaptı. BB'nin bahsi bir c-bet'tir.",
         "dogru": false,
-        "neden": "C-bet yalnızca preflop agresörünün (burada BTN) devam bahsidir. BB'nin bu hamlesinin adı c10-d5'te ele alınacak.",
+        "neden": "C-bet yalnızca preflop agresörünün (burada BTN) devam bahsidir. BB'nin bu hamlesinin adı “Donk bet” dersinde ele alınacak.",
         "yanilgi": "Flop'taki ilk bahsi otomatik olarak c-bet saymak.",
         "dogrulamaGerekli": false
       },
@@ -852,9 +852,9 @@
   },
   "c9-d5": {
     "anlatim": [
-      "Rakip c-bet yaptığında üç seçeneğin var: fold, call ya da raise. İlk soru fiyattır (c8-d4): call için gereken equity = bahis / (call öncesi pot + bahis). 6 BB'lik pota 3 BB c-bet'te bu 3 / 12 = %25'tir. Küçük c-bet ucuz fiyat verir; bu yüzden küçük bahse karşı daha geniş bir aralıkla devam etmek genellikle doğaldır.",
+      "Rakip c-bet yaptığında üç seçeneğin var: fold, call ya da raise. İlk soru fiyattır (“Pot odds” dersi): call için gereken equity = bahis / (call öncesi pot + bahis). 6 BB'lik pota 3 BB c-bet'te bu 3 / 12 = %25'tir. Küçük c-bet ucuz fiyat verir; bu yüzden küçük bahse karşı daha geniş bir aralıkla devam etmek genellikle doğaldır.",
       "Aynı durumu rakibin tarafından da oku: onun 3 BB'lik blöfünün kâra geçmesi için senin en az 3 / (6 + 3) ≈ %33 oranında fold etmen gerekir. Bundan çok daha sık fold edersen, rakibin elinde hiçbir şey olmayan c-bet'leri de kendiliğinden kâr eder.",
-      "Sonra elinin gücüne bak. Çok güçlü eller (set, iki per) ve güçlü çekişler (ör. floş + kent çekişi) raise adayıdır; check ettikten sonra gelen bahse raise'e check-raise denir (ayrıntısı c10-d4). Çekişle yapılan raise bir semi-blöftür (yarı blöf): şu an geride olsan da sonraki kartlarda tutabilirsin. Orta güçte per'ler ve fiyatı karşılayan çekişler çoğunlukla call eder; ne per'i ne çekişi olan eller çoğunlukla fold eder. Pozisyon dışındaysan sonraki sokaklarda da önce konuşacağın için devam aralığın genellikle biraz daha sıkı olur."
+      "Sonra elinin gücüne bak. Çok güçlü eller (set, iki per) ve güçlü çekişler (ör. floş + kent çekişi) raise adayıdır; check ettikten sonra gelen bahse raise'e check-raise denir (ayrıntısı “Check-raise” dersi). Çekişle yapılan raise bir semi-blöftür (yarı blöf): şu an geride olsan da sonraki kartlarda tutabilirsin. Orta güçte per'ler ve fiyatı karşılayan çekişler çoğunlukla call eder; ne per'i ne çekişi olan eller çoğunlukla fold eder. Pozisyon dışındaysan sonraki sokaklarda da önce konuşacağın için devam aralığın genellikle biraz daha sıkı olur."
     ],
     "terimler": [
       "Pot odds",
@@ -1047,9 +1047,9 @@
   },
   "c9-d6": {
     "anlatim": [
-      "Pozisyonda (IP) olan oyuncu her postflop sokağında rakibinden sonra konuşur (o3-d2, o3-d3). Bu, aynı eli daha kolay oynatır: rakibin check mi bahis mi yaptığını gördükten sonra karar verirsin.",
+      "Pozisyonda (IP) olan oyuncu her postflop sokağında rakibinden sonra konuşur (“Pozisyonda ve pozisyonsuz” ve “Son konuşmanın değeri” dersleri). Bu, aynı eli daha kolay oynatır: rakibin check mi bahis mi yaptığını gördükten sonra karar verirsin.",
       "IP oyuncunun üç somut avantajı vardır. Rakip check ederse sen de check ederek sonraki kartı bahis ödemeden görebilirsin (bedava kart): turn'de 8 out'lu bir çekişle river'ı bedava görmek, 46 karttan 8'ini, yani yaklaşık %17'lik bir şansı ücretsiz verir. Orta güçte elle (showdown değeri olan, yani bahis yapmadan showdown'a gidildiğinde kazanabilecek el) potu küçük tutabilirsin. Blöflerini de rakibin zayıflık gösterdiği anlara göre seçebilirsin.",
-      "Pozisyon dışında (OOP) önce konuşursun: check edersen rakibe bahis ya da bedava kart fırsatı verirsin, bahis yaparsan raise yiyebilirsin. Bu yüzden aynı ham equity'ye sahip bir el, OOP'de genellikle equity'sinin daha azını kullanabilir (c6-d3). OOP'de ıslak bir board'da per'siz ve çekişsiz bir elle check, çoğu zaman en az chip kaybettiren yoldur."
+      "Pozisyon dışında (OOP) önce konuşursun: check edersen rakibe bahis ya da bedava kart fırsatı verirsin, bahis yaparsan raise yiyebilirsin. Bu yüzden aynı ham equity'ye sahip bir el, OOP'de genellikle equity'sinin daha azını kullanabilir (“Equity realization” dersi). OOP'de ıslak bir board'da per'siz ve çekişsiz bir elle check, çoğu zaman en az chip kaybettiren yoldur."
     ],
     "terimler": [
       "IP (pozisyonda)",
@@ -1191,7 +1191,7 @@
         "zorluk": 4,
         "soru": "Aynı ham equity'ye sahip bir el, OOP'de IP'ye göre equity'sinin genellikle daha azını kullanabilir.",
         "dogru": true,
-        "neden": "OOP oyuncu daha sık bahis karşısında kalır ve kartları bedava göremez; bu, equity realization'ı düşürür (c6-d3).",
+        "neden": "OOP oyuncu daha sık bahis karşısında kalır ve kartları bedava göremez; bu, equity realization'ı düşürür (“Equity realization” dersi).",
         "yanilgi": "Ham equity'nin pozisyondan bağımsız olarak tamamen kullanıldığını sanmak.",
         "dogrulamaGerekli": false
       },

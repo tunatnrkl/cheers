@@ -1,93 +1,74 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Kart, NotKutusu, Rozet, SayfaBasligi, Tablo } from "@/components/ui";
-
-// Pages sürümünde sunucu, hesap ve yapay zeka yoktur; metin KVKK şablonu olduğu için silinmez, ilgili bölüm nitelenir.
-const STATIK = process.env.NEXT_PUBLIC_STATIC === "1";
 
 export const metadata: Metadata = {
   title: "Gizlilik ve KVKK Aydınlatma Metni",
-  description: "Cheers hangi verileri, hangi amaçla işler; verilerini nasıl indirir ve silersin.",
+  description: "Cheers hesap istemez; öğrenme ilerlemen yalnızca kendi cihazında tutulur. Verini nasıl indirir ve silersin.",
 };
 
 const ROWS = [
-  ["E-posta adresi", "Hesap oluşturma ve giriş", "Hesap silinene kadar"],
-  ["Şifre (yalnızca scrypt özeti)", "Kimlik doğrulama; şifrenin kendisi saklanmaz", "Hesap silinene kadar"],
-  ["Google hesap kimliği ve adı (Google ile girişte)", "Kimlik doğrulama", "Hesap silinene kadar"],
-  ["Alıştırma cevapları, kaydedilen eller, notlar", "İlerlemeni göstermek ve çalışma önerisi sunmak", "Hesap silinene kadar"],
-  ["Oturum çerezi", "Giriş durumunu korumak (zorunlu çerez)", "30 gün"],
-  ["Yapay zekaya yazdığın sorular", "Yanıt üretmek için yapay zeka sağlayıcısına iletilir", "Sitede hesabınla ilişkilendirilerek saklanmaz"],
+  ["Öğrenme ilerlemesi (biten dersler, cevap sonuçları, XP, seri, günlük hedef)", "Kaldığın yerden devam etmen ve tekrar önerisi", "Sen silene kadar, yalnızca bu cihazda"],
+  ["Tema tercihi", "Seçtiğin açık ya da koyu temayı hatırlamak", "Sen silene kadar, yalnızca bu cihazda"],
+  ["Önceki sürümün alıştırma kayıtları (varsa)", "Yalnızca okunur; Profil'den indirebilmen için", "Sen silene kadar, yalnızca bu cihazda"],
 ];
 
 export default function Page() {
   return (
-    <article className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-      <SayfaBasligi
-        baslik="Gizlilik ve KVKK aydınlatma metni"
-        aciklama="Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında hangi verilerin neden işlendiğini sade biçimde açıklar."
-      />
+    <article className="mx-auto flex max-w-2xl flex-col gap-4">
+      <h1 className="h1">Gizlilik ve KVKK aydınlatma metni</h1>
+      <p className="lead">
+        Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında hangi verilerin neden işlendiğini sade
+        biçimde açıklar.
+      </p>
 
-      <NotKutusu>
+      <p className="rounded-xl border border-line p-3 text-sm">
         <strong>Siteyi yayına alan için not:</strong> Bu metin bir şablondur. Yayından önce veri sorumlusunun unvanı ve
         iletişim adresi eklenmeli, metin bir hukukçuya gözden geçirtilmelidir.
-      </NotKutusu>
+      </p>
 
-      <Kart baslik="Hesap açmadan kullanım" baslikId="g-hesapsiz">
+      <section className="card">
+        <h2 className="h2">Hesap yok; ilerlemen yalnızca bu cihazda</h2>
         <p className="mt-2">
-          Siteyi hesap açmadan kullanabilirsin. Bu durumda alıştırma cevapların ve notların yalnızca kendi cihazında
-          (tarayıcı belleğinde) tutulur, sunucuya gönderilmez. Tema tercihin de aynı şekilde cihazında saklanır.
+          Cheers hesap açmanı istemez ve bir sunucuya veri göndermez. İlerlemen ve tema tercihin yalnızca kendi cihazında,
+          tarayıcı belleğinde (localStorage) tutulur. Başka bir cihazda ya da tarayıcıda görünmez; tarayıcı verilerini
+          silersen ilerlemen de silinir.
         </p>
-      </Kart>
+      </section>
 
-      <Kart baslik="İşlenen veriler" baslikId="g-veriler">
-        <Tablo className="mt-2" baslik="İşlenen veriler, amaçları ve saklama süreleri" gizliBaslik sutunlar={["Veri", "Amaç", "Süre"]} satirlar={ROWS} />
+      <section className="card overflow-x-auto">
+        <h2 className="h2">Cihazında tutulan veriler</h2>
+        <table className="mt-2 w-full text-sm">
+          <thead>
+            <tr className="border-b border-line text-left text-muted">
+              <th scope="col" className="py-2 pr-3 font-medium">Veri</th>
+              <th scope="col" className="py-2 pr-3 font-medium">Amaç</th>
+              <th scope="col" className="py-2 font-medium">Süre</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((r) => (
+              <tr key={r[0]} className="border-b border-line align-top last:border-0">
+                {r.map((c, i) => (
+                  <td key={i} className="py-2 pr-3">{c}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <p className="mt-3 text-sm text-muted">
-          Hukuki sebep: hesap verileri için sözleşmenin kurulması ve ifası; ilerleme verileri için açık rızan. Reklam ya da
-          izleme çerezi kullanılmaz; veriler pazarlama amacıyla üçüncü kişilerle paylaşılmaz.
+          Reklam ya da izleme çerezi kullanılmaz; çalışma anında başka bir siteye istek gönderilmez. Veriler kimseyle
+          paylaşılmaz.
         </p>
-      </Kart>
+      </section>
 
-      <Kart
-        baslik={
-          <>
-            Yapay zeka asistanı
-            {STATIK && (
-              <Rozet ton="notr" className="ml-2 align-middle font-sans">
-                Bu sürümde kullanılmaz
-              </Rozet>
-            )}
-          </>
-        }
-        baslikId="g-yz"
-      >
-        {STATIK && (
-          <NotKutusu className="mt-2">
-            <strong>Bu sürümde kullanılmaz:</strong> Bu sitede yapay zeka asistanı kapalıdır ve hiçbir soru ya da el bilgisi
-            bir yapay zeka sağlayıcısına gönderilmez. Alıştırma masasındaki koç tarayıcında, hazır metinlerle çalışır.
-            Aşağıdaki paragraf, asistanın açık olduğu sunuculu kurulumlar içindir.
-          </NotKutusu>
-        )}
-        <p className="mt-2">
-          Asistana yazdığın soru ve seçtiğin elin bilgileri, yanıt üretilebilmesi için yurt dışındaki yapay zeka
-          sağlayıcısına (Anthropic) iletilir. Soruna adını, e-postanı ya da hesap kimliğini eklemeyiz. Lütfen sorularına
-          kişisel bilgi yazma. Sık sorulan genel soruların yanıtları, kimlik bilgisi olmadan önbellekte tutulabilir.
-        </p>
-      </Kart>
-
-      <Kart baslik="Hakların" baslikId="g-haklar">
+      <section className="card">
+        <h2 className="h2">Hakların</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
-          <li><strong>Erişim ve taşıma:</strong> <Link href="/profil" className="link">Profil</Link> sayfasından verilerini CSV ya da JSON olarak indirebilirsin.</li>
-          <li><strong>Silme:</strong> Profil sayfasındaki “Hesabımı sil” ile hesabın, cevapların ve notların kalıcı olarak silinir.</li>
+          <li><strong>Erişim ve taşıma:</strong> <Link href="/profil" className="link">Profil</Link> sayfasından ilerlemeni JSON dosyası olarak indirebilir, başka bir cihaza aktarabilirsin.</li>
+          <li><strong>Silme:</strong> Profil sayfasındaki “Sıfırla” düğmesiyle ilerlemen bu cihazdan silinir. Tarayıcının site verilerini silmek de aynı sonucu verir.</li>
           <li><strong>Düzeltme ve itiraz:</strong> KVKK'nın 11. maddesindeki diğer hakların için veri sorumlusuna başvurabilirsin.</li>
         </ul>
-      </Kart>
-
-      <Kart baslik="Güvenlik" baslikId="g-guvenlik">
-        <p className="mt-2">
-          Şifreler scrypt ile özetlenerek saklanır. Oturum çerezi tarayıcı betiklerinden okunamaz (HttpOnly). API
-          anahtarları yalnızca sunucuda tutulur. Tüm girdiler sunucuda doğrulanır.
-        </p>
-      </Kart>
+      </section>
 
       <p className="text-sm text-muted">Site 18 yaş ve üzeri kullanıcılar içindir.</p>
     </article>

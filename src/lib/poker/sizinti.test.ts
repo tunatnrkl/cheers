@@ -1,16 +1,12 @@
 // Sızıntı testi (KARARLAR.md karar 3, ONAY-AJANI.md değişmez 7): el bitmeden rakibin eli
-// hiçbir yerde görünmez. Spot verisi, masada çizilen alanlar ve koça giden bağlam denetlenir.
+// hiçbir yerde görünmez. Spot verisi, masada çizilen alanlar ve spot metni denetlenir.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it, vi } from "vitest";
-
-vi.mock("server-only", () => ({}));
-vi.mock("@/lib/server/db", () => ({ db: {} }));
-vi.mock("@/lib/server/auth", () => ({ sha256: (s: string) => s }));
+import { describe, expect, it } from "vitest";
 
 import { HANDS, type Hand } from "@/data/hands";
 import drills from "@/data/drills.json";
-import { describeHand } from "@/lib/server/ai";
+import { describeHand } from "@/lib/poker/spotMetni";
 
 // Art arda yazılmış en az iki kart: "AhKd", "A♠ K♦", "A♠K♦", "10♥ 9♣". Tek kart ("A♠ blocker'ı")
 // ve harfle yazılan aralıklar ("AK, KQ, 99", "A5s", "T9s") somut el değildir, eşleşmez.
@@ -111,12 +107,12 @@ describe("rakip eli sızıntısı: gerekçeler", () => {
   });
 });
 
-describe("rakip eli sızıntısı: koç bağlamı ve masa", () => {
+describe("rakip eli sızıntısı: spot metni ve masa", () => {
   it("describeHand, cevap verilmeden önce rakip kartı, önerilen hamle ya da gerekçe içermez", () => {
     for (const h of HANDS) {
       const metin = describeHand(h, false);
       expect(yabanciEller(metin, h), h.id).toEqual([]);
-      expect(metin, h.id).not.toMatch(/rakip kartları|Sitenin önerdiği|Sitenin gerekçesi/i);
+      expect(metin, h.id).not.toMatch(/rakip kartları|Önerilen hamle|Gerekçe:/i);
       expect(metin.includes(h.reasoning), h.id).toBe(false);
     }
   });
@@ -129,13 +125,13 @@ describe("rakip eli sızıntısı: koç bağlamı ve masa", () => {
     }
   });
 
-  it("masa bileşeni ve koç bağlamı rakip kartı alanını okumaz", () => {
+  it("masa bileşeni ve spot metni rakip kartı alanını okumaz", () => {
     const oku = (p: string) => readFileSync(path.resolve(import.meta.dirname, "../../..", p), "utf8");
     const masa = oku("src/components/PokerTable.tsx");
     expect(masa).not.toMatch(/villain/);
     // Kart yüzü yalnızca board ve hero için çizilir; rakip koltuklarında kart sırtı
     expect(masa.match(/<PlayingCard/g)).toHaveLength(2);
-    expect(oku("src/lib/server/ai.ts")).not.toMatch(/h\.villain|Açık rakip kartları/);
+    expect(oku("src/lib/poker/spotMetni.ts")).not.toMatch(/villain|Açık rakip kartları/);
     expect(oku("src/data/hands.ts")).not.toMatch(/villain\?:/);
   });
 });

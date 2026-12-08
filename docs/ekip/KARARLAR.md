@@ -132,3 +132,24 @@ Ajan 15'ten fazla betikli soruyu elle yeniden hesapladı (outs, set kombinasyonl
 ## 2026-12-08 · Kapı K: turnuva t5–t6 · DÜZELT → düzeltildi (ONAY sayılır)
 
 Ajan betiksiz bütün sayı sorularını çözdü, bağımsız bir Monte Carlo hesaplayıcısıyla 21 aralık equity'sini yeniden hesapladı (hepsi ≤ 1 puan) ve push aralığı okumalarını ranges.json'dan saydı; hata yok. Düzeltilenler: Nash sömürülemezlik iddiası (iki oyunculu durumla sınırlı); küçük suited connector'ların Cheers aralığına özgü sonucu "doğrulama gerekli" notuyla; iki soruda konuşma sırası ve bağlam; t6-t testindeki kopya sorular yeni sayılarla yeniden yazıldı (20'nin 17'si betikli); t02'de push/fold çerçevesi; 15 BB dersinde konum notu; metin temizliği (yeni kapsam).
+
+## 2026-12-08 · Kapsam değişikliği: yalnızca Duolingo yolu · brif güncellemesi
+
+Ürün sahibinin yeni talimatları ([`docs/gelistirme/referans/cheers-gelistirme-prompt.md`](../gelistirme/referans/cheers-gelistirme-prompt.md) ve koordinatör aracılığıyla iletilen kesin talimatlar):
+
+1. **Ürün yalnızca Duolingo mantığındaki öğrenme yoludur.** Alıştırma masası, range aracı, hesap makineleri, sözlük sayfası, blog, cash/turnuva rehberleri, yapay zeka koçu, hesap, API ve veritabanı çıkar. Kalan: `/ogren`, `/profil`, `/sorumlu-oyun`, `/gizlilik`.
+2. **Tasarım kararı verilmez; canlı tasarım esastır.** Görsel referans GitHub'daki canlı dal `origin/claude/charming-davinci-emhvz1` (`8bb0faf`). Dalda canlıdan farklı olan her görsel değişiklik canlıya döner (`src/components/ui`, alt kümelenmiş fontlar, `globals.css` eklemeleri, profil/gizlilik/sorumlu oyun/404/altbilgi işaretlemesi). Tasarım kuralını esnetmeyi gerektiren fikir ürün sahibine sorulmaz, doğrudan elenir.
+3. **Ürün sahibine soru sorulmaz, onay beklenmez.** Kapı kararlarını Onay Ajanı verir.
+4. **Commit serbest; push ve yayını koordinatör yapar.**
+
+`ONAY-AJANI.md` değişmezleri buna göre güncellendi: değişmez 1 ("sayfa adresleri aynı kalır") yerine "kaldırılan adresler statik yönlendirmeyle `/ogren/`'e gider, kırık bağlantı yok"; değişmez 2'de koç ve sayfalar çıktı, spot, sözlük ve range **verisi** korunur; yeni değişmez 9 (canlı tasarım esas, görsel regresyon canlı tabana karşı) ve 10 (erişilebilirlik). 18+, sorumlu oyun, rakip eli, uydurma sayı yok, ödül sınırları, Türkçe ve statik yayın aynen kaldı.
+
+**Seçilen 15 özellik** ([`03-plan.md`](../gelistirme/03-plan.md) §3): S1 Duolingo dışı yüzeylerin silinmesi, S2 müfredat metin temizliği, S3 profil ve gizlilik sadeleşmesi, S4 kilitsiz yol, S5 canlı görünüme dönüş, S6 seviye, yerleştirme, karşılama ve sıradaki ders, S7 Hatalarım, S8 tekrar zamanı (1–3–7), S9 "Anlatıma bak" ipucu, S10 ders içi terimler, S11 masada karar spot setleri, S12 outs sayma, S13 hangi el önde, S14 klavye kısayolları, S15 spot masasının metin özeti.
+
+**Dalgalar:** 0 hazırlık (bu kayıt, değişmezler, t5–t6 içerik kapısı, açık tasarım kapısının kapanışı, görsel taban `docs/gelistirme/ekran/once/`); 1 sadeleşme (S5, S1, S2, S10, S3); 2 kilitsiz yol (S4, S6); 3 öğrenme döngüsü (S7, S8, S9, S14); 4 poker alıştırmaları (S11, S12, S13, S15). Her dalga kendi başına yayınlanabilir ve Onay Ajanı ONAY'ı olmadan sonrakine geçilmez.
+
+**Brif sapması yok.** Not: t5–t6 içerik kapısı (Kapı K) koordinatör tarafından ayrı yürütülüyor; t5–t6 kapıdan geçmeden hiçbir dalga yayınlanmaz.
+
+## 2026-12-08 · Kapı I (sayfa tasarımı ve erişilebilirlik, `0e5a515`) · kapanış: konusuz kaldı
+
+Kapı I DÜZELT ile açık kalmıştı. Açık maddeler (koç açıkken spot notunun board'u örtmesi; yatay ekran) alıştırma masası ekranına aitti. Masa ve koç kapsam değişikliğiyle silindi (Dalga 1, S1), maddeler konusuz kaldı. Kapının getirdiği görsel dil (`src/components/ui`, alt kümelenmiş fontlar, `globals.css` eklemeleri, sayfa işaretlemeleri) canlı tasarım esas alındığı için canlıya döndürüldü (Dalga 1, S5); erişilebilirlik kazanımlarından canlı işaretlemeye ait olmayanlar (menü ve altbilgi bağlantılarında `min-w-11`, fold koltuğunun opaklığı) da geri alındı ve görsel regresyon kapısında "beklenen fark yok" olarak ölçülür. Kapı kapatıldı; yeni karar gerektirmez.

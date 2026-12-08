@@ -27,13 +27,13 @@ jobs:
       # Kırmızı testle yayın yok (KARARLAR.md, karar 6).
       - run: npm run typecheck
       - run: npm test
-      # Statik sürümde sunucu yoktur: API uç noktaları derlemeden çıkarılır.
-      - run: rm -rf src/app/api
       - run: npm run build
         env:
           STATIC_EXPORT: "1"
           NEXT_PUBLIC_STATIC: "1"
           NEXT_PUBLIC_SITE_URL: https://tunatnrkl.github.io/cheers
+      # Kırık bağlantı, kaldırılan adreslere bağlantı ve harici kaynak taraması
+      - run: node scripts/baglanti-tara.mjs out
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

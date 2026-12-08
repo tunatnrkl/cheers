@@ -1,9 +1,9 @@
 {
  "t2-d1": {
   "anlatim": [
-   "o3'te stack'i BB'ye çevirmeyi öğrendin: stack (BB) = stack (chip) / büyük blind. Turnuvada chip sayısı tek başına bir şey söylemez: 20.000 chip, büyük blind 100 iken 200 BB, büyük blind 1.000 iken 20 BB'dir. Kararların çoğu BB cinsinden derinliğe göre değişir.",
+   "“Pozisyon” ünitesinde stack'i BB'ye çevirmeyi öğrendin: stack (BB) = stack (chip) / büyük blind. Turnuvada chip sayısı tek başına bir şey söylemez: 20.000 chip, büyük blind 100 iken 200 BB, büyük blind 1.000 iken 20 BB'dir. Kararların çoğu BB cinsinden derinliğe göre değişir.",
    "Bu müfredat turnuva stack'lerini üç bölgeye ayırır: derin stack 40 BB ve üstü, orta stack 20 BB ve üstü ama 40 BB'nin altı, kısa stack 20 BB'nin altı. Sınırlar kaynağa göre değişir; bunlar çalışma için seçilmiş yaklaşık sınırlardır.",
-   "Bölgeler ileride göreceğin oyun planlarına karşılık gelir: derin stack'te el oynamaya daha çok yer vardır (t3), orta stack'te seçenekler daralır (t4), kısa stack'te seçenekler en çok daralır; stack küçüldükçe kararlar all-in ya da fold'a yaklaşır, en kısa stack'lerde (kabaca 10–12 BB altı) çoğunlukla bu ikisine iner (t5). All-in, önündeki bütün chip'leri ortaya koymaktır.",
+   "Bölgeler ileride göreceğin oyun planlarına karşılık gelir: derin stack'te el oynamaya daha çok yer vardır (“Derin stack oyunu” ünitesi), orta stack'te seçenekler daralır (“Orta stack oyunu” ünitesi), kısa stack'te seçenekler en çok daralır; stack küçüldükçe kararlar all-in ya da fold'a yaklaşır, en kısa stack'lerde (kabaca 10–12 BB altı) çoğunlukla bu ikisine iner (“Push/fold” ünitesi). All-in, önündeki bütün chip'leri ortaya koymaktır.",
    "Ante'li masada da stack'i büyük blind'e bölerek BB'ye çevirirsin; ante bu hesaba girmez. Ante'nin etkisini bir sonraki derste M oranıyla göreceksin."
   ],
   "terimler": [
@@ -437,7 +437,7 @@
  },
  "t2-d3": {
   "anlatim": [
-   "o3'te gördüğün gibi iki oyuncu arasında oynanabilecek en fazla miktar küçük stack'tir: efektif stack. Turnuvada bunun ikinci bir anlamı var: bütün chip'lerini kaybedersen elenirsin. Stack'i seninkine eşit ya da ondan büyük olan rakip seni kapsar (cover); ona karşı bütün chip'lerini kaybedebilirsin, yani o elde turnuvan da risktedir.",
+   "“Pozisyon” ünitesinde gördüğün gibi iki oyuncu arasında oynanabilecek en fazla miktar küçük stack'tir: efektif stack. Turnuvada bunun ikinci bir anlamı var: bütün chip'lerini kaybedersen elenirsin. Stack'i seninkine eşit ya da ondan büyük olan rakip seni kapsar (cover); ona karşı bütün chip'lerini kaybedebilirsin, yani o elde turnuvan da risktedir.",
    "Senden kısa stack'li rakip seni eleyemez: ona karşı en fazla onun stack'i kadar kaybedersin. Örnek: büyük blind 500; sen 20.000 chip (40 BB), rakibin 7.500 chip (15 BB). Efektif stack 15 BB'dir. İkiniz de all-in olsanız ve kaybetsen 25 BB ile oyunda kalırsın; rakip kaybederse elenir.",
    "Elde birden fazla rakip varsa, en fazla kaybedebileceğin miktar senin stack'in ile en büyük rakip stack'inden küçük olanıdır. Her rakip yalnızca kendi stack'i kadarını karşılayabilir; bahsinin kimsenin karşılamadığı kısmı sana geri döner. Bu yüzden tek elde ancak seni kapsayan bir rakip varsa elenebilirsin.",
    "Turnuvada yalnızca efektif stack'e değil, kimin kimi kapsadığına da bakılır: seni kapsayan rakibe karşı kaybettiğin bir all-in turnuvanı bitirir, senden kısa olana karşı kaybettiğin bitirmez."
@@ -854,7 +854,7 @@
    "Cash game'de kazandığın her chip ile kaybettiğin her chip aynı değerdedir. Turnuvada öyle değildir, çünkü ödül chip sayına göre değil, bitirdiğin sıraya göre dağıtılır. Chip'lerin, sıranı yükseltmeye yardım ettikleri ölçüde değerlidir.",
    "Örnek: final masasında üç kişi kaldınız, ödül payları %50, %30 ve %20. Üçünüz de en az %20'yi garantilediniz ve bütün chip'leri toplayan oyuncu bile %50'den fazlasını alamaz. Yani chip'lerini iki katına çıkarmak ödül payını iki katına çıkarmaz; ama bütün chip'lerini kaybedersen %20 ile kalırsın.",
    "Bu yüzden turnuvada kaybedilen chip, çoğu zaman kazanılan aynı sayıda chip'ten daha değerlidir: kaybetmek seni elenmeye ve sonraki bütün fırsatları kaçırmaya yaklaştırır, kazanmak ise ödül payını aynı oranda büyütmez. Bu etki turnuvanın başında genellikle küçüktür; ödül sıralarına yaklaştıkça, özellikle bubble'da ve final masasında büyür. İki kişi kaldığında ortadan kalkar.",
-   "Bunun hesabı t7'de yapılacak. Şimdilik sezgi yeter: aynı sayıda chip'i kazanma ve kaybetme ihtimalin eşitse, bu risk turnuvada ödül payın açısından çoğu zaman kötü bir anlaşmadır."
+   "Bunun hesabı “ICM temeli” ünitesinde yapılacak. Şimdilik sezgi yeter: aynı sayıda chip'i kazanma ve kaybetme ihtimalin eşitse, bu risk turnuvada ödül payın açısından çoğu zaman kötü bir anlaşmadır."
   ],
   "terimler": [
    "Cash game",
