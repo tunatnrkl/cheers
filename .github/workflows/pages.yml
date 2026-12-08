@@ -27,8 +27,6 @@ jobs:
       # Kırmızı testle yayın yok (KARARLAR.md, karar 6).
       - run: npm run typecheck
       - run: npm test
-      # Statik sürümde sunucu yoktur: API uç noktaları derlemeden çıkarılır.
-      - run: rm -rf src/app/api
       - run: npm run build
         env:
           STATIC_EXPORT: "1"

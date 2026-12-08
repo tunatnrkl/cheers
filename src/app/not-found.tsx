@@ -1,20 +1,12 @@
-import { ButonBaglanti, Ikon } from "@/components/ui";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-10 text-center sm:py-16">
-      <p className="eyebrow">404</p>
+    <div className="mx-auto max-w-md py-10 text-center">
       <h1 className="h1">Sayfa bulunamadı</h1>
-      <p className="lead">Aradığın sayfa taşınmış ya da hiç olmamış olabilir.</p>
-      <div className="mt-3 flex flex-wrap justify-center gap-2">
-        <ButonBaglanti href="/" tur="birincil">
-          <Ikon ad="ev" boyut={18} />
-          Ana sayfa
-        </ButonBaglanti>
-        <ButonBaglanti href="/alistirma">Alıştırma masası</ButonBaglanti>
-        <ButonBaglanti href="/sozluk" tur="hayalet">
-          Sözlük
-        </ButonBaglanti>
+      <p className="lead mt-2">Aradığın sayfa taşınmış ya da hiç olmamış olabilir.</p>
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
+        <Link href="/ogren" className="btn btn-primary">Öğrenme yoluna dön</Link>
       </div>
     </div>
   );
