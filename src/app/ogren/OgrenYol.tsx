@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useOgren } from "@/lib/ogren/depo";
+import { kurulumGerekli } from "@/lib/ogren/ilerleme";
 import { kaynak, ogrenAdresi } from "@/lib/ogren/veri";
 import { pistGetir } from "@/lib/ogren/yol";
 import { AnaEkran } from "./AnaEkran";
@@ -49,7 +50,7 @@ export function OgrenYol() {
   if (adim === "seviye" || adim === "test" || adim === "pist") return <PistSecimi k={k} depo={depo} />;
   if (adim === "hedef") return <HedefSecimi k={k} depo={depo} />;
   if (pist) return <YolHaritasi k={k} depo={depo} pist={pist} />;
-  if (!depo.durum.kurulum.tamam) {
+  if (kurulumGerekli(depo.durum)) {
     // Seviye seçildi ama hedef adımında yenilendiyse kurulum oradan sürer.
     const seviyeVar = Object.values(depo.durum.seviye).some((s) => s !== null);
     return seviyeVar ? <HedefSecimi k={k} depo={depo} /> : <Karsilama k={k} depo={depo} />;

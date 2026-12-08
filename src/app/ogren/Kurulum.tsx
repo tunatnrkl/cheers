@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { TokusanIsaret } from "@/components/brand/Kutlama";
 import { type DepoDurumu, ogrenGuncelle } from "@/lib/ogren/depo";
-import { SEVIYE_GRUBU, baslangicSirasi, kurulumBitir, seviyeAyarla, seviyeOku, seviyeden } from "@/lib/ogren/ilerleme";
+import { SEVIYE_GRUBU, baslangicSirasi, kurulumBitir, kurulumGerekli, seviyeAyarla, seviyeOku, seviyeden } from "@/lib/ogren/ilerleme";
 import { type Kaynak, ogrenAdresi } from "@/lib/ogren/veri";
 import { type PistKimlik, icerikVar, pistGetir, pistUniteleri } from "@/lib/ogren/yol";
 import { BozukNot, OrnekNotu } from "./AnaEkran";
@@ -19,7 +19,7 @@ type Ortak = { k: Kaynak; depo: DepoDurumu };
 /** Seviye kaydedilince: kurulum sürüyorsa hedef adımına, bittiyse o pistin yol haritasına. */
 export function seviyeKaydet(k: Kaynak, depo: DepoDurumu, pist: PistKimlik, n: number): string {
   ogrenGuncelle(k.anahtar, (d) => seviyeAyarla(d, pist, n));
-  return depo.durum.kurulum.tamam ? ogrenAdresi({ pist, ornek: k.ornek }) : ogrenAdresi({ adim: "hedef", ornek: k.ornek });
+  return kurulumGerekli(depo.durum) ? ogrenAdresi({ adim: "hedef", ornek: k.ornek }) : ogrenAdresi({ pist, ornek: k.ornek });
 }
 
 export function Karsilama({ k, depo }: Ortak) {
@@ -87,7 +87,7 @@ export function SeviyeSecimi({ k, depo, pist }: Ortak & { pist: PistKimlik }) {
   const [yazi, setYazi] = useState("");
   const [ipucu, setIpucu] = useState("");
   const id = useId();
-  const kurulumda = !depo.durum.kurulum.tamam;
+  const kurulumda = kurulumGerekli(depo.durum);
   const baslangic = us[baslangicSirasi(dz, pist, secili)];
 
   function yaz(v: string) {

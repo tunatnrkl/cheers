@@ -485,6 +485,14 @@ export function seviyeAyarla(durum: Durum, pist: PistKimlik, seviye: number): Du
   return { ...durum, seviye: { ...durum.seviye, [pist]: n } };
 }
 
+/**
+ * Ana ekran yerine karşılama gösterilsin mi? Kurulum bitmedi ve hiç ders tamamlanmadı.
+ * (Doğrudan ders adresinden gelip ders bitiren kullanıcı karşılamaya geri itilmez.)
+ */
+export function kurulumGerekli(durum: Durum): boolean {
+  return !durum.kurulum.tamam && !Object.values(durum.dersler).some((r) => r.tamam);
+}
+
 /** İlk kurulumun son adımı: günlük hedef seçilir ve kurulum biter. */
 export function kurulumBitir(durum: Durum, hedef: number): Durum {
   return { ...hedefAyarla(durum, hedef), kurulum: { tamam: true } };

@@ -26,6 +26,7 @@ import {
   kisaTestBaslat,
   kisaTestCevapla,
   kurulumBitir,
+  kurulumGerekli,
   molaGerekli,
   oturumAc,
   oturumSay,
@@ -171,6 +172,12 @@ describe("'Seviyenle geçildi' (S6/4; iskelet §4.1/4–5)", () => {
   });
   it("kurulumBitir hedefi yazar ve kurulumu kapatır", () => {
     expect(kurulumBitir(bosDurum(), 3)).toMatchObject({ hedef: 3, kurulum: { tamam: true } });
+  });
+  it("karşılama yalnızca kurulumu bitmemiş ve hiç dersi tamamlanmamış kayıtta", () => {
+    expect(kurulumGerekli(bosDurum())).toBe(true);
+    expect(kurulumGerekli(seviyeli("cash", 5))).toBe(true);
+    expect(kurulumGerekli(kurulumBitir(bosDurum(), 1))).toBe(false);
+    expect(kurulumGerekli(bitir(g, bosDurum(), "o1-d1", an(1)).durum)).toBe(false);
   });
 });
 
