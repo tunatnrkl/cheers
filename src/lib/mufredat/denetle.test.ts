@@ -15,7 +15,7 @@ describe("müfredat olgu denetimi (scripts/mufredat/denetle.mts)", () => {
     expect(s.hatalar).toEqual([]);
     expect(s.eksik).toEqual([]);
     expect(s.denetlenen).toBeGreaterThan(0);
-  });
+  }, 120_000); // ~800 betikli alıştırma ve Monte Carlo: yük altında 5 sn varsayılanını aşabiliyor
 
   it("src/data/mufredat.json içerik dosyalarından üretilmiş ve güncel", () => {
     // --kontrol dosya yazmaz; çıktı güncel değilse 1 ile çıkar (execFileSync fırlatır).
