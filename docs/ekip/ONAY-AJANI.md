@@ -16,14 +16,18 @@
 
 ## Değişmezler (ürün sahibinin brifi)
 
-1. Sayfa adresleri aynı kalır: alıştırma, range, öğren, profil, araçlar, sözlük, blog, gizlilik, sorumlu oyun.
-2. Mevcut spot verisi, doğru cevap mantığı, koç entegrasyonu, ilerleme kaydı ve sözlük korunur; veri kaybolmaz. Eski `pd-…` kayıt anahtarları okunmaya devam eder.
-3. 18+ uyarısı ve sorumlu oyun metinleri yerinde kalır, zayıflatılmaz.
-4. Hesap gerekmez. Tarayıcıya giden çıktı saf statik HTML/CSS/JS'tir; çalışma anında harici kütüphane ya da CDN yok; GitHub Pages ile uyumlu.
-5. Tüm metinler Türkçe; Ş, Ğ, İ, ı, Ö, Ü, Ç her fontta doğru görünür.
-6. Gerçek para, bahis teşviki, kazanç vaadi, kumar özendiren dil yok. Can/kalp, para benzeri ödül yok. Seri kaçınca suçlayıcı dil yok.
-7. El bitmeden rakibin eli hiçbir yerde görünmez (sayfa içeriği, erişilebilirlik etiketleri, gizli alanlar, koç isteği).
-8. Poker içeriğinde uydurma sayı, uydurma solver sonucu, uydurma kaynak yok. Emin olunmayan içerik "doğrulama gerekli" işaretlidir; aritmetik adım adım doğrulanır.
+2026-12-08 kapsam değişikliğiyle güncellendi (KARARLAR.md, "Kapsam değişikliği: yalnızca Duolingo yolu"). Eski 1. ve 2. maddeler (bütün sayfa adresleri ve koç korunur) yeni kapsamla değiştirildi; diğerleri aynen kalır.
+
+1. Ürün yalnızca öğrenme yoludur (`/ogren`), yanında profil, sorumlu oyun ve gizlilik. Kaldırılan sayfaların adresleri (alıştırma, range, araçlar, sözlük, blog ve yazıları, cash, turnuva, yapay zeka) ve kök adres kırık bırakılmaz: statik bir yönlendirme sayfasıyla (JavaScript kapalıyken de çalışan meta refresh ve görünür "Öğrenme yoluna git" bağlantısı) `/ogren/`'e gider. Derlenmiş sitede kırık iç bağlantı yoktur.
+2. Spot verisi ve doğru cevap mantığı, sözlük **verisi** (ders içi terim tanımları olarak), range verisi, ilerleme kaydı korunur; veri kaybolmaz. Sayfaları kaldırılanların (alıştırma masası, sözlük, range aracı) ve koçun (yapay zeka ya da kural tabanlı) yeniden eklenmesi bu değişmez gereği değildir. Eski `pd-…` kayıt anahtarları okunmaya devam eder (indirilebilir), üzerine yazılmaz ve silinmez; `cheers:ogren:v1` değeri geçişte değiştirilmez.
+3. 18+ uyarısı ve sorumlu oyun metinleri (YEDAM 115, 112) yerinde kalır, zayıflatılmaz.
+4. Hesap gerekmez. Tarayıcıya giden çıktı saf statik HTML/CSS/JS'tir; çalışma anında harici kütüphane, istek ya da CDN yok; GitHub Pages ile uyumlu.
+5. Tüm metinler Türkçe, ondalık virgül; Ş, Ğ, İ, ı, Ö, Ü, Ç her fontta doğru görünür. Görünen metinde iç ders kodu ("c5-d4'te") ya da kaldırılan özelliğe atıf ("sitenin Range aracı") yoktur.
+6. Gerçek para, bahis teşviki, kazanç vaadi, kumar özendiren dil yok. Ödül sınırları: can/kalp, rozet koleksiyonu, liderlik tablosu, sandık, çarpan, rastgele ödül, geri sayım baskısı, para benzeri ödül yok. Seri kaçınca suçlayıcı dil yok.
+7. El bitmeden rakibin eli hiçbir yerde görünmez (sayfa içeriği, erişilebilirlik etiketleri, gizli alanlar, spot metni).
+8. Poker içeriğinde uydurma sayı, uydurma solver sonucu, uydurma kaynak yok. Emin olunmayan içerik "doğrulama gerekli" işaretlidir; aritmetik adım adım ve betikle doğrulanır.
+9. Tasarım kararı verilmez: görsel referans GitHub'daki canlı tasarımdır (`origin/claude/charming-davinci-emhvz1`, `8bb0faf`). Renk, gölge, yarıçap değişkenleri, yazı tipleri, logo ve mevcut ekranların yerleşimi değişmez; canlıdan farklı görsel değişiklik canlıya döner. Görsel regresyon canlı tabana karşı ölçülür (390x844 ve 1440x900); yalnızca planda "beklenen fark" diye yazılmış farklar kabul edilir. Tasarım kuralını esnetmeyi gerektiren fikir uygulanmaz.
+10. Erişilebilirlik: WCAG AA, dokunma alanı ≥ 44 px (range matrisi istisnası ≥ 24 px), tam klavye, `prefers-reduced-motion`; axe ihlali 0.
 
 ## Karar ilkeleri (sırayla)
 
@@ -37,7 +41,8 @@
 
 Her aşamada ajan şunları ister ve kendisi dosyalardan doğrular:
 - Aşamanın brifteki maddeleri tek tek karşılanmış mı (karşılanmayan varsa açıkça yazılmış mı)?
-- `npm test`, `npm run typecheck`, statik derleme geçiyor mu?
+- `npm test`, `npm run typecheck`, müfredat betikleri (`iskelet.py --kontrol`, `denetle.mts`), statik derleme geçiyor mu?
+- Playwright kanıtı: kabul ölçütleri, konsol hatası 0, yatay taşma 0, görsel regresyon canlı tabana karşı, axe 0.
 - Değişmezlerden biri ihlal edilmiş mi?
 - Poker içeriği için: aritmetik örneklemle yeniden hesaplanır; kesinlik dili ve işaretsiz belirsiz iddia aranır.
 

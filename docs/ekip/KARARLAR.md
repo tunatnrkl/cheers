@@ -128,3 +128,24 @@ Ajan betiksiz bütün sayı sorularını çözdü ve 40'tan fazla betikli soruyu
 ## 2026-11-13 · Kapı J: cash c9–c10 · DÜZELT → düzeltildi (ONAY sayılır)
 
 Ajan 15'ten fazla betikli soruyu elle yeniden hesapladı (outs, set kombinasyonları, fiyatlar, başabaşlar, SPR, tutma, board sınıfları); hata yok. Strateji sağlam ve yumuşatılmış; nut avantajının savunana kayabileceği, 9♥4♥ fold ve check-raise boyutu kabul edildi. Düzeltilenler: board dokusu gerekçelerinde öğretilen "en fazla 3 değer farkı" kuralıyla çelişen dört metin; çok bağlantılı gökkuşağı board notu; "Showdown değeri" tanımı; BB'nin 3-bet ettiği eller; river'da tamamlanan kentler; calling station ile fold eden zayıf aralığı ayıran iki soru; pot kontrolü cümlesi. **Dersler arası tutarlılık:** karışık stratejili c09 ve c24 spotları c7 ve c8'de de "kabul edilebilir" ikinci cevaplı ve "doğrulama gerekli" (docs/ekip/2026-11-11/01-spot-denetimi.md, B-1). **Spot gerekçeleri:** c20, c23, c26, c28, c32'deki kesin ya da hatalı ifadeler düzeltildi (doğru cevaplar değişmedi). Sözlük: Calling station, Slow play, Kuru board.
+
+## 2026-12-08 · Kapsam değişikliği: yalnızca Duolingo yolu · brif güncellemesi
+
+Ürün sahibinin yeni talimatları ([`docs/gelistirme/referans/cheers-gelistirme-prompt.md`](../gelistirme/referans/cheers-gelistirme-prompt.md) ve koordinatör aracılığıyla iletilen kesin talimatlar):
+
+1. **Ürün yalnızca Duolingo mantığındaki öğrenme yoludur.** Alıştırma masası, range aracı, hesap makineleri, sözlük sayfası, blog, cash/turnuva rehberleri, yapay zeka koçu, hesap, API ve veritabanı çıkar. Kalan: `/ogren`, `/profil`, `/sorumlu-oyun`, `/gizlilik`.
+2. **Tasarım kararı verilmez; canlı tasarım esastır.** Görsel referans GitHub'daki canlı dal `origin/claude/charming-davinci-emhvz1` (`8bb0faf`). Dalda canlıdan farklı olan her görsel değişiklik canlıya döner (`src/components/ui`, alt kümelenmiş fontlar, `globals.css` eklemeleri, profil/gizlilik/sorumlu oyun/404/altbilgi işaretlemesi). Tasarım kuralını esnetmeyi gerektiren fikir ürün sahibine sorulmaz, doğrudan elenir.
+3. **Ürün sahibine soru sorulmaz, onay beklenmez.** Kapı kararlarını Onay Ajanı verir.
+4. **Commit serbest; push ve yayını koordinatör yapar.**
+
+`ONAY-AJANI.md` değişmezleri buna göre güncellendi: değişmez 1 ("sayfa adresleri aynı kalır") yerine "kaldırılan adresler statik yönlendirmeyle `/ogren/`'e gider, kırık bağlantı yok"; değişmez 2'de koç ve sayfalar çıktı, spot, sözlük ve range **verisi** korunur; yeni değişmez 9 (canlı tasarım esas, görsel regresyon canlı tabana karşı) ve 10 (erişilebilirlik). 18+, sorumlu oyun, rakip eli, uydurma sayı yok, ödül sınırları, Türkçe ve statik yayın aynen kaldı.
+
+**Seçilen 15 özellik** ([`03-plan.md`](../gelistirme/03-plan.md) §3): S1 Duolingo dışı yüzeylerin silinmesi, S2 müfredat metin temizliği, S3 profil ve gizlilik sadeleşmesi, S4 kilitsiz yol, S5 canlı görünüme dönüş, S6 seviye, yerleştirme, karşılama ve sıradaki ders, S7 Hatalarım, S8 tekrar zamanı (1–3–7), S9 "Anlatıma bak" ipucu, S10 ders içi terimler, S11 masada karar spot setleri, S12 outs sayma, S13 hangi el önde, S14 klavye kısayolları, S15 spot masasının metin özeti.
+
+**Dalgalar:** 0 hazırlık (bu kayıt, değişmezler, t5–t6 içerik kapısı, açık tasarım kapısının kapanışı, görsel taban `docs/gelistirme/ekran/once/`); 1 sadeleşme (S5, S1, S2, S10, S3); 2 kilitsiz yol (S4, S6); 3 öğrenme döngüsü (S7, S8, S9, S14); 4 poker alıştırmaları (S11, S12, S13, S15). Her dalga kendi başına yayınlanabilir ve Onay Ajanı ONAY'ı olmadan sonrakine geçilmez.
+
+**Brif sapması yok.** Not: t5–t6 içerik kapısı (Kapı K) koordinatör tarafından ayrı yürütülüyor; t5–t6 kapıdan geçmeden hiçbir dalga yayınlanmaz.
+
+## 2026-12-08 · Kapı I (sayfa tasarımı ve erişilebilirlik, `0e5a515`) · kapanış: konusuz kaldı
+
+Kapı I DÜZELT ile açık kalmıştı. Açık maddeler (koç açıkken spot notunun board'u örtmesi; yatay ekran) alıştırma masası ekranına aitti. Masa ve koç kapsam değişikliğiyle silindi (Dalga 1, S1), maddeler konusuz kaldı. Kapının getirdiği görsel dil (`src/components/ui`, alt kümelenmiş fontlar, `globals.css` eklemeleri, sayfa işaretlemeleri) canlı tasarım esas alındığı için canlıya döndürüldü (Dalga 1, S5); erişilebilirlik kazanımlarından canlı işaretlemeye ait olmayanlar (menü ve altbilgi bağlantılarında `min-w-11`, fold koltuğunun opaklığı) da geri alındı ve görsel regresyon kapısında "beklenen fark yok" olarak ölçülür. Kapı kapatıldı; yeni karar gerektirmez.
