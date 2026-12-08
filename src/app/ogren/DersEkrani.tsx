@@ -16,16 +16,21 @@ import {
   type Sonuc,
   XP_DERS,
   XP_DOGRU,
+  KISA_TEST_EN_FAZLA,
   acilabilir,
+  baslangicSirasi,
+  kisaTestBaslat,
+  kisaTestCevapla,
+  seviyeden,
   dersBaslat,
-  dersDurumu,
-  eksikOnkosullar,
+  oturumAc,
   oturumSorulari,
   oturumUygula,
   uniteOzeti,
+  yerlestir,
 } from "@/lib/ogren/ilerleme";
 import { type Kaynak, ogrenAdresi } from "@/lib/ogren/veri";
-import { type PistKimlik, dersinPisti } from "@/lib/ogren/yol";
+import { type PistKimlik, dersinPisti, pistUniteleri } from "@/lib/ogren/yol";
 import { AlistirmaGirisi, ilkCevap } from "./Alistirmalar";
 import { Simge, TUR_YAZI } from "./Simge";
 
@@ -40,30 +45,19 @@ export function DersEkrani({ k, depo, kimlik, pist, mod }: Props) {
   const d = dz.dersler.get(kimlik);
   const donusPisti = dersinPisti(dz, kimlik, pist);
   const donus = mod === "tekrar" ? ogrenAdresi({ ornek: k.ornek }) : ogrenAdresi({ pist: donusPisti, ornek: k.ornek });
-  // Giriş kararı açılış anında verilir; ders bitince durum değişse de ekran kapanmaz.
+  // Kilit yok (S4): içeriği olan her ders açılır. Karar açılış anında verilir.
   const [girilir] = useState(() => !!d && acilabilir(dz, depo.durum, kimlik));
 
   if (!d) return <Engel baslik="Ders bulunamadı" metin="Bu adreste bir ders yok. Yol haritasından seçebilirsin." donus={donus} />;
-  if (!girilir) {
-    const s = dersDurumu(dz, depo.durum, kimlik);
-    if (s === "yakinda") return <Engel baslik={d.baslik} metin="Bu dersin içeriği hazırlanıyor. Yol haritasında yerini görebilirsin." donus={donus} />;
-    const eksik = eksikOnkosullar(dz, depo.durum, kimlik).map((x) => dz.dersler.get(x)?.baslik ?? x);
-    return (
-      <Engel
-        baslik={`${d.baslik}: kilitli`}
-        metin={`Bu derse geçmeden önce ${eksik.length === 1 ? "şu dersi" : "şu dersleri"} bitir: ${eksik.join(", ")}.`}
-        donus={donus}
-      />
-    );
-  }
-  return <Oturum k={k} depo={depo} kimlik={kimlik} mod={mod} donus={donus} />;
+  if (!girilir) return <Engel baslik={d.baslik} metin="Bu dersin içeriği hazırlanıyor. Yol haritasında yerini görebilirsin." donus={donus} />;
+  return <Oturum k={k} depo={depo} kimlik={kimlik} mod={mod} donus={donus} pist={donusPisti} />;
 }
 
 function Engel({ baslik, metin, donus }: { baslik: string; metin: string; donus: string }) {
   return (
     <section className="card mx-auto flex max-w-xl flex-col items-start gap-3" aria-labelledby="engel-baslik">
       <span className="grid size-12 place-items-center rounded-2xl bg-surface-2 text-muted">
-        <Simge ad="kilit" boyut={26} />
+        <Simge ad="saat" boyut={26} />
       </span>
       <h1 id="engel-baslik" className="h2">
         {baslik}
@@ -79,29 +73,8 @@ function Engel({ baslik, metin, donus }: { baslik: string; metin: string; donus:
 // ───────────── Oturum ─────────────
 type Asama = "giris" | "soru" | "sonu";
 
-function Oturum({ k, depo, kimlik, mod, donus }: { k: Kaynak; depo: DepoDurumu; kimlik: string; mod: OturumModu; donus: string }) {
-  const router = useRouter();
-  const { dz } = k;
-  const d = dz.dersler.get(kimlik)!;
-  const [kuyruk, setKuyruk] = useState<Sira[]>(() => oturumSorulari(dz, depo.durum, kimlik, mod).map((s) => ({ s, kez: 0 })));
-  const [asama, setAsama] = useState<Asama>("giris");
-  const [i, setI] = useState(0);
-  const [cevap, setCevap] = useState<Cevap | null>(null);
-  const [sonuc, setSonuc] = useState<Sonuc | null>(null);
-  const [ilk, setIlk] = useState<OturumCevabi[]>([]);
-  const [ozet, setOzet] = useState<OturumOzeti | null>(null);
-  const [uniteBitti, setUniteBitti] = useState<string | null>(null);
-  const [cikis, setCikis] = useState(false);
-  const [duyuru, setDuyuru] = useState("");
-  const baslik = useRef<HTMLHeadingElement>(null);
-  const devam = useRef<HTMLButtonElement>(null);
-  const kap = useRef<HTMLDivElement>(null);
-
-  const su = kuyruk[i];
-  const tohum = su ? `${su.s.ders}/${su.s.a.kimlik}/${su.kez}` : "";
-  const ilerleme = asama === "sonu" ? 1 : asama === "giris" ? 0 : (i + (sonuc ? 1 : 0)) / Math.max(1, kuyruk.length);
-
-  // Tam ekran: arka plan kaydırılmaz ve klavye/ekran okuyucu için erişilmez olur.
+/** Tam ekran: arka plan kaydırılmaz ve klavye/ekran okuyucu için erişilmez olur. */
+function useTamEkran(kap: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const kapsayici = kap.current;
     const digerleri = [...document.body.children].filter((el) => el !== kapsayici && !el.contains(kapsayici)) as HTMLElement[];
@@ -113,7 +86,47 @@ function Oturum({ k, depo, kimlik, mod, donus }: { k: Kaynak; depo: DepoDurumu; 
       digerleri.forEach((el, n) => (el.inert = onceki[n]));
       document.body.style.overflow = tasma;
     };
-  }, []);
+  }, [kap]);
+}
+
+function Oturum({
+  k,
+  depo,
+  kimlik,
+  mod,
+  donus,
+  pist,
+}: {
+  k: Kaynak;
+  depo: DepoDurumu;
+  kimlik: string;
+  mod: OturumModu;
+  donus: string;
+  pist: PistKimlik | null;
+}) {
+  const router = useRouter();
+  const { dz } = k;
+  const d = dz.dersler.get(kimlik)!;
+  const [kuyruk, setKuyruk] = useState<Sira[]>(() => oturumSorulari(dz, depo.durum, kimlik, mod).map((s) => ({ s, kez: 0 })));
+  const [asama, setAsama] = useState<Asama>("giris");
+  const [i, setI] = useState(0);
+  const [cevap, setCevap] = useState<Cevap | null>(null);
+  const [sonuc, setSonuc] = useState<Sonuc | null>(null);
+  const [ilk, setIlk] = useState<OturumCevabi[]>([]);
+  const [ozet, setOzet] = useState<OturumOzeti | null>(null);
+  const [uniteBitti, setUniteBitti] = useState<string | null>(null);
+  const [siradaki, setSiradaki] = useState<string | null>(null);
+  const [cikis, setCikis] = useState(false);
+  const [duyuru, setDuyuru] = useState("");
+  const baslik = useRef<HTMLHeadingElement>(null);
+  const devam = useRef<HTMLButtonElement>(null);
+  const kap = useRef<HTMLDivElement>(null);
+
+  const su = kuyruk[i];
+  const tohum = su ? `${su.s.ders}/${su.s.a.kimlik}/${su.kez}` : "";
+  const ilerleme = asama === "sonu" ? 1 : asama === "giris" ? 0 : (i + (sonuc ? 1 : 0)) / Math.max(1, kuyruk.length);
+
+  useTamEkran(kap);
 
   // Her yeni ekranda odak başlığa: ekran okuyucu soruyu baştan okur.
   useEffect(() => {
@@ -133,7 +146,8 @@ function Oturum({ k, depo, kimlik, mod, donus }: { k: Kaynak; depo: DepoDurumu; 
   }, [asama, ilk.length, cik]);
 
   function basla() {
-    ogrenGuncelle(k.anahtar, (x) => dersBaslat(x, kimlik, new Date()));
+    const simdi = new Date();
+    ogrenGuncelle(k.anahtar, (x) => oturumAc(dersBaslat(x, kimlik, simdi), simdi));
     setCevap(kuyruk[0] ? ilkCevap(kuyruk[0].s.a, `${kuyruk[0].s.ders}/${kuyruk[0].s.a.kimlik}/0`) : null);
     setAsama("soru");
   }
@@ -163,6 +177,7 @@ function Oturum({ k, depo, kimlik, mod, donus }: { k: Kaynak; depo: DepoDurumu; 
     const simdi = new Date();
     let o: OturumOzeti | null = null;
     let unite: string | null = null;
+    let sira: string | null = null;
     ogrenGuncelle(k.anahtar, (x) => {
       const r = oturumUygula(dz, x, { kimlik, mod, cevaplar: ilk }, simdi);
       o = r.ozet;
@@ -171,8 +186,11 @@ function Oturum({ k, depo, kimlik, mod, donus }: { k: Kaynak; depo: DepoDurumu; 
       const once = uniteOzeti(dz, x, uk);
       const sonra = uniteOzeti(dz, r.durum, uk);
       if (sonra.toplam > 0 && once.tamam < once.toplam && sonra.tamam === sonra.toplam) unite = dz.uniteler.get(uk)?.baslik ?? null;
+      // Sıradaki: yerleştirme kuralının yeni önerisi (az önce bitirilen ders hariç).
+      sira = pist ? yerlestir(dz, r.durum, pist, kimlik).oneri : null;
       return r.durum;
     });
+    setSiradaki(sira);
     setOzet(o);
     setUniteBitti(unite);
     setAsama("sonu");
@@ -257,7 +275,18 @@ function Oturum({ k, depo, kimlik, mod, donus }: { k: Kaynak; depo: DepoDurumu; 
         </form>
       )}
 
-      {asama === "sonu" && ozet && <Sonu ozet={ozet} tur={d.tur} baslikRef={baslik} devam={cik} mod={mod} oran={d.ustalik.oran} unite={uniteBitti} />}
+      {asama === "sonu" && ozet && (
+        <Sonu
+          ozet={ozet}
+          tur={d.tur}
+          baslikRef={baslik}
+          yolaDon={cik}
+          siradaki={siradaki ? { baslik: dz.dersler.get(siradaki)?.baslik ?? siradaki, git: () => router.push(ogrenAdresi({ ders: siradaki, pist, ornek: k.ornek }), { scroll: false }) } : null}
+          mod={mod}
+          oran={d.ustalik.oran}
+          unite={uniteBitti}
+        />
+      )}
     </div>
   );
   return createPortal(ekran, document.body);
@@ -287,7 +316,7 @@ function Giris({
       : d.tur === "kontrol"
         ? "Ünitenin derslerinden karışık sorular. Yanlışlar sonda yeniden sorulur."
         : d.tur === "test"
-          ? `Seviye atlama testi. Geçmek için ilk denemelerde en az %${Math.round(d.ustalik.oran * 100)} doğruluk gerekir; geçersen kapsamındaki dersler açılır. Geçemezsen hiçbir şey kaybolmaz.`
+          ? `Ünite sonu testi: ünitenin konularından sorular. Hedef, ilk denemelerde en az %${Math.round(d.ustalik.oran * 100)} doğruluk. Sonuç hiçbir dersi açıp kapatmaz.`
           : d.tur === "tekrar"
             ? "Ünitenin derslerinden sorular; önce geçmişte zorlandıkların gelir."
             : null;
@@ -414,7 +443,8 @@ function Sonu({
   ozet,
   tur,
   baslikRef,
-  devam,
+  yolaDon,
+  siradaki,
   mod,
   oran,
   unite,
@@ -422,7 +452,8 @@ function Sonu({
   ozet: OturumOzeti;
   tur: string;
   baslikRef: React.RefObject<HTMLHeadingElement | null>;
-  devam: () => void;
+  yolaDon: () => void;
+  siradaki: { baslik: string; git: () => void } | null;
   mod: OturumModu;
   oran: number;
   unite: string | null;
@@ -460,22 +491,192 @@ function Sonu({
             {ozet.seriIslendi && <li>{ozet.seriSonra === 1 ? "Bugün seriyi başlattın." : "Bugünün dersi seriye eklendi."}</li>}
             {ozet.hedefTamam && <li>Günlük hedefin tamam.</li>}
             {ozet.ustaOldu && <li className="font-semibold text-accent-text">Bu derste ustalaştın.</li>}
-            {ozet.testGecti && ozet.acilan > 0 && <li className="font-semibold text-ink">{ozet.acilan} ders testle açıldı.</li>}
             {kaldi && (
               <li className="text-ink">
-                Geçmek için %{Math.round(oran * 100)} gerekiyordu. Dersleri sırayla sürdürebilir ya da testi daha sonra yeniden deneyebilirsin.
+                Hedef %{Math.round(oran * 100)} idi. Konulara yeniden bakıp testi istediğin zaman tekrar deneyebilirsin.
               </li>
             )}
+            {ozet.mola && <li className="text-ink">Biraz ara vermek iyi gelebilir.</li>}
           </ul>
         </div>
       </div>
       <div className="og-ders-alt">
-        <div className="mx-auto max-w-2xl px-4 py-3">
-          <button type="button" className="btn btn-primary btn-lg w-full tracking-wide" onClick={devam}>
-            DEVAM ET
+        <div className="mx-auto flex max-w-2xl flex-col gap-2 px-4 py-3">
+          {siradaki && (
+            <button type="button" className="btn btn-primary btn-lg w-full tracking-wide" onClick={siradaki.git}>
+              SIRADAKİ: {siradaki.baslik}
+            </button>
+          )}
+          <button type="button" className={`btn btn-lg w-full tracking-wide${siradaki ? "" : " btn-primary"}`} onClick={yolaDon}>
+            Yola dön
           </button>
         </div>
       </div>
     </>
   );
+}
+
+// ───────────── Kısa seviye testi (S6/5; iskelet §4.2) ─────────────
+/**
+ * En fazla 8 soru, bilinen bantta ilerler, yanlışta durur ve "Önerimiz: Seviye N" der.
+ * Ders ekranının parçalarıyla çizilir (tam ekran, soru, geri bildirim). XP vermez, hata defterine
+ * ve ders kayıtlarına yazmaz: tek kayıt, "Seviye N'den başla" ile seçilen seviyedir.
+ */
+export function KisaTestEkrani({ k, pist, donus, sec }: { k: Kaynak; pist: PistKimlik; donus: string; sec: (seviye: number) => void }) {
+  const router = useRouter();
+  const { dz } = k;
+  const p = dz.m.pistler.find((x) => x.kimlik === pist)!;
+  const [t, setT] = useState(() => kisaTestBaslat(dz, pist, String(Date.now())));
+  const [asama, setAsama] = useState<"giris" | "soru" | "sonu">("giris");
+  const [cevap, setCevap] = useState<Cevap | null>(null);
+  const [sonuc, setSonuc] = useState<Sonuc | null>(null);
+  const [duyuru, setDuyuru] = useState("");
+  const baslik = useRef<HTMLHeadingElement>(null);
+  const devam = useRef<HTMLButtonElement>(null);
+  const kap = useRef<HTMLDivElement>(null);
+  useTamEkran(kap);
+
+  const i = t.sonuclar.length;
+  const su = t.sorular[i];
+  const tohum = su ? `yer/${su.ders}/${su.a.kimlik}` : "";
+  const ilerleme = asama === "sonu" ? 1 : asama === "giris" ? 0 : (i + (sonuc ? 1 : 0)) / KISA_TEST_EN_FAZLA;
+
+  useEffect(() => {
+    baslik.current?.focus();
+  }, [asama, i]);
+
+  const cik = useCallback(() => router.push(donus, { scroll: false }), [router, donus]);
+  useEffect(() => {
+    const tus = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      cik();
+    };
+    document.addEventListener("keydown", tus);
+    return () => document.removeEventListener("keydown", tus);
+  }, [cik]);
+
+  function basla() {
+    const ilk = t.sorular[0];
+    if (t.oneri !== null || !ilk) return setAsama("sonu");
+    setCevap(ilkCevap(ilk.a, `yer/${ilk.ders}/${ilk.a.kimlik}`));
+    setAsama("soru");
+  }
+
+  function kontrol(e?: FormEvent) {
+    e?.preventDefault();
+    if (!su || sonuc || !cevap) return;
+    const r = degerlendir(su.a, cevap);
+    setSonuc(r);
+    const bas = r === "d" ? "Doğru." : r === "k" ? "Kabul edilebilir." : "Doğru değil.";
+    setDuyuru(`${bas} ${r !== "d" ? `Doğru cevap: ${dogruMetni(su.a)}. ` : ""}${su.a.neden}${r === "y" ? ` Tipik yanılgı: ${su.a.yanilgi}` : ""}`);
+    requestAnimationFrame(() => devam.current?.focus());
+  }
+
+  function sonraki() {
+    setDuyuru("");
+    const yeni = kisaTestCevapla(dz, t, sonuc !== "y");
+    setT(yeni);
+    setSonuc(null);
+    if (yeni.oneri !== null) return setAsama("sonu");
+    const n = yeni.sorular[yeni.sonuclar.length];
+    setCevap(n ? ilkCevap(n.a, `yer/${n.ders}/${n.a.kimlik}`) : null);
+  }
+
+  const oneri = t.oneri ?? 1;
+  const baslangic = pistUniteleri(dz, pist)[baslangicSirasi(dz, pist, oneri)];
+  const dogru = t.sonuclar.filter(Boolean).length;
+
+  const ekran = (
+    <div ref={kap} className="og og-ders" role="dialog" aria-modal="true" aria-label={`${p.baslik}: kısa seviye testi`}>
+      <div className="border-b border-line bg-bg">
+        <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-2">
+          <button type="button" className="btn btn-ghost -ml-2 size-11 shrink-0 !p-0" aria-label="Testi kapat" onClick={cik}>
+            <Simge ad="kapat" boyut={22} />
+          </button>
+          <div
+            className="og-cubuk flex-1"
+            role="progressbar"
+            aria-label="Test ilerlemesi"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(ilerleme * 100)}
+          >
+            <span style={{ width: `${ilerleme * 100}%` }} />
+          </div>
+          {asama === "soru" && <span className="shrink-0 text-sm font-semibold text-muted tabular-nums">{i + 1}. soru</span>}
+        </div>
+      </div>
+
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {duyuru}
+      </p>
+
+      {asama === "giris" && (
+        <>
+          <div className="og-ders-govde">
+            <article className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6">
+              <p className="eyebrow">{p.baslik} · Kısa seviye testi</p>
+              <h2 ref={baslik} tabIndex={-1} className="h1 -mt-2">
+                Seviyeni birlikte bulalım
+              </h2>
+              <p className="lead">
+                En fazla {KISA_TEST_EN_FAZLA} soru. Bir seviyenin iki sorusunu da bilirsen bir üst seviyeye geçersin; bilemediğin yerde test durur ve oradan
+                başlamanı önerir.
+              </p>
+              <p className="text-sm text-muted">Bu test XP vermez, hata defterine yazmaz ve hiçbir dersi açıp kapatmaz.</p>
+            </article>
+          </div>
+          <div className="og-ders-alt">
+            <div className="mx-auto max-w-2xl px-4 py-3">
+              <button type="button" className="btn btn-primary btn-lg w-full tracking-wide" onClick={basla}>
+                BAŞLA
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {asama === "soru" && su && (
+        <form className="flex min-h-0 flex-1 flex-col" onSubmit={kontrol} noValidate data-adim={i}>
+          <div className="og-ders-govde">
+            <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6" key={tohum}>
+              <h2 ref={baslik} tabIndex={-1} className="font-sans text-xl leading-snug font-bold sm:text-2xl">
+                {su.a.soru}
+              </h2>
+              <AlistirmaGirisi a={su.a} tohum={tohum} cevap={cevap} setCevap={setCevap} sonuc={sonuc} duyur={setDuyuru} />
+            </div>
+          </div>
+          <GeriBildirim sonuc={sonuc} su={su} devamRef={devam} hazir={!!cevap} sonraki={sonraki} son={false} yeniden={false} />
+        </form>
+      )}
+
+      {asama === "sonu" && (
+        <>
+          <div className="og-ders-govde">
+            <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-8 text-center">
+              <p className="eyebrow">{p.baslik} · Kısa seviye testi</p>
+              <h2 ref={baslik} tabIndex={-1} className="h1 -mt-2">
+                Önerimiz: Seviye {oneri}
+              </h2>
+              <p className="lead">
+                {t.sonuclar.length} sorudan {dogru} doğru. Başlangıç: {baslangic?.baslik}. Önceki dersler açık kalır.
+              </p>
+            </div>
+          </div>
+          <div className="og-ders-alt">
+            <div className="mx-auto flex max-w-2xl flex-col gap-2 px-4 py-3">
+              <button type="button" className="btn btn-primary btn-lg w-full tracking-wide" onClick={() => sec(oneri)}>
+                {seviyeden(oneri)} başla
+              </button>
+              <button type="button" className="btn btn-lg w-full" onClick={cik}>
+                Kendim seçeyim
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+  return createPortal(ekran, document.body);
 }

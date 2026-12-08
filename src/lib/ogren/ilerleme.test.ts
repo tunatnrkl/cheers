@@ -35,7 +35,7 @@ import {
   zayifDersler,
 } from "./ilerleme";
 import { ORNEK_MUFREDAT } from "./ornek-mufredat";
-import { dersinPisti, dizinKur, etkinOnkosul, icerikVar, pistDersleri, testKapsami } from "./yol";
+import { dersinPisti, dizinKur, etkinOnkosul, icerikVar, pistDersleri } from "./yol";
 
 const dz = dizinKur(ORNEK_MUFREDAT);
 const gun = (g: number, saat = 12, dk = 0) => new Date(2026, 10, g, saat, dk);
@@ -101,15 +101,17 @@ describe("gerçek müfredat (iskelet) ile uyum", () => {
       }
     }
   });
-  it("test kapsamı: ortak test yalnızca ortak üniteleri, pist testi o üniteye kadarki her şeyi kapsar", () => {
-    const ortak = testKapsami(g, "o4-t");
-    expect(ortak.length).toBeGreaterThan(0);
-    expect(ortak.every((k) => k.startsWith("o"))).toBe(true);
-    expect(ortak).toContain("o1-d1");
-    expect(ortak).not.toContain("o4-t");
-    const pist = testKapsami(g, "c6-t");
-    expect(pist).toEqual(expect.arrayContaining(["o1-d1", "o4-k", "c5-d1", "c6-k"]));
-    expect(pist.some((k) => k.startsWith("c7") || k.startsWith("t"))).toBe(false);
+  it("S4/1: boş kayıtla hiçbir ders kilitli değil; içeriği olmayan dersler 'yakinda'", () => {
+    let n = 0;
+    for (const d of g.dersler.values()) {
+      n++;
+      const s = dersDurumu(g, bosDurum(), d.kimlik);
+      expect(s).not.toBe("kilitli");
+      expect(s).toBe(icerikVar(g, d) ? "acik" : "yakinda");
+      expect(acilabilir(g, bosDurum(), d.kimlik)).toBe(icerikVar(g, d));
+    }
+    expect(n).toBe(187);
+    expect(acilabilir(g, bosDurum(), "c9-d1")).toBe(true);
   });
 });
 
@@ -139,16 +141,16 @@ describe("gün ve seri (yerel saat)", () => {
   });
 });
 
-describe("kilit ve ders durumu", () => {
-  it("başlangıçta yalnızca ilk ders açık; test kilitliyken de girilebilir", () => {
+describe("ders durumu (kilit yok)", () => {
+  it("başlangıçta bütün dolu dersler açık; önkoşul yalnızca öneri satırı için hesaplanır", () => {
     const d = bosDurum();
     expect(dersDurumu(dz, d, "o1-d1")).toBe("acik");
-    expect(dersDurumu(dz, d, "o1-d2")).toBe("kilitli");
-    expect(acilabilir(dz, d, "c5-d1")).toBe(false);
+    expect(dersDurumu(dz, d, "o1-d2")).toBe("acik");
+    expect(acilabilir(dz, d, "c5-d1")).toBe(true);
     expect(eksikOnkosullar(dz, d, "o1-d2")).toEqual(["o1-d1"]);
     expect(dersDurumu(dz, d, "o1-t")).toBe("acik");
     expect(dersDurumu(dz, d, "c5-t")).toBe("acik");
-    expect(dersDurumu(dz, d, "o1-r")).toBe("kilitli");
+    expect(dersDurumu(dz, d, "o1-r")).toBe("acik");
   });
   it("devam ediyor → tamamlandı; sonraki ders açılır", () => {
     let d = dersBaslat(bosDurum(), "o1-d1", gun(1));
@@ -162,7 +164,8 @@ describe("kilit ve ders durumu", () => {
     expect(dersDurumu(dz, bosDurum(), "c5-d4")).toBe("yakinda");
     expect(etkinOnkosul(dz, "c5-k")).toEqual(["c5-d3"]);
     let d = sirayla(["o1-d1", "o1-d2", "o1-d3", "o1-k", "c5-d1", "c5-d2"]);
-    expect(dersDurumu(dz, d, "c5-k")).toBe("kilitli");
+    expect(dersDurumu(dz, d, "c5-k")).toBe("acik");
+    expect(eksikOnkosullar(dz, d, "c5-k")).toEqual(["c5-d3"]);
     d = bitir(d, "c5-d3", gun(1)).durum;
     expect(dersDurumu(dz, d, "c5-d4")).toBe("yakinda");
     expect(dersDurumu(dz, d, "c5-k")).toBe("acik");
@@ -171,8 +174,8 @@ describe("kilit ve ders durumu", () => {
     const d = sirayla(["o1-d1", "o1-d2", "o1-d3", "o1-k"]);
     expect(pistOzeti(dz, d, "cash").tamam).toBe(4);
     expect(pistOzeti(dz, d, "turnuva").tamam).toBe(4);
-    expect(dersDurumu(dz, d, "c5-d1")).not.toBe("kilitli");
-    expect(dersDurumu(dz, d, "t1-d1")).not.toBe("kilitli");
+    expect(dersDurumu(dz, d, "c5-d1")).toBe("acik");
+    expect(dersDurumu(dz, d, "t1-d1")).toBe("acik");
     expect(dersinPisti(dz, "o1-d1", "turnuva")).toBe("turnuva");
     expect(dersinPisti(dz, "c5-d1", "turnuva")).toBe("cash");
   });
@@ -240,30 +243,31 @@ describe("XP, günlük sayaç, oturum", () => {
   });
 });
 
-describe("seviye atlama testi", () => {
-  it("geçilirse kapsamdaki dersler 'testle açıldı' olur; kalırsa hiçbir şey açılmaz", () => {
-    const kalan = bitir(bosDurum(), "o1-t", gun(1), 3); // 9/12 = %75 < %85
+describe("ünite sonu testi (S4/3)", () => {
+  /** Testin kendisi dışındaki ders kayıtları. */
+  const digerleri = (d: Durum, test: string) => Object.fromEntries(Object.entries(d.dersler).filter(([k]) => k !== test));
+  it("geçmek ya da kalmak yalnızca testin kendi kaydını değiştirir", () => {
+    const once = bitir(bosDurum(), "o1-d1", gun(1)).durum;
+    const kalan = bitir(once, "o1-t", gun(1), 3); // 9/12 = %75 < %85
     expect(kalan.ozet.testGecti).toBe(false);
-    expect(kalan.ozet.acilan).toBe(0);
-    expect(dersDurumu(dz, kalan.durum, "o1-d2")).toBe("kilitli");
+    expect(digerleri(kalan.durum, "o1-t")).toEqual(digerleri(once, "o1-t"));
+    expect(kalan.durum.dersler["o1-t"].tamam).toBeUndefined();
+    expect(dersDurumu(dz, kalan.durum, "o1-d2")).toBe("acik");
     expect(dersDurumu(dz, kalan.durum, "o1-t")).toBe("devam");
 
     const gecen = bitir(kalan.durum, "o1-t", gun(1), 1); // 11/12
     expect(gecen.ozet.testGecti).toBe(true);
-    expect(gecen.ozet.acilan).toBe(5); // d1, d2, d3, k, r
-    expect(gecen.durum.dersler["o1-d2"]).toMatchObject({ testle: true });
-    expect(dersDurumu(dz, gecen.durum, "o1-k")).toBe("tamam");
-    expect(dersDurumu(dz, gecen.durum, "c5-d1")).toBe("acik");
-    expect(dersDurumu(dz, gecen.durum, "t1-d1")).toBe("acik");
+    expect(digerleri(gecen.durum, "o1-t")).toEqual(digerleri(once, "o1-t"));
+    expect(gecen.durum.dersler["o1-t"].tamam).toBeDefined();
+    expect(dersDurumu(dz, gecen.durum, "o1-k")).toBe("acik");
+    expect(Object.values(gecen.durum.dersler).some((r) => r.testle)).toBe(false);
   });
-  it("önceden bitirilmiş ders 'testle' işareti almaz; pist testi ortak üniteyi de açar", () => {
-    const d = bitir(bitir(bosDurum(), "o1-d1", gun(1)).durum, "c5-t", gun(1)).durum;
-    expect(d.dersler["o1-d1"].testle).toBeUndefined();
-    expect(d.dersler["o1-k"].testle).toBe(true);
-    expect(d.dersler["c5-d4"].testle).toBe(true);
-    expect(dersDurumu(dz, d, "c5-d4")).toBe("yakinda");
-    expect(pistOzeti(dz, d, "cash")).toMatchObject({ yuzde: 100, tamam: 8, toplam: 8, siradaki: null, hazirlaniyor: true });
-    expect(dersDurumu(dz, d, "t1-d1")).toBe("acik");
+  it("S4/5: eski kayıttaki 'testle' dersler tamam kalır", () => {
+    const eski = durumCoz({ surum: 1, dersler: { "o1-d2": { tamam: "2026-11-01T10:00:00.000Z", testle: true } } });
+    expect("durum" in eski).toBe(true);
+    if (!("durum" in eski)) return;
+    expect(eski.durum.dersler["o1-d2"]).toMatchObject({ testle: true, tamam: "2026-11-01T10:00:00.000Z" });
+    expect(dersDurumu(dz, eski.durum, "o1-d2")).toBe("tamam");
   });
 });
 
@@ -321,7 +325,7 @@ describe("kayıt: şema denetimi, içe/dışa aktarma", () => {
     kotu.durum.surum = 99;
     expect(iceAktar(JSON.stringify(kotu))).toMatchObject({ ok: false });
   });
-  it("depodan okuma: boş → boş durum; bozuk → sıfırlanır ve bildirilir; eksik alanlar varsayılanla dolar", () => {
+  it("depodan okuma: boş → boş durum; bozuk → sıfırlanır ve bildirilir; eksik alanlar varsayılanla dolar (v1 kayıt v2'ye çevrilir)", () => {
     expect(depodanOku(null)).toEqual({ durum: bosDurum(), bozuk: false });
     expect(depodanOku("{{{")).toEqual({ durum: bosDurum(), bozuk: true });
     expect(depodanOku('{"surum":1,"dersler":{"o1-d1":{"sonuclar":["x"]}}}')).toEqual({ durum: bosDurum(), bozuk: true });
@@ -332,7 +336,21 @@ describe("kayıt: şema denetimi, içe/dışa aktarma", () => {
     expect(eksik.durum).toMatchObject({ xp: 40, hedef: 1, seri: { gun: null, sayi: 0 }, dersler: { "o1-d1": { sonuclar: [], yanlis: [], tur: 0 } } });
   });
   it("şema denetimi istisna fırlatmaz", () => {
-    for (const v of [undefined, 3, "x", [], { surum: "1" }, { surum: 1, dersler: [] }, { surum: 1, dersler: { a: null } }, { surum: 1, hedef: 9 }]) {
+    for (const v of [
+      undefined,
+      3,
+      "x",
+      [],
+      { surum: "1" },
+      { surum: 1, dersler: [] },
+      { surum: 1, dersler: { a: null } },
+      { surum: 1, hedef: 9 },
+      { surum: 2, seviye: { cash: 11 } },
+      { surum: 2, kurulum: { tamam: "evet" } },
+      { surum: 2, hata: [{ d: "o1-d1", a: "a1", g: "dün" }] },
+      { surum: 2, tekrar: { "o1-d1": { kutu: 9, vade: "2026-11-02" } } },
+      { surum: 2, oturum: { gun: "2026-11-01" } },
+    ]) {
       expect("hata" in durumCoz(v)).toBe(true);
     }
   });

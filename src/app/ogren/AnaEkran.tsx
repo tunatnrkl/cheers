@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { type DepoDurumu, bozukNotuKapat, ogrenGuncelle } from "@/lib/ogren/depo";
-import { bugunSayaci, hedefAyarla, pistOzeti, seriGorunen, tekrarOner } from "@/lib/ogren/ilerleme";
+import { bugunSayaci, hedefAyarla, pistOzeti, seriGorunen, tekrarOner, yerlestir } from "@/lib/ogren/ilerleme";
 import { type Kaynak, ogrenAdresi } from "@/lib/ogren/veri";
 import { Simge } from "./Simge";
 
@@ -121,12 +121,15 @@ export function AnaEkran({ k, depo }: { k: Kaynak; depo: DepoDurumu }) {
       <ul className="grid gap-4 md:grid-cols-2" aria-label="Pistler">
         {k.dz.m.pistler.map((p) => {
           const o = pistOzeti(k.dz, durum, p.kimlik);
+          const yer = yerlestir(k.dz, durum, p.kimlik);
           const siradaki = o.siradaki ? k.dz.dersler.get(o.siradaki) : undefined;
           const basladi = o.tamam > 0;
+          // Seviyesi seçilmemiş ve hiç dersi bitmemiş pist: önce seviye seçimi (iskelet §12/12).
+          const seviyeSor = yer.seviye === null && !basladi;
           return (
             <li key={p.kimlik}>
               <Link
-                href={ogrenAdresi({ pist: p.kimlik, ornek: k.ornek })}
+                href={seviyeSor ? ogrenAdresi({ adim: "seviye", pist: p.kimlik, ornek: k.ornek }) : ogrenAdresi({ pist: p.kimlik, ornek: k.ornek })}
                 className="card group flex h-full flex-col gap-4 transition hover:border-accent/60"
                 aria-label={`${p.baslik} pisti: yüzde ${o.yuzde} tamamlandı, ${o.tamam}/${o.toplam} ders, seviye ${o.seviye}. Yol haritasını aç.`}
               >
@@ -166,6 +169,7 @@ export function AnaEkran({ k, depo }: { k: Kaynak; depo: DepoDurumu }) {
                       <>
                         <span className="text-muted">Sıradaki: </span>
                         <strong className="font-semibold">{siradaki.baslik}</strong>
+                        {yer.hazirlaniyor && <span className="block text-muted">Seviye {yer.seviye} üniteleri hazırlanıyor; en yakın hazır dersten devam.</span>}
                       </>
                     ) : o.toplam === 0 ? (
                       <span className="text-muted">Dersler hazırlanıyor.</span>
