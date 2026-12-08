@@ -3,7 +3,7 @@
   "anlatim": [
    "Rakip all-in yaptığında karar iki sayıya iner: call için ödeyeceğin miktar ve kazanırsan alacağın pot. Gereken equity = call / (call öncesi pot + call). Pota ante, blind'ler ve rakibin all-in'i dahildir. Bu müfredatta aksi yazılmadıkça ante, BB ante'dir: masanın tamamı için büyük blind'ı koyan oyuncu 1 BB öder.",
    "Örnek: BB ante 1 BB. SB 10 BB ile all-in yaptı, sen BB'desin. Potta SB'nin 10 BB'si, senin blind'ın (1 BB) ve ante (1 BB) var: 12 BB. Blind'ın zaten potta olduğu için call etmek için 9 BB daha koyarsın. Gereken equity 9 / (12 + 9) = 9 / 21 ≈ %42,9.",
-   "Aynı hesap rakibin stack'ine göre değişir: SB 6 BB'de 5 / 13 ≈ %38,5, 15 BB'de 14 / 31 ≈ %45,2. Buton all-in yaptıysa SB fold ederken bıraktığı 0,5 BB de potta kalır; ölü para denilen bu chip'ler fiyatı biraz ucuzlatır. Eşiğin üstünde equity'n varsa chip EV hesabında call kârlıdır; ICM yani ödül baskısı bu hesaba girmez (t7).",
+   "Aynı hesap rakibin stack'ine göre değişir: SB 6 BB'de 5 / 13 ≈ %38,5, 15 BB'de 14 / 31 ≈ %45,2. Buton all-in yaptıysa SB fold ederken bıraktığı 0,5 BB de potta kalır; ölü para denilen bu chip'ler fiyatı biraz ucuzlatır. Eşiğin üstünde equity'n varsa chip EV hesabında call kârlıdır; ICM yani ödül baskısı bu hesaba girmez (“ICM temeli” ünitesi).",
    "Gereken equity yalnızca fiyatı söyler; elinin bu all-in'e karşı gerçekten ne kadar equity taşıdığı ise rakibin aralığına bağlıdır (sonraki dersler)."
   ],
   "terimler": [
@@ -181,7 +181,7 @@
     "zorluk": 5,
     "soru": "Equity gereken equity'den yüksekse, ICM yokken call chip EV'de kârlıdır.",
     "dogru": true,
-    "neden": "Gereken equity başabaş noktasıdır; üstünde call, altında fold. Ödül baskısı ayrıca t7'de.",
+    "neden": "Gereken equity başabaş noktasıdır; üstünde call, altında fold. Ödül baskısı ayrıca “ICM temeli” ünitesinde.",
     "yanilgi": "Eşiği kesin bir ödül hesabı sanmak.",
     "dogrulamaGerekli": false
    }
@@ -189,8 +189,8 @@
  },
  "t6-d2": {
   "anlatim": [
-   "Call kararı iki yüzün buluşmasıdır: fiyat (d1) ve rakibin all-in aralığı. Call aralığı, rakibin all-in'ine call ettiğin ellerin tamamıdır. Aynı el bir rakibe karşı rahat call, başkasına karşı fold olabilir; çünkü rakibin push aralığı değişir. Sitenin push aralıkları temkinli, yaklaşık çalışma aralıklarıdır; Nash tablosu ya da solver çıktısı değildir.",
-   "Aralığı tahmin etmek için üç şeye bakarsın: rakibin koltuğu, stack'i ve ne kadar sık fold ettiği. 10 BB'de sitenin aralıklarında UTG ellerin ~%13'ünü, HJ ~%17'sini, CO ~%24'ünü, BTN ~%36'sını, SB ~%54'ünü iter. Aynı koltukta stack kısaldıkça aralık genişler: SB 15 BB'de ~%40, 10 BB'de ~%54, 6 BB'de ~%68.",
+   "Call kararı iki yüzün buluşmasıdır: fiyat (“Fiyat: gereken equity” dersi) ve rakibin all-in aralığı. Call aralığı, rakibin all-in'ine call ettiğin ellerin tamamıdır. Aynı el bir rakibe karşı rahat call, başkasına karşı fold olabilir; çünkü rakibin push aralığı değişir. Cheers'ın push aralıkları temkinli, yaklaşık çalışma aralıklarıdır; Nash tablosu ya da solver çıktısı değildir.",
+   "Aralığı tahmin etmek için üç şeye bakarsın: rakibin koltuğu, stack'i ve ne kadar sık fold ettiği. 10 BB'de Cheers'ın aralıklarında UTG ellerin ~%13'ünü, HJ ~%17'sini, CO ~%24'ünü, BTN ~%36'sını, SB ~%54'ünü iter. Aynı koltukta stack kısaldıkça aralık genişler: SB 15 BB'de ~%40, 10 BB'de ~%54, 6 BB'de ~%68.",
    "Bu yüzdeler seni yalnızca başlangıç tahminine götürür. Gerçek bir rakip bu aralıktan sapabilir: çok sıkı ya da çok sık all-in yapan oyuncular vardır. Elinde bilgi yoksa koltuk ve stack ile başla; bilgi geldikçe ayarla."
   ],
   "terimler": [
@@ -234,7 +234,7 @@
     "kimlik": "a3",
     "tip": "sayi",
     "zorluk": 2,
-    "soru": "Sitenin çalışma aralıklarında UTG, 10 BB'de ellerin yaklaşık yüzde kaçını iter? (tam sayıya yuvarla)",
+    "soru": "Cheers'ın çalışma aralıklarında UTG, 10 BB'de ellerin yaklaşık yüzde kaçını iter? (tam sayıya yuvarla)",
     "dogru": 13,
     "tolerans": 0.5,
     "birim": "%",
@@ -272,7 +272,7 @@
     "kimlik": "a5",
     "tip": "dogruYanlis",
     "zorluk": 3,
-    "soru": "Sitenin aralıklarında BTN'nin 10 BB push aralığındaki her el, 6 BB push aralığında da var.",
+    "soru": "Cheers'ın aralıklarında BTN'nin 10 BB push aralığındaki her el, 6 BB push aralığında da var.",
     "dogru": true,
     "neden": "Stack kısalınca aralık yalnızca genişler.",
     "yanilgi": "Aralığın stack'le daralacağını sanmak.",
@@ -293,7 +293,7 @@
     "kimlik": "a6",
     "tip": "eslestirme",
     "zorluk": 3,
-    "soru": "Stack ve koltuğu, sitenin aralıklarındaki yaklaşık push yüzdesiyle eşleştir.",
+    "soru": "Stack ve koltuğu, Cheers'ın aralıklarındaki yaklaşık push yüzdesiyle eşleştir.",
     "secenekler": [
      [
       "15 BB UTG",
@@ -373,7 +373,7 @@
     "kimlik": "a10",
     "tip": "dogruYanlis",
     "zorluk": 5,
-    "soru": "Sitenin yüzdeleri gerçek bir rakibin aralığını kesin biçimde tanımlar.",
+    "soru": "Cheers'ın yüzdeleri gerçek bir rakibin aralığını kesin biçimde tanımlar.",
     "dogru": false,
     "neden": "Bunlar yaklaşık çalışma aralıklarıdır; gerçek rakip sıkı ya da gevşek oynayabilir. Bilgi geldikçe tahmin ayarlanır.",
     "yanilgi": "Çalışma aralığını rakibin gerçek aralığı sanmak.",
@@ -398,9 +398,9 @@
  },
  "t6-d3": {
   "anlatim": [
-   "Bir elin equity'si tek bir ele karşı değil, rakibin push aralığına karşı hesaplanır (t3-d5). Aşağıdaki değerler sabit tohumlu bir Monte Carlo hesabından gelir (rastgele dağıtılmış çok sayıda elle yapılan simülasyon); birkaç puan sapabilir, yani \"yaklaşık\"tır. SB'nin 10 BB push aralığına (ellerin ~%54'ü) karşı: 72o ~%30, 54s ~%39, JTs ~%49, 22 ~%48, AKo ~%65, AA ~%85.",
+   "Bir elin equity'si tek bir ele karşı değil, rakibin push aralığına karşı hesaplanır (“Ante ile BB savunması” dersi). Aşağıdaki değerler sabit tohumlu bir Monte Carlo hesabından gelir (rastgele dağıtılmış çok sayıda elle yapılan simülasyon); birkaç puan sapabilir, yani \"yaklaşık\"tır. SB'nin 10 BB push aralığına (ellerin ~%54'ü) karşı: 72o ~%30, 54s ~%39, JTs ~%49, 22 ~%48, AKo ~%65, AA ~%85.",
    "Çiftler geniş aralığa karşı güçlüdür: 22 bile SB'nin geniş aralığına karşı yaklaşık yazı-tura civarındadır, çünkü geniş aralıktaki ellerin çoğu çiftten zayıftır. Aralık daraldıkça durum değişir: aynı 22, UTG'nin 10 BB aralığına (~%13) karşı ~%39'a düşer.",
-   "As'lı eller dar aralıkta daha çok kaybeder: AJo SB'nin geniş aralığına karşı ~%61, UTG'ye karşı ~%47. Dar aralıkta rakibin elinde çoğunlukla daha yüksek kickerlı as'lar ve çiftler vardır; AJo domine olur (Dominasyon). Bağlantılı eller (JTs, 54s) geniş aralıkta çiftlerden ve as'lılardan daha düşük equity taşır; fakat all-in'den sonra oynanabilirliğin faydası kalmaz, yalnızca equity sayılır."
+   "As'lı eller dar aralıkta daha çok kaybeder: AJo SB'nin geniş aralığına karşı ~%61, UTG'ye karşı ~%47. Dar aralıkta rakibin elinde çoğunlukla daha yüksek kickerlı as'lar ve çiftler vardır; AJo domine olur (Dominasyon). Bağlantılı eller (JTs, 54s) geniş aralıkta çiftlerden ve as'lılardan daha düşük equity taşır; ve all-in'den sonra oynanabilirlik bunu telafi etmez."
   ],
   "terimler": [
    "Equity",
@@ -603,7 +603,7 @@
     "kimlik": "a11",
     "tip": "secmeli",
     "zorluk": 5,
-    "soru": "BB'de A5o, SB'nin 10 BB push aralığına karşı kaçtır?",
+    "soru": "BB'de A5o'nun, SB'nin 10 BB push aralığına karşı equity'si yaklaşık kaçtır?",
     "secenekler": [
      "%37",
      "%45",
@@ -628,10 +628,10 @@
  },
  "t6-d4": {
   "anlatim": [
-   "BB'den call kararı iki adımdır: (1) fiyat: gereken equity'yi hesapla (d1); (2) elinin rakibin push aralığına karşı equity'sine bak (d3). Equity gerekenden yüksekse call, düşükse fold; ikisi birbirine yakınsa karar yakındır. ICM yokken (t7) kararı chip EV belirler.",
+   "BB'den call kararı iki adımdır: (1) fiyat: gereken equity'yi hesapla (“Fiyat: gereken equity” dersi); (2) elinin rakibin push aralığına karşı equity'sine bak (“Aralığa karşı equity” dersi). Equity gerekenden yüksekse call, düşükse fold; ikisi birbirine yakınsa karar yakındır. ICM yokken (“ICM temeli” ünitesi) kararı chip EV belirler.",
    "Örnek: BB ante 1 BB. SB 10 BB'de all-in yaptı (ellerin ~%54'ü), gereken equity %42,9. QJo bu aralığa karşı yaklaşık %50 taşır: call. 54s ise yaklaşık %39: yetmez, fold. İki el de \"ucuz fiyat\" ve \"bağlantılı\" görünür; fark equity'dedir.",
    "Blind'ın zaten potta olması, call etmek için bir neden değildir. Koyduğun 1 BB geri gelmez, ama call etmek için yeni 9 BB koyarsın; karar yalnızca bu 9 BB'nin kazandıracağına bakar. Çok kısa stack'te (6 BB) fiyat daha ucuz olduğu için aralık daha geniştir.",
-   "Hesap rakibin aralığını bildiğini varsayar. Aralık tahminden ayrılırsa, eşiğe yakın kararlar da değişir (t6-d2)."
+   "Hesap rakibin aralığını bildiğini varsayar. Aralık tahminden ayrılırsa, eşiğe yakın kararlar da değişir (“Rakibin itme aralığı” dersi)."
   ],
   "terimler": [
    "Pot odds",
@@ -827,7 +827,7 @@
    "BB'de arkanda konuşacak oyuncu yoktur: call edince el biter ya da heads-up gider. Diğer koltuklardan call edersen arkandaki oyuncular da konuşur ve call ya da raise edebilir. Bu iki şeyi değiştirir: fiyat ve call sonrası ne olabileceği.",
    "Fiyat: BTN'de CO'nun 10 BB all-in'ine call ederken blind koymamışsındır. Pot 10 + 0,5 + 1 + 1 = 12,5 BB, call 10 BB: gereken equity 10 / 22,5 ≈ %44,4. BB'nin aynı spotta 9 / 21,5 ≈ %41,9'u daha ucuzdur, çünkü blind'ı zaten potta.",
    "Arkadaki oyuncular: onlar da call ederse (ya da sen call ettikten sonra biri raise ederse) birden fazla rakibe karşı oynarsın (multiway). Bu müfredat çok oyunculu all-in equity'si vermez; yön şudur: arkada oyuncu varken, ne kadar çok varsa, call aralığı çoğunlukla daha dardır. Bu da yalnızca fiyata bakılırsa gözden kaçar.",
-   "Bu bir yöndür; bilgi (ör. arkadaki oyuncuların çok kısa stack'li olduğu) kararı etkileyebilir. ICM ayrıca t7'de."
+   "Bu bir yöndür; bilgi (ör. arkadaki oyuncuların çok kısa stack'li olduğu) kararı etkileyebilir. ICM ayrıca “ICM temeli” ünitesinde."
   ],
   "terimler": [
    "Multiway",
@@ -913,14 +913,14 @@
     "kimlik": "a6",
     "tip": "secmeli",
     "zorluk": 4,
-    "soru": "Bu spotta hangi koltuktan call etmek aynı el için genellikle en rahat olur?",
+    "soru": "CO 10 BB ile all-in yaptı. Aynı el için hangi koltuktan call genellikle en rahattır?",
     "secenekler": [
      "BB: en ucuz fiyat, arkada kimse yok",
-     "UTG: ilk konuşan",
-     "BTN: pozisyonda"
+     "SB: arkada yalnızca BB var",
+     "BTN: arkada SB ve BB var"
     ],
     "dogru": 0,
-    "neden": "BB, fiyatı en ucuz ve arkada oyuncu bırakmayan koltuktur.",
+    "neden": "BB'de blind'ın potta (9 BB ödersin) ve arkada oyuncu yoktur; SB'de 9,5 BB ödersin ve arkada BB vardır; BTN'de 10 BB ödersin ve arkada iki oyuncu vardır.",
     "yanilgi": "Pozisyon avantajını all-in'e call için ölçüt sanmak.",
     "dogrulamaGerekli": false
    },
@@ -995,15 +995,15 @@
     "kimlik": "a11",
     "tip": "secmeli",
     "zorluk": 5,
-    "soru": "BTN'de CO'nun 10 BB all-in'ine karşı eşiğe yakın bir elin var ve SB fold etti; arkanda yalnızca BB kaldı. Ne değişir?",
+    "soru": "BB ante 1 BB. CO 10 BB ile all-in yaptı, BTN fold etti; SB'desin ve eşiğe yakın bir elin var. Arkanda yalnızca BB var. Hangisi doğrudur?",
     "secenekler": [
-     "Arkada yalnızca BB kaldı; yine de BB call ederse multiway olursun",
-     "Hiçbir şey değişmez",
-     "Artık heads-up garantidir"
+     "Arkada yalnızca BB var, ama BB call ederse yine multiway olursun",
+     "Arkanda kimse kalmadı",
+     "Heads-up garantidir"
     ],
     "dogru": 0,
-    "neden": "SB fold edince geride yalnızca BB kalır, ama BB'nin call etme ihtimali hâlâ vardır.",
-    "yanilgi": "Bir oyuncunun fold'unun heads-up'ı garanti ettiğini sanmak.",
+    "neden": "BTN fold edince arkanda yalnızca BB kalır; BB'nin call etme ihtimali hâlâ vardır. Ayrıca SB'de 0,5 BB'n potta olduğu için 9,5 BB ödersin.",
+    "yanilgi": "Önündeki oyuncunun fold'unun heads-up'ı garanti ettiğini sanmak.",
     "dogrulamaGerekli": false
    }
   ]
@@ -1012,7 +1012,7 @@
   "anlatim": [
    "Açtın, arkandan biri all-in yaptı. Açılış için koyduğun chip'ler pottadır ve geri gelmez (batık maliyet); karar yalnızca call için koyacağın yeni chip'lere ve elinin aralığa karşı equity'sine bağlıdır. Gereken equity yine ödenecek / (pot + ödenecek)'tir; pot artık senin açılışını da içerir.",
    "Örnek: BB ante 1 BB. HJ'de 2,2 BB'ye açtın, SB 14 BB ile all-in yaptı, BB fold etti. Potta 2,2 + 14 + 1 + 1 = 18,2 BB. Açılışın zaten potta olduğu için call için 11,8 BB daha koyarsın: gereken equity 11,8 / 30 ≈ %39,3. 88'in SB'nin geniş resteal aralığına (notta yazan: 22+, A2s+, A8o+, KTs+, KQo, QJs, ellerin yaklaşık %17'si) karşı equity'si yaklaşık %55'tir: call.",
-   "Rakibin aralığı ne kadar dar olursa karar o kadar zorlaşır: aynı 88, çok dar bir aralığa karşı eşiğe yaklaşır. Sık resteal yapan bir rakibe karşı call aralığın genişler; nadir resteal yapana karşı daralır (t4-d3)."
+   "Rakibin aralığı ne kadar dar olursa karar o kadar zorlaşır: aynı 88, çok dar bir aralığa karşı eşiğe yaklaşır. Sık resteal yapan bir rakibe karşı call aralığın genişler; nadir resteal yapana karşı daralır (“Resteal: 3-bet all-in” dersi)."
   ],
   "terimler": [
    "Resteal",
@@ -1048,7 +1048,8 @@
     "denetim": {
      "tur": "toplam",
      "terimler": [
-      11.8
+      14,
+      -2.2
      ]
     }
    },
@@ -1266,7 +1267,7 @@
  },
  "t6-k": {
   "anlatim": [
-   "Bu kontrol, ünitenin altı dersinden karışık sorular içerir. Aksi yazılmadıkça BB ante 1 BB'dir; ICM yoktur. Push aralıkları sitenin temkinli, yaklaşık çalışma aralıklarıdır; Nash tablosu değildir."
+   "Bu kontrol, ünitenin altı dersinden karışık sorular içerir. Aksi yazılmadıkça BB ante 1 BB'dir; ICM yoktur. Push aralıkları Cheers'ın temkinli, yaklaşık çalışma aralıklarıdır; Nash tablosu değildir."
   ],
   "terimler": [],
   "alistirmalar": [
@@ -1504,7 +1505,7 @@
     "kimlik": "a3",
     "tip": "secmeli",
     "zorluk": 3,
-    "soru": "Sitenin aralıklarında UTG, 10 BB'de ellerin yaklaşık yüzde kaçını iter?",
+    "soru": "Cheers'ın aralıklarında UTG, 10 BB'de ellerin yaklaşık yüzde kaçını iter?",
     "secenekler": [
      "%13",
      "%24",
@@ -1613,7 +1614,7 @@
  },
  "t6-t": {
   "anlatim": [
-   "Bu test, turnuva pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler (o1–o4), turnuva nedir, stack'i ölçmek, derin ve orta stack, push/fold ve all-in'e call. 20 soru. Aksi yazılmadıkça BB ante 1 BB, açılış 2,2 BB'dir ve ICM yoktur. Push aralıkları sitenin yaklaşık çalışma aralıklarıdır; equity değerleri Monte Carlo ile hesaplandı ve yaklaşıktır."
+   "Bu test, turnuva pistinde buraya kadar olan bütün üniteleri birlikte yoklar: temel üniteler, turnuva nedir, stack'i ölçmek, derin ve orta stack, push/fold ve all-in'e call. 20 soru. Aksi yazılmadıkça BB ante 1 BB, açılış 2,2 BB'dir ve ICM yoktur. Push aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır; equity değerleri Monte Carlo ile hesaplandı ve yaklaşıktır."
   ],
   "terimler": [],
   "alistirmalar": [
@@ -1621,36 +1622,36 @@
     "kimlik": "a1",
     "tip": "secmeli",
     "zorluk": 1,
-    "soru": "A♠ K♦ hangi el adıyla yazılır?",
+    "soru": "Q♥ J♥ hangi el adıyla yazılır?",
     "secenekler": [
-     "AKs",
-     "AKo",
-     "KAo"
+     "QJs",
+     "QJo",
+     "JQs"
     ],
-    "dogru": 1,
-    "neden": "Farklı renk: offsuit, büyük değer önce yazılır: AKo.",
+    "dogru": 0,
+    "neden": "Aynı renk: suited; büyük değer önce yazılır: QJs.",
     "yanilgi": "Renkleri karıştırmak ya da küçük değeri önce yazmak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "yazim",
-     "kartlar": "A♠ K♦"
+     "kartlar": "Q♥ J♥"
     }
    },
    {
     "kimlik": "a2",
     "tip": "sayi",
     "zorluk": 2,
-    "soru": "AKo kaç kombinasyondan oluşur?",
-    "dogru": 12,
+    "soru": "KQs kaç kombinasyondan oluşur?",
+    "dogru": 4,
     "tolerans": 0,
     "birim": "kombinasyon",
-    "neden": "4 × 4 = 16 renk eşleşmesinden 4'ü suited: 16 − 4 = 12.",
-    "yanilgi": "Suited kombinasyonları da sayıp 16 demek.",
+    "neden": "Suited bir el dört renkte birer kez olabilir: 4 kombinasyon.",
+    "yanilgi": "Offsuit sayısını (12) kullanmak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "kombo",
      "eller": [
-      "AKo"
+      "KQs"
      ]
     }
    },
@@ -1658,11 +1659,11 @@
     "kimlik": "a3",
     "tip": "sayi",
     "zorluk": 2,
-    "soru": "BB ante 1 BB. BTN 2,2 BB açtı, blind'ler henüz konuşmadı. Potta kaç BB var?",
-    "dogru": 4.7,
-    "tolerans": 0.1,
+    "soru": "BB ante 1 BB. CO 2 BB açtı, BTN fold etti, blind'ler henüz konuşmadı. Potta kaç BB var?",
+    "dogru": 4.5,
+    "tolerans": 0,
     "birim": "BB",
-    "neden": "0,5 + 1 + 1 + 2,2 = 4,7 BB.",
+    "neden": "0,5 + 1 + 1 (ante) + 2 = 4,5 BB.",
     "yanilgi": "Ante'yi unutmak.",
     "dogrulamaGerekli": false,
     "denetim": {
@@ -1671,7 +1672,7 @@
      "bb": 1,
      "ante": 1,
      "ekler": [
-      2.2
+      2
      ]
     }
    },
@@ -1679,19 +1680,19 @@
     "kimlik": "a4",
     "tip": "secmeli",
     "zorluk": 2,
-    "soru": "BB ante 1 BB'li masada stack'in 30 BB. M'n kaçtır?",
+    "soru": "BB ante 1 BB. 6 kişilik masada stack'in 20 BB. M'n kaçtır?",
     "secenekler": [
-     "M = 12",
-     "M = 20",
-     "M = 30"
+     "M = 8",
+     "M = 13",
+     "M = 20"
     ],
     "dogru": 0,
-    "neden": "Bir masa turu 2,5 BB tutar: 30 / 2,5 = 12.",
-    "yanilgi": "Ante'siz formülle 20 bulmak.",
+    "neden": "Bir masa turu 2,5 BB tutar: 20 / 2,5 = 8.",
+    "yanilgi": "Ante'siz formülle 13 civarı bulmak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "mOrani",
-     "stack": 30,
+     "stack": 20,
      "sb": 0.5,
      "bb": 1,
      "ante": 1
@@ -1701,33 +1702,33 @@
     "kimlik": "a5",
     "tip": "sayi",
     "zorluk": 3,
-    "soru": "BB ante 1 BB. BTN 2,2 BB açtı, SB fold etti. BB'de call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 20.3,
+    "soru": "BB ante 1 BB. CO 2 BB açtı, BTN ve SB fold etti. BB'de call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
+    "dogru": 18.2,
     "tolerans": 0.1,
     "birim": "%",
-    "neden": "Pot 4,7 BB; 1,2 BB ödersin: 1,2 / 5,9 ≈ %20,3.",
-    "yanilgi": "Paydaya ödeyeceğin miktarı koymamak.",
+    "neden": "Pot 4,5 BB; 1 BB ödersin: 1 / 5,5 ≈ %18,2.",
+    "yanilgi": "Blind'ını ödenecek miktara eklemek.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "gerekenEquity",
-     "call": 1.2,
-     "pot": 4.7
+     "call": 1,
+     "pot": 4.5
     }
    },
    {
     "kimlik": "a6",
     "tip": "sayi",
     "zorluk": 3,
-    "soru": "BB ante 1 BB. 2,2 BB'lik çalma için başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 46.8,
+    "soru": "BB ante 1 BB. Herkes sana kadar fold etti; BTN'den 2 BB'lik çalma için başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
+    "dogru": 44.4,
     "tolerans": 0.1,
     "birim": "%",
-    "neden": "2,2 / (2,2 + 2,5) ≈ %46,8.",
+    "neden": "2 / (2 + 2,5) ≈ %44,4.",
     "yanilgi": "Ante'siz potla hesaplamak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "basabasFold",
-     "risk": 2.2,
+     "risk": 2,
      "pot": 2.5
     }
    },
@@ -1735,20 +1736,20 @@
     "kimlik": "a7",
     "tip": "sayi",
     "zorluk": 3,
-    "soru": "Büyük blind 400. Sen 12.000 chip, rakibin 8.800 chip. Efektif stack kaç BB?",
-    "dogru": 22,
+    "soru": "Büyük blind 500. Sen 9.000 chip, rakibin 14.000 chip. Efektif stack kaç BB?",
+    "dogru": 18,
     "tolerans": 0,
     "birim": "BB",
-    "neden": "Küçük stack 8.800; 8.800 / 400 = 22 BB.",
+    "neden": "Küçük stack 9.000; 9.000 / 500 = 18 BB.",
     "yanilgi": "Büyük stack'i kullanmak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "efektif",
      "stackler": [
-      "12.000",
-      "8.800"
+      "9.000",
+      "14.000"
      ],
-     "bb": 400
+     "bb": 500
     }
    },
    {
@@ -1770,16 +1771,16 @@
     "kimlik": "a9",
     "tip": "sayi",
     "zorluk": 3,
-    "soru": "BB ante 1 BB. Pot 2,5 BB. 10 BB ile push yaptın. Call edildiğinde hiç kazanmadığını varsayarsan başabaş fold oranı yüzde kaçtır?",
-    "dogru": 80,
-    "tolerans": 0,
+    "soru": "BB ante 1 BB. Pot 2,5 BB. 12 BB ile push yaptın. Call edildiğinde hiç kazanmadığını varsayarsan başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
+    "dogru": 82.8,
+    "tolerans": 0.1,
     "birim": "%",
-    "neden": "10 / 12,5 = %80.",
+    "neden": "12 / 14,5 ≈ %82,8.",
     "yanilgi": "Paydaya yalnızca potu koymak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "basabasFold",
-     "risk": 10,
+     "risk": 12,
      "pot": 2.5
     }
    },
@@ -1787,35 +1788,37 @@
     "kimlik": "a10",
     "tip": "siralama",
     "zorluk": 3,
-    "soru": "10 BB'de koltukları push aralığı dardan genişe sırala.",
+    "soru": "6 BB'de, herkes fold etmişken, koltukları push aralığı dardan genişe sırala.",
     "secenekler": [
      "UTG",
-     "HJ",
+     "CO",
      "BTN",
      "SB"
     ],
-    "neden": "~%13, %17, %36, %54.",
+    "neden": "6 BB'de UTG ~%20, CO ~%33, BTN ~%48, SB ~%68.",
     "yanilgi": "SB'yi en dar sanmak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "pushSirasi",
-     "stack": 10
+     "stack": 6
     }
    },
    {
     "kimlik": "a11",
-    "tip": "secmeli",
+    "tip": "sayi",
     "zorluk": 4,
-    "soru": "15–25 BB'de geç pozisyon açılışına resteal çoğunlukla nasıl yapılır?",
-    "secenekler": [
-     "All-in",
-     "Min-raise ile küçük bir 3-bet",
-     "Limp"
-    ],
-    "dogru": 0,
-    "neden": "Küçük bir 3-bet zaten stack'in büyük kısmıdır; sonra fold etmek pahalıdır.",
-    "yanilgi": "Derin stack'teki küçük 3-bet'i kısa stack'e taşımak.",
-    "dogrulamaGerekli": false
+    "soru": "BB ante 1 BB. BTN 2,2 BB açtı. SB'desin, 16 BB; all-in için 15,5 BB daha koyarsın. Call edildiğinde hiç kazanmadığını varsayarsan resteal'in başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
+    "dogru": 76.7,
+    "tolerans": 0.1,
+    "birim": "%",
+    "neden": "Pot 4,7 BB; 15,5 / (15,5 + 4,7) = 15,5 / 20,2 ≈ %76,7.",
+    "yanilgi": "SB'de koyduğun 0,5 BB'yi riske ayrıca katmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "basabasFold",
+     "risk": 15.5,
+     "pot": 4.7
+    }
    },
    {
     "kimlik": "a12",
@@ -1827,15 +1830,15 @@
      "All-in (10 BB)"
     ],
     "dogru": 1,
-    "neden": "A5o, BTN'nin 10 BB aralığında.",
-    "yanilgi": "As'lı zayıf kicker'ı fold etmek.",
+    "neden": "JTo, Cheers'ın 10 BB çalışma aralığında BTN'den itilir.",
+    "yanilgi": "İki yüksek kartı geç pozisyonda fold etmek.",
     "dogrulamaGerekli": false,
-    "spotKimlik": "p10-BTN-A5o",
+    "spotKimlik": "p10-BTN-JTo",
     "denetim": {
      "tur": "push",
      "stack": 10,
      "poz": "BTN",
-     "el": "A5o"
+     "el": "JTo"
     }
    },
    {
@@ -1844,7 +1847,7 @@
     "zorluk": 4,
     "soru": "Nash push/fold tabloları ödül yapısını (ICM) hesaba katmaz.",
     "dogru": true,
-    "neden": "Yalnızca chip EV; ICM t7'de.",
+    "neden": "Yalnızca chip EV; ICM “ICM temeli” ünitesinde.",
     "yanilgi": "Tabloyu bubble'da aynen kullanmak.",
     "dogrulamaGerekli": false
    },
@@ -1852,104 +1855,122 @@
     "kimlik": "a14",
     "tip": "sayi",
     "zorluk": 4,
-    "soru": "BB ante 1 BB. SB 10 BB ile all-in yaptı. BB'desin. Call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 42.9,
-    "tolerans": 0.1,
+    "soru": "BB ante 1 BB. SB 12 BB ile all-in yaptı. BB'desin. Call için gereken equity yüzde kaçtır?",
+    "dogru": 44,
+    "tolerans": 0,
     "birim": "%",
-    "neden": "9 / 21 ≈ %42,9.",
+    "neden": "Pot 12 + 1 + 1 = 14 BB; 11 BB ödersin: 11 / 25 = %44.",
     "yanilgi": "Ödenecek miktarı payda dışında bırakmak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "gerekenEquity",
-     "call": 9,
-     "pot": 12
+     "call": 11,
+     "pot": 14
     }
    },
    {
     "kimlik": "a15",
     "tip": "secmeli",
     "zorluk": 4,
-    "soru": "SB'nin 10 BB push aralığına karşı AKo'nun equity'si yaklaşık kaçtır?",
+    "soru": "SB'nin 10 BB push aralığına karşı KQo'nun equity'si yaklaşık kaçtır?",
     "secenekler": [
-     "%50",
-     "%55",
-     "%65",
-     "%75"
+     "%47",
+     "%57",
+     "%67"
     ],
-    "dogru": 2,
-    "neden": "~%65.",
-    "yanilgi": "Premium eli olduğundan düşük saymak.",
+    "dogru": 1,
+    "neden": "Monte Carlo hesabıyla yaklaşık %57.",
+    "yanilgi": "İki yüksek kartı geniş aralığa karşı olduğundan zayıf saymak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "equityAraliga",
-     "el": "AKo",
+     "el": "KQo",
      "itme": [
       "10",
       "SB"
      ],
-     "yaklasik": 65
+     "yaklasik": 57
     }
    },
    {
     "kimlik": "a16",
     "tip": "sayi",
     "zorluk": 5,
-    "soru": "Cep çiftiyle flop'ta set ya da daha iyisini yapma ihtimali yaklaşık yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 11.8,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "19.600 flop'un 2.304'ü: yaklaşık %11,8.",
-    "yanilgi": "İhtimali büyük tahmin etmek.",
+    "soru": "Flop'ta potta 7 BB var; kalan stack'ler 14 ve 21 BB. SPR kaçtır?",
+    "dogru": 2,
+    "tolerans": 0,
+    "birim": "",
+    "neden": "Efektif stack 14 BB; 14 / 7 = 2.",
+    "yanilgi": "Büyük stack'i kullanmak.",
     "dogrulamaGerekli": false,
     "denetim": {
-     "tur": "flopTutma",
-     "cep": "99"
+     "tur": "spr",
+     "stackler": [
+      14,
+      21
+     ],
+     "pot": 7
     }
    },
    {
     "kimlik": "a17",
-    "tip": "dogruYanlis",
+    "tip": "sayi",
     "zorluk": 5,
-    "soru": "Bubble'da chip'lerini iki katına çıkarmak ödül payını da iki katına çıkarır.",
-    "dogru": false,
-    "neden": "Ödül sıraya göre dağıtılır; chip ile ödül payı orantılı değildir (t2-d5).",
-    "yanilgi": "Chip'i doğrudan ödül payı sanmak.",
-    "dogrulamaGerekli": false
+    "soru": "Ödül tablosu: 1. %50, 2. %30, 3. %20. Birinci ile ikinci arasındaki fark kaç puandır?",
+    "dogru": 20,
+    "tolerans": 0,
+    "birim": "puan",
+    "neden": "50 − 30 = 20 puan. Chip'ini ikiye katlamak ödül payını ikiye katlamaz; ödül sıraya göre dağıtılır.",
+    "yanilgi": "Payları chip'le orantılı sanmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "odul",
+     "paylar": [
+      50,
+      30,
+      20
+     ],
+     "soru": "fark",
+     "siralar": [
+      1,
+      2
+     ]
+    }
    },
    {
     "kimlik": "a18",
     "tip": "spot",
     "zorluk": 5,
-    "soru": "BB ante 1 BB. SB 10 BB ile all-in yaptı. BB'desin. Hamlen?",
+    "soru": "BB ante 1 BB. BTN 15 BB ile all-in yaptı, SB fold etti. BB'desin. Hamlen?",
     "secenekler": [
      "Fold",
-     "Call (9 BB)"
+     "Call (14 BB)"
     ],
     "dogru": 1,
-    "neden": "Gereken %42,9; QJo yaklaşık %50.",
-    "yanilgi": "İki yüksek kartı fold etmek.",
+    "neden": "Gereken %44,4; 66 BTN'nin 15 BB aralığına karşı bunun belirgin üzerinde.",
+    "yanilgi": "Orta çifti 15 BB'lik all-in karşısında fold etmek.",
     "dogrulamaGerekli": false,
-    "spotKimlik": "s10-SB-QJo",
+    "spotKimlik": "s15-BTN-66",
     "denetim": {
      "tur": "callShove",
-     "spot": "s10-SB-QJo"
+     "spot": "s15-BTN-66"
     }
    },
    {
     "kimlik": "a19",
     "tip": "sayi",
     "zorluk": 5,
-    "soru": "BB ante 1 BB. CO 10 BB ile all-in yaptı. BTN'desin, SB ve BB henüz konuşmadı. Call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 44.4,
+    "soru": "BB ante 1 BB. CO'dan 2,2 BB açtın, BTN 15 BB ile all-in yaptı, SB ve BB fold etti. Call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
+    "dogru": 39.4,
     "tolerans": 0.1,
     "birim": "%",
-    "neden": "10 / 22,5 ≈ %44,4.",
-    "yanilgi": "BB'deki fiyatı kullanmak.",
+    "neden": "Pot 15 + 2,2 + 0,5 + 1 + 1 = 19,7 BB; call 12,8 BB: 12,8 / 32,5 ≈ %39,4.",
+    "yanilgi": "Açılışı ödenecek miktara eklemek ya da SB'nin ölü parasını unutmak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "gerekenEquity",
-     "call": 10,
-     "pot": 12.5
+     "call": 12.8,
+     "pot": 19.7
     }
    },
    {
