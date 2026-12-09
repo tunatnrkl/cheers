@@ -112,7 +112,7 @@ export function AnaEkran({ k, depo }: { k: Kaynak; depo: DepoDurumu }) {
                 </span>
                 <div>
                   <p className="font-bold">Tekrar zamanı</p>
-                  <p className="text-sm text-muted">Kısa bir tekrar, dersi aklında tutar. Aralıklar 1, 3, 7 gün.</p>
+                  <p className="text-sm text-muted">Kısa bir tekrar, dersi aklında tutar. Aralıklar 1, 3, 7 ve 21 gün.</p>
                 </div>
               </div>
               <ul className="flex flex-col gap-3">

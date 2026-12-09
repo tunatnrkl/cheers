@@ -231,17 +231,24 @@ function Oturum({
   }, []);
 
   const cik = useCallback(() => router.push(donus, { scroll: false }), [router, donus]);
+  // Çıkış onayı kapanınca odak derste kalır (DEVAM ya da soru başlığı); body'ye düşmez.
+  const onayKapat = useCallback(() => {
+    setCikis(false);
+    requestAnimationFrame(() => (devam.current ?? baslik.current)?.focus());
+  }, []);
   useEffect(() => {
     const tus = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.preventDefault();
       if (ipucuAcik && !sonuc) ipucuKapat();
-      else if (asama === "soru" && ilk.length > 0) setCikis((v) => !v);
-      else cik();
+      else if (asama === "soru" && ilk.length > 0) {
+        if (cikis) onayKapat();
+        else setCikis(true);
+      } else cik();
     };
     document.addEventListener("keydown", tus);
     return () => document.removeEventListener("keydown", tus);
-  }, [asama, ilk.length, cik, ipucuAcik, sonuc, ipucuKapat]);
+  }, [asama, ilk.length, cik, ipucuAcik, sonuc, ipucuKapat, cikis, onayKapat]);
 
   function ipucuAc() {
     setIpucuAcik(true);
@@ -341,7 +348,7 @@ function Oturum({
               Dersten çıkılsın mı? Bu oturumdaki cevaplar kaydedilmez; ders yol haritasında seni bekler.
             </p>
             <div className="flex gap-2">
-              <button type="button" className="btn" autoFocus onClick={() => setCikis(false)}>
+              <button type="button" className="btn" autoFocus onClick={onayKapat}>
                 Derse dön
               </button>
               <button type="button" className="btn btn-ghost" onClick={cik}>
@@ -556,7 +563,9 @@ function GeriBildirim({
           </div>
         )}
         {anlatim && (
-          <section id="anlatim-panel" aria-labelledby="anlatim-baslik" className="og-giris flex flex-col gap-2">
+          // Uzun anlatımda panel kendi içinde kayar; KONTROL ET kaydırma alanının dışında, hep görünür kalır.
+          // Negatif kenar + iç boşluk: yerleşim aynı, odak halkası kırpılmaz.
+          <section id="anlatim-panel" aria-labelledby="anlatim-baslik" className="og-giris -mx-3 -mt-3 flex min-h-0 flex-col gap-2 overflow-y-auto px-3 pt-3">
             <div className="flex items-center justify-between gap-3">
               <h3 id="anlatim-baslik" ref={anlatim.baslikRef} tabIndex={-1} className="font-sans text-sm font-bold">
                 Anlatım: {anlatim.ders.baslik}
