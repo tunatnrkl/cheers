@@ -105,15 +105,13 @@ export function AnaEkran({ k, depo }: { k: Kaynak; depo: DepoDurumu }) {
       {(vadeler.length > 0 || hataSay > 0) && (
         <div className={`grid gap-4 ${vadeler.length > 0 && hataSay > 0 ? "md:grid-cols-2" : ""}`}>
           {vadeler.length > 0 && (
-            <section aria-labelledby="tekrar-zamani" className="card flex flex-col gap-3 border-accent/50">
+            <section aria-label="Tekrar zamanı" className="card flex flex-col gap-3 border-accent/50">
               <div className="flex items-center gap-3">
                 <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-soft text-accent-text">
                   <Simge ad="tekrar" boyut={24} />
                 </span>
                 <div>
-                  <h2 id="tekrar-zamani" className="font-sans font-bold">
-                    Tekrar zamanı
-                  </h2>
+                  <p className="font-bold">Tekrar zamanı</p>
                   <p className="text-sm text-muted">Kısa bir tekrar, dersi aklında tutar. Aralıklar 1, 3, 7 gün.</p>
                 </div>
               </div>
@@ -146,9 +144,9 @@ export function AnaEkran({ k, depo }: { k: Kaynak; depo: DepoDurumu }) {
                   <Simge ad="hedef" boyut={24} />
                 </span>
                 <div>
-                  <h2 className="font-sans font-bold">
+                  <p className="font-bold">
                     Hatalarım: <span className="tabular-nums">{hataSay}</span> soru bekliyor
-                  </h2>
+                  </p>
                   <p className="text-sm text-muted">Yanlış yaptığın sorulardan en fazla {HATA_OTURUM}&apos;u; ilk denemede doğru bildiklerin listeden düşer.</p>
                 </div>
               </div>
