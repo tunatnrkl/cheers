@@ -127,7 +127,7 @@ export function YolHaritasi({ k, depo, pist }: Props) {
                   else bantlar.current.delete(u.kimlik);
                 }}
               >
-                <UniteBandi u={u} sira={ui + 1} tamam={uo.tamam} toplam={uo.toplam} dolu={dolu} gecildi={yer.seviye !== null && ui < yer.baslangic} />
+                <UniteBandi u={u} sira={ui + 1} tamam={uo.tamam} toplam={uo.toplam} dolu={dolu} gecildi={ui < yer.gecildiSiniri} />
                 {dolu ? (
                   <ol className="og-yol" aria-label={`Ünite ${ui + 1} dersleri`}>
                     {u.dersler.map((d, di) => (

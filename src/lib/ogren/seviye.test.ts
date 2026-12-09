@@ -166,6 +166,21 @@ describe("'Seviyenle geçildi' (S6/4; iskelet §4.1/4–5)", () => {
     expect(dersDurumu(g, { ...ust, dersler: { ...ust.dersler, "c7-d2": { basla: "2026-12-01T10:00:00.000Z", sonuclar: [], yanlis: [], tur: 0 } } }, "c7-d2", "cash")).toBe("devam");
     expect(dersDurumu(g, ust, "c7-d2", "cash")).toBe("gecildi");
   });
+  it("öneri hazır olmayan seviyeden önceki üniteye düşünce o ders ve ünitesi 'geçildi' görünmez (iskelet §4.3: şu anki ders önce gelir)", () => {
+    for (const [pist, n] of [["cash", 8], ["cash", 9], ["cash", 10], ["turnuva", 7], ["turnuva", 10]] as const) {
+      const s = seviyeli(pist, n);
+      const y = yerlestir(g, s, pist);
+      expect(y.hazirlaniyor).toBe(true);
+      const u = g.dersUnite.get(y.oneri!)!;
+      for (const x of g.uniteler.get(u)!.dersler) expect(dersDurumu(g, s, x.kimlik, pist)).not.toBe("gecildi");
+      expect(y.gecildiSiniri).toBe(pistUniteleri(g, pist).findIndex((v) => v.kimlik === u));
+      // Önceki üniteler yine "geçildi"
+      expect(dersDurumu(g, s, "o1-d1", pist)).toBe("gecildi");
+    }
+    // Hazır başlangıç ünitesinde sınır başlangıçtır
+    expect(yerlestir(g, seviyeli("cash", 5), "cash").gecildiSiniri).toBe(yerlestir(g, seviyeli("cash", 5), "cash").baslangic);
+    expect(yerlestir(g, bosDurum(), "cash").gecildiSiniri).toBe(0);
+  });
   it("seviyeAyarla yalnızca o pistin seviyesini değiştirir ve 1–10'a sıkıştırır", () => {
     const r = seviyeAyarla(bosDurum(), "turnuva", 14);
     expect(r).toEqual({ ...bosDurum(), seviye: { cash: null, turnuva: 10 } });

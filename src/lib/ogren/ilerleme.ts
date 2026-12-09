@@ -438,7 +438,7 @@ function seviyeyleGecildi(dz: Dizin, durum: Durum, pist: PistKimlik, kimlik: str
   if (seviye === null) return false;
   const us = pistUniteleri(dz, pist);
   const ui = us.findIndex((u) => u.kimlik === dz.dersUnite.get(kimlik));
-  return ui >= 0 && ui < baslangicSirasi(dz, pist, seviye) && !durum.dersler[kimlik]?.tamam;
+  return ui >= 0 && ui < yerlestir(dz, durum, pist).gecildiSiniri && !durum.dersler[kimlik]?.tamam;
 }
 
 export type Yerlesim = {
@@ -450,6 +450,12 @@ export type Yerlesim = {
   oneri: string | null;
   /** Başlangıç ünitesinin içeriği henüz yok: "Seviye N üniteleri hazırlanıyor" uyarısı */
   hazirlaniyor: boolean;
+  /**
+   * Bu sıradan önceki ünitelerin bitmemiş dersleri "Seviyenle geçildi". Normalde başlangıç ünitesi;
+   * öneri başlangıçtan önceki bir hazır üniteye düştüyse (hazırlanıyor) o ünite: "Şu anki ders"
+   * durumu "geçildi"den önce gelir (iskelet §4.3), önerilen ders ve ünitesi geçilmiş görünmez.
+   */
+  gecildiSiniri: number;
 };
 
 /**
@@ -470,12 +476,14 @@ export function yerlestir(dz: Dizin, durum: Durum, pist: PistKimlik, haric?: str
     oneri = (yakin && sirali.find((x) => x.ui === yakin.ui && uygun(x.d))) || sirali.find((x) => uygun(x.d));
   }
   const bu = us[bi];
+  const oi = oneri ? oneri.ui : bi;
   return {
     seviye,
     baslangic: bi,
     baslangicUnite: bu?.kimlik ?? null,
     oneri: oneri?.d.kimlik ?? null,
     hazirlaniyor: seviye !== null && !!bu && !bu.dersler.some((d) => icerikVar(dz, d)),
+    gecildiSiniri: seviye === null ? 0 : Math.min(bi, oi),
   };
 }
 
