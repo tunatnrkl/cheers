@@ -97,7 +97,7 @@ Yayınlandığında kullanıcı şunları görür:
 
 ## 3. Kabul ölçütleri
 
-Tarayıcı betiği: Playwright, statik derleme (`out/`, `/cheers` taban yolu), 390x844 ve 1440x900. **SONUÇ_YERİ** Ekran görüntüleri [`ekran/dalga-3/`](ekran/dalga-3/) klasöründe.
+Tarayıcı betiği: Playwright, statik derleme (`out/`, `/cheers` taban yolu), 390x844 ve 1440x900. **136/136 ölçüm geçti** (390: 68, 1440: 68; konteyner yeniden başladığı için 1440 ayrıca, aynı betikle koşuldu). Ekran görüntüleri [`ekran/dalga-3/`](ekran/dalga-3/) klasöründe.
 
 | Ölçüt | Sonuç | Nasıl |
 |---|---|---|
