@@ -212,3 +212,25 @@ Açık kalanlar (yayını engellemez):
 - Seviyesi seçilmemiş kayıtlı kullanıcının "şu anki ders"i yeni zorunlu derse (o1-d6) döner. Kilit yok, öneri kuralı gereği.
 - Fold koltuğu kontrastı (yukarıdaki istisna).
 - Gerçek ekran okuyucuyla deneme yapılmadı.
+
+## 2026-12-09 · Kapı P: Turnuva kursu tasarımı · ONAY
+
+KARAR: ONAY (düzeltmeler Onay Ajanı ve bağımsız ikinci uzman tarafından doğrudan `docs/poker-uzman/tasarim.md`'ye işlendi; bölüm 7 "Denetim düzeltmeleri"). Yayın: HAYIR (yalnızca tasarım belgesi; yayınlanacak kod yok). Adım 0 düzeltilmiş belgeyle başlayabilir.
+
+Gerekçe:
+- Ürün sahibinin isteği karşılanıyor: hesap alıştırması (gereken equity, başabaş fold, M, SPR, equity yüzdesi) yeni pistte yok; her ders tek karar ve "Hamlen?" senaryosu; "1–2 yıl / iyiyim" = seviye 6, ileri bölümden (Preflop ileri) başlar; kısa test tavanı 6 kimseyi ileri bölümün başından öteye yerleştirmiyor.
+- Seviye derinliği: ileri bölüm (aralık/nut avantajı, kovalar, geometrik boyut, polarizasyon ve blocker'lı blöf, check-raise/overbet, ICM rolleri, PKO kapsama, satellite) 2 yıllık düzenli oyuncunun tipik bilgisinin üstünde. Temel bölüm (30 ders, 8–9 alıştırma) yeni başlayan için makul ve deneyimli kullanıcı için atlanıyor.
+- Strateji denetimi: tasarımdaki bütün derslerin karar satırı ve tam metinli senaryoları okundu; 18 madde düzeltildi (fiyat ve SPR aritmetiği, BB istisnası, kısa stack açılış ve SB 15–20 BB stratejisi, backdoor'u yanlış sayılan örnek el, geometrik boyut kuralı ile örneğinin çelişkisi, kararı temsil etmeyen turn overbet örneği, lineer/polar 3-bet ölçütü, 4-bet value aralığı, düşük SPR'de underpair ile all-in yerine call, koltuğu eksik senaryolar, dayanaksız popülasyon iddiası, risk primi). Her biri `ogrenilenler.md`'ye ders olarak işlendi.
+- Eksik profesyonel konular için 8 ders eklendi (t7-d8 ileri açılış boyutu ve canlı/online, t7-d9 BB savunma genişliği, t10-d9 check-raise'e karşı c-bet'çi, t10-d10 çok oyunculu pot, t10-d11 kısa stack postflop ve stop-and-go, t11-d12 river overbet'i, t16-d9 kendi geç kaydın ve yeniden giriş, t17-d11 canlı/online). Pist 20 ünite, 132 turnuva dersi (temel 30, ileri 102).
+- Değişmez ihlali yok: kod değişmedi; kullanıcı kaydı korunuyor (emekli kimlikler yeniden kullanılmıyor, YENİDEN YAZ derslerinde alıştırma kimlikleri yenileniyor); rakip eli metinlerde yok; yeniden giriş dersi sorumlu oyun diliyle (bütçe, kayıp telafisi yok).
+
+Açık sorulara kararlar (tasarım bölüm 6):
+1. Ünite sınırı: KABUL, pist bazlı (turnuva 10–20, cash 10–14). Ürün sahibinin 2026-12-09 yazılı isteği iskelet brifinden yeni (ilke 3); yeni ünite kimlikleri kayıtta yok, geri alınabilir.
+2. Kurulum placeholder/ipucu metni: KABUL, değişmez 9 için beklenen fark; koşul 390 ve 1440'ta yalnızca metin pikselleri değişir, satır sayısı artarsa metin kısaltılır. Ayrıca `seviyeOku`'da "iyi" kelime başında aranır, "iyi değilim" 6 vermez.
+3. `stacklar` alanı: KABUL (veri alanı, görsel bileşen yok); mevcut spotlar bayt/piksel aynı kalır, doğrulayıcı ve test eklenir, karar stack farkına bağlıysa soru metninde de yazılır.
+4. Değişmez 8a: KABUL, `ONAY-AJANI.md`'ye değişmez 8'in altına yorum olarak eklendi (5. koşul: popülasyon gözlemi her zaman "doğrulama gerekli").
+5. Popülasyon iddiaları: gözlem dili + `dogrulamaGerekli: true` yeterli; t13-d11 kalır. Bağlam yazılır, "her zaman/asla" yok, tek dayanak buysa doğru cevap az riskli yön ve "kanıt varsa güncelle" cümlesi zorunlu; dayanaksız iddia yazılmaz.
+6. ICM hesaplayıcısı: şimdi eklenmez; ICM soruları yön sorar, belirli ödül yapısına bağlı call/fold kararı `dogrulamaGerekli: true`. İleride yalnızca yazar iç denetimi için, testli olarak eklenebilir.
+7. Taşınan t2 derslerinin tamamlama kaydı: taşınmaz (kayıt silinmiyor, değişmez 2 sağlanıyor; eş ad tablosunun kod yükü faydasından büyük).
+
+Adım 0 ve yazar gruplarının kapısında ayrıca istenecek: `dogrula.ts` pist bazlı sınır testi; `stacklar` için mevcut spotların değişmediği kanıtı; Kurulum metni önce/sonra ekran görüntüsü; her ünite raporunda ikinci uzman örneklemi (ders başına ≥2 alıştırma) ve `tasarim.md` bölüm 7'deki "yazarlara ek kural"ın uygulandığı.

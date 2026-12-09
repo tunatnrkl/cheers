@@ -6,7 +6,7 @@ Bu belge turnuva pistinin yeni haritasıdır: hangi mevcut ders kalır, hangisi 
 
 **Özet karar**
 
-- Turnuva pisti 4 ortak + 16 turnuva ünitesi = **20 ünite**, **124 ders** (`tur: "ders"`). Temel bölüm (seviye 1–5) 5 turnuva ünitesi ve 30 ders; ileri bölüm (seviye 6–10) 11 ünite ve 94 ders. Ağırlık ileri bölümde (%76).
+- Turnuva pisti 4 ortak + 16 turnuva ünitesi = **20 ünite**, **132 ders** (`tur: "ders"`). Temel bölüm (seviye 1–5) 5 turnuva ünitesi ve 30 ders; ileri bölüm (seviye 6–10) 11 ünite ve 102 ders. Ağırlık ileri bölümde (%77). (Kapı P denetiminde 8 ders eklendi ve 18 strateji maddesi düzeltildi; bkz. bölüm 7.)
 - Mevcut t1–t6'nın 34 dersinden 18'i konu ve anlatımıyla **korunur** (yalnızca hesap alıştırmaları senaryoya çevrilir), 12'si **yeniden yazılır**, 4'ü **emekliye ayrılır** (silinir ya da birleştirilir). t2 ünitesi t1'e katılır.
 - t1–t6'daki 574 alıştırmanın 174'ü hesap alıştırmasıdır (92'si doğrudan gereken equity, başabaş fold, aralığa karşı equity yüzdesi, M ya da SPR hesabı). Bunlar çıkarılır; yerlerine karar senaryosu gelir.
 - "1–2 yıl turnuva oynuyorum / iyiyim" diyen kullanıcı **seviye 6**'dan, yani "Preflop ileri" ünitesinden başlar.
@@ -143,23 +143,23 @@ Pist sırası (`iskelet.py` `PIST["turnuva"]["uniteler"]`):
 | 7 | **t4 Orta stack: 3-bet/fold ve resteal** | 4 | 5 | t4 | t4-t |
 | 8 | **t5 Push/fold** | 5 | 7 | t5 | |
 | 9 | **t6 All-in'e call** | 5 | 5 | t6 | t6-t |
-| 10 | **t7 Preflop ileri: stack derinliğine göre** | 6 | 7 | yeni | |
+| 10 | **t7 Preflop ileri: stack derinliğine göre** | 6 | 9 | yeni | |
 | 11 | **t8 Blind'e karşı blind** | 6 | 6 | yeni | t8-t |
 | 12 | **t9 Board okuma, c-bet ve boyut** | 7 | 10 | yeni | |
-| 13 | **t10 Flop sonrası plan: kovalar ve flop oyunları** | 7 | 8 | yeni | t10-t |
-| 14 | **t11 Turn ve river** | 8 | 11 | yeni | |
+| 13 | **t10 Flop sonrası plan: kovalar ve flop oyunları** | 7 | 11 | yeni | t10-t |
+| 14 | **t11 Turn ve river** | 8 | 12 | yeni | |
 | 15 | **t12 3-bet potları ve 4-bet savaşları** | 8 | 7 | yeni | t12-t |
 | 16 | **t13 Oyuncu tipleri ve sömürü** | 9 | 11 | yeni | |
 | 17 | **t14 ICM pratikte ve balon** | 9 | 8 | yeni | t14-t |
 | 18 | **t15 Final masası ve heads-up** | 10 | 8 | yeni | |
-| 19 | **t16 PKO ve özel formatlar** | 10 | 8 | yeni | |
-| 20 | **t17 Gelişim: sık hatalar, el analizi, zihinsel oyun** | 10 | 10 | yeni | t17-t (bitirme) |
+| 19 | **t16 PKO ve özel formatlar** | 10 | 9 | yeni | |
+| 20 | **t17 Gelişim: sık hatalar, el analizi, zihinsel oyun** | 10 | 11 | yeni | t17-t (bitirme) |
 
-Turnuvaya özgü: 16 ünite, 124 ders (temel 30, ileri 94). Ortak üniteler (21 ders) değişmez; cash pistini de taşırlar. Her ünitede ayrıca kontrol (`-k`) ve tekrar (`-r`) dersi vardır (iskelet otomatik üretir).
+Turnuvaya özgü: 16 ünite, 132 ders (temel 30, ileri 102). Ortak üniteler (21 ders) değişmez; cash pistini de taşırlar. Her ünitede ayrıca kontrol (`-k`) ve tekrar (`-r`) dersi vardır (iskelet otomatik üretir).
 
 **Neden bu sıra.** Preflop ileri ve blind'e karşı blind ilk sırada: 2 yıllık oyuncunun en çok chip kaybettiği yer orta stack preflop kararlarıdır (flat, reshove, BvB) ve postflop'a ihtiyaç duymazlar. Sonra flop (board → c-bet → boyut → kova planı), sonra turn/river, sonra düşük SPR'li 3-bet potları (board okumayı varsayar). Oyuncu tipleri bütün sokakları bildikten sonra gelir, çünkü sömürü "neyi neye göre değiştirdiğini" bilmeyi gerektirir. ICM, final masası ve PKO en sonda: stratejinin üstüne ödül yapısı düzeltmesidir. Gelişim ünitesi kapanıştır.
 
-**Ünite sayısı kısıtı.** `dogrula.ts` bugün pist başına 10–14 ünite ister (iskelet brifinden). Bu tasarım turnuva pistini 20 üniteye çıkarır; Adım 0'da sınır **10–20** yapılır ve karar KARARLAR.md'ye işlenir (bölüm 5.1, açık soru 1). Onay Ajanı reddederse yedek plan: ileri bölümdeki yeni üniteler ikişer birleştirilir (t7+t8, t9+t10, t11+t12, t13, t14+t15, t16+t17 → 6 ünite; dersler ve sıraları aynı kalır, yalnızca ünite kimlikleri değişir). Yeni ünitelerin kimliği henüz kullanıcı kaydında olmadığı için bu kararın yazımdan **önce** verilmesi yeterlidir.
+**Ünite sayısı kısıtı.** `dogrula.ts` bugün pist başına 10–14 ünite ister (iskelet brifinden). Bu tasarım turnuva pistini 20 üniteye çıkarır; Adım 0'da sınır turnuva pisti için **10–20** yapılır, cash pisti 10–14 kalır (Kapı P kararı, bölüm 6/1). Onay Ajanı reddederse yedek plan: ileri bölümdeki yeni üniteler ikişer birleştirilir (t7+t8, t9+t10, t11+t12, t13, t14+t15, t16+t17 → 6 ünite; dersler ve sıraları aynı kalır, yalnızca ünite kimlikleri değişir). Yeni ünitelerin kimliği henüz kullanıcı kaydında olmadığı için bu kararın yazımdan **önce** verilmesi yeterlidir.
 
 ### 2.2 Uzman eklemeleri
 
@@ -179,6 +179,7 @@ Skill'deki listeye (board dokusu, aralık ve nut avantajı, c-bet ve boyut, oyun
 12. Final masasına giden yol ve ladder (t15-d1, t15-d3), kısa elli masa (t15-d5), heads-up push/fold ve postflop (t15-d6–d8).
 13. Kapsanan oyuncu olarak PKO (t16-d4), satellite balonu (t16-d7), turbo ve hyper yapılar (t16-d8).
 14. Sonuç odaklı düşünme ve varyans (t17-d8), çalışma planı (t17-d10).
+15. Kapı P denetiminde eklenenler: ileri açılış boyutu ve canlı/online ayarı (t7-d8), BB savunma genişliği (t7-d9), c-bet'ine check-raise gelince (t10-d9), çok oyunculu potta flop sonrası (t10-d10), kısa stack postflop ve stop-and-go (t10-d11), river overbet'i ve overbet'e karşı (t11-d12), kendi geç kaydın ve yeniden giriş kararı (t16-d9), canlı ve online farkları (t17-d11).
 
 ### 2.3 Ortak varsayımlar (bütün turnuva derslerinde)
 
@@ -234,7 +235,7 @@ Temel bölüm yeni başlayan için tamdır, deneyimli kullanıcı için atlanır
 **t3-d1 · Erken aşama planı** (sv 3, YENİDEN YAZ)
 - Karar: derin stack'te spekülatif elleri (küçük çift, suited connector) pozisyonda ve derin rakibe karşı oyna; kısa rakibe karşı oynama.
 - İçerik: kazancın kaynağı rakibin stack'idir · pozisyon dışında spekülatif el zayıflar · erken aşamada büyük potu tek çiftle şişirme.
-- Alıştırma (spot): "Turnuva, BB ante, 100 BB efektif. HJ 2,2 BB açtı. BTN'desin, 5♣5♦. Hamlen?" Seçenekler: Fold / Call / 3-bet 7 BB. Doğru: Call. Kabul edilebilir: Fold. Neden: derin, pozisyonda, açan da derin; set yaparsan büyük pot kazanma şansı var. Yanılgı: "küçük çift her zaman 3-bet ya da fold".
+- Alıştırma (spot): "Turnuva, BB ante, 100 BB efektif. HJ 2,2 BB açtı. BTN'desin, 5♣5♦. Hamlen?" Seçenekler: Fold / Call / 3-bet 7 BB. Doğru: Call. Kabul edilebilir: Fold. `dogrulamaGerekli: true` (arkada iki blind varken BTN'de küçük çift call/3-bet/fold karışık bir karardır). Neden: derin, pozisyonda, açan da derin; set yaparsan büyük pot kazanma şansı var. Yanılgı: "küçük çift her zaman 3-bet ya da fold".
 
 **t3-d2 · Turnuvada açılış aralıkları** (sv 3, KORU)
 - Karar: herkes fold ettiğinde koltuğa göre açılış aralığı; geç pozisyonda genişler.
@@ -243,7 +244,7 @@ Temel bölüm yeni başlayan için tamdır, deneyimli kullanıcı için atlanır
 
 **t3-d3 · Açılış boyutu** (sv 3, YENİDEN YAZ)
 - Karar: aynı koltukta her elle aynı boyutta aç; 2–2,3 BB yaygın başlangıçtır. Boyutu stack ve koltuk değiştirir, el gücü değiştirmez.
-- İçerik: büyük açılış eli ele verir · kısa stack'te (20 BB altı) min-raise'e iner · SB'nin boyutu ayrı konu (t8).
+- İçerik: büyük açılış eli ele verir · kısa stack'te (20 BB altı) min-raise'e iner · SB'nin boyutu ayrı konu (t8) · ne zaman bozulur: blind'lerin çok call ettiği masalarda (canlı turnuvada sık) boyut bütün aralık için biraz büyür; ayrıntısı "Açılış boyutu ileri" dersinde.
 - Alıştırma (seçmeli): "Masada herkes 2,2 BB açıyor. CO'dasın, 50 BB, A♠A♦. Açılışın?" (A) 2,2 BB ✓ (B) 4 BB, çünkü elim güçlü (C) Limp, tuzak için. Yanılgı: güçlü elle büyük açmak; rakipler bunu kısa sürede okur.
 
 **t3-d4 · Ante'li potta çalma** (sv 3, YENİDEN YAZ)
@@ -252,8 +253,8 @@ Temel bölüm yeni başlayan için tamdır, deneyimli kullanıcı için atlanır
 - Alıştırma (spot, t24 korunur) ve ek seçmeli: "BTN'desin, 35 BB. BB her açılışa sık 3-bet yapan agresif bir oyuncu. Açılış aralığını nasıl ayarlarsın?" (A) Genişletirim (B) Biraz daraltır, 3-bet'e devam edebileceğim elleri tercih ederim ✓ (C) Hiç açmam.
 
 **t3-d5 · BB savunması** (sv 3, YENİDEN YAZ)
-- Karar: BB ante'li potta geç pozisyonun min-raise'ine karşı çok geniş savun; erken pozisyona karşı daralt. Fold edilenler: kopuk, düşük offsuit eller ve domine olan offsuit broadway'ler.
-- İçerik: fiyat neden iyi (tek cümle: potta zaten 3,5 BB varken 1,2 BB'ye görüyorsun) · suited ve bağlantılı eller oynanabilir · açanın koltuğu aralığı belirler.
+- Karar: BB ante'li potta geç pozisyonun min-raise'ine karşı çok geniş savun; erken pozisyona karşı daralt. Fold edilenler: kopuk, düşük offsuit eller; erken pozisyona karşı ayrıca zayıf offsuit as ve papazlar (domine olanlar).
+- İçerik: fiyat neden iyi (tek cümle: 2,2 BB'lik açılışa karşı potta 4,7 BB varken 1,2 BB ödeyerek görüyorsun; 2,2 + 0,5 + 1 + 1 = 4,7) · suited ve bağlantılı eller oynanabilir · açanın koltuğu aralığı belirler.
 - Alıştırma (spot): "Turnuva, BB ante, 40 BB. UTG 2,2 BB açtı, herkes fold etti. BB'desin, K♦4♣. Hamlen?" Fold / Call / 3-bet. Doğru: Fold. Neden: UTG'nin dar aralığına karşı K4o çoğu zaman domine; t25'teki BTN'e karşı aynı el call'dur. İki soru birlikte verilir.
 
 **t3-d6 · 3-bet'e kısa giriş** (sv 3, KORU)
@@ -267,7 +268,7 @@ Temel bölüm yeni başlayan için tamdır, deneyimli kullanıcı için atlanır
 - Alıştırma (spot): "Turnuva, BB ante, 30 BB efektif. CO 2,2 BB açtı. BTN'desin, 6♥5♥. Hamlen?" Fold / Call / 3-bet. Doğru: Fold. Kabul edilebilir: Call. `dogrulamaGerekli: true` (masaya göre karışık karar). Neden: 30 BB'de set ya da kent yapınca kazanılacak stack küçük.
 
 **t4-d2 · 3-bet ya da fold** (sv 4, YENİDEN YAZ)
-- Karar: 20–35 BB'de pozisyon dışında açılışa call etme; 3-bet ya da fold.
+- Karar: 20–35 BB'de pozisyon dışında açılışa call etme; 3-bet ya da fold. İstisna BB'dir: potu kapatır ve fiyatı çok iyidir, geniş call eder ("BB savunması" dersi). Kural en çok SB için geçerlidir.
 - İçerik: pozisyon dışında call → arkadan squeeze, sonra zor flop · 3-bet/fold ucuz, 3-bet/all-in güçlü ellerle · SB'de özellikle.
 - Alıştırma (spot): "Turnuva, BB ante, 28 BB efektif. BTN 2,2 BB açtı. SB'desin, A♠J♦. Hamlen?" Fold / Call / 3-bet 7 BB / All-in. Doğru: 3-bet 7 BB. Kabul edilebilir: All-in. Neden: SB'den call hem BB'yi hem pozisyonsuz postflop'u davet eder.
 
@@ -289,7 +290,7 @@ Temel bölüm yeni başlayan için tamdır, deneyimli kullanıcı için atlanır
 Dersler aynı kalır (bkz. 1.3). Yeniden yazılan tek ders:
 
 **t5-d2 · Fold equity** (sv 5, YENİDEN YAZ)
-- Karar: push aralığını iki şey genişletir: arkanda az oyuncu kalması ve rakiplerin sık fold etmesi. Rakip her şeyi call ediyorsa yalnızca ortalamanın üstündeki ellerle it.
+- Karar: push aralığını iki şey genişletir: arkanda az oyuncu kalması ve rakiplerin sık fold etmesi. Rakip her şeyi call ediyorsa aralığı, call edildiğinde de yeterli equity'si olan ellere daralt (ölü para yüzünden sanıldığı kadar dar değildir).
 - İçerik: all-in'in iki kazanma yolu · koltuk ilerledikçe fold equity artar · call eğilimli rakibe karşı aralık daralır ve güçlenir · stack çok kısalınca fold equity kalmaz.
 - Alıştırma (seçmeli): "Turnuva, BB ante, 10 BB. SB'desin, herkes fold etti. BB'deki oyuncu neredeyse her all-in'e call ediyor. Elin 7♠4♦. Hamlen?" (A) All-in (B) Fold ✓ (C) Min-raise. Neden: fold equity yokken push'un değeri elin gücüne kalır; 74o ortalamanın altında.
 
@@ -319,17 +320,17 @@ Yazım ilkesi: her derste 10–12 alıştırma; en az 4'ü karar senaryosu (`spo
 
 Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB efektif. BTN 2,2 BB açtı, SB fold, BB call etti." Pot flop'ta 5,9 BB (2,2 + 2,2 + 0,5 SB + 1 ante). Spot aksiyonu: `["BTN r2.2", "SB f", "BB c", "F …", "BB x"]`.
 
-#### t7 · Preflop ileri: stack derinliğine göre (seviye 6) · 7 ders
+#### t7 · Preflop ileri: stack derinliğine göre (seviye 6) · 9 ders
 
 Özet: "Aynı el 60, 30 ve 18 BB'de farklı oynanır: açılış, flat, 3-bet, reshove, squeeze, izolasyon."
 
 **t7-d1 · Stack derinliği haritası** (sv 6)
-- Karar: elin değil stack'in hangi araçları kullanabileceğini belirlediğini bil: 40+ BB açılış/flat/küçük 3-bet; 25–40 BB 3-bet/fold ve 3-bet/all-in, flat daralır; 15–25 BB reshove bölgesi; 15 BB altı push/fold ağırlıklı.
+- Karar: elin değil stack'in hangi araçları kullanabileceğini belirlediğini bil: 40+ BB açılış/flat/küçük 3-bet; 25–40 BB 3-bet/fold ve 3-bet/all-in, flat daralır; 15–25 BB reshove bölgesi; 12–20 BB arası açılışta min-raise ve open-jam birlikte kullanılır; 10–12 BB civarı ve altı push/fold ağırlıklı.
 - İçerik: her bölgede "rakibe ne yaptırmak istiyorum?" · aynı elin üç bölgede üç hamlesi (A♦J♣ örneği) · bölge sınırları yumuşaktır, ante ve rakip değiştirir.
 - Alıştırma (spot): "Turnuva, BB ante, 20 BB efektif. CO 2,1 BB açtı. BTN'desin, A♦J♣. Hamlen?" Fold / Call / 3-bet 5 BB / All-in. Doğru: All-in. Kabul edilebilir: Call. Neden: 20 BB'de küçük 3-bet'ten sonra fold edemezsin, call ise pozisyonda zor SPR bırakır; all-in fold equity'yi ve AJ'nin equity'sini birlikte kullanır. Yanılgı: "AJ güçlü, 3-bet küçük yapıp bakarım".
 
 **t7-d2 · Kısa stack'te açılış: arkandaki all-in'leri hesaba kat** (sv 6)
-- Karar: 15–25 BB'de açarken arkadaki reshove yapabilecek stack'leri düşün; açıp all-in'e fold edeceğin eller çok olmasın. 12 BB civarı ve altında açılış yerine push.
+- Karar: 15–25 BB'de açarken arkadaki reshove yapabilecek stack'leri düşün; açıp all-in'e fold edeceğin eller çok olmasın. 12–20 BB'de güçlü eller min-raise (all-in'e call için), orta eller ve arkada sık reshove eden stack'ler varken open-jam; 10–12 BB civarı ve altında açılış çoğunlukla push'tur.
 - İçerik: aç-fold'un maliyeti · arkada 10–20 BB'lik agresif stack'ler → aralık daralır, değer ağırlıklı olur · arkada derin ve pasif oyuncular → normal aralık.
 - Alıştırma (seçmeli): "Turnuva, BB ante. HJ'desin, 22 BB, herkes fold etti. Arkanda CO 15 BB, BTN 14 BB ve SB 18 BB; üçü de açılışlara sık all-in yapıyor. Elin Q♠9♦. Hamlen?" (A) Fold ✓ (B) 2 BB açmak (C) All-in. Neden: bu el all-in'e call edemez; sık reshove eden üç stack'in önünde açılış çoğu zaman fold'la biter.
 
@@ -358,6 +359,16 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 - İçerik: BB'nin fiyat avantajı · rejam'ın fold equity'si · call'dan sonra düşük SPR planı.
 - Alıştırma (spot): "Turnuva, BB ante. BTN 2 BB açtı (geniş açan). BB'desin, 14 BB, K♥8♣. Hamlen?" Fold / Call / All-in. Doğru: All-in. Kabul edilebilir: Call.
 
+**t7-d8 · Açılış boyutu ileri: koltuk, stack ve masa** (sv 6, Kapı P eki)
+- Karar: BB ante'li yapıda varsayılan açılış 2–2,3 BB'dir; boyutu el değil koşullar değiştirir: derin stack ve erken aşamada biraz büyük (2,3–2,5 BB civarı), 20 BB altında min-raise, SB'de ayrı plan ("Blind'e karşı blind" ünitesi), blind'lerin çok call ettiği masada (canlı düşük limitte sık) bütün aralıkla daha büyük (2,5–3 BB civarı).
+- İçerik: küçük açılış neden ante'li yapıda yeterli (ölü para çok, az riskle aynı fold'u alırsın) · büyük açılış blind'leri daraltır, küçük açılış onlara iyi fiyat verir; seçim masaya göre · boyutu değiştireceksen bütün aralık için değiştir · ne zaman bozulur: limp'çi var (izolasyon boyutu, "Limp'e karşı izolasyon" dersi).
+- Alıştırma (seçmeli): "Canlı turnuva, BB ante, 60 BB. Blind'ler neredeyse her açılışa call ediyor, 3-bet nadir. CO'dasın, herkes fold etti, açacaksın. Boyutun?" (A) 2 BB (B) Bütün açılış aralığınla 2,5–3 BB civarı ✓ (C) Güçlü ellerle 4 BB, zayıf ellerle 2 BB. `dogrulamaGerekli: true`. Yanılgı: "AA'da büyük, çalarken küçük açarım".
+
+**t7-d9 · BB savunma genişliği: açanın koltuğu ve boyutu** (sv 6, Kapı P eki)
+- Karar: BB'de savunma genişliğini iki şey belirler: açanın koltuğu (geç pozisyona geniş, erken pozisyona dar) ve açılış boyutu (min-raise'e en geniş, 2,5 BB ve üstüne belirgin dar). Suited ve bağlantılı eller offsuit kopuk ellerden önce savunulur; geç açana karşı 3-bet daha sık.
+- İçerik: fiyat tek cümle (min-raise'e karşı potta 4,5 BB varken 1 BB ödersin; 2 + 0,5 + 1 + 1 = 4,5) · offsuit ellerin oynanabilirlik sorunu · 20 BB altında call yerine rejam ("BB'de kısa stack" dersi) · BB'den 3-bet boyutu ("3-bet boyutu" dersi).
+- Alıştırma (spot, iki soru birlikte): "Turnuva, BB ante, 40 BB. CO 2,5 BB açtı. BB'desin, J♦5♣. Hamlen?" Fold / Call / 3-bet. Doğru: Fold. Ve: "BTN 2 BB açtı. BB'desin, J♦5♦." Doğru: Call. `dogrulamaGerekli: false` (yön tartışmasız). Neden: büyük açılış ve daha dar aralık + offsuit el fold; min-raise, geniş açan ve suited el call.
+
 #### t8 · Blind'e karşı blind (seviye 6) · 6 ders
 
 Özet: "Herkes fold ettiğinde iki blind arasında çok geniş aralıklarla savaş: SB'nin raise/limp planı, BB'nin cevabı, limp potları."
@@ -373,7 +384,7 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 - Alıştırma (spot): "Turnuva, BB ante, 50 BB. Herkes fold etti, SB'desin, Q♦7♦. BB pasif, nadiren raise eden bir oyuncu. Hamlen?" Fold / Limp / Raise 3 BB. Doğru: Limp. Kabul edilebilir: Raise 3 BB. `dogrulamaGerekli: true`.
 
 **t8-d3 · Kısa SB: all-in, limp-jam** (sv 6)
-- Karar: 10–20 BB'de SB'nin ana silahı all-in'dir; çok güçlü elleri limp edip all-in'e yeniden all-in (limp-jam) ile koru.
+- Karar: 10–15 BB'de SB'nin ana silahı all-in'dir; 15–20 BB'de limp de önemli bir araçtır (güçlü ellerin bir kısmı limp edilip raise'e all-in ile cevap verilir: limp-jam). Limp aralığını yalnızca zayıf ellerden kurma.
 - İçerik: push aralığı en geniş koltuk SB'dir (t5-d6 hatırlatma, ders kodu görünmez) · limp-jam neden çalışır · BB'nin tipine göre ayar.
 - Alıştırma (spot, `push`): "Turnuva, BB ante, 15 BB. Herkes fold etti, SB'desin, K♠9♥. Hamlen?" Fold / Limp / All-in. Doğru: All-in. (Yazar elin Cheers'ın 15 BB SB push aralığında ve sınırdan uzak olduğunu betikle doğrular; değilse eli değiştirir.)
 
@@ -414,7 +425,7 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 **t9-d4 · Orta bağlantılı board: daha az bahis, bahiste büyük** (sv 7)
 - Karar: T98, 986 gibi board'lar savunanın aralığına yarar; açan daha sık check eder, bahis yaptığında güçlü eller ve güçlü draw'larla daha büyük boyut kullanır.
 - İçerik: BB'nin iki per, set, kent elleri · check-raise riski · overcard'larla check.
-- Alıştırma (spot): "Varsayılan senaryo. Flop 9♥8♥6♣, BB check. BTN'desin, A♠K♣. Hamlen?" Check / Potun üçte biri / Potun dörtte üçü. Doğru: Check. Neden: board BB'ye yarar; AK'nin backdoor'u yok, check-raise gelirse fold etmek zorundasın.
+- Alıştırma (spot): "Varsayılan senaryo. Flop 9♥8♥6♣, BB check. BTN'desin, A♠K♦. Hamlen?" Check / Potun üçte biri / Potun dörtte üçü. Doğru: Check. Neden: board BB'ye yarar; A♠K♦'nin backdoor floşu yok (board'da maça ve karo yok), check-raise gelirse fold etmek zorundasın.
 
 **t9-d5 · Düşük board** (sv 7)
 - Karar: 642, 532 gibi düşük board'larda savunan daha çok kombinasyon tutar; açan overpair ve iyi draw'larla bahis yapar, çoğu overcard elini check eder.
@@ -439,14 +450,14 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 **t9-d9 · Pozisyon dışında c-bet** (sv 7)
 - Karar: açıp pozisyonda call edildiğinde (CO açtı, BTN call) c-bet daha seyrek yapılır; check-call ve check-raise planıyla check etmek daha sık doğrudur.
 - İçerik: pozisyonsuzluk el değerini düşürür · OOP bahis aralığı daha güçlü ve daha büyük · BvB'de SB'nin OOP c-bet'i (t8 ile bağ).
-- Alıştırma (spot): "Turnuva, BB ante, 35 BB. CO 2,2 BB açtın, BTN call etti, blind'ler fold etti. Flop Q♠9♣5♦. CO'dasın, A♣4♣. Hamlen?" Check / Potun üçte biri / Potun dörtte üçü. Doğru: Check.
+- Alıştırma (spot): "Turnuva, BB ante, 35 BB. CO 2,2 BB açtın, BTN call etti, blind'ler fold etti. Flop Q♠9♣5♦. CO'dasın, A♣4♣. Hamlen?" Check / Potun üçte biri / Potun dörtte üçü. Doğru: Check. Kabul edilebilir: Potun üçte biri. `dogrulamaGerekli: true` (A♣4♣ nut backdoor floş taşır; küçük c-bet adayı da olabilir).
 
 **t9-d10 · Çok oyunculu potta c-bet** (sv 7)
 - Karar: iki ya da daha çok rakibe karşı c-bet çok daha seyrek, değer ağırlıklı ve equity'li ellerle yapılır; saf blöf neredeyse kalkar.
 - İçerik: birinin tutma ihtimali artar · value eşiği yükselir · pozisyon hâlâ önemli.
 - Alıştırma (spot): "Turnuva, BB ante, 35 BB. BTN 2,2 BB açtın, SB ve BB call etti. Flop Q♦8♣4♥, ikisi de check. BTN'desin, A♥5♥. Hamlen?" Check / Potun üçte biri / Potun dörtte üçü. Doğru: Check.
 
-#### t10 · Flop sonrası plan: kovalar ve flop oyunları (seviye 7) · 8 ders
+#### t10 · Flop sonrası plan: kovalar ve flop oyunları (seviye 7) · 11 ders
 
 Özet: "Flop'ta elini dört kovadan birine koy ve planı kovaya göre seç; delayed c-bet, probe, check-raise, slow play."
 
@@ -476,7 +487,7 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 - Alıştırma (spot): "Varsayılan senaryo. Flop Q♦7♣3♠, BB check, BTN check. Turn 4♥. BB'desin, 8♣8♦. Hamlen?" Check / Yarım pot / All-in. Doğru: Yarım pot. `dogrulamaGerekli: true`.
 
 **t10-d6 · Flop check-raise** (sv 7)
-- Karar: BB'de flop check-raise'i iki grup elle yapılır: güçlü value (set, iki per) ve güçlü draw (floş + kent, iki uçlu kent + overcard). Boyut yaygın başlangıçta c-bet'in yaklaşık üç katı.
+- Karar: BB'de flop check-raise'i iki grup elle yapılır: güçlü value (set, iki per) ve güçlü draw (floş + kent, iki uçlu kent + overcard). Boyut: küçük c-bet'e karşı yaygın başlangıç c-bet'in yaklaşık 3–4 katı; büyük c-bet'e karşı daha küçük kat; stack kısaysa (SPR düşük) doğrudan all-in.
 - İçerik: denge (yalnızca value ile check-raise okunur) · hangi board'da (BB'ye yarayan) · kısa stack'te check-raise = all-in.
 - Alıştırma (spot): "Turnuva, BB ante, 40 BB. BTN açtı, BB call. Flop J♥8♦4♥, BB check, BTN potun üçte biri bahis. BB'desin, T♥9♥. Hamlen?" Fold / Call / Check-raise. Doğru: Check-raise. Kabul edilebilir: Call.
 
@@ -490,7 +501,22 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 - İçerik: ıslak board'da bedava kart vermenin bedeli · draw'lardan value almak · kuru board'da tuzak.
 - Alıştırma (spot): "Turnuva, BB ante, 40 BB. BTN açtı, BB call. Flop J♥T♥4♣, BB check, BTN potun üçte biri bahis. BB'desin, 4♠4♦. Hamlen?" Fold / Call / Check-raise. Doğru: Check-raise.
 
-#### t11 · Turn ve river (seviye 8) · 11 ders
+**t10-d9 · C-bet'ine check-raise gelince** (sv 7, Kapı P eki)
+- Karar: küçük c-bet'ine gelen check-raise'e karşı yalnızca güçlü value ve iyi draw'lar devam eder (call; çok güçlüyse all-in); havanın ve zayıf showdown ellerinin çoğu fold. Stack kısaysa (SPR düşük) top pair genellikle devam eder.
+- İçerik: aralık bahsinin bedeli (geniş bahsettin, check-raise'e geniş fold edeceksin; bu hata değil) · pasif oyuncunun check-raise'i güçlüdür · ıslak board'da check-raise'te daha çok draw vardır, devam aralığın genişler.
+- Alıştırma (spot): "Varsayılan senaryo. Flop K♠7♦2♣, potun üçte biri c-bet yaptın, BB check-raise ile 7 BB'ye çıkardı. BTN'desin, Q♥J♥. Hamlen?" Fold / Call / All-in. Doğru: Fold. `dogrulamaGerekli: false`. Neden: Q♥J♥ bu board'da ne per ne kent çekişi taşır, board'da kupa yok; küçük c-bet'in havasıydı. Yanılgı: "Bahsettim, artık bırakamam".
+
+**t10-d10 · Çok oyunculu pot: flop sonrası** (sv 7, Kapı P eki)
+- Karar: üç ya da daha çok oyunculu potta el değerleri düşer: top pair zayıf kicker zayıf value'ya iner; bahis + call ya da bahis + raise çok güçlüdür; blöf ve ince value neredeyse kalkar.
+- İçerik: aradaki oyuncu (iki rakip arasında kalmak) · çok oyunculu potta check-raise ve raise'in anlamı · squeeze sonrası çok oyunculu pot ("Squeeze" dersi).
+- Alıştırma (spot): "Turnuva, BB ante, 35 BB. CO 2,2 BB açtı, BTN ve sen BB'den call ettiniz. Flop Q♦8♣4♥. Sen check ettin, CO potun üçte biri bahis yaptı, BTN raise etti. BB'desin, Q♠9♠. Hamlen?" Fold / Call / All-in. Doğru: Fold. `dogrulamaGerekli: true`. Neden: iki rakipten bahis ve raise, zayıf kicker'lı top pair'i çoğu zaman geride bırakır. Yanılgı: "Top pair'im var, fold edemem".
+
+**t10-d11 · Kısa stack postflop (15–25 BB)** (sv 7, Kapı P eki)
+- Karar: 15–25 BB'lik potlarda stack pota yakındır: flop'ta küçük c-bet yeterlidir; top pair ve güçlü draw stack'i koyar; check-raise çoğu zaman doğrudan all-in'dir. BB'den call ettikten sonra flop'ta ilk konuşan olarak all-in (stop-and-go) güçlü draw'lar ve per'lerle bir silahtır.
+- İçerik: kalan stack ile potu göz kararı karşılaştır ("Düşük SPR'de postflop" dersi) · küçük bahis büyük bahisle aynı fold'u alır · stop-and-go: preflop all-in'e call alacağın yerde, flop'ta ilk all-in'le fold equity kazanmak.
+- Alıştırma (spot): "Turnuva, BB ante, 18 BB efektif. BTN 2 BB açtı, BB'den call ettin. Flop T♥7♥3♣. BB'desin, 9♥8♥. Hamlen?" Check / Potun üçte biri / All-in. Doğru: All-in. Kabul edilebilir: Check (check-raise all-in planıyla). `dogrulamaGerekli: true`. Neden: iki uçlu kent ve floş çekişi; potta 5,5 BB, 16 BB'lik all-in hem fold alır hem call edilince çok equity taşır (2 + 2 + 0,5 + 1 = 5,5; 18 − 2 = 16).
+
+#### t11 · Turn ve river (seviye 8) · 12 ders
 
 Özet: "Turn kartı kimin aralığına yaradı? Barrel mı, check mi, hangi boyut? River'da polar ol, doğru eli blöfle, ince value'yu kaçırma, büyük bahse doğru eli call et."
 
@@ -510,14 +536,14 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 - Alıştırma (spot): "Varsayılan senaryo. Flop K♠8♦4♣, c-bet yaptın, BB call. Turn 2♥, BB check. BTN'desin, A♣8♣. Hamlen?" Check / Potun üçte ikisi / All-in. Doğru: Check.
 
 **t11-d4 · Turn'de stack planı** (sv 8)
-- Karar: büyük value elinle turn'de boyutu, river'da kalan stack'in yaklaşık bir pot bahsine denk geleceği biçimde seç; çoğu turnuva stack'inde bu potun üçte ikisi civarıdır.
-- İçerik: "iki sokakta stack'i ortaya koymak" · küçük turn bahsi river'ı garip bırakır · tek cümlelik aritmetik örnek (12 BB'lik pota 8 BB → pot 28, kalan 10).
-- Alıştırma (seçmeli): "25 BB efektif. Turn'de potta 12 BB, senin 18 BB'n kalmış, set yaptın; rakip draw'lı ve call etmeye eğilimli. Turn boyutun?" (A) Potun üçte biri (B) Potun üçte ikisi civarı ✓ (C) Check.
+- Karar: büyük value elinle turn'de boyutu, turn ve river'da potun **aynı oranında** bahis yapınca stack'in river'da tam bitmesini sağlayacak biçimde seç (geometrik boyut). Pota göre kalan stack ne kadar azsa iki bahis de o kadar küçük olur; stack potun yaklaşık 4 katıysa iki pot büyüklüğünde bahis, 1,5 katıysa iki yarım pot bahis stack'i bitirir.
+- İçerik: "iki sokakta stack'i ortaya koymak" · çok küçük turn bahsi river'da pota göre çok büyük bir all-in bırakır, çok büyük turn bahsi river'da küçük bir artık bırakır · tek cümlelik aritmetik örnek (potta 12 BB, kalan 18 BB: turn'de 6 BB → pot 24, kalan 12 → river'da yarım pot all-in; 12 + 6 + 6 = 24, 18 − 6 = 12).
+- Alıştırma (seçmeli): "25 BB efektif. Turn'de potta 12 BB, senin 18 BB'n kalmış, set yaptın; rakip draw'lı ve call etmeye eğilimli. Turn boyutun?" (A) Check (B) Yarım pot civarı ✓ (C) Hemen all-in (potun 1,5 katı). Kabul edilebilir: C. `dogrulamaGerekli: true`. Neden: yarım pot, river'da yarım pot all-in bırakır; draw'lar iki sokakta da ödeme yapar. Hemen all-in de kötü değildir ama draw'ların bir kısmı fold eder.
 
 **t11-d5 · Turn overbet** (sv 8)
 - Karar: turn kartı nut'ları senin aralığına verdiyse ve rakip flop'ta check-call ile tavanlıysa, nut ve güçlü blöflerle pottan büyük bahis yap.
 - İçerik: overbet'in koşulları · hangi blöfler (nut'u bloke eden) · popülasyonun overbet'e cevabı.
-- Alıştırma (spot): "Varsayılan senaryo, 40 BB. Flop T♠9♠4♦, potun üçte biri c-bet, BB call. Turn J♣, BB check. BTN'desin, K♦Q♦. Hamlen?" Check / Potun üçte ikisi / Potun 1,25 katı. Doğru: Potun 1,25 katı. Kabul edilebilir: Potun üçte ikisi. `dogrulamaGerekli: true`.
+- Alıştırma (spot): "Varsayılan senaryo, 40 BB. Flop K♠7♦2♣, potun üçte biri c-bet, BB call. Turn A♥, BB check. BTN'desin, A♣K♦. Hamlen?" Check / Potun üçte ikisi / Potun 1,25 katı. Doğru: Potun 1,25 katı. Kabul edilebilir: Potun üçte ikisi. `dogrulamaGerekli: true`. Neden: BB'nin flop'ta call eden aralığı tavanlıdır (AK, AA'yı çoğunlukla preflop 3-bet eder); as turn'ü en güçlü elleri açanın aralığına verir. (İlk taslaktaki T♠9♠4♦ → J♣ örneği kaldırıldı: J, BB'nin flop'ta call ettiği 8♠7♠, Q8 gibi kent çekişlerini de tamamlar; kararı temsil etmez.)
 
 **t11-d6 · River'da polarizasyon** (sv 8)
 - Karar: river'da büyük bahis aralığın iki uçtan oluşur: çok güçlü eller ve showdown değeri olmayan blöfler. Orta eller check eder.
@@ -549,6 +575,11 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 - İçerik: çıpanın nereden geldiği tek cümle (rakibe call için 1'e 2 fiyat verirsin) · çıpa kural değil, başlangıç noktası · rakip sık fold ediyorsa blöf artar.
 - Alıştırma (doğru/yanlış): "River'da pot büyüklüğünde bahis yapan dengeli bir oyuncunun bahis aralığında blöf, value'dan azdır." Doğru cevap: Doğru.
 
+**t11-d12 · River overbet ve overbet'e karşı** (sv 8, Kapı P eki)
+- Karar: river'da nut avantajın varsa ve rakibin aralığı tavanlıysa (önceki sokaklarda check-call ile en güçlü ellerini göstermediyse), nut'lar ve en iyi blöflerle pottan büyük bahis yap. Overbet'e karşı bluff catcher'larını daralt ama rakibin blöf yapabileceği spotlarda hepsini fold etme; nut'u bloke eden elle call et.
+- İçerik: overbet'in koşulları (turn overbet'iyle aynı mantık: "Turn overbet" dersi) · neden orta eller overbet yapmaz · popülasyon river overbet'lerinde az blöf yapar (gözlem, "doğrulama gerekli").
+- Alıştırma (seçmeli): "River'da pottan büyük bahis en çok hangi durumda doğrudur?" (A) Rakip el boyunca check-call yaptı, river en güçlü elleri senin aralığına verdi ve sen nut'u tutuyorsun ✓ (B) Orta güçteki elinle rakibi korkutmak için (C) Rakip river'da önce büyük bahis yaptığında. `dogrulamaGerekli: false`.
+
 #### t12 · 3-bet potları ve 4-bet savaşları (seviye 8) · 7 ders
 
 Özet: "3-bet'e karşı stack'e göre devam; 3-bet boyutu ve aralığın yapısı; 4-bet ve 5-bet all-in; düşük SPR'li 3-bet potlarında flop planı."
@@ -559,12 +590,12 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 - Alıştırma (spot): "Turnuva, BB ante, 30 BB efektif. CO 2,2 BB açtın, BTN 6 BB'ye 3-bet yaptı. A♠Q♦. Hamlen?" Fold / Call / All-in. Doğru: All-in.
 
 **t12-d2 · 3-bet boyutu ve aralığın yapısı** (sv 8)
-- Karar: pozisyonda 3-bet açılışın yaklaşık 2,5–3 katı, pozisyonsuz 3,5–4,5 katı yaygın başlangıçtır (`dogrulamaGerekli: true`). Kısa stack'te ve pasif rakibe karşı 3-bet aralığı lineer (güçlü eller), derin stack'te ve sık açana karşı polar (güçlü eller + blocker'lı blöfler).
-- İçerik: lineer ve polar 3-bet · boyutun stack'e oranı (3-bet stack'in üçte birini geçiyorsa all-in daha iyi) · 3-bet'e call eden rakip tipi.
+- Karar: pozisyonda 3-bet açılışın yaklaşık 2,5–3 katı, pozisyonsuz 3,5–4,5 katı yaygın başlangıçtır (`dogrulamaGerekli: true`). Flat seçeneğin yoksa ya da zayıfsa (SB, kısa stack) ve rakip 3-bet'e çok call ediyorsa 3-bet aralığı lineerdir (güçlü ve iyi orta eller); flat seçeneğin varsa (BB, derin BTN) ve rakip 3-bet'e sık fold ediyorsa polardır (güçlü eller + blocker'lı blöfler, orta eller call).
+- İçerik: lineer ve polar 3-bet · boyutun stack'e oranı (3-bet stack'in yaklaşık üçte birini geçiyorsa genellikle doğrudan all-in daha iyidir) · 3-bet'e call eden rakip tipi.
 - Alıştırma (seçmeli): "BB'desin, 45 BB. BTN 2,2 BB açtı. 3-bet yapacaksın. Yaygın başlangıç boyutu?" (A) 4,5 BB (B) 9–10 BB civarı ✓ (C) 20 BB. `dogrulamaGerekli: true`.
 
 **t12-d3 · 4-bet all-in ve 5-bet all-in** (sv 8)
-- Karar: 25–40 BB'de 4-bet çoğunlukla all-in'dir: value (QQ+, AK, rakibe göre daha geniş) ve sık 3-bet yapana karşı as'lı blocker'lı blöfler. 3-bet'ine 4-bet gelince 5-bet all-in value ile.
+- Karar: 25–40 BB'de 4-bet çoğunlukla all-in'dir: value (yaygın başlangıç JJ+ ve AQ+; geç pozisyondan sık 3-bet yapana karşı daha geniş, sıkı oyuncuya karşı daha dar) ve sık 3-bet yapana karşı as'lı blocker'lı blöfler. 3-bet'ine 4-bet gelince 5-bet all-in value ile.
 - İçerik: blocker'lı blöf (A5s) · rakibin 3-bet sıklığı · 4-bet boyutu stack'in büyük kısmıysa doğrudan all-in.
 - Alıştırma (spot): "Turnuva, BB ante, 28 BB. CO 2,2 BB açtın, BTN (sık 3-bet yapan agresif oyuncu) 6 BB'ye 3-bet yaptı. A♦5♦. Hamlen?" Fold / Call / All-in. Doğru: All-in. Kabul edilebilir: Fold. `dogrulamaGerekli: true`.
 
@@ -586,7 +617,7 @@ Varsayılan postflop senaryosu (aksi yazılmadıkça): "Turnuva, BB ante, 35 BB 
 **t12-d7 · 3-bet'i call ettiğin pot ve stack'i koymak** (sv 8)
 - Karar: stack pota yakınsa (SPR yaklaşık 2–3) overpair, top pair ve güçlü draw stack'i koyar; c-bet'e karşı fold etmek en pahalı hatadır.
 - İçerik: SPR'yi göz kararı oku · hangi eller "commit" · underpair ile karar rakibin 3-bet aralığına bağlı.
-- Alıştırma (seçmeli): "CO açtın, BB 3-bet yaptı, call ettin; 35 BB ile başlamıştınız. Flop T♦6♣3♠, BB potun üçte biri bahis yaptı; kalan stack'in potun yaklaşık iki katı. Elin 9♠9♣. Hamlen?" (A) Fold (B) Call (C) All-in ✓. Kabul edilebilir: Call. `dogrulamaGerekli: true`. Neden: BB'nin 3-bet aralığında ıskalamış çok sayıda büyük kart var; düşük SPR'de 99 fold edilmez.
+- Alıştırma (seçmeli): "Turnuva, BB ante. CO'dan 2,2 BB açtın, BB 8 BB'ye 3-bet yaptı, call ettin; 35 BB ile başlamıştınız. Flop'ta potta 17,5 BB, ikinizin de 27 BB'si kaldı (kalan stack potun yaklaşık 1,5 katı). Flop T♦6♣3♠, BB potun üçte biri bahis yaptı. Elin 9♠9♣. Hamlen?" (A) Fold (B) Call ✓ (C) All-in. Kabul edilebilir: All-in. `dogrulamaGerekli: true`. Neden: düşük SPR'de 99 fold edilmez; ama all-in yaparsan BB'nin ıskalamış büyük kartları (AK, AQ) fold eder, yalnızca seni yenen eller call eder. Call bu elleri pota tutar, turn'de karar yine senin. (Aritmetik: 8 + 8 + 0,5 + 1 = 17,5; 35 − 8 = 27.)
 
 #### t13 · Oyuncu tipleri ve sömürü (seviye 9) · 11 ders
 
@@ -632,7 +663,7 @@ Her tip dersinde aynı dört soru cevaplanır (yazar bunu bir `eslestirme` ya da
 **t13-d8 · Min-cash nit ve balon** (sv 9)
 - Karar: balonda paraya girmek için neredeyse her şeyi fold eden orta stack'lere baskı kur; para patlayınca aynı oyuncular gevşer, ayarını geri al.
 - İçerik: balonda kime saldırılır (t14 ile bağ) · paraya girince "artık kaybedecek bir şeyim yok" jam'leri.
-- Alıştırma (seçmeli): "Paraya 3 kişi kaldı. CO'dasın, 30 BB. Blind'lerde yalnızca paraya girmeyi bekleyen iki orta stack (20 ve 22 BB) var. Elin K♣7♦. Hamlen?" (A) Fold (B) 2,1 BB açmak ✓ (C) All-in.
+- Alıştırma (seçmeli): "Paraya 3 kişi kaldı. Herkes sana kadar fold etti, BTN'desin, 30 BB. Blind'lerde yalnızca paraya girmeyi bekleyen iki orta stack (20 ve 22 BB) var. Elin K♣7♦. Hamlen?" (A) Fold (B) 2,1 BB açmak ✓ (C) All-in.
 
 **t13-d9 · Bounty avcısı** (sv 9)
 - Karar: PKO'da seni kapsayan ve bounty için geniş call eden oyuncuya karşı blöf all-in'ini azalt, value all-in'ini genişlet.
@@ -646,7 +677,7 @@ Her tip dersinde aynı dört soru cevaplanır (yazar bunu bir `eslestirme` ya da
 
 **t13-d11 · Popülasyon eğilimleri** (sv 9)
 - Karar: tanımadığın rakibe karşı popülasyonun yaygın sızıntılarını varsay ve sömür; kanıt gelince güncelle.
-- İçerik (hepsi "gözlem; doğrulama gerekli" diliyle): river'da büyük bahis ve raise'ler value ağırlıklıdır · 3-bet'e, özellikle küçük 3-bet'e değil büyük 3-bet'e fazla fold edilir · BB'ler min-raise'e karşı yeterince savunmaz · turn'de ikinci bahse fazla fold edilir · balondan sonra kısa stack'ler çok geniş jam yapar.
+- İçerik (hepsi "gözlem; doğrulama gerekli" diliyle): river'da büyük bahis ve raise'ler value ağırlıklıdır · açılışlar 3-bet'e, özellikle pozisyon dışında, fazla fold eder · BB'ler min-raise'e karşı yeterince savunmaz · turn'de ikinci bahse fazla fold edilir · balondan sonra kısa stack'ler çok geniş jam yapar.
 - Alıştırma (doğru/yanlış): "Düşük limitli turnuvalarda tanımadığın bir rakibin river check-raise'i, varsayılan olarak çoğunlukla blöf kabul edilmelidir." Doğru cevap: Yanlış. `dogrulamaGerekli: true`.
 
 #### t14 · ICM pratikte ve balon (seviye 9) · 8 ders
@@ -655,7 +686,7 @@ Her tip dersinde aynı dört soru cevaplanır (yazar bunu bir `eslestirme` ya da
 
 **t14-d1 · ICM'nin özü: risk primi** (sv 9)
 - Karar: ödüle yakınken all-in'e call için ICM'siz duruma göre daha güçlü el gerekir; all-in yapan taraf ise fold equity kazanır.
-- İçerik: chip EV ve ödül değeri (sezgi, hesap yok) · risk primi en çok orta stack'te · ödül basamağı büyüdükçe etki büyür.
+- İçerik: chip EV ve ödül değeri (sezgi, hesap yok) · risk primi çoğu zaman en çok, kendisini kapsayan büyük stack'le karşılaşan orta stack'te; kapsayan stack için en az · ödül basamağı büyüdükçe etki büyür.
 - Alıştırma (doğru/yanlış): "Balonda all-in'e call için, ICM'siz bir duruma göre daha güçlü bir el gerekir." Doğru.
 
 **t14-d2 · Kapsama: kime saldır, kimden kaç** (sv 9)
@@ -666,7 +697,7 @@ Her tip dersinde aynı dört soru cevaplanır (yazar bunu bir `eslestirme` ya da
 **t14-d3 · Balonda büyük stack** (sv 9)
 - Karar: büyük stack olarak orta stack'lere sürekli baskı kur (geniş açılış ve all-in); çok kısa stack'leri değil, kaybetmekten en çok korkan orta stack'leri hedefle.
 - İçerik: orta stack'in call edemediği aralıklar · ikinci büyük stack'le çatışmadan kaçın · hands.ts'teki t19 spotu kullanılabilir (yazar cevabını yeniden denetler).
-- Alıştırma (spot): "Turnuva, BB ante. Ödüle 1 kişi kaldı. CO'dasın, 60 BB, chip lideri sensin. Blind'lerde 22 ve 25 BB'lik iki orta stack var. J♣8♣. Hamlen?" Fold / 2,1 BB aç / All-in. Doğru: 2,1 BB aç. (Spotta farklı stack'ler için `stacklar` alanı gerekir; bölüm 4.3.)
+- Alıştırma (spot): "Turnuva, BB ante. Ödüle 1 kişi kaldı. Herkes sana kadar fold etti, BTN'desin, 60 BB, chip lideri sensin. Blind'lerde 22 ve 25 BB'lik iki orta stack var. J♣8♣. Hamlen?" Fold / 2,1 BB aç / All-in. Doğru: 2,1 BB aç. (Spotta farklı stack'ler için `stacklar` alanı gerekir; bölüm 4.3.)
 
 **t14-d4 · Balonda orta stack** (sv 9)
 - Karar: orta stack en kısıtlı oyuncudur: büyük stack'in all-in'ine çok dar call, kısa stack'lere karşı normale yakın.
@@ -737,7 +768,7 @@ Her tip dersinde aynı dört soru cevaplanır (yazar bunu bir `eslestirme` ya da
 - İçerik: küçük boyut · BB'nin flop'ta geniş savunması · el değeri kayması.
 - Alıştırma (spot): `oyuncuSayisi: 2`. "Heads-up, 25 BB. SB'den 2 BB açtın, BB call etti. Flop Q♣7♦3♠, BB check. SB'desin, 9♠5♠. Hamlen?" Check / Potun üçte biri / Pot. Doğru: Potun üçte biri.
 
-#### t16 · PKO ve özel formatlar (seviye 10) · 8 ders
+#### t16 · PKO ve özel formatlar (seviye 10) · 9 ders
 
 Özet: "Bounty kararları nasıl değiştirir, kapsayan ve kapsanan; satellite ve hızlı yapılar."
 
@@ -781,7 +812,12 @@ Her tip dersinde aynı dört soru cevaplanır (yazar bunu bir `eslestirme` ya da
 - İçerik: stack derinliği haritası (t7-d1) hızlı akar · erken aşamada daha agresif açılış ve 3-bet.
 - Alıştırma (seçmeli): "Hyper turbo, ilk seviyelerde 25 BB'n var. Normal yapıya göre hangisi doğru?" (A) Spekülatif ellerle ucuz flop görmek daha değerli (B) Yüksek kartlı ellerle daha erken all-in ve resteal ✓ (C) Paraya kadar beklemek.
 
-#### t17 · Gelişim: sık hatalar, el analizi, zihinsel oyun (seviye 10) · 10 ders
+**t16-d9 · Kendi geç kaydın ve yeniden giriş** (sv 10, Kapı P eki)
+- Karar: geç kayıtla masaya 15–25 BB ile oturuyorsan kısa stack'sin: ilk turlarda push/fold, reshove ve squeeze araçlarıyla oyna, derin stack oyunu oynamaya çalışma. Yeniden giriş yalnızca oturumdan önce belirlediğin bütçenin içindeyse düşünülür; kaybı telafi etmek için yeniden giriş yapılmaz.
+- İçerik: geç kayıtta stack'in BB değerini ilk elde oku · rakipleri tanımadan popülasyon varsayımı ("Popülasyon eğilimleri" dersi) · sorumlu oyun: bütçe, mola, "yeniden giriş yeni bir karardır" (para teşviki ve kazanç vaadi dili yok).
+- Alıştırma (seçmeli): "Turnuvadan elendin, geç kayıt hâlâ açık ve oturumdan önce belirlediğin giriş sayısına ulaştın. En doğru adım?" (A) "Bu kez olacak" deyip yeniden girmek (B) Planına uyup oturumu bitirmek ✓ (C) Kaybı çıkarmak için daha pahalı bir turnuvaya girmek. `dogrulamaGerekli: false`. İkinci örnek (spot): "Turnuva, BB ante. Geç kayıtla 18 BB ile oturdun. CO 2,2 BB açtı (40 BB), herkes fold etti. BTN'desin, A♠J♦. Hamlen?" Fold / Call / All-in. Doğru: All-in.
+
+#### t17 · Gelişim: sık hatalar, el analizi, zihinsel oyun (seviye 10) · 11 ders
 
 Özet: "1–2 yıllık oyuncunun en pahalı altı hatası, elini sonuçtan bağımsız gözden geçirmek, uzun turnuvada odak."
 
@@ -829,6 +865,11 @@ Her tip dersinde aynı dört soru cevaplanır (yazar bunu bir `eslestirme` ya da
 - İçerik: hatalarım ve tekrar bölümünü kullanmak · bir haftada tek konu · ilerlemeyi karar kalitesiyle ölçmek (para değil).
 - Alıştırma (seçmeli): "Hangisi daha etkili bir çalışma düzenidir?" (A) Ayda bir uzun oturum (B) Haftada üç kez 20 dakika: bir konu, birkaç el gözden geçirme, tekrar ✓.
 
+**t17-d11 · Canlı ve online turnuva farkları** (sv 10, Kapı P eki)
+- Karar: aynı çerçeveyi kullan, ayarı masaya göre yap. Canlıda (gözlem): açılışlar daha büyük, çok oyunculu pot daha sık, 3-bet ve river blöfü daha az; bu yüzden value'yu büyüt, blöf c-bet'ini azalt, büyük river aksiyonuna daha çok inan. Online'da aralıklar daha geniş ve agresiflik fazla; sömürü yerine varsayılana yakın oyna. İki ortamda da stack BB ile ölçülür.
+- İçerik: saatte el sayısı ve blind yapısı (canlıda daha az el, aynı seviyede daha az karar) · tell'ler ikincildir, aksiyon ve boyut önce gelir · ante yapısı farkları (canlıda ante bazen geç başlar; ante yokken aralıklar daralır).
+- Alıştırma (seçmeli): "Canlı turnuvada masadaki oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. Online'daki 'kuru board'da aralığının çoğuyla küçük c-bet' alışkanlığını nasıl ayarlarsın?" (A) Aynen sürdürürüm (B) Blöf c-bet'lerini azaltır, value bahislerini büyütürüm ✓ (C) Hiç c-bet yapmam. `dogrulamaGerekli: true`.
+
 ### 2.6 Kontrol, tekrar ve seviye testleri
 
 - Her ünitede kontrol (`-k`, 12 alıştırma, karışık) ve tekrar (`-r`, 8 alıştırma). İleri ünitelerin kontrolünde en az 6 karar senaryosu.
@@ -868,7 +909,7 @@ Mevcut kullanıcı etkisi: turnuvada seviyesini 6 seçmiş kullanıcının başl
 
 ### 3.3 Önerilen küçük kod ve metin değişiklikleri (Adım 0)
 
-1. **`seviyeOku` hatası.** "2 yıldır oynuyorum" yazan kullanıcı bugün **seviye 2** alır (metindeki ilk sayı alınıyor). Öneri: sayıdan önce süre kalıbına bak: `(\d+)\s*(yıl|sene)` → 6; `(\d+)\s*ay` → 3. Ayrıca `iyi` (iyiyim, iyi oynuyorum) → 6. Bu kurallar iki pistte de makul (cash'te 6 = "Flop: board ve c-bet"). Test: "2 yıldır oynuyorum" → 6, "6 aydır" → 3, "5" → 5, "iyiyim" → 6.
+1. **`seviyeOku` hatası.** "2 yıldır oynuyorum" yazan kullanıcı bugün **seviye 2** alır (metindeki ilk sayı alınıyor). Öneri: sayıdan önce süre kalıbına bak: `(\d+)\s*(yıl|sene)` → 6; `(\d+)\s*ay` → 3. Ayrıca `iyi` (iyiyim, iyi oynuyorum) → 6; kelime başında aranır ve olumsuzluk ("iyi değilim", "pek iyi değil") 6 vermez (Kapı P). Bu kurallar iki pistte de makul (cash'te 6 = "Flop: board ve c-bet"). Test: "2 yıldır oynuyorum" → 6, "6 aydır" → 3, "5" → 5, "iyiyim" → 6, "iyi değilim" → 6 değil.
 2. **Yazı alanı ipucu.** `placeholder` metni: "ör. “6”, “2 yıldır oynuyorum” ya da “orta seviyedeyim”". Hata ipucu: "1 ile 10 arasında bir sayı, kaç yıldır oynadığın ya da “yeni, temel, orta, deneyimli, ileri” yaz." Yalnızca metin; yerleşim değişmez (değişmez 9 için Onay Ajanı'na beklenen fark olarak bildirilir).
 3. **Kısa test tavanı.** Turnuva içeriği 7–10'a dolunca bugünkü kural bantları 1, 3, 5, 7 yapar ve 5. bandı geçen kullanıcı t7–t8'i atlayıp seviye 7'den başlar. Öneri: `KISA_TEST_TAVAN: Record<PistKimlik, number | null> = { cash: null, turnuva: 6 }`; bant seçiminde tavanın üstündeki seviyeler atılır, tavan son bant olur. Turnuva bantları **1, 3, 5, 6** kalır (bugünkü davranışla aynı). Gerekçe: 8 soruluk test kimseyi ileri bölümün başından öteye yerleştirmemeli; daha ileri başlamak isteyen seviyeyi elle seçer.
 4. **(İsteğe bağlı) Son bantta soru sorma.** Bugün son bandın soruları sonucu değiştirmez (geçse de kalsa da öneri o banttır); iki pistte de 2 boş soru sorulur. Öneri: son banda gelindiğinde soru sorulmadan öneri verilir. Test süresi kısalır; davranış aynı kalır.
@@ -959,7 +1000,7 @@ Denetlenemez (insan ya da ikinci uzman ajan denetler):
 
 ### 4.7 ONAY-AJANI.md değişmez 8 için önerilen açıklama
 
-Değişmez metni değiştirilmez; altına şu açıklama eklenmesi önerilir (Onay Ajanı kararı, KARARLAR.md'ye işlenir):
+Değişmez metni değiştirilmez. Kapı P'de kabul edildi ve `docs/ekip/ONAY-AJANI.md`'ye 8a olarak eklendi (eklenen metinde 5. koşul var: popülasyon gözlemi alıştırmada her zaman "doğrulama gerekli" işaretlidir). Önerilen ilk metin:
 
 > **8a. Strateji varsayılanları.** Bahis boyutu, sıklık ve aralık genişliği gibi strateji varsayılanları, şu koşulların hepsi sağlandığında uydurma sayı sayılmaz: (1) metinde "yaygın başlangıç noktası", "civarı", "genellikle" gibi yaklaşıklık diliyle ve yuvarlak değer ya da aralık olarak verilir; (2) kesin sıklık, solver çıktısı ya da kaynak iddiası taşımaz; (3) genel kabul görmüş bir ilkeye dayanır, dayanmıyorsa ya da karar rakibe, ödül yapısına veya popülasyon gözlemine bağlıysa "doğrulama gerekli" işaretlidir; (4) alıştırmanın doğru cevabı bu sayının kesinliğine dayanmaz (seçenekler açıkça ayrı boyut sınıflarıdır). İçinde aritmetik olan her cümle yine adım adım ve betikle ya da elle yeniden hesaplanır.
 
@@ -978,14 +1019,14 @@ Dosyalar: `scripts/mufredat/iskelet.py`, `scripts/mufredat/icerik/t1.json`, `t2.
 1. `iskelet.py`: turnuva ünitelerini bu belgenin 2.1 ve 2.4–2.5 bölümlerine göre yaz: başlık, seviye, renk (yalnızca mevcut `RENK` anahtarları: t7–t8 `preflop`, t9–t11 `postflop`, t12–t13 `ileri`, t14–t15 `icm`, t16 `turnuva`, t17 `ileri`), özet, ders başlıkları, kazanım (= dersin "Karar" satırı, kısaltılmış), önkoşullar, seviye testleri. `PIST["turnuva"]` sırası 2.1'deki gibi. Ders silinen ya da araya eklenen ünitelerde (t1, t6) **her ders açık kimlik taşır** (tuple'ın 4. öğesi), böylece sıralı numaralandırma kaymaz.
 2. Emekli kimlikler: `EMEKLI = {"t1-d4", "t2-d1", "t2-d2", "t2-d3", "t2-d4", "t2-d5", "t2-k", "t2-r", "t2-t", "t6-d1"}` ve ünite `t2`. Betik, haritada ya da içerik dosyasında bu kimliklerden biri görünürse hata verir. Bir test bunu sınar.
 3. Mekanik içerik taşıma: t2-d3 → t1-d6, t2-d5 → t1-d7, t2-d4 → t1-d8 (alıştırmalar olduğu gibi, yalnızca anahtar değişir); t1-d4 ve t6-d1 içerikten çıkar; `t2.json` silinir. Önkoşul ve anlatım atıfları güncellenir (`grep` ile: "M oranı", "Ante ve BB ante", "Fiyat: gereken equity", "Stack'i ölçmek", "Blind seviyeleri"). `docs/mufredat/unite-t2.md` başına "emekli; içerik t1'e taşındı" notu.
-4. `dogrula.ts`: pist ünite sınırı 10–14 → **10–20**; KARARLAR.md'ye gerekçeli karar taslağı (ürün sahibinin 2026-12-09 isteği: profesyonel seviye kurs; cash pisti etkilenmez).
+4. `dogrula.ts`: pist ünite sınırı pist bazlı olur: turnuva **10–20**, cash 10–14 (Kapı P kararı, KARARLAR.md). Testi: turnuva 21 ünite → hata, cash 15 ünite → hata.
 5. `tipler.ts` + `alistirma.ts`: `SpotTanimi.stacklar?` → `replay` `stacks` (4.3). Doğrulayıcı: değerler pozitif, anahtarlar geçerli koltuk. Bir test: farklı stack'li satır içi spotun masa özeti.
 6. `ilerleme.ts`: `seviyeOku` süre kalıbı ve "iyi" (3.3/1), kısa test tavanı (3.3/3); isteğe bağlı son bant (3.3/4). `Kurulum.tsx`: yalnızca placeholder ve ipucu metni (3.3/2).
 7. `glossary.ts`: 4.8'deki terimler.
 8. Testleri yeni haritaya uyarlamak: `seviye.test.ts` (boş seviyeler artık 6–10; turnuva seviye 8 → t11), `ilerleme.test.ts` (t1-d3/a3 ve a6'ya bağlı sayı ve range testleri: yeniden yazılacak bir derse değil, değişmeyecek bir ortak üniteye ya da cash dersine bağlanır), kısa test bant testleri.
 9. `python3 scripts/mufredat/iskelet.py`, `node scripts/mufredat/denetle.mts`, `npm test`, `npm run typecheck` yeşil; commit.
 
-Kabul ölçütleri: turnuva pisti 20 ünite ve doğru sırada; t7–t17 dersleri "hazırlanıyor" olarak görünür; emekli kimlik testi kırmızıya düşürülebiliyor (negatif test); mevcut bir v2 kaydı (t2-d1 tamamlanmış örnek) yüklenince hata yok, ana ekran açılıyor; "2 yıldır oynuyorum" → seviye 6; turnuva kısa test bantları 1, 3, 5, 6.
+Kabul ölçütleri: turnuva pisti 20 ünite ve doğru sırada (132 turnuva dersi); t7–t17 dersleri "hazırlanıyor" olarak görünür; emekli kimlik testi kırmızıya düşürülebiliyor (negatif test); mevcut bir v2 kaydı (t2-d1 tamamlanmış örnek) yüklenince hata yok, ana ekran açılıyor; "2 yıldır oynuyorum" → seviye 6; turnuva kısa test bantları 1, 3, 5, 6.
 
 ### 5.2 Paralel yazar grupları (Adım 0'dan sonra, dosya çakışması yok)
 
@@ -994,9 +1035,9 @@ Her grup yalnızca kendi `scripts/mufredat/icerik/t*.json` ve `docs/mufredat/uni
 | Grup | Üniteler | Ders | Yük |
 |---|---|---|---|
 | **A · Temel revizyon** | t1, t3, t4, t5, t6 (+ k, r; t4-t, t6-t) | 30 | Çoğu düzenleme: hesap alıştırmalarını senaryoya çevirmek, 12 dersi yeniden yazmak |
-| **B · Preflop ileri ve flop** | t7, t8, t9, t12 (+ k, r) | 30 | Preflop ağaçları, BvB, board ve c-bet, 3-bet potları (board kuralları aynı elde kalsın diye t9 ile t12 aynı grupta) |
-| **C · Postflop ve sömürü** | t10, t11, t13 (+ k, r) | 30 | Kovalar, turn/river, oyuncu tipleri |
-| **D · ICM, formatlar, gelişim** | t14, t15, t16, t17 (+ k, r) | 34 | ICM ve balon, final masası, PKO, sık hatalar |
+| **B · Preflop ileri ve flop** | t7, t8, t9, t12 (+ k, r) | 32 | Preflop ağaçları, BvB, board ve c-bet, 3-bet potları (board kuralları aynı elde kalsın diye t9 ile t12 aynı grupta) |
+| **C · Postflop ve sömürü** | t10, t11, t13 (+ k, r) | 34 | Kovalar, turn/river, oyuncu tipleri |
+| **D · ICM, formatlar, gelişim** | t14, t15, t16, t17 (+ k, r) | 36 | ICM ve balon, final masası, PKO, sık hatalar |
 
 Seviye testleri t8-t, t10-t, t12-t, t14-t, t17-t gruplar arası içerik istediği için birleştirme adımına bırakılır (iskelet durumundaki test dersi doğrulayıcıdan geçer).
 
@@ -1049,12 +1090,47 @@ Kurallar:
 
 ---
 
-## 6. Açık sorular (Onay Ajanı ya da ürün sahibi)
+## 6. Açık sorular: Kapı P kararları (2026-12-09)
 
-1. **Pist ünite sınırı 14 → 20.** İskelet brifinin "14 ünite" sayısından sapma. Reddedilirse yedek plan 2.1'de (ileri üniteler birleşir, ders listesi aynı). Karar yazımdan önce verilmeli.
-2. **Kurulum metni** (placeholder ve ipucu) değişmez 9 kapsamında "beklenen fark" olarak kabul edilir mi?
-3. **`stacklar` alanı** (veri şemasına isteğe bağlı alan; görsel bileşen yok). Kabul edilmezse ICM ve kapsama senaryoları seçmeli yazılır.
-4. **Değişmez 8a** açıklaması (4.7) kabul edilir mi? Edilmezse ileri bölümde boyut önerilerinin hepsi `dogrulamaGerekli: true` olur.
-5. **Popülasyon iddiaları** kaynaksızdır; gözlem diliyle ve "doğrulama gerekli" ile yazılması yeterli mi, yoksa bu ders (t13-d11) tamamen kural dışı mı bırakılsın?
-6. **ICM hesaplayıcısı** (Malmuth-Harville) betiğe eklenirse ICM sorularında yön yerine "call / fold" spotları betikle denetlenebilir. Bu tasarım eklememeyi varsayar.
-7. **Taşınan t2 derslerinin tamamlama kaydı** taşınmıyor (5.3/5). Ürün sahibi farklı isterse okuma anında eş ad tablosu eklenebilir.
+Onay Ajanı ve bağımsız ikinci uzman bu soruları kullanıcıya sormadan karara bağladı; kayıt `docs/ekip/KARARLAR.md`, "Kapı P".
+
+1. **Pist ünite sınırı → KABUL, pist bazlı.** Turnuva pisti 10–20, cash pisti 10–14 kalır (`dogrula.ts` pist kimliğine göre sınır; testli). Gerekçe: ürün sahibinin 2026-12-09 tarihli yazılı isteği (profesyonel seviye kurs) iskelet brifindeki "14 ünite" sayısından yenidir (karar ilkesi 3); yeni ünite kimlikleri henüz hiçbir kullanıcı kaydında yok, geri alınabilir (ilke 4); cash pisti için koruma kalkmaz. 2.1'deki yedek plan (birleştirme) kullanılmaz.
+2. **Kurulum metni → KABUL, koşullu beklenen fark.** Placeholder ve ipucu metni tasarım kararı değildir; değişmez 9 renk, yazı tipi, değişken ve yerleşimi korur. Koşul: 390x844 ve 1440x900'de görsel fark yalnızca o metin satırlarının pikselleridir; ipucu 390'da satır sayısını artırıyorsa (yerleşim kayar) metin kısaltılır, satır sayısı aynı kalır. Kapıda önce/sonra ekran görüntüsü kanıt olarak istenir.
+3. **`stacklar` alanı → KABUL.** Yalnızca veri şemasına isteğe bağlı alan; `replay` `stacks` girdisini ve masa koltuk stack'ini zaten taşıyor, yeni görsel bileşen yok. Koşullar: (a) mevcut bütün spotların masa özeti ve ekran görüntüsü bayt/piksel aynı kalır (alan yoksa davranış değişmez); (b) doğrulayıcı geçersiz koltuk anahtarını ve pozitif olmayan değeri reddeder; (c) farklı stack'li bir satır içi spotun özeti testte; (d) stack farkı kahramanın kararını belirliyorsa soru metninde de yazılır (masaya bakmadan okunabilsin, ekran okuyucu dahil).
+4. **Değişmez 8a → KABUL**, ONAY-AJANI.md'ye eklendi (4.7'deki metin + 5. koşul: popülasyon gözlemi her zaman "doğrulama gerekli"). Bu bir esnetme değil, "uydurma sayı"nın tanımıdır: yaklaşıklık diliyle verilen yaygın başlangıç boyutu uydurma kesinlik taşımaz; koşulları sağlamayan her sayı yine yasaktır.
+5. **Popülasyon iddiaları → gözlem dili + `dogrulamaGerekli: true` yeterli; t13-d11 kalır**, şu koşullarla: (a) bağlam yazılır ("düşük ve orta limitli turnuvalarda yaygın gözlem"); (b) "her zaman / asla" yok; (c) bir popülasyon gözlemi bir alıştırmanın doğru cevabının tek dayanağıysa doğru cevap daha az riskli yöndür (ör. river check-raise'e fold) ve "rakip hakkında kanıt varsa güncelle" cümlesi `neden`de bulunur; (d) dayanağı zayıf iddia yazılmaz (ilk taslaktaki "küçük 3-bet'e değil büyük 3-bet'e fazla fold" çıkarıldı).
+6. **ICM hesaplayıcısı → şimdi eklenmez.** ICM alıştırmaları yön sorar; belirli bir ödül yapısına bağlı call/fold kararı yazılırsa `dogrulamaGerekli: true` taşır ve ödül yapısı soru metninde sözle verilir ("basamaklar büyük"). Hesaplayıcı ileride yalnızca yazarın iç denetimi için eklenebilir (kullanıcıya sayı gösterilmez); eklendiğinde değişmez 8'in "betikle doğrulanır" şartına girer ve ayrı bir kapı gerektirmez, testli olması yeterlidir.
+7. **Taşınan t2 derslerinin tamamlama kaydı → taşınmaz (5.3/5 KABUL).** Kayıt silinmez, değişmez 2 sağlanır; etkilenen dersler seviye 1 temel içeriktir ve seviyesi 2+ olan kullanıcıda "Seviyenle geçildi" görünür. Eş ad tablosu kod yükü (tekrar kutuları, hata defteri) faydasından büyük.
+
+---
+
+## 7. Denetim düzeltmeleri (Kapı P, bağımsız ikinci uzman, 2026-12-09)
+
+Bu belgede doğrudan düzeltilen maddeler (eski metin bu bölümde özetlenmiştir; aynı hatalar `ogrenilenler.md`'ye ders olarak işlendi):
+
+| # | Ders | Hata | Düzeltme |
+|---|---|---|---|
+| 1 | t3-d5 | Fiyat cümlesi yanlış: "potta zaten 3,5 BB varken 1,2 BB" (min-raise potu ile 2,2 BB açılışın call miktarı karışmış). | 2,2 BB açılışa karşı potta 4,7 BB, call 1,2 BB (2,2 + 0,5 + 1 + 1). Fold listesi koltuğa bağlandı (offsuit broadway'ler geç pozisyona karşı savunulur). |
+| 2 | t4-d2 | "Pozisyon dışında call etme" BB'yi de kapsıyordu; BB savunması dersleriyle çelişki. | BB istisnası eklendi; kural esas olarak SB için. |
+| 3 | t5-d2 | "Yalnızca ortalamanın üstündeki ellerle it" fazla dar ve kesin; ölü para yüzünden her şeyi call eden rakibe karşı da ortalamanın biraz altındaki eller itilebilir. | "Call edildiğinde de yeterli equity'si olan ellere daralt" (74o yine fold). |
+| 4 | t7-d1, t7-d2 | "12 BB ve altında açılış yerine push" / "15 BB altı push/fold" fazla kesin; ante'li yapıda 12–20 BB'de min-raise ve open-jam birlikte kullanılır. | 12–20 BB karışık (güçlü eller min-raise, orta eller jam), 10–12 BB altı push/fold ağırlıklı. |
+| 5 | t8-d3 | "10–20 BB'de SB'nin ana silahı all-in" eski bir genelleme; 15–20 BB'de limp de ana araçtır. | 10–15 BB all-in ağırlıklı; 15–20 BB limp (limp-jam dahil) ve all-in karışık. |
+| 6 | t9-d4 | Örnek elde A♠K♣, 9♥8♥6♣ board'unda backdoor floş taşıyor (6♣); gerekçe "backdoor'u yok" diyordu. | El A♠K♦ yapıldı. |
+| 7 | t9-d9 | OOP c-bet örneğinde A♣4♣ (nut backdoor floş) tek doğru "check" olarak verilmişti; küçük c-bet de standart bir seçenek. | Kabul edilebilir: potun üçte biri; `dogrulamaGerekli: true`. |
+| 8 | t10-d6 | Check-raise boyutu tek kat ("üç katı"). | Küçük c-bet'e karşı 3–4 katı, büyük c-bet'e karşı daha küçük kat, düşük SPR'de all-in. |
+| 9 | t11-d4 | Kural ve örnek çelişiyordu: "river'da kalan stack bir pot bahsi olsun" denip örnekte 28'lik pota 10 BB kalıyordu; "çoğu turnuva stack'inde üçte iki" uydurma genelleme. | Geometrik boyut: iki sokakta potun aynı oranı; potta 12, kalan 18 → yarım pot + yarım pot (aritmetik yazıldı). Alıştırmanın doğrusu "yarım pot civarı". |
+| 10 | t11-d5 | Turn overbet örneği (T♠9♠4♦ → J♣, K♦Q♦) kararı temsil etmiyor: J, BB'nin flop'ta call ettiği 87 ve Q8 kent çekişlerini de tamamlar; BB'nin aralığı tavanlı değil. | K♠7♦2♣ → A♥, A♣K♦ ile değiştirildi (BB AK/AA'yı çoğunlukla 3-bet eder, tavanlı). |
+| 11 | t12-d2 | Lineer/polar 3-bet ayrımı "kısa stack ve pasif rakip / derin ve sık açan" diye eksik kurulmuştu. | Esas ölçüt: flat seçeneği var mı (BB, derin BTN → polar; SB, kısa stack → lineer) ve rakip 3-bet'e çok mu call ediyor. |
+| 12 | t12-d3 | 25–40 BB 4-bet all-in value aralığı "QQ+, AK" bu derinlikte fazla dar. | Yaygın başlangıç JJ+ ve AQ+; rakibe göre genişler/daralır. |
+| 13 | t12-d7 | SPR yanlış ("kalan stack potun iki katı", 35 BB'de 3-bet potunda tutmaz); 99 ile c-bet'e all-in doğru gösterilmişti: bluff catcher'ı blöfe çevirir (AK/AQ fold eder, yalnızca daha iyiler call eder). | Sayılar yazıldı (pot 17,5, kalan 27); doğru: Call, kabul edilebilir: All-in. |
+| 14 | t13-d8, t14-d3 | Senaryoda kahraman CO'da ama BTN'nin durumu yok; karar BTN'ye bağlı. | Kahraman BTN'ye alındı, "herkes sana kadar fold etti". |
+| 15 | t13-d11 | "Küçük 3-bet'e değil büyük 3-bet'e fazla fold" dayanaksız ve ters de okunabilir. | "Açılışlar 3-bet'e, özellikle pozisyon dışında, fazla fold eder" (gözlem). |
+| 16 | t14-d1 | "Risk primi en çok orta stack'te" bağlamsız. | Kapsayan büyük stack'le karşılaşan orta stack'te en çok, kapsayan stack için en az. |
+| 17 | t3-d1 | BTN'de 55 ile call tek doğru ama arkada iki blind varken karışık karar; işaret yoktu. | `dogrulamaGerekli: true`. |
+| 18 | t3-d3 | Canlı/çok call eden masa istisnası yoktu. | "Ne zaman bozulur" eklendi; ayrıntı yeni t7-d8'de. |
+
+Eklenen dersler (8; eksik profesyonel konular): t7-d8 açılış boyutu ileri (ante'li yapı, canlı/online), t7-d9 BB savunma genişliği, t10-d9 c-bet'ine check-raise gelince, t10-d10 çok oyunculu pot, t10-d11 kısa stack postflop ve stop-and-go, t11-d12 river overbet'i ve overbet'e karşı, t16-d9 kendi geç kaydın ve yeniden giriş (sorumlu oyun dili), t17-d11 canlı ve online farkları. Yeni ders kimlikleri ünitenin sonuna eklenir; t7–t17 kimlikleri henüz kullanıcı kaydında olmadığından (5.3/4) sıra iskelette serbestçe düzenlenebilir.
+
+Seviye değerlendirmesi: ileri bölüm (aralık/nut avantajı, kovalar, geometrik boyut, polarizasyon ve blocker'lı blöf, check-raise ve overbet, ICM rolleri, PKO kapsama, satellite) 1–2 yıllık düzenli oyuncunun tipik bilgisinin üstündedir. Temel bölüm deneyimli kullanıcı için atlanır (seviye 6 başlangıcı ve kısa test tavanı 6); 30 ders ve ders başına 8–9 alıştırma yeni başlayan için makul, kısaltma gerekmez. Bilinen örtüşmeler (t4-d3 ↔ t7-d3, t1-d7 ↔ t14-d1) bilinçlidir: temel ders kuralı, ileri ders ayarı öğretir; yazarlar ileri derste temel dersi tekrar etmez, ad ile atıf verir.
+
+Yazarlara ek kural (bu denetimden): örnek elin her kartı board'la birlikte renk ve kent çekişi açısından kontrol edilir (backdoor dahil); `neden`deki her sayı yazılmadan önce toplanır; bir senaryodaki karar başka bir koltuğun aksiyonuna bağlıysa o koltuğun durumu metinde yazılır.
