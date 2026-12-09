@@ -34,6 +34,7 @@ import {
   uniteOzeti,
   yerlestir,
 } from "@/lib/ogren/ilerleme";
+import { kisayolKarari } from "@/lib/ogren/kisayol";
 import { type Kaynak, ogrenAdresi } from "@/lib/ogren/veri";
 import { type PistKimlik, dersinPisti, pistUniteleri } from "@/lib/ogren/yol";
 import { AlistirmaGirisi, ilkCevap } from "./Alistirmalar";
@@ -132,32 +133,37 @@ function useTamEkran(kap: React.RefObject<HTMLDivElement | null>) {
 function useKisayollar(kap: React.RefObject<HTMLDivElement | null>, kapali: boolean) {
   useEffect(() => {
     const tus = (e: KeyboardEvent) => {
-      if (kapali || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       const kok = kap.current;
-      if (!kok) return;
-      const hedef = e.target instanceof HTMLElement ? e.target : null;
-      const yaziAlani =
-        hedef instanceof HTMLTextAreaElement ||
-        (hedef instanceof HTMLInputElement && hedef.type !== "radio" && hedef.type !== "checkbox") ||
-        !!hedef?.isContentEditable;
-      if (/^[1-9]$/.test(e.key)) {
-        if (yaziAlani) return;
-        const r = kok.querySelectorAll<HTMLInputElement>("form[data-adim] fieldset input[type=radio]")[Number(e.key) - 1];
-        if (r && !r.disabled) {
-          e.preventDefault();
-          r.click();
-          r.focus();
-        }
+      if (!kok || e.defaultPrevented) return;
+      const h = e.target instanceof HTMLElement ? e.target : null;
+      const karar = kisayolKarari(
+        {
+          tus: e.key,
+          ctrl: e.ctrlKey,
+          meta: e.metaKey,
+          alt: e.altKey,
+          hedef: h && {
+            etiket: h.tagName,
+            tur: h instanceof HTMLInputElement ? h.type : undefined,
+            etkilesimli: !!h.closest("button, a[href], summary, [role=gridcell]"),
+            duzenlenebilir: h.isContentEditable,
+          },
+        },
+        kapali,
+      );
+      if (!karar) return;
+      if (karar.tur === "sec") {
+        const r = kok.querySelectorAll<HTMLInputElement>("form[data-adim] fieldset input[type=radio]")[karar.sira];
+        if (!r || r.disabled) return;
+        e.preventDefault();
+        r.click();
+        r.focus();
         return;
       }
-      if (e.key === "Enter") {
-        if (yaziAlani || hedef?.closest("button, a[href], summary, [role=gridcell]")) return;
-        const ana = kok.querySelector<HTMLButtonElement>("[data-ana]");
-        if (ana && !ana.disabled) {
-          e.preventDefault();
-          ana.click();
-        }
-      }
+      const ana = kok.querySelector<HTMLButtonElement>("[data-ana]");
+      if (!ana || ana.disabled) return;
+      e.preventDefault();
+      ana.click();
     };
     document.addEventListener("keydown", tus);
     return () => document.removeEventListener("keydown", tus);
@@ -350,7 +356,7 @@ function Oturum({
         {duyuru}
       </p>
 
-      {asama === "giris" && <Giris k={k} kimlik={kimlik} mod={mod} soru={kuyruk.length} baslik={baslik} basla={basla} />}
+      {asama === "giris" && <Giris d={d} mod={mod} soru={kuyruk.length} baslik={baslik} basla={basla} />}
 
       {asama === "soru" && su && (
         <form className="flex min-h-0 flex-1 flex-col" onSubmit={kontrol} noValidate data-adim={i}>
@@ -370,9 +376,31 @@ function Oturum({
                 </p>
               )}
               <AlistirmaGirisi a={su.s.a} tohum={tohum} cevap={cevap} setCevap={setCevap} sonuc={sonuc} duyur={setDuyuru} />
+              {anlatim && !sonuc && (
+                <button
+                  ref={ipucuDugme}
+                  type="button"
+                  className="btn btn-ghost -ml-2 self-start"
+                  aria-expanded={ipucuAcik}
+                  aria-controls="anlatim-panel"
+                  onClick={() => (ipucuAcik ? ipucuKapat() : ipucuAc())}
+                >
+                  <Simge ad="bilgi" boyut={18} />
+                  Anlatıma bak
+                </button>
+              )}
             </div>
           </div>
-          <GeriBildirim sonuc={sonuc} su={su.s} devamRef={devam} hazir={!!cevap} sonraki={sonraki} son={i + 1 >= kuyruk.length} yeniden={su.kez < YENIDEN_EN_FAZLA} />
+          <GeriBildirim
+            sonuc={sonuc}
+            su={su.s}
+            devamRef={devam}
+            hazir={!!cevap}
+            sonraki={sonraki}
+            son={i + 1 >= kuyruk.length}
+            yeniden={su.kez < YENIDEN_EN_FAZLA}
+            anlatim={anlatim && ipucuAcik && !sonuc ? { ders: anlatim, baslikRef: ipucuBaslik, kapat: ipucuKapat } : null}
+          />
         </form>
       )}
 
@@ -395,24 +423,23 @@ function Oturum({
 
 // ───────────── Giriş: kısa anlatım ─────────────
 function Giris({
-  k,
-  kimlik,
+  d,
   mod,
   soru,
   baslik,
   basla,
 }: {
-  k: Kaynak;
-  kimlik: string;
+  d: Ders;
   mod: OturumModu;
   soru: number;
   baslik: React.RefObject<HTMLHeadingElement | null>;
   basla: () => void;
 }) {
-  const d = k.dz.dersler.get(kimlik)!;
   const terimler = d.terimler.map((t) => GLOSSARY.find((g) => g.term === t)).filter((g) => !!g);
   const aciklama =
-    mod === "tekrar"
+    mod === "hata"
+      ? `Daha önce yanlış yaptığın sorulardan en fazla ${HATA_OTURUM}'u. İlk denemede doğru bildiklerin listeden düşer; ders kayıtların değişmez.`
+      : mod === "tekrar"
       ? "Aralıklı tekrar: bu dersten birkaç soru. Önce geçen sefer zorlandıkların gelir."
       : d.tur === "kontrol"
         ? "Ünitenin derslerinden karışık sorular. Yanlışlar sonda yeniden sorulur."
@@ -425,19 +452,19 @@ function Giris({
     <>
       <div className="og-ders-govde">
         <article className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6">
-          <p className="eyebrow">{mod === "tekrar" ? "Tekrar" : TUR_YAZI[d.tur]}</p>
+          <p className="eyebrow">{mod !== "ders" ? "Tekrar" : TUR_YAZI[d.tur]}</p>
           <h2 ref={baslik} tabIndex={-1} className="h1 -mt-2">
             {d.baslik}
           </h2>
           {aciklama && <p className="lead">{aciklama}</p>}
-          {mod !== "tekrar" && d.anlatim.length > 0 && (
+          {mod === "ders" && d.anlatim.length > 0 && (
             <div className="flex flex-col gap-3 text-[17px] leading-relaxed">
               {d.anlatim.map((p, n) => (
                 <p key={n}>{p}</p>
               ))}
             </div>
           )}
-          {mod !== "tekrar" && d.kazanimlar.length > 0 && (
+          {mod === "ders" && d.kazanimlar.length > 0 && (
             <section aria-label="Bu derste" className="rounded-2xl border border-line bg-surface p-4">
               <h3 className="font-sans text-sm font-bold">Bu dersin sonunda</h3>
               <ul className="mt-1 list-disc pl-5 text-sm">
@@ -468,11 +495,12 @@ function Giris({
           <p className="text-sm text-muted">
             {soru} soru · yaklaşık {d.sureDk} dk
           </p>
+          <p className="text-sm text-muted">Klavye: 1–9 seç, Enter kontrol ve devam, Esc çık.</p>
         </article>
       </div>
       <div className="og-ders-alt">
         <div className="mx-auto max-w-2xl px-4 py-3">
-          <button type="button" className="btn btn-primary btn-lg w-full tracking-wide" onClick={basla} disabled={soru === 0}>
+          <button type="button" data-ana className="btn btn-primary btn-lg w-full tracking-wide" onClick={basla} disabled={soru === 0}>
             {soru === 0 ? "Bu tekrar için henüz soru yok" : "BAŞLA"}
           </button>
         </div>
@@ -490,7 +518,10 @@ function GeriBildirim({
   sonraki,
   son,
   yeniden,
+  anlatim = null,
 }: {
+  /** S9: açıkken geri bildirim kutusunun yerinde dersin anlatımı görünür */
+  anlatim?: { ders: Ders; baslikRef: React.RefObject<HTMLHeadingElement | null>; kapat: () => void } | null;
   yeniden: boolean;
   sonuc: Sonuc | null;
   su: OturumSorusu;
@@ -524,13 +555,30 @@ function GeriBildirim({
             {sonuc === "y" && yeniden && <p className="text-xs">Bu soru ders sonunda yeniden sorulacak.</p>}
           </div>
         )}
+        {anlatim && (
+          <section id="anlatim-panel" aria-labelledby="anlatim-baslik" className="og-giris flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-3">
+              <h3 id="anlatim-baslik" ref={anlatim.baslikRef} tabIndex={-1} className="font-sans text-sm font-bold">
+                Anlatım: {anlatim.ders.baslik}
+              </h3>
+              <button type="button" className="btn btn-ghost -my-1 min-h-11 shrink-0 px-3" onClick={anlatim.kapat}>
+                Kapat
+              </button>
+            </div>
+            {anlatim.ders.anlatim.map((p, n) => (
+              <p key={n} className="text-sm">
+                {p}
+              </p>
+            ))}
+          </section>
+        )}
         {sonuc ? (
           // Ayrı key: aynı DOM düğmesi "submit"e dönüşürse tıklamanın varsayılan eylemi sıradaki soruyu kendiliğinden gönderir.
-          <button key="devam" ref={devamRef} type="button" className="btn btn-primary btn-lg w-full tracking-wide" onClick={sonraki}>
+          <button key="devam" ref={devamRef} type="button" data-ana className="btn btn-primary btn-lg w-full tracking-wide" onClick={sonraki}>
             {son ? "DERSİ BİTİR" : "DEVAM"}
           </button>
         ) : (
-          <button key="kontrol" type="submit" className="btn btn-primary btn-lg w-full tracking-wide" disabled={!hazir}>
+          <button key="kontrol" type="submit" data-ana className="btn btn-primary btn-lg w-full tracking-wide" disabled={!hazir}>
             KONTROL ET
           </button>
         )}
@@ -589,6 +637,16 @@ function Sonu({
               {ozet.dogru} doğru × {XP_DOGRU} XP + bitirme {XP_DERS} XP
               {ozet.kabul > 0 && ` · ${ozet.kabul} kabul edilebilir cevap (hata sayılmadı)`}
             </li>
+            {ozet.ipucu > 0 && <li>{ozet.ipucu} soruda anlatıma bakıldı.</li>}
+            {mod === "hata" ? (
+              <li>
+                {ozet.hataDusen > 0 ? `${ozet.hataDusen} soru Hatalarım'dan düştü. ` : ""}
+                {ozet.hataKalan > 0 ? `Hatalarım'da ${ozet.hataKalan} soru bekliyor.` : "Hatalarım'da bekleyen soru kalmadı."}
+              </li>
+            ) : (
+              ozet.hataEklenen > 0 && <li>Yanlış yaptığın {ozet.hataEklenen} soru Hatalarım'a eklendi; istediğin zaman yeniden çözebilirsin.</li>
+            )}
+            {mod === "tekrar" && ozet.tekrar && <li>Sonraki tekrar {ARALIK[ozet.tekrar.kutu]} gün sonra.</li>}
             {ozet.seriIslendi && <li>{ozet.seriSonra === 1 ? "Bugün seriyi başlattın." : "Bugünün dersi seriye eklendi."}</li>}
             {ozet.hedefTamam && <li>Günlük hedefin tamam.</li>}
             {ozet.ustaOldu && <li className="font-semibold text-accent-text">Bu derste ustalaştın.</li>}
@@ -636,6 +694,7 @@ export function KisaTestEkrani({ k, pist, donus, sec }: { k: Kaynak; pist: PistK
   const devam = useRef<HTMLButtonElement>(null);
   const kap = useRef<HTMLDivElement>(null);
   useTamEkran(kap);
+  useKisayollar(kap, false);
 
   const i = t.sonuclar.length;
   const su = t.sorular[i];
@@ -730,7 +789,7 @@ export function KisaTestEkrani({ k, pist, donus, sec }: { k: Kaynak; pist: PistK
           </div>
           <div className="og-ders-alt">
             <div className="mx-auto max-w-2xl px-4 py-3">
-              <button type="button" className="btn btn-primary btn-lg w-full tracking-wide" onClick={basla}>
+              <button type="button" data-ana className="btn btn-primary btn-lg w-full tracking-wide" onClick={basla}>
                 BAŞLA
               </button>
             </div>

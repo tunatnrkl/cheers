@@ -6,7 +6,7 @@ import { kurulumGerekli } from "@/lib/ogren/ilerleme";
 import { kaynak, ogrenAdresi } from "@/lib/ogren/veri";
 import { pistGetir } from "@/lib/ogren/yol";
 import { AnaEkran } from "./AnaEkran";
-import { DersEkrani, KisaTestEkrani } from "./DersEkrani";
+import { DersEkrani, HataEkrani, KisaTestEkrani } from "./DersEkrani";
 import { HedefSecimi, Karsilama, PistSecimi, SeviyeSecimi, seviyeKaydet } from "./Kurulum";
 import { YolHaritasi } from "./YolHaritasi";
 
@@ -19,6 +19,7 @@ import { YolHaritasi } from "./YolHaritasi";
  *   /ogren?adim=hedef            → günlük hedef (kurulumun son adımı)
  *   /ogren?pist=cash             → yol haritası
  *   /ogren?ders=c5-d2            → ders ekranı (tam ekran); &mod=tekrar aralıklı tekrar
+ *   /ogren?mod=hata              → Hatalarım oturumu (defterden en fazla 10 soru)
  *   ?ornek=1                     → örnek müfredat (yalnızca geliştirme ve deneme)
  * Doğrudan ders ve harita adresleri kurulum beklemeden açılır (kilit yok).
  */
@@ -32,6 +33,7 @@ export function OgrenYol() {
   const adim = q.get("adim");
 
   if (!depo.hazir) return <div className="h-[60vh] animate-pulse rounded-[22px] bg-surface" aria-hidden="true" />;
+  if (q.get("mod") === "hata") return <HataEkrani key={k.anahtar} k={k} depo={depo} />;
   if (ders) {
     const mod = q.get("mod") === "tekrar" ? "tekrar" : "ders";
     return <DersEkrani key={`${ders}/${mod}/${k.anahtar}`} k={k} depo={depo} kimlik={ders} pist={pist} mod={mod} />;

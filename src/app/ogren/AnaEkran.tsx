@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { type DepoDurumu, bozukNotuKapat, ogrenGuncelle } from "@/lib/ogren/depo";
-import { bugunSayaci, hedefAyarla, pistOzeti, seriGorunen, tekrarOner, yerlestir } from "@/lib/ogren/ilerleme";
+import { HATA_OTURUM, bugunSayaci, gecerliHatalar, hedefAyarla, pistOzeti, seriGorunen, tekrarVadeleri, yerlestir } from "@/lib/ogren/ilerleme";
 import { type Kaynak, ogrenAdresi } from "@/lib/ogren/veri";
 import { Simge } from "./Simge";
 
@@ -43,8 +43,8 @@ export function AnaEkran({ k, depo }: { k: Kaynak; depo: DepoDurumu }) {
   const { durum } = depo;
   const seri = seriGorunen(durum.seri, simdi);
   const bugun = bugunSayaci(durum, simdi);
-  const tekrar = tekrarOner(k.dz, durum, simdi);
-  const tekrarDers = tekrar ? k.dz.dersler.get(tekrar) : undefined;
+  const vadeler = tekrarVadeleri(k.dz, durum, simdi);
+  const hataSay = gecerliHatalar(k.dz, durum).length;
 
   return (
     <div className="flex flex-col gap-6">
@@ -101,21 +101,63 @@ export function AnaEkran({ k, depo }: { k: Kaynak; depo: DepoDurumu }) {
         </p>
       </section>
 
-      {tekrarDers && (
-        <section aria-label="Bugünün tekrarı" className="card flex flex-col gap-3 border-accent/50 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-soft text-accent-text">
-              <Simge ad="tekrar" boyut={24} />
-            </span>
-            <div>
-              <p className="font-bold">Bugünün tekrarı: {tekrarDers.baslik}</p>
-              <p className="text-sm text-muted">Birkaç kısa soru; önce geçen sefer zorlandıkların gelir. Günde bir öneri.</p>
-            </div>
-          </div>
-          <Link href={ogrenAdresi({ ders: tekrar, mod: "tekrar", ornek: k.ornek })} className="btn btn-primary">
-            Tekrarı başlat
-          </Link>
-        </section>
+      {/* Öğrenme döngüsü (S7, S8): mevcut tekrar kartının yerinde tek sıra; ikisi varsa pist kartlarıyla aynı ızgara. */}
+      {(vadeler.length > 0 || hataSay > 0) && (
+        <div className={`grid gap-4 ${vadeler.length > 0 && hataSay > 0 ? "md:grid-cols-2" : ""}`}>
+          {vadeler.length > 0 && (
+            <section aria-labelledby="tekrar-zamani" className="card flex flex-col gap-3 border-accent/50">
+              <div className="flex items-center gap-3">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-soft text-accent-text">
+                  <Simge ad="tekrar" boyut={24} />
+                </span>
+                <div>
+                  <h2 id="tekrar-zamani" className="font-sans font-bold">
+                    Tekrar zamanı
+                  </h2>
+                  <p className="text-sm text-muted">Kısa bir tekrar, dersi aklında tutar. Aralıklar 1, 3, 7 gün.</p>
+                </div>
+              </div>
+              <ul className="flex flex-col gap-3">
+                {vadeler.map((v) => {
+                  const ders = k.dz.dersler.get(v.kimlik)!;
+                  return (
+                    <li key={v.kimlik} className="flex items-center justify-between gap-3">
+                      <p className="min-w-0 text-sm">
+                        <strong className="block font-semibold">{ders.baslik}</strong>
+                        <span className="text-muted">{v.neden}</span>
+                      </p>
+                      <Link
+                        href={ogrenAdresi({ ders: v.kimlik, mod: "tekrar", ornek: k.ornek })}
+                        className="btn btn-primary shrink-0"
+                        aria-label={`Tekrarla: ${ders.baslik}`}
+                      >
+                        Tekrarla
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+          {hataSay > 0 && (
+            <section aria-label={`Hatalarım: ${hataSay} soru bekliyor`} className="card flex flex-col gap-3">
+              <div className="flex items-center gap-3">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-surface-2 text-muted">
+                  <Simge ad="hedef" boyut={24} />
+                </span>
+                <div>
+                  <h2 className="font-sans font-bold">
+                    Hatalarım: <span className="tabular-nums">{hataSay}</span> soru bekliyor
+                  </h2>
+                  <p className="text-sm text-muted">Yanlış yaptığın sorulardan en fazla {HATA_OTURUM}&apos;u; ilk denemede doğru bildiklerin listeden düşer.</p>
+                </div>
+              </div>
+              <Link href={ogrenAdresi({ mod: "hata", ornek: k.ornek })} className="btn self-start">
+                Hatalarımı çöz
+              </Link>
+            </section>
+          )}
+        </div>
       )}
 
       <ul className="grid gap-4 md:grid-cols-2" aria-label="Pistler">
