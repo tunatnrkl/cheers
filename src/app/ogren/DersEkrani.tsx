@@ -360,7 +360,8 @@ function Oturum({
 
       {asama === "soru" && su && (
         <form className="flex min-h-0 flex-1 flex-col" onSubmit={kontrol} noValidate data-adim={i}>
-          <div className="og-ders-govde">
+          {/* Kaydırılabilir soru alanı klavyeyle de kaydırılabilsin (geri bildirimden sonra içinde odaklanacak öğe kalmayabilir). */}
+          <div className="og-ders-govde" tabIndex={0} role="region" aria-label="Soru">
             <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6" key={tohum}>
               {su.kez > 0 && <span className="tag self-start">Yeniden soruluyor</span>}
               <h2 ref={baslik} tabIndex={-1} className="font-sans text-xl leading-snug font-bold sm:text-2xl">
@@ -801,7 +802,8 @@ export function KisaTestEkrani({ k, pist, donus, sec }: { k: Kaynak; pist: PistK
 
       {asama === "soru" && su && (
         <form className="flex min-h-0 flex-1 flex-col" onSubmit={kontrol} noValidate data-adim={i}>
-          <div className="og-ders-govde">
+          {/* Kaydırılabilir soru alanı klavyeyle de kaydırılabilsin (geri bildirimden sonra içinde odaklanacak öğe kalmayabilir). */}
+          <div className="og-ders-govde" tabIndex={0} role="region" aria-label="Soru">
             <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6" key={tohum}>
               <h2 ref={baslik} tabIndex={-1} className="font-sans text-xl leading-snug font-bold sm:text-2xl">
                 {su.a.soru}
