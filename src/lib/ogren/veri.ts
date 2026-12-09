@@ -21,7 +21,7 @@ export function kaynak(ornek: boolean): Kaynak {
 /** /ogren içi adres: pist ve ders durumu sorgu parametresindedir (statik dışa aktarımda dinamik route yok). */
 export type KurulumAdimi = "pist" | "seviye" | "test" | "hedef";
 
-export function ogrenAdresi(p: { pist?: string | null; ders?: string | null; mod?: "tekrar" | null; adim?: KurulumAdimi | null; ornek?: boolean }): string {
+export function ogrenAdresi(p: { pist?: string | null; ders?: string | null; mod?: "tekrar" | "hata" | null; adim?: KurulumAdimi | null; ornek?: boolean }): string {
   const q = new URLSearchParams();
   if (p.adim) q.set("adim", p.adim);
   if (p.pist) q.set("pist", p.pist);

@@ -1,5 +1,5 @@
 // Öğrenme yolu ilerlemesi: ders durumu (kilit yok), ustalık, XP, günlük seri, seviye ve
-// yerleştirme, tekrar seçimi, mola notu, içe/dışa aktarma. Hepsi saf fonksiyon; saat dışarıdan
+// yerleştirme, hata defteri (S7), 1–3–7 tekrar zamanı (S8), mola notu, içe/dışa aktarma. Hepsi saf fonksiyon; saat dışarıdan
 // verilir (test edilebilir).
 // Kayıt: localStorage "cheers:ogren:v2" (bkz. depo.ts). v2 yoksa "cheers:ogren:v1" yalnızca
 // okunur ve v2'ye çevrilir; v1'e ve eski pd-… anahtarlarına asla yazılmaz.
@@ -21,8 +21,20 @@ export const SURUM = 2;
 export const ANAHTAR = "cheers:ogren:v2";
 /** Dalga 1 ve öncesinin anahtarı: yalnızca okunur (geçiş kaynağı), hiç yazılmaz ve silinmez. */
 export const ESKI_ANAHTAR = "cheers:ogren:v1";
-/** Hata defterinin üst sınırı (S7 bu dalgada yalnızca geçişte doldurulur). */
+/** Hata defterinin üst sınırı (S7): dolunca en eski kayıt düşer. */
 export const HATA_SINIRI = 60;
+/** "Hatalarım" oturumunda en fazla soru (S7/2). */
+export const HATA_OTURUM = 10;
+/** Hatalarım oturumunun sahte ders kimliği (müfredatta yok; ders kaydı açılmaz). */
+export const HATA_KIMLIK = "_hata";
+/**
+ * Tekrar aralıkları (S8): kutu k'deki dersin bir sonraki vadesi ARALIK[k] gün sonradır.
+ * Kutu 0 → 1 gün, 1 → 3, 2 → 7, 3 → 21; en üst kutu (4) 21 günde kalır.
+ */
+export const ARALIK = [1, 3, 7, 21, 21] as const;
+export const KUTU_EN_FAZLA = ARALIK.length - 1;
+/** Ana ekrandaki "Tekrar zamanı" kartında en fazla ders. */
+export const TEKRAR_KART = 2;
 /** Mola notu: aynı oturumda bu kadar ders bitince ya da oturum bu kadar dakika sürünce. */
 export const MOLA_DERS = 4;
 export const MOLA_DK = 25;
@@ -69,15 +81,19 @@ export type Durum = {
   kurulum: { tamam: boolean };
   /** Pist başına seçilen seviye (1–10). null: seçilmedi, yol ilk üniteden başlar. */
   seviye: Record<PistKimlik, number | null>;
-  /** Hata defteri (S7): ders, alıştırma, gün. Bu dalgada yalnızca v1 geçişi doldurur. */
+  /** Hata defteri (S7): ders, alıştırma, gün. İlk denemede yanlış cevaplanan sorular. */
   hata: HataKaydi[];
-  /** Aralıklı tekrar kutuları (S8). Bu dalgada yalnızca v1 geçişi doldurur. */
-  tekrar: Record<string, { kutu: number; vade: string }>;
+  /**
+   * Aralıklı tekrar kutuları (S8): kutu 0–4 ve vade günü. Kaydı olmayan tamam ders kutu 0
+   * sayılır (bkz. tekrarKaydi): Dalga 2 döneminde bitirilen dersler de tekrara girer.
+   */
+  tekrar: Record<string, TekrarKaydi>;
   /** Mola notu için oturum sayacı */
   oturum: OturumSayaci | null;
 };
 
 export type HataKaydi = { d: string; a: string; g: string };
+export type TekrarKaydi = { kutu: number; vade: string };
 export type OturumSayaci = { gun: string; basla: string; son: string; ders: number };
 
 /** Kilit yok: "gecildi" seviyenin başlangıç ünitesinden önceki, bitmemiş derslerdir; açılır. */
@@ -99,6 +115,12 @@ function gunTarihi(anahtar: string): Date {
 export function oncekiGun(anahtar: string): string {
   const d = gunTarihi(anahtar);
   return gunAnahtari(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+}
+
+/** Gün anahtarına n takvim günü ekler (yerel; yaz saati geçişinden etkilenmez). */
+export function gunEkle(anahtar: string, n: number): string {
+  const d = gunTarihi(anahtar);
+  return gunAnahtari(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n));
 }
 
 /** İki an arasındaki takvim günü farkı (yerel). */
@@ -687,23 +709,59 @@ function tekrarAdaylari(dz: Dizin, durum: Durum) {
 }
 
 /**
- * Günde bir tekrar önerisi. Aday: tamamlanmış bir ders; doğruluğu ustalık eşiğinin altında
- * ve en az bir gün önce görülmüş ya da 7 gündür hiç görülmemiş. En zayıf ve en eski olan seçilir.
- * Bugün tekrar yapıldıysa öneri yoktur.
+ * Dersin tekrar kutusu (S8). Kaydı yoksa ve ders tamamsa kutu 0, vade son görülmenin ertesi günü
+ * (v1 geçişindeki kuralın aynısı; Dalga 2 döneminde bitirilen dersler de böylece tekrara girer).
  */
-export function tekrarOner(dz: Dizin, durum: Durum, simdi: Date): string | null {
-  if (durum.sonTekrar === gunAnahtari(simdi)) return null;
-  let en: { kimlik: string; puan: number } | null = null;
+export function tekrarKaydi(durum: Durum, kimlik: string): TekrarKaydi | null {
+  const t = durum.tekrar[kimlik];
+  if (t) return t;
+  const k = durum.dersler[kimlik];
+  if (!k?.tamam) return null;
+  return { kutu: 0, vade: gunEkle(gunAnahtari(new Date(k.son ?? k.tamam)), 1) };
+}
+
+export type TekrarVadesi = {
+  kimlik: string;
+  kutu: number;
+  vade: string;
+  /** Kartta dersin altındaki neden satırı (nötr; "gecikti" dili yok) */
+  neden: string;
+};
+
+/**
+ * Vadesi gelmiş dersler (S8/2): tamam, içeriği olan ders ve ünite kontrolleri; vade ≤ bugün.
+ * Sıra: en zayıf (ustalık penceresindeki doğruluk) önce, sonra vadesi en eski. En fazla `sinir`.
+ */
+export function tekrarVadeleri(dz: Dizin, durum: Durum, simdi: Date, sinir = TEKRAR_KART): TekrarVadesi[] {
+  const bugun = gunAnahtari(simdi);
+  const liste: (TekrarVadesi & { oran: number })[] = [];
   for (const d of tekrarAdaylari(dz, durum)) {
+    const t = tekrarKaydi(durum, d.kimlik);
+    if (!t || t.vade > bugun) continue;
     const k = durum.dersler[d.kimlik];
-    const gun = Math.max(0, gunFarki(new Date(k.son ?? k.tamam!), simdi));
     const { oran } = ustalikOrani(k, d);
     const zayif = oran !== null && oran < d.ustalik.oran;
-    if (!((zayif && gun >= 1) || gun >= 7)) continue;
-    const puan = (zayif ? (1 - oran!) * 10 : 0) + k.yanlis.length + Math.min(gun, 30) / 3;
-    if (!en || puan > en.puan) en = { kimlik: d.kimlik, puan };
+    const gun = Math.max(0, gunFarki(new Date(k.son ?? k.tamam!), simdi));
+    const neden = zayif
+      ? `Doğruluk %${Math.round(oran! * 100)}; ustalık %${Math.round(d.ustalik.oran * 100)}`
+      : gun >= 2
+        ? `${gun} gündür bakılmadı`
+        : gun === 1
+          ? "Dün çalışıldı; ilk tekrar zamanı"
+          : "Tekrar zamanı geldi";
+    liste.push({ kimlik: d.kimlik, kutu: t.kutu, vade: t.vade, neden, oran: oran ?? 1 });
   }
-  return en?.kimlik ?? null;
+  liste.sort((a, b) => a.oran - b.oran || (a.vade < b.vade ? -1 : a.vade > b.vade ? 1 : 0));
+  return liste.slice(0, sinir).map(({ oran: _, ...x }) => x);
+}
+
+/**
+ * Tekrar oturumu bitince kutu (S8/1): doğruluk ≥ ustalık oranıysa kutu +1 ve vade ARALIK[kutu]
+ * gün sonra; değilse kutu 0 ve vade ertesi gün.
+ */
+export function tekrarGuncelle(onceki: TekrarKaydi | null, basarili: boolean, bugun: string): TekrarKaydi {
+  const kutu = basarili ? Math.min(KUTU_EN_FAZLA, (onceki?.kutu ?? 0) + 1) : 0;
+  return { kutu, vade: gunEkle(bugun, ARALIK[kutu]) };
 }
 
 /** Zayıf konular: tamamlanmış, en az 4 puanlanmış cevabı olan ve doğruluğu ustalık eşiğinin altındaki dersler. */
@@ -721,23 +779,80 @@ export function zayifDersler(dz: Dizin, durum: Durum, sinir = 3): { kimlik: stri
     .map(({ kimlik, baslik, oran }) => ({ kimlik, baslik, oran }));
 }
 
+// ───────────── Hata defteri (S7) ─────────────
+const hataAnahtari = (h: { d: string; a: string }) => `${h.d}#${h.a}`;
+
+/** Defterin müfredatta hâlâ var olan kayıtları (kimliği artık olmayan kayıt yok sayılır). */
+export function gecerliHatalar(dz: Dizin, durum: Durum): HataKaydi[] {
+  return durum.hata.filter((h) => {
+    const d = dz.dersler.get(h.d);
+    return !!d && icerikVar(dz, d) && d.alistirmalar.some((a) => a.kimlik === h.a);
+  });
+}
+
+/**
+ * Oturumun ilk denemeleriyle defteri günceller: yanlış cevaplanan soru eklenir (tekrarsız);
+ * anlatıma bakmadan doğru bilinen soru düşer. 60'ı aşınca en eski günün kaydı düşer.
+ */
+export function hataGuncelle(
+  liste: HataKaydi[],
+  cevaplar: OturumCevabi[],
+  bugun: string,
+): { hata: HataKaydi[]; eklenen: number; dusen: number } {
+  const dogru = new Set(cevaplar.filter((c) => c.sonuc === "d" && !c.ipucu).map((c) => hataAnahtari({ d: c.ders, a: c.alistirma })));
+  const hata = liste.filter((h) => !dogru.has(hataAnahtari(h)));
+  const dusen = liste.length - hata.length;
+  const mevcut = new Set(hata.map(hataAnahtari));
+  let eklenen = 0;
+  for (const c of cevaplar) {
+    const h = { d: c.ders, a: c.alistirma, g: bugun };
+    if (c.sonuc !== "y" || mevcut.has(hataAnahtari(h))) continue;
+    mevcut.add(hataAnahtari(h));
+    hata.push(h);
+    eklenen++;
+  }
+  while (hata.length > HATA_SINIRI) {
+    // En eski gün; eşitlikte listede önce gelen (geçişten gelen liste yeniden eskiye sıralı olabilir).
+    let i = 0;
+    for (let j = 1; j < hata.length; j++) if (hata[j].g < hata[i].g) i = j;
+    hata.splice(i, 1);
+  }
+  return { hata, eklenen, dusen };
+}
+
+/** "Hatalarım" oturumu (S7/2): defterden tohumla karıştırılmış en fazla 10 soru. */
+export function hataOturumu(dz: Dizin, durum: Durum, tohum: string): OturumSorusu[] {
+  const sorular = gecerliHatalar(dz, durum).map((h) => ({ ders: h.d, a: dz.dersler.get(h.d)!.alistirmalar.find((a) => a.kimlik === h.a)! }));
+  const r = rastgele(`hata/${tohum}`);
+  for (let i = sorular.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [sorular[i], sorular[j]] = [sorular[j], sorular[i]];
+  }
+  return sorular.slice(0, HATA_OTURUM);
+}
+
 // ───────────── Oturum ─────────────
-export type OturumModu = "ders" | "tekrar";
+/** ders: normal ders; tekrar: aralıklı tekrar (S8); hata: Hatalarım (S7, ders kaydı değişmez). */
+export type OturumModu = "ders" | "tekrar" | "hata";
 export type OturumSorusu = { ders: string; a: Alistirma };
-export type OturumCevabi = { ders: string; alistirma: string; sonuc: Sonuc };
+/** `ipucu`: cevaptan önce "Anlatıma bak" açıldı (S9). */
+export type OturumCevabi = { ders: string; alistirma: string; sonuc: Sonuc; ipucu?: boolean };
 
 /**
  * Oturumda sorulacak alıştırmalar.
  * Ders, kontrol, test: dersin kendi alıştırmaları, yazıldığı sırayla.
- * Tekrar düğümü ve aralıklı tekrar: önce geçmişte yanlış yapılanlar, sonra kalanlar.
+ * Tekrar düğümü ve aralıklı tekrar: önce hata defterindekiler, sonra son seferin yanlışları,
+ * sonra kalanlar (S8/4). Hatalarım oturumu için bkz. hataOturumu.
  */
 export function oturumSorulari(dz: Dizin, durum: Durum, kimlik: string, mod: OturumModu): OturumSorusu[] {
   const d = dz.dersler.get(kimlik);
   if (!d) return [];
   const havuz = d.tur === "tekrar" ? tekrarHavuzu(dz, d) : d.alistirmalar.map((a) => ({ ders: kimlik, a }));
   if (d.tur !== "tekrar" && mod !== "tekrar") return havuz;
-  const yanlisMi = (s: OturumSorusu) => (durum.dersler[s.ders]?.yanlis ?? []).includes(s.a.kimlik);
-  const sirali = [...havuz.filter(yanlisMi), ...havuz.filter((s) => !yanlisMi(s))];
+  const defter = new Set(durum.hata.map(hataAnahtari));
+  const defterde = (s: OturumSorusu) => defter.has(hataAnahtari({ d: s.ders, a: s.a.kimlik }));
+  const yanlisMi = (s: OturumSorusu) => !defterde(s) && (durum.dersler[s.ders]?.yanlis ?? []).includes(s.a.kimlik);
+  const sirali = [...havuz.filter(defterde), ...havuz.filter(yanlisMi), ...havuz.filter((s) => !defterde(s) && !yanlisMi(s))];
   const adet = d.tur === "tekrar" ? Math.max(1, d.hedefAlistirma || 8) : TEKRAR_SORU;
   return sirali.slice(0, adet);
 }
@@ -747,8 +862,9 @@ export function oturumAc(durum: Durum, simdi: Date): Durum {
   return { ...durum, oturum: oturumSay(durum.oturum, simdi, false) };
 }
 
-/** Dersi "devam ediyor" olarak işaretler (ilk soru açıldığında). */
+/** Dersi "devam ediyor" olarak işaretler (ilk soru açıldığında). Hatalarım oturumunda ders kaydı açılmaz. */
 export function dersBaslat(durum: Durum, kimlik: string, simdi: Date): Durum {
+  if (kimlik === HATA_KIMLIK) return durum;
   const k = durum.dersler[kimlik] ?? bosKayit();
   if (k.basla) return durum;
   return { ...durum, dersler: { ...durum.dersler, [kimlik]: { ...k, basla: simdi.toISOString() } } };
@@ -759,7 +875,7 @@ export type OturumOzeti = {
   dogru: number;
   kabul: number;
   yanlis: number;
-  /** Yüzde; kabul edilebilir cevaplar paydaya girmez */
+  /** Yüzde; kabul edilebilir cevaplar ve anlatıma bakılarak verilen doğrular paydaya girmez */
   dogruluk: number;
   seriOnce: number;
   seriSonra: number;
@@ -772,15 +888,31 @@ export type OturumOzeti = {
   ustaOldu: boolean;
   ilkTamamlama: boolean;
   hedefTamam: boolean;
+  /** Anlatıma bakılan soru sayısı (S9/4) */
+  ipucu: number;
+  /** Hata defterine bu oturumda eklenen ve defterden düşen soru sayısı; oturumdan sonra bekleyen */
+  hataEklenen: number;
+  hataDusen: number;
+  hataKalan: number;
+  /** Oturumdan sonra dersin tekrar kutusu (S8); ders ya da ünite kontrolü değilse null */
+  tekrar: TekrarKaydi | null;
 };
 
 export function oturumXp(cevaplar: Pick<OturumCevabi, "sonuc">[]): number {
   return cevaplar.filter((c) => c.sonuc === "d").length * XP_DOGRU + XP_DERS;
 }
 
+/** Ustalık penceresine giren sonuç: anlatıma bakılarak verilen doğru cevap "k" sayılır (S9/3). */
+export const pencereSonucu = (c: Pick<OturumCevabi, "sonuc" | "ipucu">): Sonuc => (c.ipucu && c.sonuc === "d" ? "k" : c.sonuc);
+
 /**
  * Biten oturumu ilerlemeye işler. `cevaplar` her alıştırmanın İLK denemesidir
  * (ders sonunda yeniden sorulan yanlışlar XP ve ustalık hesabına girmez).
+ * - XP: her ilk doğru 10 (anlatıma bakılmış olsa da), bitirme 20.
+ * - Hata defteri: ilk denemede yanlışlar eklenir, anlatıma bakmadan doğru bilinenler düşer.
+ * - Hatalarım (`mod: "hata"`): ders kayıtları, ustalık ve tekrar kutuları değişmez (S7/3).
+ * - Tekrar kutusu: ilk tamamlamada kutu 0; tekrar oturumunda ya da vadesi gelmiş dersin
+ *   yeniden çalışılmasında doğruluğa göre ilerler ya da 0'a döner (S8/1).
  */
 export function oturumUygula(
   dz: Dizin,
@@ -788,7 +920,8 @@ export function oturumUygula(
   oturum: { kimlik: string; mod: OturumModu; cevaplar: OturumCevabi[] },
   simdi: Date,
 ): { durum: Durum; ozet: OturumOzeti } {
-  const ders = dz.dersler.get(oturum.kimlik);
+  const hataModu = oturum.mod === "hata";
+  const ders = hataModu ? undefined : dz.dersler.get(oturum.kimlik);
   const an = simdi.toISOString();
   const bugun = gunAnahtari(simdi);
   const dersler: Record<string, DersKaydi> = { ...durum.dersler };
@@ -802,31 +935,48 @@ export function oturumUygula(
   const dogru = oturum.cevaplar.filter((c) => c.sonuc === "d").length;
   const kabul = oturum.cevaplar.filter((c) => c.sonuc === "k").length;
   const yanlis = oturum.cevaplar.filter((c) => c.sonuc === "y").length;
-  const oran = dogru + yanlis ? dogru / (dogru + yanlis) : 1;
+  const pencereDogru = oturum.cevaplar.filter((c) => pencereSonucu(c) === "d").length;
+  const oran = pencereDogru + yanlis ? pencereDogru / (pencereDogru + yanlis) : 1;
 
   const ustaOnce = ders ? ustaMi(durum.dersler[oturum.kimlik], ders) : false;
-  for (const c of oturum.cevaplar) {
-    const k = al(c.ders);
-    k.sonuclar = [...k.sonuclar, c.sonuc].slice(-SONUC_SINIRI);
-    if (c.sonuc === "y" && !k.yanlis.includes(c.alistirma)) k.yanlis.push(c.alistirma);
-    if (c.sonuc === "d") k.yanlis = k.yanlis.filter((x) => x !== c.alistirma);
-    k.son = an;
-  }
-
-  const hedef = al(oturum.kimlik);
-  hedef.son = an;
-  hedef.basla ??= an;
-  hedef.tur += 1;
-  const tamamOnce = !!hedef.tamam;
+  let tamamOnce = false;
   let testGecti: boolean | null = null;
-  if (ders?.tur === "test") {
-    // Ünite sonu testi (S4): yalnızca kendi kaydı değişir; başka hiçbir dersin `tamam` alanına dokunmaz.
-    testGecti = oran >= ders.ustalik.oran;
-    if (testGecti) hedef.tamam ??= an;
-  } else {
-    hedef.tamam ??= an;
+  let tekrarSonra: TekrarKaydi | null = null;
+  const tekrar = { ...durum.tekrar };
+  if (!hataModu) {
+    for (const c of oturum.cevaplar) {
+      const k = al(c.ders);
+      const p = pencereSonucu(c);
+      k.sonuclar = [...k.sonuclar, p].slice(-SONUC_SINIRI);
+      if (p === "y" && !k.yanlis.includes(c.alistirma)) k.yanlis.push(c.alistirma);
+      if (p === "d") k.yanlis = k.yanlis.filter((x) => x !== c.alistirma);
+      k.son = an;
+    }
+
+    const hedef = al(oturum.kimlik);
+    hedef.son = an;
+    hedef.basla ??= an;
+    hedef.tur += 1;
+    tamamOnce = !!hedef.tamam;
+    if (ders?.tur === "test") {
+      // Ünite sonu testi (S4): yalnızca kendi kaydı değişir; başka hiçbir dersin `tamam` alanına dokunmaz.
+      testGecti = oran >= ders.ustalik.oran;
+      if (testGecti) hedef.tamam ??= an;
+    } else {
+      hedef.tamam ??= an;
+    }
+
+    // Tekrar kutusu (S8): yalnızca ders ve ünite kontrolü.
+    if (ders && (ders.tur === "ders" || ders.tur === "kontrol") && hedef.tamam) {
+      const onceki = tekrarKaydi(durum, oturum.kimlik);
+      const basarili = oran >= ders.ustalik.oran;
+      if (oturum.mod === "tekrar" || (tamamOnce && onceki && onceki.vade <= bugun)) tekrar[oturum.kimlik] = tekrarGuncelle(onceki, basarili, bugun);
+      else if (!tamamOnce && !durum.tekrar[oturum.kimlik]) tekrar[oturum.kimlik] = { kutu: 0, vade: gunEkle(bugun, ARALIK[0]) };
+      tekrarSonra = tekrar[oturum.kimlik] ?? onceki;
+    }
   }
 
+  const defter = hataGuncelle(durum.hata, oturum.cevaplar, bugun);
   const xp = oturumXp(oturum.cevaplar);
   const seriOnce = seriGorunen(durum.seri, simdi).sayi;
   const seri = seriGuncelle(durum.seri, simdi);
@@ -838,6 +988,8 @@ export function oturumUygula(
     bugun: { gun: bugun, ders: onceki.ders + 1, xp: onceki.xp + xp },
     sonTekrar: oturum.mod === "tekrar" ? bugun : durum.sonTekrar,
     dersler,
+    hata: defter.hata,
+    tekrar,
     oturum: oturumSay(durum.oturum, simdi, true),
   };
   return {
@@ -854,8 +1006,13 @@ export function oturumUygula(
       testGecti,
       mola: molaGerekli(yeni.oturum, simdi),
       ustaOldu: !!ders && !ustaOnce && ustaMi(dersler[oturum.kimlik], ders),
-      ilkTamamlama: !tamamOnce && !!hedef.tamam,
+      ilkTamamlama: !hataModu && !tamamOnce && !!dersler[oturum.kimlik]?.tamam,
       hedefTamam: onceki.ders < durum.hedef && onceki.ders + 1 >= durum.hedef,
+      ipucu: oturum.cevaplar.filter((c) => c.ipucu).length,
+      hataEklenen: defter.eklenen,
+      hataDusen: defter.dusen,
+      hataKalan: gecerliHatalar(dz, yeni).length,
+      tekrar: tekrarSonra,
     },
   };
 }

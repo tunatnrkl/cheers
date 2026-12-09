@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 const ROWS = [
-  ["Öğrenme ilerlemesi (biten dersler, cevap sonuçları, XP, seri, günlük hedef)", "Kaldığın yerden devam etmen ve tekrar önerisi", "Sen silene kadar, yalnızca bu cihazda"],
+  ["Öğrenme ilerlemesi (biten dersler, cevap sonuçları, yanlış yaptığın sorular, tekrar zamanları, XP, seri, günlük hedef)", "Kaldığın yerden devam etmen ve tekrar önerisi", "Sen silene kadar, yalnızca bu cihazda"],
   ["Tema tercihi", "Seçtiğin açık ya da koyu temayı hatırlamak", "Sen silene kadar, yalnızca bu cihazda"],
   ["Önceki sürümün alıştırma kayıtları (varsa)", "Yalnızca okunur; Profil'den indirebilmen için", "Sen silene kadar, yalnızca bu cihazda"],
 ];
