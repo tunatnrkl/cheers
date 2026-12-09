@@ -147,4 +147,4 @@ Yöntem Dalga 3'teki gibi: aynı `ekran.cjs` betiği, aynı tohum, Dalga 3 "sonr
 
 ## 8. Onay Ajanı
 
-Bekleniyor.
+Kapı O: **ONAY**, yayın EVET (`docs/ekip/KARARLAR.md`, 2026-12-09). Onay Ajanı Kapı N'den açık kalan eşleştirme etiketini düzeltti (`69087b4`). Fold koltuğu kontrastı kayıtlı istisna olarak kabul edildi.
