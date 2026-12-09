@@ -2,26 +2,26 @@
 
 Bu dosya `scripts/mufredat/iskelet.py` tarafından `src/data/mufredat.json` ile birlikte üretilir; elle düzenlenmez. Ders içerikleri `scripts/mufredat/icerik/<unite>.json` dosyalarındadır.
 
-**Toplam:** 23 ünite (4 ortak), 187 ders, hedef 1980 alıştırma.
+**Toplam:** 23 ünite (4 ortak), 193 ders, hedef 2040 alıştırma.
 
-**Dolu:** 130 ders, 1450 alıştırma.
+**Dolu:** 136 ders, 1512 alıştırma.
 
 ## Cash pisti
 
 6 kişilik masa, 100 BB, 2,5 BB açılış, rake yok sayılır. Hiç bilmeyenden ileri seviyeye.
 
-13 ünite, 106 ders, yaklaşık 560 dakika.
+13 ünite, 110 ders, yaklaşık 582 dakika.
 
 | # | Ünite | Seviye | Dersler |
 |---|---|---|---|
-| 1 | Kartlar ve eller (ortak) | 1 | Deste ve kartlar; El sıralaması: yüksek karttan üçlüye; El sıralaması: kentten royal floşa; Beş kart kuralı ve kicker; Board'u okumak + kontrol + tekrar |
+| 1 | Kartlar ve eller (ortak) | 1 | Deste ve kartlar; El sıralaması: yüksek karttan üçlüye; El sıralaması: kentten royal floşa; Beş kart kuralı ve kicker; Board'u okumak; Showdown: hangi el önde? + kontrol + tekrar |
 | 2 | Masa ve el akışı (ortak) | 1 | Buton ve blind'ler; Aksiyonlar; Sokaklar: preflop'tan river'a; Showdown ve kazanan; Pot nasıl büyür + kontrol + tekrar + **seviye testi** |
 | 3 | Pozisyon (ortak) | 2 | Koltuk adları; Pozisyonda ve pozisyonsuz; Son konuşmanın değeri; Erken, geç pozisyon ve blind'ler; BB cinsinden düşünmek + kontrol + tekrar |
 | 4 | Başlangıç elleri (ortak) | 3 | El kategorileri; Range matrisini okumak; Domine edilme ve kicker sorunu; Sıkı ve agresif oyunun mantığı; Limp neden çoğunlukla zayıf + kontrol + tekrar + **seviye testi** |
 | 5 | Açılış aralıkları | 3 | Açılış boyutu; UTG ve HJ açılışları; CO ve BTN açılışları; SB'den açılış; Sınırdaki eller; Rakibe göre küçük ayar + kontrol + tekrar |
 | 6 | Blind savunması | 4 | Fiyat: gereken equity; BB savunması ve açanın pozisyonu; Equity realization; SB stratejisi; Çok oyunculu potta BB + kontrol + tekrar + **seviye testi** |
 | 7 | 3-bet ve ötesi | 5 | 3-bet nedir, neden yapılır; Value 3-bet ve blöf 3-bet; Blokerler; 3-bet boyutları; 3-bet'e karşı oynamak; 4-bet ve 5-bet; Squeeze; Iso-raise + kontrol + tekrar |
-| 8 | Postflop matematiği | 5 | Equity nedir; Outs saymak; 2 ve 4 kuralı; Pot odds; Implied ve reverse implied odds; SPR + kontrol + tekrar + **seviye testi** |
+| 8 | Postflop matematiği | 5 | Equity nedir; Outs saymak; Outs sayma: kartlarla; 2 ve 4 kuralı; Pot odds; Implied ve reverse implied odds; SPR + kontrol + tekrar + **seviye testi** |
 | 9 | Flop: board ve c-bet | 6 | Board dokusu; Range avantajı ve nut avantajı; C-bet: ne zaman; C-bet boyutu; C-bet'e karşı savunma; Pozisyonun postflop değeri + kontrol + tekrar |
 | 10 | Value ve blöf | 7 | Value bet; Value boyutlandırma; Blöf seçimi; Check-raise; Donk bet; Pot kontrolü + kontrol + tekrar |
 | 11 | Turn ve 3-bet potları | 8 | Turn kartı kimi güçlendirdi; İkinci barrel ya da check; Turn'de check-raise ve probe bet; 3-bet potlarında düşük SPR; IP ve OOP planı + kontrol + tekrar + **seviye testi** |
@@ -32,11 +32,11 @@ Bu dosya `scripts/mufredat/iskelet.py` tarafından `src/data/mufredat.json` ile 
 
 Temelden başlar; stack derinliği, push/fold, ICM ve özel formatlara uzanır.
 
-14 ünite, 111 ders, yaklaşık 590 dakika.
+14 ünite, 114 ders, yaklaşık 607 dakika.
 
 | # | Ünite | Seviye | Dersler |
 |---|---|---|---|
-| 1 | Kartlar ve eller (ortak) | 1 | Deste ve kartlar; El sıralaması: yüksek karttan üçlüye; El sıralaması: kentten royal floşa; Beş kart kuralı ve kicker; Board'u okumak + kontrol + tekrar |
+| 1 | Kartlar ve eller (ortak) | 1 | Deste ve kartlar; El sıralaması: yüksek karttan üçlüye; El sıralaması: kentten royal floşa; Beş kart kuralı ve kicker; Board'u okumak; Showdown: hangi el önde? + kontrol + tekrar |
 | 2 | Masa ve el akışı (ortak) | 1 | Buton ve blind'ler; Aksiyonlar; Sokaklar: preflop'tan river'a; Showdown ve kazanan; Pot nasıl büyür + kontrol + tekrar + **seviye testi** |
 | 3 | Turnuva nedir | 1 | Turnuva ile cash farkı; Formatlar; Blind seviyeleri; Ante ve BB ante; Ödül yapısı + kontrol + tekrar |
 | 4 | Pozisyon (ortak) | 2 | Koltuk adları; Pozisyonda ve pozisyonsuz; Son konuşmanın değeri; Erken, geç pozisyon ve blind'ler; BB cinsinden düşünmek + kontrol + tekrar |
@@ -64,7 +64,8 @@ Desteyi, on el sıralamasını ve beş kart kuralını öğren.
 | `o1-d3` El sıralaması: kentten royal floşa (12 alıştırma) | ders | Kent, floş, full house, kare ve sıralı floşu ayırt eder; on elin tam sırasını bilir. | o1-d2 |
 | `o1-d4` Beş kart kuralı ve kicker (11 alıştırma) | ders | En iyi elin yedi karttan seçilen beş kart olduğunu ve kicker'ın eşitliği nasıl bozduğunu uygular. | o1-d3 |
 | `o1-d5` Board'u okumak (10 alıştırma) | ders | Verilen el ve board'da kendi en iyi beş kartını ve board'un izin verdiği en güçlü eli (nuts) bulur. | o1-d4 |
-| `o1-k` Kontrol: Kartlar ve eller (12 alıştırma) | kontrol | "Kartlar ve eller" ünitesinin kazanımlarını karışık sorularda uygular. | o1-d5 |
+| `o1-d6` Showdown: hangi el önde? (11 alıştırma) | ders | El bittiğinde açılan iki elin en iyi beşlisini bulur; kazananı, kicker'ın belirlediği eli ve bölünen potu ayırt eder. | o1-d5, o1-d4 |
+| `o1-k` Kontrol: Kartlar ve eller (12 alıştırma) | kontrol | "Kartlar ve eller" ünitesinin kazanımlarını karışık sorularda uygular. | o1-d6 |
 | `o1-r` Tekrar: Kartlar ve eller (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | o1-k |
 
 ### o2 · Masa ve el akışı (seviye 1)
@@ -125,6 +126,7 @@ Herkes fold ettiğinde hangi pozisyondan hangi ellerle açılır.
 | `c5-d6` Rakibe göre küçük ayar (10 alıştırma) | ders | Blind'lerdeki oyuncular sıkı ya da gevşekse açılışı hangi yönde ayarlayacağını söyler. | c5-d5 |
 | `c5-k` Kontrol: Açılış aralıkları (12 alıştırma) | kontrol | "Açılış aralıkları" ünitesinin kazanımlarını karışık sorularda uygular. | c5-d6 |
 | `c5-r` Tekrar: Açılış aralıkları (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | c5-k |
+| `c5-m` Masada karar: Açılış aralıkları (10 alıştırma) | tekrar | Ünitenin konusunda, cevabı daha önce doğrulanmış gerçek masa kararlarını çözer. | c5-k |
 
 ### c6 · Blind savunması (seviye 4)
 
@@ -166,12 +168,14 @@ Equity, outs, 2 ve 4 kuralı, pot odds, implied odds ve SPR.
 |---|---|---|---|
 | `c8-d1` Equity nedir (11 alıştırma) | ders | Equity kavramını derinleştirir: ele karşı ve aralığa karşı equity'yi ayırır; tipik karşılaşmaların yaklaşık equity'sini bilir. | c7-k, c6-d1 |
 | `c8-d2` Outs saymak (11 alıştırma) | ders | Floş ve kent çekişlerinde outs sayar; çifte sayımı ve kirli outs'u ayıklar. | c8-d1, o1-d5 |
-| `c8-d3` 2 ve 4 kuralı (11 alıştırma) | ders | Outs'tan yaklaşık yüzdeyi hesaplar; 4 kuralının yalnızca iki kart garantiyken geçerli olduğunu bilir. | c8-d2 |
+| `c8-d7` Outs sayma: kartlarla (11 alıştırma) | ders | Açık kartlara bakarak floş, kent ve üçlü çekişlerinde tamamlayan kartları tek tek sayar; görünen kartları ve ortak outs'u iki kez saymaz. | c8-d2 |
+| `c8-d3` 2 ve 4 kuralı (11 alıştırma) | ders | Outs'tan yaklaşık yüzdeyi hesaplar; 4 kuralının yalnızca iki kart garantiyken geçerli olduğunu bilir. | c8-d7 |
 | `c8-d4` Pot odds (11 alıştırma) | ders | Bir bahse call için gereken equity'yi hesaplar ve çekişin equity'siyle karşılaştırır. | c8-d3, c6-d1 |
 | `c8-d5` Implied ve reverse implied odds (12 alıştırma) | ders | Sonradan kazanılacak ya da kaybedilecek chip'lerin kararı nasıl değiştirdiğini açıklar. | c8-d4 |
 | `c8-d6` SPR (11 alıştırma) | ders | SPR'yi hesaplar; düşük ve yüksek SPR'de el gücü gereksiniminin nasıl değiştiğini açıklar. | c8-d5, o3-d5 |
 | `c8-k` Kontrol: Postflop matematiği (12 alıştırma) | kontrol | "Postflop matematiği" ünitesinin kazanımlarını karışık sorularda uygular. | c8-d6 |
 | `c8-r` Tekrar: Postflop matematiği (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | c8-k |
+| `c8-m` Masada karar: Postflop matematiği (10 alıştırma) | tekrar | Ünitenin konusunda, cevabı daha önce doğrulanmış gerçek masa kararlarını çözer. | c8-k |
 | `c8-t` Seviye 5 testi (20 alıştırma) | test | bu pistte seviye 5 ve altındaki ünitelerin kazanımlarını karışık sorularda gösterir; geçilirse bu pistte bu üniteye kadar olan dersler açılır. | c8-k |
 
 ### c9 · Flop: board ve c-bet (seviye 6)
@@ -324,6 +328,7 @@ Kısa stack: all-in ya da fold, pozisyona göre push aralıkları.
 | `t5-d7` Nash mantığı (11 alıştırma) | ders | Denge push/fold tablolarının varsayımlarını ve sınırlarını sayar: ödül yapısını hesaba katmaz (ayrıntısı ICM ünitesinde), rakibin de dengede oynadığını varsayar. | t5-d6 |
 | `t5-k` Kontrol: Push/fold (12 alıştırma) | kontrol | "Push/fold" ünitesinin kazanımlarını karışık sorularda uygular. | t5-d7 |
 | `t5-r` Tekrar: Push/fold (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | t5-k |
+| `t5-m` Masada karar: Push/fold (10 alıştırma) | tekrar | Ünitenin konusunda, cevabı daha önce doğrulanmış gerçek masa kararlarını çözer. | t5-k |
 
 ### t6 · All-in'e call (seviye 6)
 
@@ -339,6 +344,7 @@ Fiyat, rakibin itme aralığı ve aralığa karşı equity.
 | `t6-d6` Açılışına all-in gelirse (11 alıştırma) | ders | Açtıktan sonra gelen all-in'e fiyat ve aralıkla karar verir. | t6-d5, t4-d3 |
 | `t6-k` Kontrol: All-in'e call (12 alıştırma) | kontrol | "All-in'e call" ünitesinin kazanımlarını karışık sorularda uygular. | t6-d6 |
 | `t6-r` Tekrar: All-in'e call (8 alıştırma) | tekrar | Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir. | t6-k |
+| `t6-m` Masada karar: All-in'e call (10 alıştırma) | tekrar | Ünitenin konusunda, cevabı daha önce doğrulanmış gerçek masa kararlarını çözer. | t6-k |
 | `t6-t` Turnuva seviye 5-6 testi (20 alıştırma) | test | bu pistte seviye 6 ve altındaki ünitelerin kazanımlarını karışık sorularda gösterir; geçilirse bu pistte bu üniteye kadar olan dersler açılır. | t6-k |
 
 ### t7 · ICM temeli (seviye 7)

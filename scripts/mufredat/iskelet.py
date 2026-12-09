@@ -26,6 +26,7 @@ unite("o1", "Kartlar ve eller", 1, "temel", "Desteyi, on el sıralamasını ve b
  ("El sıralaması: kentten royal floşa", "Kent, floş, full house, kare ve sıralı floşu ayırt eder; on elin tam sırasını bilir.", []),
  ("Beş kart kuralı ve kicker", "En iyi elin yedi karttan seçilen beş kart olduğunu ve kicker'ın eşitliği nasıl bozduğunu uygular.", []),
  ("Board'u okumak", "Verilen el ve board'da kendi en iyi beş kartını ve board'un izin verdiği en güçlü eli (nuts) bulur.", []),
+ ("Showdown: hangi el önde?", "El bittiğinde açılan iki elin en iyi beşlisini bulur; kazananı, kicker'ın belirlediği eli ve bölünen potu ayırt eder.", ["o1-d4"]),
 ])
 unite("o2", "Masa ve el akışı", 1, "temel", "Blind'ler, aksiyonlar, sokaklar, showdown ve pot hesabı.", [
  ("Buton ve blind'ler", "Dealer butonunu, küçük ve büyük blind'i ve blind'lerin neden zorunlu olduğunu açıklar.", []),
@@ -78,6 +79,7 @@ unite("c7", "3-bet ve ötesi", 5, "preflop", "3-bet, 4-bet, 5-bet, squeeze, iso-
 unite("c8", "Postflop matematiği", 5, "matematik", "Equity, outs, 2 ve 4 kuralı, pot odds, implied odds ve SPR.", [
  ("Equity nedir", "Equity kavramını derinleştirir: ele karşı ve aralığa karşı equity'yi ayırır; tipik karşılaşmaların yaklaşık equity'sini bilir.", ["c6-d1"]),
  ("Outs saymak", "Floş ve kent çekişlerinde outs sayar; çifte sayımı ve kirli outs'u ayıklar.", ["o1-d5"]),
+ ("Outs sayma: kartlarla", "Açık kartlara bakarak floş, kent ve üçlü çekişlerinde tamamlayan kartları tek tek sayar; görünen kartları ve ortak outs'u iki kez saymaz.", [], "c8-d7"),
  ("2 ve 4 kuralı", "Outs'tan yaklaşık yüzdeyi hesaplar; 4 kuralının yalnızca iki kart garantiyken geçerli olduğunu bilir.", []),
  ("Pot odds", "Bir bahse call için gereken equity'yi hesaplar ve çekişin equity'siyle karşılaştırır.", ["c6-d1"]),
  ("Implied ve reverse implied odds", "Sonradan kazanılacak ya da kaybedilecek chip'lerin kararı nasıl değiştirdiğini açıklar.", []),
@@ -208,8 +210,8 @@ PIST = {
                  uniteler=["o1","o2","t1","o3","t2","o4","t3","t4","t5","t6","t7","t8","t9","t10"]),
 }
 USTALIK = {"ders": dict(son=10, oran=0.8), "kontrol": dict(son=12, oran=0.8), "test": dict(son=20, oran=0.85), "tekrar": dict(son=8, oran=0.75)}
-SURE = {"ders": 5, "kontrol": 6, "test": 10, "tekrar": 4}
-HEDEF = {"ders": 10, "kontrol": 12, "test": 20, "tekrar": 8}
+SURE = {"ders": 5, "kontrol": 6, "test": 10, "tekrar": 4, "masa": 6}
+HEDEF = {"ders": 10, "kontrol": 12, "test": 20, "tekrar": 8, "masa": 10}
 
 ICERIK_ALANLARI = ("anlatim", "terimler", "alistirmalar")
 
@@ -238,8 +240,16 @@ def build(icerik):
         def ekle(d):
             dersler.append(d)
         onceki = None
-        for i, (baslik, kazanim, ek) in enumerate(u["dersler"], 1):
-            kim = f"{k}-d{i}"
+        sayac = 0
+        for tanim in u["dersler"]:
+            # (başlık, kazanım, ek önkoşullar[, kimlik]): sonradan araya eklenen ders, mevcut kimlikler (ve
+            # kullanıcı kayıtları) kaymasın diye kendi kimliğini taşır; diğerleri sırayla numaralanır.
+            baslik, kazanim, ek = tanim[:3]
+            if len(tanim) > 3:
+                kim = tanim[3]
+            else:
+                sayac += 1
+                kim = f"{k}-d{sayac}"
             # Ünitenin ilk dersi için ünite arası önkoşul aşağıda pist sırasından eklenir.
             onk = ([onceki] if onceki else []) + [e for e in ek if e != onceki]
             ekle(dict(kimlik=kim, baslik=baslik, tur="ders", onkosul=onk, kazanimlar=[kazanim], sureDk=SURE["ders"],
@@ -251,6 +261,12 @@ def build(icerik):
         ekle(dict(kimlik=f"{k}-r", baslik=f"Tekrar: {u['baslik']}", tur="tekrar", onkosul=[f"{k}-k"], zorunlu=False,
                   kazanimlar=["Ünitede zayıf kalan kazanımları yeniden çalışır; sorular geçmiş hatalardan seçilir."], sureDk=SURE["tekrar"],
                   anlatim=[], terimler=[], ustalik=USTALIK["tekrar"], hedefAlistirma=HEDEF["tekrar"], durum="iskelet", alistirmalar=[]))
+        # "Masada karar" (S11): derslerde kullanılmayan, betikle doğrulanmış spotlar. Yalnızca içerik dosyasında
+        # "<ünite>-m" varsa (scripts/mufredat/spotSec.mts yazar) eklenir; isteğe bağlı tekrar düğümüdür.
+        if f"{k}-m" in icerik:
+            ekle(dict(kimlik=f"{k}-m", baslik=f"Masada karar: {u['baslik']}", tur="tekrar", onkosul=[f"{k}-k"], zorunlu=False,
+                      kazanimlar=["Ünitenin konusunda, cevabı daha önce doğrulanmış gerçek masa kararlarını çözer."], sureDk=SURE["masa"],
+                      anlatim=[], terimler=[], ustalik=USTALIK["tekrar"], hedefAlistirma=HEDEF["masa"], durum="iskelet", alistirmalar=[]))
         if u["test"]:
             ortak = k.startswith("o")
             kapsam = ("ortak temel ünitelerin (“Kartlar ve eller” ünitesinden bu üniteye kadar)" if ortak else f"bu pistte seviye {u['seviye']} ve altındaki ünitelerin")

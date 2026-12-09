@@ -1322,11 +1322,449 @@
      ]
     },
     {
+     "kimlik": "o1-d6",
+     "baslik": "Showdown: hangi el önde?",
+     "tur": "ders",
+     "onkosul": [
+      "o1-d5",
+      "o1-d4"
+     ],
+     "kazanimlar": [
+      "El bittiğinde açılan iki elin en iyi beşlisini bulur; kazananı, kicker'ın belirlediği eli ve bölünen potu ayırt eder."
+     ],
+     "sureDk": 5,
+     "anlatim": [
+      "Showdown'da el bitmiştir: son bahisten sonra kalan oyuncular kartlarını açar ve kazanan belirlenir. Bu derste masada sen yoksun; el bitmiş, iki el açılmış: Oyuncu A ve Oyuncu B. Görevin hangi elin önde olduğunu bulmak.",
+      "Her oyuncu kendi iki kartı ile beş ortak kartın en güçlü beşlisini oynar. Önce iki elin çeşidini karşılaştır: örneğin floş kenti, üçlü iki peri yener. Çeşit aynıysa beşliler sırayla karşılaştırılır: önce per ya da üçlünün değeri, sonra yan kartlar (kicker).",
+      "Beşliler tamamen aynıysa pot bölünür. Bu çoğunlukla board en iyi beşliyi verdiğinde (board'u oynamak) ya da iki oyuncunun aynı değerde kenti olduğunda olur. Beşliye girmeyen altıncı ve yedinci kart eşitliği hiçbir zaman bozmaz."
+     ],
+     "terimler": [
+      "Showdown",
+      "Kicker",
+      "Bölünen pot",
+      "Board'u oynamak"
+     ],
+     "ustalik": {
+      "son": 10,
+      "oran": 0.8
+     },
+     "hedefAlistirma": 10,
+     "durum": "dolu",
+     "alistirmalar": [
+      {
+       "kimlik": "a1",
+       "zorluk": 1,
+       "kartlar": {
+        "board": "Tc3s8sQc4s",
+        "eller": [
+         [
+          "Oyuncu A",
+          "6s2c"
+         ],
+         [
+          "Oyuncu B",
+          "9c4h"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: Yüksek kart, en iyi beşli Q♣ 10♣ 8♠ 6♠ 4♠. Oyuncu B: Per, en iyi beşli 4♠ 4♥ Q♣ 10♣ 9♣. Per, yüksek kart elini yener: Oyuncu B kazanır.",
+       "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+       "dogrulamaGerekli": false,
+       "tip": "secmeli",
+       "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+       "secenekler": [
+        "Oyuncu A",
+        "Oyuncu B",
+        "Bölünür (pot paylaşılır)"
+       ],
+       "dogru": 1,
+       "denetim": {
+        "tur": "kazanan",
+        "board": "T♣ 3♠ 8♠ Q♣ 4♠",
+        "eller": {
+         "Oyuncu A": "6♠ 2♣",
+         "Oyuncu B": "9♣ 4♥"
+        },
+        "degerler": [
+         "Oyuncu A",
+         "Oyuncu B",
+         "Beraberlik"
+        ]
+       }
+      },
+      {
+       "kimlik": "a2",
+       "zorluk": 1,
+       "kartlar": {
+        "board": "QdAh2c6h9d",
+        "eller": [
+         [
+          "Oyuncu A",
+          "Qc9s"
+         ],
+         [
+          "Oyuncu B",
+          "5h4d"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: İki per, en iyi beşli Q♦ Q♣ 9♠ 9♦ A♥. Oyuncu B: Yüksek kart, en iyi beşli A♥ Q♦ 9♦ 6♥ 5♥. İki per, yüksek kart elini yener: Oyuncu A kazanır.",
+       "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+       "dogrulamaGerekli": false,
+       "tip": "secmeli",
+       "soru": "El bitti, kartlar açıldı. Oyuncu A'nın eli hangi çeşit?",
+       "secenekler": [
+        "Per",
+        "İki per",
+        "Üçlü",
+        "Kent"
+       ],
+       "dogru": 1,
+       "denetim": {
+        "tur": "kategori",
+        "kartlar": "Q♣ 9♠ Q♦ A♥ 2♣ 6♥ 9♦"
+       }
+      },
+      {
+       "kimlik": "a3",
+       "zorluk": 2,
+       "kartlar": {
+        "board": "3cKh9cQc5c",
+        "eller": [
+         [
+          "Oyuncu A",
+          "6h2c"
+         ],
+         [
+          "Oyuncu B",
+          "Qd4h"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: Floş, en iyi beşli Q♣ 9♣ 5♣ 3♣ 2♣. Oyuncu B: Per, en iyi beşli Q♦ Q♣ K♥ 9♣ 5♣. Floş, per elini yener: Oyuncu A kazanır. Oyuncu A'nın beşlisinde kendi kartlarından 2♣ var: 1 kart; diğer kartlar board'dan gelir.",
+       "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+       "dogrulamaGerekli": false,
+       "tip": "sayi",
+       "soru": "El bitti, kartlar açıldı. Oyuncu A en iyi beşlisinde kendi iki kartından kaç tanesini kullanıyor?",
+       "dogru": 1,
+       "tolerans": 0,
+       "birim": "kart",
+       "denetim": {
+        "tur": "kapaliKullanim",
+        "el": "6♥ 2♣",
+        "board": "3♣ K♥ 9♣ Q♣ 5♣"
+       }
+      },
+      {
+       "kimlik": "a4",
+       "zorluk": 2,
+       "kartlar": {
+        "board": "Tc2h4d3h9d",
+        "eller": [
+         [
+          "Oyuncu A",
+          "6s3d"
+         ],
+         [
+          "Oyuncu B",
+          "AdQd"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: Per, en iyi beşli 3♥ 3♦ 10♣ 9♦ 6♠. Oyuncu B: Yüksek kart, en iyi beşli A♦ Q♦ 10♣ 9♦ 4♦. Per, yüksek kart elini yener: Oyuncu A kazanır.",
+       "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+       "dogrulamaGerekli": false,
+       "tip": "dogruYanlis",
+       "soru": "El bitti, kartlar açıldı. Oyuncu B kazanır.",
+       "dogru": false,
+       "denetim": {
+        "tur": "kazanan",
+        "board": "T♣ 2♥ 4♦ 3♥ 9♦",
+        "eller": {
+         "Oyuncu A": "6♠ 3♦",
+         "Oyuncu B": "A♦ Q♦"
+        },
+        "iddia": "Oyuncu B"
+       }
+      },
+      {
+       "kimlik": "a5",
+       "zorluk": 2,
+       "kartlar": {
+        "board": "Ad2hJc4sAc",
+        "eller": [
+         [
+          "Oyuncu A",
+          "Qs3d"
+         ],
+         [
+          "Oyuncu B",
+          "Ks3s"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: Per, en iyi beşli A♦ A♣ Q♠ J♣ 4♠. Oyuncu B: Per, en iyi beşli A♦ A♣ K♠ J♣ 4♠. İkisinde de per var; beşliler sırayla karşılaştırılınca ilk farkı yan kart (kicker) yapıyor: Oyuncu B kazanır.",
+       "yanilgi": "Yalnızca el çeşidine bakıp potun bölündüğünü sanmak: çeşit aynıysa beşliler sırayla karşılaştırılır ve ilk farklı kart kazananı belirler.",
+       "dogrulamaGerekli": false,
+       "tip": "secmeli",
+       "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+       "secenekler": [
+        "Oyuncu A",
+        "Oyuncu B",
+        "Bölünür (pot paylaşılır)"
+       ],
+       "dogru": 1,
+       "denetim": {
+        "tur": "kazanan",
+        "board": "A♦ 2♥ J♣ 4♠ A♣",
+        "eller": {
+         "Oyuncu A": "Q♠ 3♦",
+         "Oyuncu B": "K♠ 3♠"
+        },
+        "degerler": [
+         "Oyuncu A",
+         "Oyuncu B",
+         "Beraberlik"
+        ]
+       }
+      },
+      {
+       "kimlik": "a6",
+       "zorluk": 3,
+       "kartlar": {
+        "board": "9h8c9s8dKs",
+        "eller": [
+         [
+          "Oyuncu A",
+          "3s2h"
+         ],
+         [
+          "Oyuncu B",
+          "7h5s"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: İki per, en iyi beşli 9♠ 9♥ 8♦ 8♣ K♠. Oyuncu B: İki per, en iyi beşli 9♠ 9♥ 8♦ 8♣ K♠. İki oyuncunun da en iyi beşlisi board'un kendisi (board'u oynamak): pot bölünür.",
+       "yanilgi": "Yüksek kapalı kartın eşitliği bozduğunu sanmak: en iyi beşli board'un kendisiyse kapalı kartlar oyuna girmez.",
+       "dogrulamaGerekli": false,
+       "tip": "secmeli",
+       "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+       "secenekler": [
+        "Oyuncu A",
+        "Oyuncu B",
+        "Bölünür (pot paylaşılır)"
+       ],
+       "dogru": 2,
+       "denetim": {
+        "tur": "kazanan",
+        "board": "9♥ 8♣ 9♠ 8♦ K♠",
+        "eller": {
+         "Oyuncu A": "3♠ 2♥",
+         "Oyuncu B": "7♥ 5♠"
+        },
+        "degerler": [
+         "Oyuncu A",
+         "Oyuncu B",
+         "Beraberlik"
+        ]
+       }
+      },
+      {
+       "kimlik": "a7",
+       "zorluk": 3,
+       "kartlar": {
+        "board": "Qc4c6s8c2h",
+        "eller": [
+         [
+          "Oyuncu A",
+          "Jh7d"
+         ],
+         [
+          "Oyuncu B",
+          "AcKc"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: Yüksek kart, en iyi beşli Q♣ J♥ 8♣ 7♦ 6♠. Oyuncu B: Floş, en iyi beşli A♣ K♣ Q♣ 8♣ 4♣. Floş, yüksek kart elini yener: Oyuncu B kazanır.",
+       "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+       "dogrulamaGerekli": false,
+       "tip": "secmeli",
+       "soru": "El bitti, kartlar açıldı. Oyuncu B'nin eli hangi çeşit?",
+       "secenekler": [
+        "Kent",
+        "Floş",
+        "Full house",
+        "Kare"
+       ],
+       "dogru": 1,
+       "denetim": {
+        "tur": "kategori",
+        "kartlar": "A♣ K♣ Q♣ 4♣ 6♠ 8♣ 2♥"
+       }
+      },
+      {
+       "kimlik": "a8",
+       "zorluk": 3,
+       "kartlar": {
+        "board": "Js2hJc5h2c",
+        "eller": [
+         [
+          "Oyuncu A",
+          "As7s"
+         ],
+         [
+          "Oyuncu B",
+          "QhTc"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: İki per, en iyi beşli J♠ J♣ 2♥ 2♣ A♠. Oyuncu B: İki per, en iyi beşli J♠ J♣ 2♥ 2♣ Q♥. İkisinde de iki per var; beşliler sırayla karşılaştırılınca ilk farkı yan kart (kicker) yapıyor: Oyuncu A kazanır.",
+       "yanilgi": "Yalnızca el çeşidine bakıp potun bölündüğünü sanmak: çeşit aynıysa beşliler sırayla karşılaştırılır ve ilk farklı kart kazananı belirler.",
+       "dogrulamaGerekli": false,
+       "tip": "secmeli",
+       "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+       "secenekler": [
+        "Oyuncu A",
+        "Oyuncu B",
+        "Bölünür (pot paylaşılır)"
+       ],
+       "dogru": 0,
+       "denetim": {
+        "tur": "kazanan",
+        "board": "J♠ 2♥ J♣ 5♥ 2♣",
+        "eller": {
+         "Oyuncu A": "A♠ 7♠",
+         "Oyuncu B": "Q♥ T♣"
+        },
+        "degerler": [
+         "Oyuncu A",
+         "Oyuncu B",
+         "Beraberlik"
+        ]
+       }
+      },
+      {
+       "kimlik": "a9",
+       "zorluk": 4,
+       "kartlar": {
+        "board": "3c4s8s4h4d",
+        "eller": [
+         [
+          "Oyuncu A",
+          "Ad6h"
+         ],
+         [
+          "Oyuncu B",
+          "Jh2c"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: Üçlü, en iyi beşli 4♠ 4♥ 4♦ A♦ 8♠. Oyuncu B: Üçlü, en iyi beşli 4♠ 4♥ 4♦ J♥ 8♠. İkisinde de üçlü var; beşliler sırayla karşılaştırılınca ilk farkı yan kart (kicker) yapıyor: Oyuncu A kazanır.",
+       "yanilgi": "Yalnızca el çeşidine bakıp potun bölündüğünü sanmak: çeşit aynıysa beşliler sırayla karşılaştırılır ve ilk farklı kart kazananı belirler.",
+       "dogrulamaGerekli": false,
+       "tip": "dogruYanlis",
+       "soru": "El bitti, kartlar açıldı. Pot bölünür.",
+       "dogru": false,
+       "denetim": {
+        "tur": "kazanan",
+        "board": "3♣ 4♠ 8♠ 4♥ 4♦",
+        "eller": {
+         "Oyuncu A": "A♦ 6♥",
+         "Oyuncu B": "J♥ 2♣"
+        },
+        "iddia": "Beraberlik"
+       }
+      },
+      {
+       "kimlik": "a10",
+       "zorluk": 4,
+       "kartlar": {
+        "board": "3h2h2dQcJd",
+        "eller": [
+         [
+          "Oyuncu A",
+          "KsTc"
+         ],
+         [
+          "Oyuncu B",
+          "Kh4c"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: Per, en iyi beşli 2♥ 2♦ K♠ Q♣ J♦. Oyuncu B: Per, en iyi beşli 2♥ 2♦ K♥ Q♣ J♦. İki beşli aynı değerde; kalan kartlar eşitliği bozmaz: pot bölünür.",
+       "yanilgi": "Beşliye girmeyen kartın eşitliği bozduğunu sanmak: yalnızca beş kart sayılır.",
+       "dogrulamaGerekli": false,
+       "tip": "secmeli",
+       "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+       "secenekler": [
+        "Oyuncu A",
+        "Oyuncu B",
+        "Bölünür (pot paylaşılır)"
+       ],
+       "dogru": 2,
+       "denetim": {
+        "tur": "kazanan",
+        "board": "3♥ 2♥ 2♦ Q♣ J♦",
+        "eller": {
+         "Oyuncu A": "K♠ T♣",
+         "Oyuncu B": "K♥ 4♣"
+        },
+        "degerler": [
+         "Oyuncu A",
+         "Oyuncu B",
+         "Beraberlik"
+        ]
+       }
+      },
+      {
+       "kimlik": "a11",
+       "zorluk": 5,
+       "kartlar": {
+        "board": "2sJc7s5s9s",
+        "eller": [
+         [
+          "Oyuncu A",
+          "AsQs"
+         ],
+         [
+          "Oyuncu B",
+          "8s2c"
+         ]
+        ]
+       },
+       "neden": "Oyuncu A: Floş, en iyi beşli A♠ Q♠ 9♠ 7♠ 5♠. Oyuncu B: Floş, en iyi beşli 9♠ 8♠ 7♠ 5♠ 2♠. İkisinde de floş var; beşliler en yüksek karttan başlayarak karşılaştırılır: Oyuncu A kazanır.",
+       "yanilgi": "Yalnızca el çeşidine bakıp potun bölündüğünü sanmak: çeşit aynıysa beşliler sırayla karşılaştırılır ve ilk farklı kart kazananı belirler.",
+       "dogrulamaGerekli": false,
+       "tip": "secmeli",
+       "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+       "secenekler": [
+        "Oyuncu A",
+        "Oyuncu B",
+        "Bölünür (pot paylaşılır)"
+       ],
+       "dogru": 0,
+       "denetim": {
+        "tur": "kazanan",
+        "board": "2♠ J♣ 7♠ 5♠ 9♠",
+        "eller": {
+         "Oyuncu A": "A♠ Q♠",
+         "Oyuncu B": "8♠ 2♣"
+        },
+        "degerler": [
+         "Oyuncu A",
+         "Oyuncu B",
+         "Beraberlik"
+        ]
+       }
+      }
+     ]
+    },
+    {
      "kimlik": "o1-k",
      "baslik": "Kontrol: Kartlar ve eller",
      "tur": "kontrol",
      "onkosul": [
-      "o1-d5"
+      "o1-d6"
      ],
      "kazanimlar": [
       "\"Kartlar ve eller\" ünitesinin kazanımlarını karışık sorularda uygular."
@@ -9202,6 +9640,238 @@
        "dogrulamaGerekli": false
       }
      ]
+    },
+    {
+     "kimlik": "c5-m",
+     "baslik": "Masada karar: Açılış aralıkları",
+     "tur": "tekrar",
+     "onkosul": [
+      "c5-k"
+     ],
+     "zorunlu": false,
+     "kazanimlar": [
+      "Ünitenin konusunda, cevabı daha önce doğrulanmış gerçek masa kararlarını çözer."
+     ],
+     "sureDk": 6,
+     "anlatim": [],
+     "terimler": [],
+     "ustalik": {
+      "son": 8,
+      "oran": 0.75
+     },
+     "hedefAlistirma": 10,
+     "durum": "dolu",
+     "alistirmalar": [
+      {
+       "kimlik": "m1",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "HJ'de TT. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Limp (1 BB)",
+        "2,5 BB aç"
+       ],
+       "dogru": 2,
+       "neden": "TT HJ'den açılacak kadar güçlü: ellerin en iyi ~%2'sinde, HJ ise yaklaşık en iyi %19 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-HJ-TT",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "HJ",
+        "el": "TT"
+       }
+      },
+      {
+       "kimlik": "m2",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "HJ'de 95s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Limp (1 BB)",
+        "2,5 BB aç"
+       ],
+       "dogru": 0,
+       "neden": "95s, HJ için fazla zayıf: ellerin en iyi ~%44'ünde, HJ ise yaklaşık en iyi %19 ile açar. Arkanda 4 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-HJ-95s",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "HJ",
+        "el": "95s"
+       }
+      },
+      {
+       "kimlik": "m3",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "HJ'de QTs. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Limp (1 BB)",
+        "2,5 BB aç"
+       ],
+       "dogru": 2,
+       "neden": "QTs HJ'den açılacak kadar güçlü: ellerin en iyi ~%9'unda, HJ ise yaklaşık en iyi %19 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-HJ-QTs",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "HJ",
+        "el": "QTs"
+       }
+      },
+      {
+       "kimlik": "m4",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "HJ'de Q9o. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Limp (1 BB)",
+        "2,5 BB aç"
+       ],
+       "dogru": 0,
+       "neden": "Q9o, HJ için fazla zayıf: ellerin en iyi ~%34'ünde, HJ ise yaklaşık en iyi %19 ile açar. Arkanda 4 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-HJ-Q9o",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "HJ",
+        "el": "Q9o"
+       }
+      },
+      {
+       "kimlik": "m5",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "HJ'de 99. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Limp (1 BB)",
+        "2,5 BB aç"
+       ],
+       "dogru": 2,
+       "neden": "99 HJ'den açılacak kadar güçlü: ellerin en iyi ~%3'ünde, HJ ise yaklaşık en iyi %19 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-HJ-99",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "HJ",
+        "el": "99"
+       }
+      },
+      {
+       "kimlik": "m6",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "HJ'de Q6s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Limp (1 BB)",
+        "2,5 BB aç"
+       ],
+       "dogru": 0,
+       "neden": "Q6s, HJ için fazla zayıf: ellerin en iyi ~%33'ünde, HJ ise yaklaşık en iyi %19 ile açar. Arkanda 4 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-HJ-Q6s",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "HJ",
+        "el": "Q6s"
+       }
+      },
+      {
+       "kimlik": "m7",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "HJ'de 66. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Limp (1 BB)",
+        "2,5 BB aç"
+       ],
+       "dogru": 2,
+       "neden": "66 HJ'den açılacak kadar güçlü: ellerin en iyi ~%6'sında, HJ ise yaklaşık en iyi %19 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-HJ-66",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "HJ",
+        "el": "66"
+       }
+      },
+      {
+       "kimlik": "m8",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "CO'da K5o. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Limp (1 BB)",
+        "2,5 BB aç"
+       ],
+       "dogru": 0,
+       "neden": "K5o, CO için fazla zayıf: ellerin en iyi ~%51'inde, CO ise yaklaşık en iyi %27 ile açar. Arkanda 3 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-CO-K5o",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "CO",
+        "el": "K5o"
+       }
+      },
+      {
+       "kimlik": "m9",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "SB'de AA. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "3 BB aç"
+       ],
+       "dogru": 1,
+       "neden": "AA SB'den açılacak kadar güçlü: ellerin en iyi ~%1'inde, SB ise yaklaşık en iyi %38 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-SB-AA",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "SB",
+        "el": "AA"
+       }
+      },
+      {
+       "kimlik": "m10",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "CO'da 84s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Limp (1 BB)",
+        "2,5 BB aç"
+       ],
+       "dogru": 0,
+       "neden": "84s, CO için fazla zayıf: ellerin en iyi ~%54'ünde, CO ise yaklaşık en iyi %27 ile açar. Arkanda 3 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+       "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "r-CO-84s",
+       "denetim": {
+        "tur": "acilis",
+        "poz": "CO",
+        "el": "84s"
+       }
+      }
+     ]
     }
    ]
   },
@@ -13637,11 +14307,301 @@
      ]
     },
     {
+     "kimlik": "c8-d7",
+     "baslik": "Outs sayma: kartlarla",
+     "tur": "ders",
+     "onkosul": [
+      "c8-d2"
+     ],
+     "kazanimlar": [
+      "Açık kartlara bakarak floş, kent ve üçlü çekişlerinde tamamlayan kartları tek tek sayar; görünen kartları ve ortak outs'u iki kez saymaz."
+     ],
+     "sureDk": 5,
+     "anlatim": [
+      "Bu derste kartlar masadaki gibi çizilir: üstte kendi elin, altta board. Her soru hedef el çeşidini açıkça söyler; örneğin “elini floş ya da daha güçlü bir el yapan kaç kart var?” Out, görmediğin ve sıradaki kart olarak geldiğinde elini bu hedefe çıkaran karttır. Rakiplerin kartlarını bilmediğin için onlar da görmediğin kartların içinde sayılır.",
+      "Saymanın en güvenli yolu: önce hedefi tamamlayan rengi ya da değerleri bul, sonra elinde ve board'da zaten görünen kartları düş. Hem floş hem kent çekişin varsa iki sayıyı toplamadan önce ikisini birden yapan kartları bir kez say. Board'daki bir kartla per yapan kart elini üçlü yapmaz; onu da sayma.",
+      "Cevaptan sonra geri bildirimde tamamlayan kartların listesi yazar; kendi saydıklarınla karşılaştır. Burada yalnızca kendi elinin hedefe ulaşıp ulaşmadığı sayılır. Bir out'un rakibe daha iyi bir el verip vermediğini (kirli out) masada bilemezsin."
+     ],
+     "terimler": [
+      "Outs",
+      "Floş çekişi",
+      "Çift uçlu kent çekişi (OESD)",
+      "Gutshot",
+      "Combo draw"
+     ],
+     "ustalik": {
+      "son": 10,
+      "oran": 0.8
+     },
+     "hedefAlistirma": 10,
+     "durum": "dolu",
+     "alistirmalar": [
+      {
+       "kimlik": "a1",
+       "zorluk": 1,
+       "kartlar": {
+        "el": "5h3h",
+        "board": "Jh7h3s"
+       },
+       "tip": "sayi",
+       "soru": "Flop açıldı. Sıradaki kartta elini floş (ya da daha güçlü bir el) yapan kaç kart var?",
+       "dogru": 9,
+       "tolerans": 0,
+       "birim": "out",
+       "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Görünen kupa kartı 4; 13 − 4 = 9. Floş yapan kartlar: 2♥, 4♥, 6♥, 8♥, 9♥, 10♥, Q♥, K♥, A♥.",
+       "yanilgi": "Görünen kupa kartlarını (elindekileri ve board'dakileri) düşmeden 13 kartın hepsini saymak.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "5♥ 3♥",
+        "board": "J♥ 7♥ 3♠",
+        "hedef": "Floş",
+        "liste": true
+       }
+      },
+      {
+       "kimlik": "a2",
+       "zorluk": 1,
+       "kartlar": {
+        "el": "9d7h",
+        "board": "6sQh8h"
+       },
+       "tip": "sayi",
+       "soru": "Flop açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan kaç kart var?",
+       "dogru": 8,
+       "tolerans": 0,
+       "birim": "out",
+       "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Elini kent yapan 8 kart var: 5♠, 5♥, 5♦, 5♣, 10♠, 10♥, 10♦, 10♣.",
+       "yanilgi": "Kenti tamamlayan iki değerden yalnızca birini saymak ya da her değerden dört kart olduğunu unutmak.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "9♦ 7♥",
+        "board": "6♠ Q♥ 8♥",
+        "hedef": "Kent",
+        "liste": true
+       }
+      },
+      {
+       "kimlik": "a3",
+       "zorluk": 2,
+       "kartlar": {
+        "el": "Tc2h",
+        "board": "9d7hJc"
+       },
+       "tip": "sayi",
+       "soru": "Flop açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan kaç kart var?",
+       "dogru": 4,
+       "tolerans": 0,
+       "birim": "out",
+       "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Elini kent yapan 4 kart var: 8♠, 8♥, 8♦, 8♣.",
+       "yanilgi": "İçten kent çekişini iki uçlu sanmak: bu kenti yalnızca tek bir değer tamamlar.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "T♣ 2♥",
+        "board": "9♦ 7♥ J♣",
+        "hedef": "Kent",
+        "liste": true
+       }
+      },
+      {
+       "kimlik": "a4",
+       "zorluk": 2,
+       "kartlar": {
+        "el": "KcJc",
+        "board": "AhQd2c4c"
+       },
+       "tip": "dogruYanlis",
+       "soru": "Turn açıldı. Sıradaki kartta elini floş (ya da daha güçlü bir el) yapan 9 kart var.",
+       "dogru": true,
+       "neden": "Görmediğin 46 kart tek tek denendi (52 − 6). Görünen sinek kartı 4; 13 − 4 = 9. Floş yapan kartlar: 3♣, 5♣, 6♣, 7♣, 8♣, 9♣, 10♣, Q♣, A♣.",
+       "yanilgi": "Görünen sinek kartlarını (elindekileri ve board'dakileri) düşmeden 13 kartın hepsini saymak.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "K♣ J♣",
+        "board": "A♥ Q♦ 2♣ 4♣",
+        "hedef": "Floş",
+        "liste": true,
+        "iddia": 9
+       }
+      },
+      {
+       "kimlik": "a5",
+       "zorluk": 2,
+       "kartlar": {
+        "el": "6s6d",
+        "board": "9hKh7d"
+       },
+       "tip": "secmeli",
+       "soru": "Flop açıldı. Sıradaki kartta elini üçlü (ya da daha güçlü bir el) yapan kaç kart var?",
+       "secenekler": [
+        "2 kart",
+        "4 kart",
+        "11 kart"
+       ],
+       "dogru": 0,
+       "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Elini üçlü yapan 2 kart var: 6♥, 6♣.",
+       "yanilgi": "Board'daki kartlarla per yapan kartları da out saymak: onlar elini üçlü yapmaz.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "6♠ 6♦",
+        "board": "9♥ K♥ 7♦",
+        "hedef": "Üçlü",
+        "liste": true
+       }
+      },
+      {
+       "kimlik": "a6",
+       "zorluk": 3,
+       "kartlar": {
+        "el": "Kh4s",
+        "board": "JsQhTs4c"
+       },
+       "tip": "sayi",
+       "soru": "Turn açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan kaç kart var?",
+       "dogru": 8,
+       "tolerans": 0,
+       "birim": "out",
+       "neden": "Görmediğin 46 kart tek tek denendi (52 − 6). Elini kent yapan 8 kart var: 9♠, 9♥, 9♦, 9♣, A♠, A♥, A♦, A♣.",
+       "yanilgi": "Kenti tamamlayan iki değerden yalnızca birini saymak ya da her değerden dört kart olduğunu unutmak.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "K♥ 4♠",
+        "board": "J♠ Q♥ T♠ 4♣",
+        "hedef": "Kent",
+        "liste": true
+       }
+      },
+      {
+       "kimlik": "a7",
+       "zorluk": 3,
+       "kartlar": {
+        "el": "8s5d",
+        "board": "9s7dJs"
+       },
+       "tip": "sayi",
+       "soru": "Flop açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan kaç kart var?",
+       "dogru": 8,
+       "tolerans": 0,
+       "birim": "out",
+       "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Elini kent yapan 8 kart var: 6♠, 6♥, 6♦, 6♣, 10♠, 10♥, 10♦, 10♣.",
+       "yanilgi": "İki ayrı boşluğu görmeyip yalnızca bir değeri saymak.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "8♠ 5♦",
+        "board": "9♠ 7♦ J♠",
+        "hedef": "Kent",
+        "liste": true
+       }
+      },
+      {
+       "kimlik": "a8",
+       "zorluk": 3,
+       "kartlar": {
+        "el": "Td6s",
+        "board": "4h9h2c8d"
+       },
+       "tip": "dogruYanlis",
+       "soru": "Turn açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan 8 kart var.",
+       "dogru": false,
+       "neden": "Görmediğin 46 kart tek tek denendi (52 − 6). Elini kent yapan 4 kart var: 7♠, 7♥, 7♦, 7♣.",
+       "yanilgi": "İçten kent çekişini iki uçlu sanmak: bu kenti yalnızca tek bir değer tamamlar.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "T♦ 6♠",
+        "board": "4♥ 9♥ 2♣ 8♦",
+        "hedef": "Kent",
+        "liste": true,
+        "iddia": 8
+       }
+      },
+      {
+       "kimlik": "a9",
+       "zorluk": 4,
+       "kartlar": {
+        "el": "9h8h",
+        "board": "6h7dKh"
+       },
+       "tip": "sayi",
+       "soru": "Flop açıldı. Sıradaki kartta elini en az kent (kent, floş ya da daha güçlü bir el) yapan kaç kart var?",
+       "dogru": 15,
+       "tolerans": 0,
+       "birim": "out",
+       "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Floş yapan 9, kent yapan 8 kart var; 2 kart ikisini birden yapar ve bir kez sayılır: 9 + 8 − 2 = 15. Elini en az kent yapan kartlar: 2♥, 3♥, 4♥, 5♠, 5♥, 5♦, 5♣, 7♥, 10♠, 10♥, 10♦, 10♣, J♥, Q♥, A♥.",
+       "yanilgi": "Floş ve kent outs'larını ayrı ayrı toplayıp hem floş hem kent yapan kartları iki kez saymak.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "9♥ 8♥",
+        "board": "6♥ 7♦ K♥",
+        "hedef": "Kent",
+        "liste": true
+       }
+      },
+      {
+       "kimlik": "a10",
+       "zorluk": 4,
+       "kartlar": {
+        "el": "Ac5c",
+        "board": "8c9h6c"
+       },
+       "tip": "secmeli",
+       "soru": "Flop açıldı. Sıradaki kartta elini en az kent (kent, floş ya da daha güçlü bir el) yapan kaç kart var?",
+       "secenekler": [
+        "4 kart",
+        "9 kart",
+        "12 kart",
+        "13 kart"
+       ],
+       "dogru": 2,
+       "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Floş yapan 9, kent yapan 4 kart var; 1 kart ikisini birden yapar ve bir kez sayılır: 9 + 4 − 1 = 12. Elini en az kent yapan kartlar: 2♣, 3♣, 4♣, 7♠, 7♥, 7♦, 7♣, 9♣, 10♣, J♣, Q♣, K♣.",
+       "yanilgi": "Floş ve kent outs'larını ayrı ayrı toplayıp hem floş hem kent yapan kartları iki kez saymak.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "A♣ 5♣",
+        "board": "8♣ 9♥ 6♣",
+        "hedef": "Kent",
+        "liste": true
+       }
+      },
+      {
+       "kimlik": "a11",
+       "zorluk": 5,
+       "kartlar": {
+        "el": "7d4c",
+        "board": "4hKd9dJs"
+       },
+       "tip": "sayi",
+       "soru": "Turn açıldı. Sıradaki kartta elini üçlü (ya da daha güçlü bir el) yapan kaç kart var?",
+       "dogru": 2,
+       "tolerans": 0,
+       "birim": "out",
+       "neden": "Görmediğin 46 kart tek tek denendi (52 − 6). Elini üçlü yapan 2 kart var: 4♠, 4♦.",
+       "yanilgi": "Elindeki diğer kartla per yapan kartları da saymak: onlar elini iki per yapar, üçlü değil.",
+       "dogrulamaGerekli": false,
+       "denetim": {
+        "tur": "outs",
+        "el": "7♦ 4♣",
+        "board": "4♥ K♦ 9♦ J♠",
+        "hedef": "Üçlü",
+        "liste": true
+       }
+      }
+     ]
+    },
+    {
      "kimlik": "c8-d3",
      "baslik": "2 ve 4 kuralı",
      "tur": "ders",
      "onkosul": [
-      "c8-d2"
+      "c8-d7"
      ],
      "kazanimlar": [
       "Outs'tan yaklaşık yüzdeyi hesaplar; 4 kuralının yalnızca iki kart garantiyken geçerli olduğunu bilir."
@@ -14907,6 +15867,219 @@
         "tur": "spotFiyat",
         "spot": "o-6c3c-8c2d7d8h",
         "gereken": 36.4
+       }
+      }
+     ]
+    },
+    {
+     "kimlik": "c8-m",
+     "baslik": "Masada karar: Postflop matematiği",
+     "tur": "tekrar",
+     "onkosul": [
+      "c8-k"
+     ],
+     "zorunlu": false,
+     "kazanimlar": [
+      "Ünitenin konusunda, cevabı daha önce doğrulanmış gerçek masa kararlarını çözer."
+     ],
+     "sureDk": 6,
+     "anlatim": [],
+     "terimler": [],
+     "ustalik": {
+      "son": 8,
+      "oran": 0.75
+     },
+     "hedefAlistirma": 10,
+     "durum": "dolu",
+     "alistirmalar": [
+      {
+       "kimlik": "m1",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: cep çiftiyle call?",
+       "secenekler": [
+        "Fold",
+        "Call (9,75 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 457 kombinasyon var; yaklaşık %75'i hazır el, kalanı çekiş. Cep çifti ile bu aralığa karşı equity'n yaklaşık %47 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-2c8c-Td4dAs4c",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-2c8c-Td4dAs4c"
+       }
+      },
+      {
+       "kimlik": "m2",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: içten kent çekişiyle call?",
+       "secenekler": [
+        "Fold",
+        "Call (9,75 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 749 kombinasyon var; yaklaşık %39'u hazır el, kalanı çekiş. İçten kent çekişi ile bu aralığa karşı equity'n yaklaşık %27 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-Jc4c-7h6h8c8d",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-Jc4c-7h6h8c8d"
+       }
+      },
+      {
+       "kimlik": "m3",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: üst çiftle call?",
+       "secenekler": [
+        "Fold",
+        "Call (19,75 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 19,75 BB ödeyip 50,5 BB'lik pota giriyorsun; gereken equity %39. Varsayılan aralıkta 179 kombinasyon var; yaklaşık %70'i hazır el, kalanı çekiş. Üst çift ile bu aralığa karşı equity'n yaklaşık %54 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-Qh9s-2sAdTd6c",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-Qh9s-2sAdTd6c"
+       }
+      },
+      {
+       "kimlik": "m4",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: içten kent çekişiyle call?",
+       "secenekler": [
+        "Fold",
+        "Call (54,75 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 54,75 BB ödeyip 120,5 BB'lik pota giriyorsun; gereken equity %45. Varsayılan aralıkta 243 kombinasyon var; yaklaşık %54'ü hazır el, kalanı çekiş. İçten kent çekişi ile bu aralığa karşı equity'n yaklaşık %19 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-5dKd-9d8s7s3h",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-5dKd-9d8s7s3h"
+       }
+      },
+      {
+       "kimlik": "m5",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: cep çiftiyle call?",
+       "secenekler": [
+        "Fold",
+        "Call (9,75 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 496 kombinasyon var; yaklaşık %70'i hazır el, kalanı çekiş. Cep çifti ile bu aralığa karşı equity'n yaklaşık %49 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-5c8d-2hTh2sAs",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-5c8d-2hTh2sAs"
+       }
+      },
+      {
+       "kimlik": "m6",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: floş ve kent çekişiyle call?",
+       "secenekler": [
+        "Fold",
+        "Call (19,75 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 19,75 BB ödeyip 50,5 BB'lik pota giriyorsun; gereken equity %39. Varsayılan aralıkta 247 kombinasyon var; yaklaşık %57'si hazır el, kalanı çekiş. Floş ve kent çekişi ile bu aralığa karşı equity'n yaklaşık %32 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-Qs7c-9s6sKsTc",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-Qs7c-9s6sKsTc"
+       }
+      },
+      {
+       "kimlik": "m7",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: floş çekişiyle call?",
+       "secenekler": [
+        "Fold",
+        "Call (14,75 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 14,75 BB ödeyip 40,5 BB'lik pota giriyorsun; gereken equity %36. Varsayılan aralıkta 696 kombinasyon var; yaklaşık %59'u hazır el, kalanı çekiş. Floş çekişi ile bu aralığa karşı equity'n yaklaşık %56 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-7s7c-2d5c2cTc",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-7s7c-2d5c2cTc"
+       }
+      },
+      {
+       "kimlik": "m8",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: floş çekişiyle call?",
+       "secenekler": [
+        "Fold",
+        "Call (54,75 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 54,75 BB ödeyip 120,5 BB'lik pota giriyorsun; gereken equity %45. Varsayılan aralıkta 224 kombinasyon var; yaklaşık %64'ü hazır el, kalanı çekiş. Floş çekişi ile bu aralığa karşı equity'n yaklaşık %41 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-AsQh-Td3sTsKs",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-AsQh-Td3sTsKs"
+       }
+      },
+      {
+       "kimlik": "m9",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: floş çekişiyle call?",
+       "secenekler": [
+        "Fold",
+        "Call (9,75 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 870 kombinasyon var; yaklaşık %40'ı hazır el, kalanı çekiş. Floş çekişi ile bu aralığa karşı equity'n yaklaşık %63 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-Ah8d-JhKhTs8h",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-Ah8d-JhKhTs8h"
+       }
+      },
+      {
+       "kimlik": "m10",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "Turn all-in: iki uçlu kent çekişiyle call?",
+       "secenekler": [
+        "Fold",
+        "Call (9,75 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 206 kombinasyon var; yaklaşık %61'i hazır el, kalanı çekiş. İki uçlu kent çekişi ile bu aralığa karşı equity'n yaklaşık %20 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+       "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "o-9c7c-8sJs8c5h",
+       "denetim": {
+        "tur": "potOddsSpot",
+        "spot": "o-9c7c-8sJs8c5h"
        }
       }
      ]
@@ -28255,6 +29428,239 @@
        "dogrulamaGerekli": false
       }
      ]
+    },
+    {
+     "kimlik": "t5-m",
+     "baslik": "Masada karar: Push/fold",
+     "tur": "tekrar",
+     "onkosul": [
+      "t5-k"
+     ],
+     "zorunlu": false,
+     "kazanimlar": [
+      "Ünitenin konusunda, cevabı daha önce doğrulanmış gerçek masa kararlarını çözer."
+     ],
+     "sureDk": 6,
+     "anlatim": [],
+     "terimler": [],
+     "ustalik": {
+      "son": 8,
+      "oran": 0.75
+     },
+     "hedefAlistirma": 10,
+     "durum": "dolu",
+     "alistirmalar": [
+      {
+       "kimlik": "m1",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "6 BB ile HJ'de AA. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (6 BB)"
+       ],
+       "dogru": 1,
+       "neden": "6 BB ile HJ'den AA rahat bir all-in: ellerin en iyi ~%1'inde, bu spotta en az en iyi %25 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p6-HJ-AA",
+       "denetim": {
+        "tur": "push",
+        "stack": 6,
+        "poz": "HJ",
+        "el": "AA"
+       }
+      },
+      {
+       "kimlik": "m2",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "10 BB ile UTG'de 92s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (10 BB)"
+       ],
+       "dogru": 0,
+       "neden": "92s, 10 BB ile UTG'den itmek için fazla zayıf: ellerin ancak en iyi ~%71'inde. Arkanda 5 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p10-UTG-92s",
+       "denetim": {
+        "tur": "push",
+        "stack": 10,
+        "poz": "UTG",
+        "el": "92s"
+       }
+      },
+      {
+       "kimlik": "m3",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "6 BB ile SB'de KJo. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (6 BB)"
+       ],
+       "dogru": 1,
+       "neden": "6 BB ile SB'den KJo rahat bir all-in: ellerin en iyi ~%15'inde, bu spotta en az en iyi %68 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p6-SB-KJo",
+       "denetim": {
+        "tur": "push",
+        "stack": 6,
+        "poz": "SB",
+        "el": "KJo"
+       }
+      },
+      {
+       "kimlik": "m4",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "10 BB ile HJ'de 73s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (10 BB)"
+       ],
+       "dogru": 0,
+       "neden": "73s, 10 BB ile HJ'den itmek için fazla zayıf: ellerin ancak en iyi ~%74'ünde. Arkanda 4 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p10-HJ-73s",
+       "denetim": {
+        "tur": "push",
+        "stack": 10,
+        "poz": "HJ",
+        "el": "73s"
+       }
+      },
+      {
+       "kimlik": "m5",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "6 BB ile SB'de K5o. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (6 BB)"
+       ],
+       "dogru": 1,
+       "neden": "6 BB ile SB'den K5o rahat bir all-in: ellerin en iyi ~%44'ünde, bu spotta en az en iyi %68 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p6-SB-K5o",
+       "denetim": {
+        "tur": "push",
+        "stack": 6,
+        "poz": "SB",
+        "el": "K5o"
+       }
+      },
+      {
+       "kimlik": "m6",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "15 BB ile HJ'de T8o. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (15 BB)"
+       ],
+       "dogru": 0,
+       "neden": "T8o, 15 BB ile HJ'den itmek için fazla zayıf: ellerin ancak en iyi ~%46'sında. Arkanda 4 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p15-HJ-T8o",
+       "denetim": {
+        "tur": "push",
+        "stack": 15,
+        "poz": "HJ",
+        "el": "T8o"
+       }
+      },
+      {
+       "kimlik": "m7",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "15 BB ile BTN'de Q9s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (15 BB)"
+       ],
+       "dogru": 1,
+       "neden": "15 BB ile BTN'den Q9s rahat bir all-in: ellerin en iyi ~%16'sında, bu spotta en az en iyi %26 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p15-BTN-Q9s",
+       "denetim": {
+        "tur": "push",
+        "stack": 15,
+        "poz": "BTN",
+        "el": "Q9s"
+       }
+      },
+      {
+       "kimlik": "m8",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "6 BB ile UTG'de 86s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (6 BB)"
+       ],
+       "dogru": 0,
+       "neden": "86s, 6 BB ile UTG'den itmek için fazla zayıf: ellerin ancak en iyi ~%48'inde. Arkanda 5 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p6-UTG-86s",
+       "denetim": {
+        "tur": "push",
+        "stack": 6,
+        "poz": "UTG",
+        "el": "86s"
+       }
+      },
+      {
+       "kimlik": "m9",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "15 BB ile SB'de A6o. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (15 BB)"
+       ],
+       "dogru": 1,
+       "neden": "15 BB ile SB'den A6o rahat bir all-in: ellerin en iyi ~%25'inde, bu spotta en az en iyi %40 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p15-SB-A6o",
+       "denetim": {
+        "tur": "push",
+        "stack": 15,
+        "poz": "SB",
+        "el": "A6o"
+       }
+      },
+      {
+       "kimlik": "m10",
+       "tip": "spot",
+       "zorluk": 2,
+       "soru": "15 BB ile BTN'de Q2o. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "All-in (15 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Q2o, 15 BB ile BTN'den itmek için fazla zayıf: ellerin ancak en iyi ~%67'sinde. Arkanda 2 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+       "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "p15-BTN-Q2o",
+       "denetim": {
+        "tur": "push",
+        "stack": 15,
+        "poz": "BTN",
+        "el": "Q2o"
+       }
+      }
+     ]
     }
    ]
   },
@@ -30007,6 +31413,219 @@
        "neden": "Batık maliyet hesaba girmez.",
        "yanilgi": "Açılışı koruma dürtüsü.",
        "dogrulamaGerekli": false
+      }
+     ]
+    },
+    {
+     "kimlik": "t6-m",
+     "baslik": "Masada karar: All-in'e call",
+     "tur": "tekrar",
+     "onkosul": [
+      "t6-k"
+     ],
+     "zorunlu": false,
+     "kazanimlar": [
+      "Ünitenin konusunda, cevabı daha önce doğrulanmış gerçek masa kararlarını çözer."
+     ],
+     "sureDk": 6,
+     "anlatim": [],
+     "terimler": [],
+     "ustalik": {
+      "son": 8,
+      "oran": 0.75
+     },
+     "hedefAlistirma": 10,
+     "durum": "dolu",
+     "alistirmalar": [
+      {
+       "kimlik": "m1",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "SB 10 BB all-in, BB'de 44. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (9 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 9 BB ödeyip 21 BB'lik pota giriyorsun; gereken equity %43. 4♥ 4♦, SB'nin bu all-in aralığına karşı yaklaşık %51 equity taşır, yani call kârlı.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s10-SB-44",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s10-SB-44"
+       }
+      },
+      {
+       "kimlik": "m2",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "CO 15 BB all-in, BB'de K4s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (14 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 14 BB ödeyip 31,5 BB'lik pota giriyorsun; gereken equity %44. K♠ 4♠, CO'nun bu all-in aralığına karşı yaklaşık %35 equity taşır, bu yetmez; fold.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s15-CO-K4s",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s15-CO-K4s"
+       }
+      },
+      {
+       "kimlik": "m3",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "CO 10 BB all-in, BB'de AJs. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (9 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. A♠ J♠, CO'nun bu all-in aralığına karşı yaklaşık %58 equity taşır, yani call kârlı.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s10-CO-AJs",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s10-CO-AJs"
+       }
+      },
+      {
+       "kimlik": "m4",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "BTN 15 BB all-in, BB'de Q5s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (14 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 14 BB ödeyip 31,5 BB'lik pota giriyorsun; gereken equity %44. Q♣ 5♣, BTN'nin bu all-in aralığına karşı yaklaşık %36 equity taşır, bu yetmez; fold.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s15-BTN-Q5s",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s15-BTN-Q5s"
+       }
+      },
+      {
+       "kimlik": "m5",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "SB 6 BB all-in, BB'de K9s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (5 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 5 BB ödeyip 13 BB'lik pota giriyorsun; gereken equity %38. K♣ 9♣, SB'nin bu all-in aralığına karşı yaklaşık %56 equity taşır, yani call kârlı.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s6-SB-K9s",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s6-SB-K9s"
+       }
+      },
+      {
+       "kimlik": "m6",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "BTN 10 BB all-in, BB'de T7o. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (9 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. 10♠ 7♣, BTN'nin bu all-in aralığına karşı yaklaşık %34 equity taşır, bu yetmez; fold.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s10-BTN-T7o",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s10-BTN-T7o"
+       }
+      },
+      {
+       "kimlik": "m7",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "CO 10 BB all-in, BB'de AQo. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (9 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. A♠ Q♣, CO'nun bu all-in aralığına karşı yaklaşık %59 equity taşır, yani call kârlı.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s10-CO-AQo",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s10-CO-AQo"
+       }
+      },
+      {
+       "kimlik": "m8",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "BTN 10 BB all-in, BB'de T9o. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (9 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. 10♠ 9♥, BTN'nin bu all-in aralığına karşı yaklaşık %38 equity taşır, bu yetmez; fold.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s10-BTN-T9o",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s10-BTN-T9o"
+       }
+      },
+      {
+       "kimlik": "m9",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "BTN 10 BB all-in, BB'de QJs. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (9 BB)"
+       ],
+       "dogru": 1,
+       "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. Q♦ J♦, BTN'nin bu all-in aralığına karşı yaklaşık %47 equity taşır, yani call kârlı.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s10-BTN-QJs",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s10-BTN-QJs"
+       }
+      },
+      {
+       "kimlik": "m10",
+       "tip": "spot",
+       "zorluk": 3,
+       "soru": "BTN 15 BB all-in, BB'de 32s. Hamlen?",
+       "secenekler": [
+        "Fold",
+        "Call (14 BB)"
+       ],
+       "dogru": 0,
+       "neden": "Call için 14 BB ödeyip 31,5 BB'lik pota giriyorsun; gereken equity %44. 3♣ 2♣, BTN'nin bu all-in aralığına karşı yaklaşık %33 equity taşır, bu yetmez; fold.",
+       "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+       "dogrulamaGerekli": false,
+       "spotKimlik": "s15-BTN-32s",
+       "denetim": {
+        "tur": "callShove",
+        "spot": "s15-BTN-32s"
+       }
       }
      ]
     },

@@ -55,6 +55,22 @@ function alistirmaHatalari(a: Alistirma, yer: string, b: Baglam): string[] {
       if (!(Array.isArray(a.dogru) && a.dogru.length > 0 && a.dogru.every((x) => /^[2-9TJQKA]{2}[so]?$/.test(x)))) e("range sorusunda cevap el adları listesi olmalı (AKs, 77, QJo)");
       break;
   }
+  if (a.kartlar !== undefined) {
+    const k = a.kartlar;
+    const parca = (s: unknown) => (typeof s === "string" && KART.test(s) ? (s.match(/../g) ?? []) : null);
+    const board = parca(k?.board);
+    if (!board || ![3, 4, 5].includes(board.length)) e("açık kartlarda board 3, 4 ya da 5 kart olmalı (Qh7h2c)");
+    const el = k?.el === undefined ? [] : parca(k.el);
+    if (!el || (k?.el !== undefined && el.length !== 2)) e("açık kartlarda el iki kart olmalı (AhKh)");
+    const eller = k?.eller ?? [];
+    if (!Array.isArray(eller) || eller.some((x) => !Array.isArray(x) || typeof x[0] !== "string" || !x[0].trim() || parca(x[1])?.length !== 2))
+      e("açık kartlarda eller [ad, iki kart] çiftleri olmalı");
+    else if (eller.length && (eller.length < 2 || k?.el !== undefined || board?.length !== 5))
+      e("iki el yalnızca el bittiğinde (board 5 kart) ve kendi elin olmadan karşılaştırılır");
+    if (a.tip === "spot") e("spot alıştırması açık kart taşımaz; masa spot verisinden çizilir");
+    const tum = [...(board ?? []), ...(el ?? []), ...(Array.isArray(eller) ? eller.flatMap((x) => parca(x?.[1]) ?? []) : [])];
+    if (new Set(tum).size !== tum.length) e("açık kartlarda aynı kart iki kez kullanılmış");
+  }
   if (a.tip === "spot") {
     if (!!a.spotKimlik === !!a.spot) e("spot alıştırması ya mevcut bir spota bağlanır (spotKimlik) ya da yeni tanım taşır (spot); ikisi birden olmaz");
     if (a.spotKimlik && b.spotKimlikleri && !b.spotKimlikleri.has(a.spotKimlik)) e(`bağlanan spot bulunamadı: ${a.spotKimlik}`);

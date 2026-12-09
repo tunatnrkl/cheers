@@ -63,6 +63,11 @@ export function tekrarHavuzu(dz: Dizin, d: Ders): { ders: string; a: Alistirma }
     .flatMap((x) => x.alistirmalar.map((a) => ({ ders: x.kimlik, a })));
 }
 
+/** "Masada karar" düğümü (Dalga 4, S11): ünite sonunda doğrulanmış spotlardan isteğe bağlı tekrar; kimliği "-m" ile biter. */
+export function masadaKararMi(d: Pick<Ders, "kimlik" | "tur">): boolean {
+  return d.tur === "tekrar" && d.kimlik.endsWith("-m");
+}
+
 /** Dersin açılabilecek içeriği var mı? "İskelet" dersler yolda görünür ama açılamaz. */
 export function icerikVar(dz: Dizin, d: Ders): boolean {
   if (d.tur === "tekrar") return tekrarHavuzu(dz, d).length > 0;

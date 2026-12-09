@@ -1610,5 +1610,426 @@
     }
    }
   ]
+ },
+ "o1-d6": {
+  "anlatim": [
+   "Showdown'da el bitmiştir: son bahisten sonra kalan oyuncular kartlarını açar ve kazanan belirlenir. Bu derste masada sen yoksun; el bitmiş, iki el açılmış: Oyuncu A ve Oyuncu B. Görevin hangi elin önde olduğunu bulmak.",
+   "Her oyuncu kendi iki kartı ile beş ortak kartın en güçlü beşlisini oynar. Önce iki elin çeşidini karşılaştır: örneğin floş kenti, üçlü iki peri yener. Çeşit aynıysa beşliler sırayla karşılaştırılır: önce per ya da üçlünün değeri, sonra yan kartlar (kicker).",
+   "Beşliler tamamen aynıysa pot bölünür. Bu çoğunlukla board en iyi beşliyi verdiğinde (board'u oynamak) ya da iki oyuncunun aynı değerde kenti olduğunda olur. Beşliye girmeyen altıncı ve yedinci kart eşitliği hiçbir zaman bozmaz."
+  ],
+  "terimler": [
+   "Showdown",
+   "Kicker",
+   "Bölünen pot",
+   "Board'u oynamak"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "zorluk": 1,
+    "kartlar": {
+     "board": "Tc3s8sQc4s",
+     "eller": [
+      [
+       "Oyuncu A",
+       "6s2c"
+      ],
+      [
+       "Oyuncu B",
+       "9c4h"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: Yüksek kart, en iyi beşli Q♣ 10♣ 8♠ 6♠ 4♠. Oyuncu B: Per, en iyi beşli 4♠ 4♥ Q♣ 10♣ 9♣. Per, yüksek kart elini yener: Oyuncu B kazanır.",
+    "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+    "dogrulamaGerekli": false,
+    "tip": "secmeli",
+    "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+    "secenekler": [
+     "Oyuncu A",
+     "Oyuncu B",
+     "Bölünür (pot paylaşılır)"
+    ],
+    "dogru": 1,
+    "denetim": {
+     "tur": "kazanan",
+     "board": "T♣ 3♠ 8♠ Q♣ 4♠",
+     "eller": {
+      "Oyuncu A": "6♠ 2♣",
+      "Oyuncu B": "9♣ 4♥"
+     },
+     "degerler": [
+      "Oyuncu A",
+      "Oyuncu B",
+      "Beraberlik"
+     ]
+    }
+   },
+   {
+    "kimlik": "a2",
+    "zorluk": 1,
+    "kartlar": {
+     "board": "QdAh2c6h9d",
+     "eller": [
+      [
+       "Oyuncu A",
+       "Qc9s"
+      ],
+      [
+       "Oyuncu B",
+       "5h4d"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: İki per, en iyi beşli Q♦ Q♣ 9♠ 9♦ A♥. Oyuncu B: Yüksek kart, en iyi beşli A♥ Q♦ 9♦ 6♥ 5♥. İki per, yüksek kart elini yener: Oyuncu A kazanır.",
+    "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+    "dogrulamaGerekli": false,
+    "tip": "secmeli",
+    "soru": "El bitti, kartlar açıldı. Oyuncu A'nın eli hangi çeşit?",
+    "secenekler": [
+     "Per",
+     "İki per",
+     "Üçlü",
+     "Kent"
+    ],
+    "dogru": 1,
+    "denetim": {
+     "tur": "kategori",
+     "kartlar": "Q♣ 9♠ Q♦ A♥ 2♣ 6♥ 9♦"
+    }
+   },
+   {
+    "kimlik": "a3",
+    "zorluk": 2,
+    "kartlar": {
+     "board": "3cKh9cQc5c",
+     "eller": [
+      [
+       "Oyuncu A",
+       "6h2c"
+      ],
+      [
+       "Oyuncu B",
+       "Qd4h"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: Floş, en iyi beşli Q♣ 9♣ 5♣ 3♣ 2♣. Oyuncu B: Per, en iyi beşli Q♦ Q♣ K♥ 9♣ 5♣. Floş, per elini yener: Oyuncu A kazanır. Oyuncu A'nın beşlisinde kendi kartlarından 2♣ var: 1 kart; diğer kartlar board'dan gelir.",
+    "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+    "dogrulamaGerekli": false,
+    "tip": "sayi",
+    "soru": "El bitti, kartlar açıldı. Oyuncu A en iyi beşlisinde kendi iki kartından kaç tanesini kullanıyor?",
+    "dogru": 1,
+    "tolerans": 0,
+    "birim": "kart",
+    "denetim": {
+     "tur": "kapaliKullanim",
+     "el": "6♥ 2♣",
+     "board": "3♣ K♥ 9♣ Q♣ 5♣"
+    }
+   },
+   {
+    "kimlik": "a4",
+    "zorluk": 2,
+    "kartlar": {
+     "board": "Tc2h4d3h9d",
+     "eller": [
+      [
+       "Oyuncu A",
+       "6s3d"
+      ],
+      [
+       "Oyuncu B",
+       "AdQd"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: Per, en iyi beşli 3♥ 3♦ 10♣ 9♦ 6♠. Oyuncu B: Yüksek kart, en iyi beşli A♦ Q♦ 10♣ 9♦ 4♦. Per, yüksek kart elini yener: Oyuncu A kazanır.",
+    "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+    "dogrulamaGerekli": false,
+    "tip": "dogruYanlis",
+    "soru": "El bitti, kartlar açıldı. Oyuncu B kazanır.",
+    "dogru": false,
+    "denetim": {
+     "tur": "kazanan",
+     "board": "T♣ 2♥ 4♦ 3♥ 9♦",
+     "eller": {
+      "Oyuncu A": "6♠ 3♦",
+      "Oyuncu B": "A♦ Q♦"
+     },
+     "iddia": "Oyuncu B"
+    }
+   },
+   {
+    "kimlik": "a5",
+    "zorluk": 2,
+    "kartlar": {
+     "board": "Ad2hJc4sAc",
+     "eller": [
+      [
+       "Oyuncu A",
+       "Qs3d"
+      ],
+      [
+       "Oyuncu B",
+       "Ks3s"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: Per, en iyi beşli A♦ A♣ Q♠ J♣ 4♠. Oyuncu B: Per, en iyi beşli A♦ A♣ K♠ J♣ 4♠. İkisinde de per var; beşliler sırayla karşılaştırılınca ilk farkı yan kart (kicker) yapıyor: Oyuncu B kazanır.",
+    "yanilgi": "Yalnızca el çeşidine bakıp potun bölündüğünü sanmak: çeşit aynıysa beşliler sırayla karşılaştırılır ve ilk farklı kart kazananı belirler.",
+    "dogrulamaGerekli": false,
+    "tip": "secmeli",
+    "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+    "secenekler": [
+     "Oyuncu A",
+     "Oyuncu B",
+     "Bölünür (pot paylaşılır)"
+    ],
+    "dogru": 1,
+    "denetim": {
+     "tur": "kazanan",
+     "board": "A♦ 2♥ J♣ 4♠ A♣",
+     "eller": {
+      "Oyuncu A": "Q♠ 3♦",
+      "Oyuncu B": "K♠ 3♠"
+     },
+     "degerler": [
+      "Oyuncu A",
+      "Oyuncu B",
+      "Beraberlik"
+     ]
+    }
+   },
+   {
+    "kimlik": "a6",
+    "zorluk": 3,
+    "kartlar": {
+     "board": "9h8c9s8dKs",
+     "eller": [
+      [
+       "Oyuncu A",
+       "3s2h"
+      ],
+      [
+       "Oyuncu B",
+       "7h5s"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: İki per, en iyi beşli 9♠ 9♥ 8♦ 8♣ K♠. Oyuncu B: İki per, en iyi beşli 9♠ 9♥ 8♦ 8♣ K♠. İki oyuncunun da en iyi beşlisi board'un kendisi (board'u oynamak): pot bölünür.",
+    "yanilgi": "Yüksek kapalı kartın eşitliği bozduğunu sanmak: en iyi beşli board'un kendisiyse kapalı kartlar oyuna girmez.",
+    "dogrulamaGerekli": false,
+    "tip": "secmeli",
+    "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+    "secenekler": [
+     "Oyuncu A",
+     "Oyuncu B",
+     "Bölünür (pot paylaşılır)"
+    ],
+    "dogru": 2,
+    "denetim": {
+     "tur": "kazanan",
+     "board": "9♥ 8♣ 9♠ 8♦ K♠",
+     "eller": {
+      "Oyuncu A": "3♠ 2♥",
+      "Oyuncu B": "7♥ 5♠"
+     },
+     "degerler": [
+      "Oyuncu A",
+      "Oyuncu B",
+      "Beraberlik"
+     ]
+    }
+   },
+   {
+    "kimlik": "a7",
+    "zorluk": 3,
+    "kartlar": {
+     "board": "Qc4c6s8c2h",
+     "eller": [
+      [
+       "Oyuncu A",
+       "Jh7d"
+      ],
+      [
+       "Oyuncu B",
+       "AcKc"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: Yüksek kart, en iyi beşli Q♣ J♥ 8♣ 7♦ 6♠. Oyuncu B: Floş, en iyi beşli A♣ K♣ Q♣ 8♣ 4♣. Floş, yüksek kart elini yener: Oyuncu B kazanır.",
+    "yanilgi": "El çeşitlerinin sırasını karıştırmak ya da yedi kartın içindeki en iyi beşliyi aramadan yalnızca kapalı kartlara bakmak.",
+    "dogrulamaGerekli": false,
+    "tip": "secmeli",
+    "soru": "El bitti, kartlar açıldı. Oyuncu B'nin eli hangi çeşit?",
+    "secenekler": [
+     "Kent",
+     "Floş",
+     "Full house",
+     "Kare"
+    ],
+    "dogru": 1,
+    "denetim": {
+     "tur": "kategori",
+     "kartlar": "A♣ K♣ Q♣ 4♣ 6♠ 8♣ 2♥"
+    }
+   },
+   {
+    "kimlik": "a8",
+    "zorluk": 3,
+    "kartlar": {
+     "board": "Js2hJc5h2c",
+     "eller": [
+      [
+       "Oyuncu A",
+       "As7s"
+      ],
+      [
+       "Oyuncu B",
+       "QhTc"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: İki per, en iyi beşli J♠ J♣ 2♥ 2♣ A♠. Oyuncu B: İki per, en iyi beşli J♠ J♣ 2♥ 2♣ Q♥. İkisinde de iki per var; beşliler sırayla karşılaştırılınca ilk farkı yan kart (kicker) yapıyor: Oyuncu A kazanır.",
+    "yanilgi": "Yalnızca el çeşidine bakıp potun bölündüğünü sanmak: çeşit aynıysa beşliler sırayla karşılaştırılır ve ilk farklı kart kazananı belirler.",
+    "dogrulamaGerekli": false,
+    "tip": "secmeli",
+    "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+    "secenekler": [
+     "Oyuncu A",
+     "Oyuncu B",
+     "Bölünür (pot paylaşılır)"
+    ],
+    "dogru": 0,
+    "denetim": {
+     "tur": "kazanan",
+     "board": "J♠ 2♥ J♣ 5♥ 2♣",
+     "eller": {
+      "Oyuncu A": "A♠ 7♠",
+      "Oyuncu B": "Q♥ T♣"
+     },
+     "degerler": [
+      "Oyuncu A",
+      "Oyuncu B",
+      "Beraberlik"
+     ]
+    }
+   },
+   {
+    "kimlik": "a9",
+    "zorluk": 4,
+    "kartlar": {
+     "board": "3c4s8s4h4d",
+     "eller": [
+      [
+       "Oyuncu A",
+       "Ad6h"
+      ],
+      [
+       "Oyuncu B",
+       "Jh2c"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: Üçlü, en iyi beşli 4♠ 4♥ 4♦ A♦ 8♠. Oyuncu B: Üçlü, en iyi beşli 4♠ 4♥ 4♦ J♥ 8♠. İkisinde de üçlü var; beşliler sırayla karşılaştırılınca ilk farkı yan kart (kicker) yapıyor: Oyuncu A kazanır.",
+    "yanilgi": "Yalnızca el çeşidine bakıp potun bölündüğünü sanmak: çeşit aynıysa beşliler sırayla karşılaştırılır ve ilk farklı kart kazananı belirler.",
+    "dogrulamaGerekli": false,
+    "tip": "dogruYanlis",
+    "soru": "El bitti, kartlar açıldı. Pot bölünür.",
+    "dogru": false,
+    "denetim": {
+     "tur": "kazanan",
+     "board": "3♣ 4♠ 8♠ 4♥ 4♦",
+     "eller": {
+      "Oyuncu A": "A♦ 6♥",
+      "Oyuncu B": "J♥ 2♣"
+     },
+     "iddia": "Beraberlik"
+    }
+   },
+   {
+    "kimlik": "a10",
+    "zorluk": 4,
+    "kartlar": {
+     "board": "3h2h2dQcJd",
+     "eller": [
+      [
+       "Oyuncu A",
+       "KsTc"
+      ],
+      [
+       "Oyuncu B",
+       "Kh4c"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: Per, en iyi beşli 2♥ 2♦ K♠ Q♣ J♦. Oyuncu B: Per, en iyi beşli 2♥ 2♦ K♥ Q♣ J♦. İki beşli aynı değerde; kalan kartlar eşitliği bozmaz: pot bölünür.",
+    "yanilgi": "Beşliye girmeyen kartın eşitliği bozduğunu sanmak: yalnızca beş kart sayılır.",
+    "dogrulamaGerekli": false,
+    "tip": "secmeli",
+    "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+    "secenekler": [
+     "Oyuncu A",
+     "Oyuncu B",
+     "Bölünür (pot paylaşılır)"
+    ],
+    "dogru": 2,
+    "denetim": {
+     "tur": "kazanan",
+     "board": "3♥ 2♥ 2♦ Q♣ J♦",
+     "eller": {
+      "Oyuncu A": "K♠ T♣",
+      "Oyuncu B": "K♥ 4♣"
+     },
+     "degerler": [
+      "Oyuncu A",
+      "Oyuncu B",
+      "Beraberlik"
+     ]
+    }
+   },
+   {
+    "kimlik": "a11",
+    "zorluk": 5,
+    "kartlar": {
+     "board": "2sJc7s5s9s",
+     "eller": [
+      [
+       "Oyuncu A",
+       "AsQs"
+      ],
+      [
+       "Oyuncu B",
+       "8s2c"
+      ]
+     ]
+    },
+    "neden": "Oyuncu A: Floş, en iyi beşli A♠ Q♠ 9♠ 7♠ 5♠. Oyuncu B: Floş, en iyi beşli 9♠ 8♠ 7♠ 5♠ 2♠. İkisinde de floş var; beşliler en yüksek karttan başlayarak karşılaştırılır: Oyuncu A kazanır.",
+    "yanilgi": "Yalnızca el çeşidine bakıp potun bölündüğünü sanmak: çeşit aynıysa beşliler sırayla karşılaştırılır ve ilk farklı kart kazananı belirler.",
+    "dogrulamaGerekli": false,
+    "tip": "secmeli",
+    "soru": "El bitti, kartlar açıldı. Hangi el önde?",
+    "secenekler": [
+     "Oyuncu A",
+     "Oyuncu B",
+     "Bölünür (pot paylaşılır)"
+    ],
+    "dogru": 0,
+    "denetim": {
+     "tur": "kazanan",
+     "board": "2♠ J♣ 7♠ 5♠ 9♠",
+     "eller": {
+      "Oyuncu A": "A♠ Q♠",
+      "Oyuncu B": "8♠ 2♣"
+     },
+     "degerler": [
+      "Oyuncu A",
+      "Oyuncu B",
+      "Beraberlik"
+     ]
+    }
+   }
+  ]
  }
 }

@@ -22,6 +22,13 @@ const SIZES = {
 
 export type CardSize = keyof typeof SIZES;
 
+/** Kartın okunuşu: "Ah" → "kupa as" (PlayingCard'ın aria-label'ı ile aynı) */
+export function cardName(card: string): string {
+  const suit = SUIT[card[1]?.toLowerCase() as keyof typeof SUIT];
+  const rank = card[0].toUpperCase();
+  return suit ? `${suit.name} ${RANK_NAME[rank] ?? rank}` : card;
+}
+
 export function PlayingCard({
   card,
   size = "md",

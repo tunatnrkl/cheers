@@ -24,6 +24,10 @@ type Al = {
   soru: string;
   secenekler?: unknown[];
   dogru?: unknown;
+  neden?: string;
+  spotKimlik?: string;
+  /** Soruyla çizilen açık kartlar, kısa yazım ("AhKh") */
+  kartlar?: { el?: string; board?: string; eller?: [string, string][] };
   denetim?: Record<string, unknown> & { tur: string };
 };
 type Ders = { kimlik: string; alistirmalar: Al[] };
@@ -85,11 +89,18 @@ export const sayiOku = (s: unknown) => {
 };
 const esit = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 
-/** Denetimdeki her kart, alıştırmanın görünen metninde (soru + seçenekler) geçmeli. */
+const HARF: Record<string, string> = { s: "♠", h: "♥", d: "♦", c: "♣" };
+/** Kısa yazım ("AhKh") → simgeli yazım ("A♥ K♥") */
+export const simgeli = (s: string) => (s.match(/../g) ?? []).map((k) => k[0] + HARF[k[1]]).join(" ");
+/** Açık kartların (kartlar alanı) hepsi, simgeli yazımla */
+const acikKartlar = (a: Al): string[] =>
+  a.kartlar ? [a.kartlar.el ?? "", a.kartlar.board ?? "", ...(a.kartlar.eller ?? []).map((x) => x[1])].filter(Boolean).flatMap((x) => jetonlar(simgeli(x))) : [];
+
+/** Denetimdeki her kart, alıştırmanın görünen metninde (soru + seçenekler) ya da soruyla çizilen açık kartlarda geçmeli. */
 function gorunurMu(a: Al, kartMetinleri: string[]) {
   // Genel bir kuralı soran sorularda (ör. "Üçlü, iki peri yener.") denetim temsilî bir örnek taşır.
   if (a.denetim?.ornek === true) return;
-  const tum = [a.soru, JSON.stringify(a.secenekler ?? [])].join(" ");
+  const tum = [a.soru, JSON.stringify(a.secenekler ?? []), ...acikKartlar(a)].join(" ");
   for (const km of kartMetinleri) for (const j of jetonlar(km)) if (!tum.includes(j)) throw new Error(`denetimdeki ${j} kartı soruda ya da seçeneklerde görünmüyor`);
 }
 
@@ -240,10 +251,30 @@ export function pushDurumu(stack: unknown, poz: string, el: string): "push" | "f
 export const pushYuzdesi = (stack: unknown, poz: string) => (listeKombo(pushListesi(stack, poz)) / IKILILER.length) * 100;
 
 // drills.json'daki üretilmiş spotlar (o-… pot odds spotlarının fiyatı, s-… all-in'e call spotları için)
-type DrillSpot = { id: string; potBB: number; options: string[]; hero: string; correct: number; reasoning: string; topic?: string };
+type DrillSpot = {
+  id: string; potBB: number; options: string[]; hero: string; correct: number; reasoning: string; topic?: string;
+  heroPos?: string; stackBB?: number; board?: string; note?: string; seq?: string[]; game?: string;
+};
 const DRILLS = new Map<string, DrillSpot>(
   (JSON.parse(readFileSync(new URL("../../src/data/drills.json", import.meta.url), "utf8")) as DrillSpot[]).map((h) => [h.id, h]),
 );
+/** Kahramanın iki kartı ("AhKd") → el adı ("AKo") */
+const kartElAdi = (hero: string) => elAdi(cardFromString(hero.slice(0, 2)), cardFromString(hero.slice(2, 4)));
+/**
+ * Spot alıştırması drills.json'daki bir spota bağlıysa denetimdeki koltuk, el ve stack o spotunkiyle, seçenekler ve
+ * cevap da spotunkilerle aynı olmalı: denetlenen el, masada çizilen eldir.
+ */
+function spotBagi(a: Al, poz: string, el: string, stack?: unknown): string[] {
+  if (a.tip !== "spot" || !a.spotKimlik) return [];
+  const h = DRILLS.get(a.spotKimlik);
+  if (!h) return [];
+  const h2: string[] = [];
+  if (h.heroPos !== poz) h2.push(`${a.spotKimlik}: koltuk ${h.heroPos}, denetimde ${poz}`);
+  if (kartElAdi(h.hero) !== el) h2.push(`${a.spotKimlik}: el ${kartElAdi(h.hero)}, denetimde ${el}`);
+  if (stack !== undefined && h.stackBB !== Number(stack)) h2.push(`${a.spotKimlik}: stack ${h.stackBB} BB, denetimde ${stack}`);
+  if (JSON.stringify(a.secenekler) !== JSON.stringify(h.options) || a.dogru !== h.correct) h2.push(`${a.spotKimlik}: seçenek ya da cevap spotla aynı değil`);
+  return h2;
+}
 export const aralikYuzdesi =(poz: string) => (listeKombo(RANGES.cash[poz]) / IKILILER.length) * 100;
 
 // ── Aralığa karşı equity: sabit tohumlu Monte Carlo ──
@@ -373,6 +404,22 @@ export function alistirmaDenetle(a: Al): string[] {
     tekCevap((i) => yakin(degerler[i]), `${ne} ${r}`);
   };
   try {
+    if (a.kartlar && (d.tur === "kategori" || d.tur === "kapaliKullanim") && a.kartlar.eller) {
+      // İki elli masada tek oyuncunun eli sorulur: denetlenen yedi kart, board + soruda adı geçen oyuncunun eli olmalı.
+      const yedi = d.tur === "kategori" ? (d.kartlar as string) : `${d.el} ${d.board}`;
+      const dk = [...new Set(jetonlar(yedi))].sort().join();
+      const ad = a.kartlar.eller.find(([ad, el]) => a.soru.includes(ad) && [...new Set(jetonlar(simgeli(a.kartlar!.board + el)))].sort().join() === dk);
+      if (!ad) hata("kategori denetimi board + soruda adı geçen oyuncunun eli olmalı");
+    } else if (a.kartlar) {
+      // Çizilen kartlar ile hesaplanan kartlar birebir aynı olmalı: ekranda görülen, denetlenendir.
+      const dk = [d.el, d.board, d.kartlar, ...Object.values((d.eller as Record<string, string> | undefined) ?? {})]
+        .filter((x): x is string => typeof x === "string")
+        .flatMap(jetonlar);
+      const ak = acikKartlar(a);
+      if ([...new Set(dk)].sort().join() !== [...new Set(ak)].sort().join()) hata(`çizilen kartlar (${ak.join(" ")}) denetimdeki kartlarla (${dk.join(" ")}) aynı değil`);
+      for (const [ad, el] of a.kartlar.eller ?? [])
+        if ((d.eller as Record<string, string> | undefined)?.[ad] !== simgeli(el)) hata(`${ad}: çizilen el denetimdeki elle aynı değil`);
+    }
     switch (d.tur) {
       case "kategori": {
         const k = kartlar(d.kartlar as string);
@@ -381,6 +428,20 @@ export function alistirmaDenetle(a: Al): string[] {
         const c = kategori(deger(k));
         if ("iddia" in d) iddiaDY(c === katSira(d.iddia as string));
         else tekCevap((i) => katSira(String(sec[i])) === c, `el çeşidi ${KATEGORI[c]}`);
+        break;
+      }
+      case "kapaliKullanim": {
+        // Oyuncunun en iyi beşlisinde kendi kapalı kartlarından kaç tanesi var? Aynı değerde birden çok beşli varsa
+        // hepsinde aynı sayı çıkmalı; yoksa soru belirsizdir.
+        const el = kartlar(d.el as string);
+        const board = kartlar(d.board as string);
+        benzersiz([...el, ...board], "el ve board");
+        gorunurMu(a, [d.el as string, d.board as string]);
+        const en = deger([...el, ...board]);
+        const say = new Set<number>();
+        for (const bes of kombinasyon([...el, ...board], 5)) if (deger(bes) === en) say.add(bes.filter((k) => el.includes(k)).length);
+        if (say.size !== 1) hata(`en iyi beşliler farklı sayıda kapalı kart kullanıyor (${[...say].join(", ")}): soru belirsiz`);
+        else if (a.tip !== "sayi" || dogru !== [...say][0] || ((a as { tolerans?: number }).tolerans ?? 0) !== 0) hata(`hesaplanan ${[...say][0]}, veride ${dogru}`);
         break;
       }
       case "kazanan": {
@@ -628,6 +689,7 @@ export function alistirmaDenetle(a: Al): string[] {
         break;
       }
       case "acilis": {
+        spotBagi(a, d.poz as string, d.el as string).forEach(hata);
         const durum = acilisDurumu(d.poz as string, d.el as string);
         const yumusak = (a as { dogrulamaGerekli?: boolean }).dogrulamaGerekli === true || ((a as { kabulEdilebilir?: number[] }).kabulEdilebilir ?? []).length > 0;
         if (durum === "sinir") {
@@ -837,8 +899,16 @@ export function alistirmaDenetle(a: Al): string[] {
         const hedef = katSira(d.hedef as string);
         if (kategori(deger([...el, ...board])) >= hedef) throw new Error(`el zaten ${d.hedef} ya da daha iyisi`);
         const kalan = DESTE.filter((c) => !el.includes(c) && !board.includes(c));
-        const n = kalan.filter((c) => kategori(deger([...el, ...board, c])) >= hedef).length;
-        sayiKarsila(n, "outs", 0);
+        const outs = kalan.filter((c) => kategori(deger([...el, ...board, c])) >= hedef);
+        sayiKarsila(outs.length, "outs", 0);
+        if (d.liste) {
+          // Geri bildirimdeki tamamlayan kart listesi, tek tek denenerek bulunan kartlarla aynı olmalı.
+          const yaz = (c: number) => "23456789TJQKA"[c >> 2] + "♠♥♦♣"[c & 3];
+          const gorulen = new Set([...el, ...board].map(yaz));
+          const listede = [...new Set((a.neden ?? "").match(/(?:10|[2-9TJQKA])[♠♥♦♣]/g) ?? [])].map((k) => k.replace("10", "T")).filter((k) => !gorulen.has(k));
+          const beklenen = outs.map(yaz);
+          if (listede.sort().join() !== [...beklenen].sort().join()) hata(`gerekçedeki kart listesi (${listede.join(" ")}) tamamlayan kartlarla (${beklenen.join(" ")}) aynı değil`);
+        }
         break;
       }
       case "kazandiranKart": {
@@ -991,6 +1061,7 @@ export function alistirmaDenetle(a: Al): string[] {
         // sinir: true ile ve dogrulamaGerekli ya da kabulEdilebilir taşıyan soruda kullanılabilir.
         // stack bir dizi olabilir (ör. 8 BB'lik spot için [6, 10]): bütün stack'lerde aynı karar çıkmalı.
         const stackler = Array.isArray(d.stack) ? (d.stack as unknown[]) : [d.stack];
+        if (!Array.isArray(d.stack)) spotBagi(a, d.poz as string, d.el as string, d.stack).forEach(hata);
         const durumlar = stackler.map((st) => pushDurumu(st, d.poz as string, d.el as string));
         const durum = durumlar.includes("sinir") ? "sinir" : durumlar[0];
         if (durum !== "sinir" && durumlar.some((x) => x !== durum)) throw new Error(`${d.poz} ${d.el}: ${stackler.join(" ve ")} BB'de karar farklı (${durumlar.join(", ")}); ara stack'te sorulamaz`);
@@ -1103,6 +1174,73 @@ export function alistirmaDenetle(a: Al): string[] {
         if (/rakibin aralığı belirliyor/.test(h.reasoning) && d.duyarli !== true) hata(`${d.spot}: cevap aralık varsayımına duyarlı; duyarli: true olmadan kullanılmaz`);
         if (d.gereken !== undefined && Math.abs(gereken - Number(d.gereken)) > 0.06) hata(`${d.spot}: gereken equity %${gereken.toFixed(2)}, metinde %${d.gereken}`);
         if (d.yaklasik !== undefined && Math.abs(eq - Number(d.yaklasik)) > 1.5) hata(`${d.spot}: equity yaklaşık %${eq.toFixed(1)}, metinde %${d.yaklasik}`);
+        break;
+      }
+      case "potOddsSpot": {
+        // drills.json'daki o-… pot odds spotu (turn all-in'e call ya da fold). Rakip aralığı spotun NOT METNİNDEN kurulur
+        // (eşik değerinde hazır eller, floş ve kent çekişleri; rakip BTN ise yalnızca ranges.json BTN açılış aralığı) ve
+        // equity tam sayımla (aralıktaki her kombinasyon × kalan 44 river kartı) yeniden hesaplanır. Gereken equity
+        // = call / (spot potu + call). Eşiğe 3,5 puandan yakın ya da cevabı aralık varsayımına duyarlı spot kullanılmaz.
+        // Kahraman BTN'den açmış görünüyorsa eli BTN açılış aralığında olmalı (preflop'u tutarlı spot).
+        const h = DRILLS.get(d.spot as string);
+        if (!h || h.topic !== "odds" || !h.id.startsWith("o-")) throw new Error(`drills.json'da pot odds spotu yok: ${d.spot}`);
+        if (a.spotKimlik !== d.spot) hata("denetimdeki spot, spotKimlik ile aynı olmalı");
+        if (a.tip !== "spot" || JSON.stringify(a.secenekler) !== JSON.stringify(h.options) || dogru !== h.correct) hata(`${d.spot}: seçenek ya da cevap spotla aynı değil`);
+        if (/rakibin aralığı belirliyor/.test(h.reasoning)) hata(`${d.spot}: cevap aralık varsayımına duyarlı`);
+        const btnAcilis = new Set(RANGES.cash.BTN);
+        if (h.heroPos === "BTN" && !btnAcilis.has(kartElAdi(h.hero))) hata(`${d.spot}: kahraman BTN açılış aralığı dışındaki bir elle (${kartElAdi(h.hero)}) açmış görünüyor`);
+        const not = h.note ?? "";
+        const poz = not.match(/^Pot odds alıştırması: (BTN|BB) turn'de all-in yaptı/)?.[1] ?? not.match(/^(BTN|BB) turn'de all-in yaptı/)?.[1];
+        if (!poz) throw new Error(`${d.spot}: notta all-in yapan koltuk yok`);
+        const m = not.match(/(?:üst çift|ikinci çift) \((10|[2-9JQKA])\) ve daha iyi her el|: (10|[2-9JQKA]) tutan eller ve daha iyi her el/);
+        if (!m) throw new Error(`${d.spot}: notta hazır el eşiği yok`);
+        const SIRA = "23456789TJQKA";
+        const esikDeger = SIRA.indexOf((m[1] ?? m[2]).replace("10", "T"));
+        const enAzKent = /iki uçlu kent çekişleri/.test(not) ? 2 : /kent çekişleri \(içten çekişler dahil\)/.test(not) ? 1 : 99;
+        const flosla = /floş çekişleri/.test(not);
+        const btnOnce = /açılış aralığındaki ellerden/.test(not);
+        if (btnOnce !== (poz === "BTN")) throw new Error(`${d.spot}: ön eleme notla tutarsız`);
+        const hero = [h.hero.slice(0, 2), h.hero.slice(2, 4)].map(cardFromString);
+        const board = (h.board ?? "").match(/../g)!.map(cardFromString);
+        if (board.length !== 4) throw new Error(`${d.spot}: board turn olmalı`);
+        const deg = (c: number) => c >> 2;
+        const kentMi = (r: Set<number>) => {
+          for (let hi = 4; hi <= 12; hi++) if ([0, 1, 2, 3, 4].every((k) => r.has(hi - k))) return true;
+          return [12, 0, 1, 2, 3].every((x) => r.has(x));
+        };
+        const kentDegerleri = (el: number[]) => {
+          const hep = new Set([...el, ...board].map(deg));
+          if (kentMi(hep)) return 0;
+          const yalniz = new Set(board.map(deg));
+          let n = 0;
+          for (let r = 0; r < 13; r++) if (kentMi(new Set([...hep, r])) && !kentMi(new Set([...yalniz, r]))) n++;
+          return n;
+        };
+        const flosCekisi = (el: number[]) => [0, 1, 2, 3].some((su) => el.some((c) => (c & 3) === su) && [...el, ...board].filter((c) => (c & 3) === su).length === 4);
+        const bos = DESTE.filter((c) => !board.includes(c));
+        let esik = Infinity;
+        for (const c of bos) if (deg(c) === esikDeger) for (const e of bos) if (e !== c) esik = Math.min(esik, deger([c, e, ...board]));
+        let puan = 0, n = 0;
+        for (const [x, y] of kombinasyon(bos, 2)) {
+          const v = [x, y];
+          if (hero.includes(x) || hero.includes(y)) continue;
+          if (btnOnce && !btnAcilis.has(elAdi(x, y))) continue;
+          if (!(deger([...v, ...board]) >= esik || (flosla && flosCekisi(v)) || kentDegerleri(v) >= enAzKent)) continue;
+          for (const c of bos) {
+            if (hero.includes(c) || v.includes(c)) continue;
+            const p = deger([...hero, ...board, c]), q = deger([...v, ...board, c]);
+            puan += p > q ? 1 : p === q ? 0.5 : 0;
+            n++;
+          }
+        }
+        const eq = (puan / n) * 100;
+        const callSec = h.options.find((o) => o.startsWith("Call"));
+        if (!callSec) throw new Error(`${d.spot}: call seçeneği yok`);
+        const call = trSayi(callSec.replace(/^[^(]*\(/, ""));
+        const gereken = (call / (h.potBB + call)) * 100;
+        const callDogru = h.options[h.correct].startsWith("Call");
+        if (Math.abs(eq - gereken) < 3.5) hata(`${d.spot}: equity %${eq.toFixed(1)}, gereken %${gereken.toFixed(1)}; eşiğe 3,5 puandan yakın`);
+        if (callDogru !== eq > gereken) hata(`${d.spot}: hesaplanan ${eq > gereken ? "call" : "fold"}, spotta ${h.options[h.correct]}`);
         break;
       }
       default:
