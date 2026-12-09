@@ -79,7 +79,7 @@ export const GLOSSARY: Term[] = [
   t("aksiyon", "4-bet", "4-bet", "3-bet'in üzerine yapılan yeniden artırma. Genelde çok güçlü eller ya da seçilmiş blöflerle yapılır.", ["4bet"]),
   t("aksiyon", "5-bet", "5-bet", "4-bet'in üzerine yapılan yeniden artırma. 100 BB'lik stack'lerle çoğunlukla all-in olur ve dar bir aralıkla yapılır.", ["5bet"]),
   t("aksiyon", "squeeze", "Squeeze", "Bir açılış ve en az bir call'dan sonra yapılan büyük 3-bet. Arada kalan oyuncuları sıkıştırır."),
-  t("aksiyon", "cold-call", "Cold call", "Pota henüz para koymamışken bir raise'i görmek.", ["cold-call"]),
+  t("aksiyon", "cold-call", "Cold call", "Pota henüz para koymamışken bir raise'i görmek.", ["cold-call", "flat call", "flat"]),
   t("aksiyon", "isolate", "İzolasyon", "Limp eden zayıf oyuncuyla baş başa kalmak için yapılan raise.", ["isolate", "iso-raise", "izole"]),
   t("aksiyon", "c-bet", "C-bet (continuation bet)", "Preflop'ta raise yapan oyuncunun flop'ta bahse devam etmesi.", ["cbet", "continuation bet", "devam bahsi"]),
   t("aksiyon", "agresor", "Agresör", "Bir sokakta son bet ya da raise'i yapan oyuncu. Preflop agresörü, preflop'ta son raise'i yapandır.", ["aggressor"]),
@@ -95,7 +95,7 @@ export const GLOSSARY: Term[] = [
   t("aksiyon", "slow-play", "Slow play", "Çok güçlü eli zayıfmış gibi yavaş oynamak. Kuru board'da ve agresif rakibe karşı daha çok düşünülür.", ["slowplay", "slow-play"]),
   t("aksiyon", "min-raise", "Min-raise", "Kuralların izin verdiği en küçük raise; preflop'ta 2 BB'ye açmak.", ["minraise"]),
   t("aksiyon", "steal", "Steal (blind çalma)", "Geç pozisyondan, asıl amacı blind'ları fold ettirmek olan açılış.", ["blind çalma", "çalma"]),
-  t("aksiyon", "resteal", "Resteal", "Çalma girişimi olduğunu düşündüğün açılışa 3-bet ya da all-in ile karşılık vermek.", ["re-steal"]),
+  t("aksiyon", "resteal", "Resteal", "Çalma girişimi olduğunu düşündüğün açılışa 3-bet ya da all-in ile karşılık vermek.", ["re-steal", "reshove", "rejam"]),
 
   // Eller ve board
   t("el", "suited", "Suited", "İki kartın aynı renkten (takımdan) olması. Floş ihtimali ekler; “s” ile gösterilir: AKs."),
@@ -213,6 +213,24 @@ export const GLOSSARY: Term[] = [
   t("turnuva", "call-araligi", "Call aralığı", "Rakibin all-in'ine call ettiğin ellerin tamamı. Fiyata ve rakibin push aralığına göre belirlenir.", ["call range"]),
   t("strateji", "nash", "Nash dengesi", "İki tarafın da yalnızca kendi stratejisini değiştirerek daha fazla kazanamadığı strateji çifti. Push/fold tabloları bu dengeyi chip EV varsayımıyla (ödül yapısı olmadan) listeler; en çok kazandıran strateji demek değildir.", ["Nash", "denge", "sömürülemezlik"]),
   t("turnuva", "stall", "Risk primi", "ICM yüzünden bir all-in'i görmek için chip EV'nin gerektirdiğinden fazla equity'ye ihtiyaç duyman.", ["risk premium"]),
+  // Turnuva kursu terimleri (docs/poker-uzman/tasarim.md 4.8; Adım 0). Tanımlarda sayı yok.
+  t("strateji", "maniac", "Maniac", "Neredeyse her ele girip sürekli bahis ve raise yapan, aşırı agresif oyuncu. Aralığı çok geniş olduğu için bahisleri elinin gücünü pek göstermez."),
+  t("strateji", "balina", "Balina (whale)", "Çok el oynayan, çok call eden ve büyük hatalar yapan, masanın en zayıf ve en çok chip kaybeden oyuncusu.", ["whale", "balina"]),
+  t("strateji", "eglence-oyuncusu", "Eğlence oyuncusu (fish)", "Pokeri eğlence için oynayan, temel stratejiden sık sapan zayıf oyuncu; çoğunlukla fazla el oynar ve fazla call eder.", ["fish", "rekreasyonel oyuncu"]),
+  t("strateji", "reg", "Reg (düzenli oyuncu)", "Sık oynayan, stratejisi dengeye yakın ve az hata yapan rakip. Ona karşı varsayılan stratejiye yakın oynanır, sömürü küçük sızıntılarda aranır.", ["reg", "regular"]),
+  t("strateji", "kova", "Kova (bucketing)", "Flop'tan sonra elleri planlarına göre gruplara ayırmak: güçlü value, zayıf value ya da showdown değeri, draw ve hava. Her kova kendi planıyla oynanır.", ["bucketing", "kovalar"]),
+  t("strateji", "aralik-bahsi", "Aralık bahsi (range bet)", "Board kendi aralığına çok yaradığında, elin gücüne bakmadan aralığın büyük kısmıyla, genellikle küçük boyutla yapılan bahis.", ["range bet"]),
+  t("strateji", "delayed-c-bet", "Delayed c-bet", "Preflop'ta açan oyuncunun flop'ta bahis yapmayıp turn'de yaptığı c-bet; çoğunlukla flop'ta check-back yapan pozisyondaki açanın, rakip turn'de de check edince yaptığı bahis.", ["gecikmeli c-bet"]),
+  t("strateji", "tavanli-aralik", "Tavanlı aralık (capped range)", "En güçlü elleri büyük olasılıkla içermeyen aralık; ör. preflop'ta yalnızca call eden ya da önceki sokakta check-call eden oyuncunun aralığı. Bu yüzden büyük bahislere karşı zorlanır.", ["capped range", "tavanlı"]),
+  t("strateji", "bvb", "BvB (blind'e karşı blind)", "Herkes fold ettiğinde yalnızca SB ile BB'nin kaldığı el. Tek rakip ve ortadaki ölü para yüzünden iki taraf da çok geniş aralıklarla oynar.", ["blind vs blind", "BvB"]),
+  t("strateji", "vpip-pfr", "VPIP / PFR", "VPIP, oyuncunun isteyerek pota para koyduğu ellerin oranıdır; PFR, preflop'ta raise ile girdiği ellerin oranıdır. İkisinin arasındaki fark oyuncunun ne kadar pasif ya da agresif olduğunu gösterir.", ["VPIP", "PFR"]),
+  t("strateji", "populasyon-egilimi", "Popülasyon eğilimi", "Belirli bir oyuncu havuzunun ortalama olarak yaptığı yaygın sapma. Tanımadığın rakibe karşı varsayım olarak kullanılır ve o rakip hakkında kanıt geldikçe güncellenir.", ["popülasyon", "population tendency"]),
+  t("strateji", "kalin-value", "Kalın value", "Rakibin call edeceği ellerin büyük kısmını yendiğin, kazancı açık value bet. İnce value'nun karşıtıdır.", ["thick value"]),
+  t("strateji", "sonuc-odakli", "Sonuç odaklı düşünme", "Bir kararı doğruluğuna göre değil, o elin sonucuna göre değerlendirme hatası. Doğru karar kısa vadede kaybedebilir, yanlış karar kazanabilir.", ["results-oriented thinking", "sonuç odaklılık"]),
+  t("turnuva", "pko", "PKO (progressive knockout)", "Her oyuncunun başında ödül (bounty) olan turnuva biçimi: bir oyuncuyu eleyen, onun ödülünün bir kısmını hemen alır, kalanı kendi başındaki ödüle eklenir.", ["PKO", "progressive knockout"]),
+  t("turnuva", "ladder", "Ladder (basamak atlamak)", "Başka oyuncular elendiği için bir üst ödül sırasına çıkmak. Kısa stack'in fold edip beklemesinin bedeli ve kazancı bu basamaklarla ölçülür.", ["ladder", "basamak atlamak"]),
+  t("turnuva", "min-cash", "Min-cash", "Paraya giren oyuncuların aldığı en küçük ödül, yani paranın en alt basamağı. Yalnızca buna oynamak çoğu zaman pahalıdır, çünkü ödülün büyük kısmı üst sıralardadır.", ["min cash"]),
+  t("turnuva", "turbo", "Turbo / hyper", "Blind seviyelerinin hızlı arttığı turnuva yapısı; hyper-turbo'da seviyeler daha da kısadır. Stack'ler kısa sürede push/fold bölgesine iner.", ["turbo", "hyper", "hyper-turbo"]),
 ];
 
 export const TERM_BY_SLUG = new Map(GLOSSARY.map((x) => [x.slug, x]));

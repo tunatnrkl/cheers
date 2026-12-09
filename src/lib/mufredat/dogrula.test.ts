@@ -204,4 +204,20 @@ describe("görünen metin temizliği (S2, iskelet 8.4)", () => {
     expect(terimler.size).toBeGreaterThanOrEqual(151);
     for (const g of GLOSSARY) expect(g.def.trim().length, g.term).toBeGreaterThan(10);
   });
+
+  it("turnuva kursu terimleri sözlükte (tasarim.md 4.8): tanımda sayı yok; Reshove ve Flat call eş ad", () => {
+    const by = new Map(GLOSSARY.map((g) => [g.term, g]));
+    const yeni = ["Maniac", "Balina (whale)", "Eğlence oyuncusu (fish)", "Reg (düzenli oyuncu)", "Kova (bucketing)", "Aralık bahsi (range bet)", "Delayed c-bet",
+      "Tavanlı aralık (capped range)", "BvB (blind'e karşı blind)", "PKO (progressive knockout)", "Ladder (basamak atlamak)", "Min-cash", "Turbo / hyper", "VPIP / PFR",
+      "Popülasyon eğilimi", "Kalın value", "Sonuç odaklı düşünme"];
+    for (const t of yeni) {
+      expect(by.has(t), t).toBe(true);
+      expect(["strateji", "turnuva"]).toContain(by.get(t)!.cat);
+      expect(by.get(t)!.def, t).not.toMatch(/\d/);
+    }
+    expect(by.get("Resteal")!.aliases).toContain("reshove");
+    expect(by.get("Cold call")!.aliases).toContain("flat call");
+    expect(new Set(GLOSSARY.map((g) => g.slug)).size).toBe(GLOSSARY.length);
+    expect(new Set(GLOSSARY.map((g) => g.term)).size).toBe(GLOSSARY.length);
+  });
 });
