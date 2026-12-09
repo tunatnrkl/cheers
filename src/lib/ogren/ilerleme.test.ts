@@ -29,7 +29,7 @@ import {
   pistOzeti,
   seriGorunen,
   seriGuncelle,
-  tekrarOner,
+  tekrarVadeleri,
   ustaMi,
   ustalikOrani,
   zayifDersler,
@@ -284,21 +284,14 @@ describe("pist özeti ve seviye", () => {
 });
 
 describe("aralıklı tekrar", () => {
-  it("zayıf ders ertesi gün önerilir; aynı gün ve boş durumda öneri yok", () => {
-    expect(tekrarOner(dz, bosDurum(), gun(1))).toBeNull();
+  // Dalga 3 (S8): günde bir öneri yerine 1–3–7 vadeleri; ayrıntılı testler dalga3.test.ts'te.
+  it("zayıf ders ertesi gün vadesi gelen dersler arasında önde; aynı gün ve boş durumda vade yok", () => {
+    expect(tekrarVadeleri(dz, bosDurum(), gun(1))).toEqual([]);
     let d = bitir(bosDurum(), "o1-d1", gun(1), 4).durum;
     d = bitir(d, "o1-d2", gun(1), 0).durum;
-    expect(tekrarOner(dz, d, gun(1))).toBeNull();
-    expect(tekrarOner(dz, d, gun(2))).toBe("o1-d1");
+    expect(tekrarVadeleri(dz, d, gun(1))).toEqual([]);
+    expect(tekrarVadeleri(dz, d, gun(2)).map((v) => v.kimlik)).toEqual(["o1-d1", "o1-d2"]);
     expect(zayifDersler(dz, d)).toEqual([{ kimlik: "o1-d1", baslik: "Deste ve kartlar", oran: 0.5 }]);
-  });
-  it("güçlü ders 7 gün görülmezse önerilir; günde bir kez", () => {
-    const d = bitir(bosDurum(), "o1-d2", gun(1), 0).durum;
-    expect(tekrarOner(dz, d, gun(7))).toBeNull();
-    expect(tekrarOner(dz, d, gun(8))).toBe("o1-d2");
-    const s = bitir(d, "o1-d2", gun(8), 0, "tekrar");
-    expect(s.durum.sonTekrar).toBe("2026-11-08");
-    expect(tekrarOner(dz, s.durum, gun(8, 23))).toBeNull();
   });
   it("tekrar oturumu: en fazla 6 soru, önce yanlışlar", () => {
     const d = bitir(bosDurum(), "o1-d1", gun(1), 0).durum;
