@@ -55,6 +55,27 @@ function bitir(dz: typeof g, durum: Durum, kimlik: string, simdi: Date) {
   return oturumUygula(dz, oturumAc(durum, simdi), { kimlik, mod: "ders", cevaplar }, simdi);
 }
 
+// Turnuva ileri bölümü (t7–t17) yazar gruplarınca doldurulur (tasarim.md 5.2). Turnuvaya özgü yerleştirme ve bant
+// testleri gerçek içeriğe bağlı kalmasın diye iki kopya: ileri bölüm boş (Adım 0 durumu) ve sahte içerikle dolu.
+const ILERI = ["t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17"];
+function ileriKopya(uniteler: string[], dolu: boolean) {
+  const k = JSON.parse(JSON.stringify(gercek)) as Mufredat;
+  for (const u of k.uniteler)
+    if (uniteler.includes(u.kimlik))
+      for (const d of u.dersler) {
+        d.durum = "iskelet";
+        d.alistirmalar = [];
+        if (dolu && (d.tur === "ders" || d.tur === "kontrol")) {
+          d.durum = "dolu";
+          d.alistirmalar = [{ kimlik: "a1", tip: "secmeli", zorluk: 1, soru: `${d.kimlik}?`, secenekler: ["A", "B"], dogru: 0, neden: "N.", yanilgi: "Y.", dogrulamaGerekli: false }];
+        }
+      }
+  return dizinKur(k);
+}
+const dolu = (uniteler: string[]) => ileriKopya(uniteler, true);
+/** Gerçek müfredat, turnuva ileri bölümü boş (Adım 0 sonrası durum). */
+const gT = ileriKopya(ILERI, false);
+
 describe("seviye ekranı metinleri (S6/2)", () => {
   it("ayrılma ekleri iskelet §4'teki tabloyla aynı (10 seviye)", () => {
     const beklenen = ["1'den", "2'den", "3'ten", "4'ten", "5'ten", "6'dan", "7'den", "8'den", "9'dan", "10'dan"];
@@ -106,9 +127,11 @@ describe("seviye ekranı metinleri (S6/2)", () => {
   it("içeriği olmayan üniteler 'hazırlanıyor' (seviye listesi için)", () => {
     const bos = pistUniteleri(g, "cash").filter((u) => !u.dersler.some((d) => icerikVar(g, d))).map((u) => u.seviye);
     expect(bos).toEqual([8, 9, 10]);
-    const bosT = pistUniteleri(g, "turnuva").filter((u) => !u.dersler.some((d) => icerikVar(g, d))).map((u) => u.seviye);
-    // Turnuva ileri bölümü (t7–t17; tasarim.md 2.5) yazar gruplarınca doldurulana kadar boş.
+    // Turnuva ileri bölümü (t7–t17; tasarim.md 2.5) yazar gruplarınca doldurulana kadar boş; temel bölüm dolu.
+    const bosT = pistUniteleri(gT, "turnuva").filter((u) => !u.dersler.some((d) => icerikVar(gT, d))).map((u) => u.seviye);
     expect(bosT).toEqual([6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 10]);
+    const bosGercek = pistUniteleri(g, "turnuva").filter((u) => !u.dersler.some((d) => icerikVar(g, d))).map((u) => u.kimlik);
+    expect(bosGercek.every((k) => ILERI.includes(k))).toBe(true);
   });
 });
 
@@ -141,10 +164,10 @@ describe("yerleştirme (S6/3; iskelet §4.1, §12/3–5, 12)", () => {
     expect(g.dersUnite.get(sonra.oneri!)).toBe("c10");
     expect(sonra.oneri).not.toBe(y.oneri);
   });
-  it("Turnuva seviye 8: öneri 'All-in'e call' ünitesinin ilk dersi; seviye 1: 'Deste ve kartlar'", () => {
-    const y = yerlestir(g, seviyeli("turnuva", 8), "turnuva");
-    expect(uniteBasligi(y.oneri)).toBe("All-in'e call");
-    expect(y.oneri).toBe(pistUniteleri(g, "turnuva").find((u) => u.baslik === "All-in'e call")!.dersler[0].kimlik);
+  it("Turnuva seviye 8 (ileri bölüm boşken): öneri 'All-in'e call' ünitesinin ilk dersi; seviye 1: 'Deste ve kartlar'", () => {
+    const y = yerlestir(gT, seviyeli("turnuva", 8), "turnuva");
+    expect(gT.uniteler.get(gT.dersUnite.get(y.oneri!)!)!.baslik).toBe("All-in'e call");
+    expect(y.oneri).toBe(pistUniteleri(gT, "turnuva").find((u) => u.baslik === "All-in'e call")!.dersler[0].kimlik);
     expect(y.hazirlaniyor).toBe(true);
     expect(baslik(yerlestir(g, seviyeli("turnuva", 1), "turnuva").oneri)).toBe("Deste ve kartlar");
   });
@@ -194,14 +217,15 @@ describe("'Seviyenle geçildi' (S6/4; iskelet §4.1/4–5)", () => {
   });
   it("öneri hazır olmayan seviyeden önceki üniteye düşünce o ders ve ünitesi 'geçildi' görünmez (iskelet §4.3: şu anki ders önce gelir)", () => {
     for (const [pist, n] of [["cash", 8], ["cash", 9], ["cash", 10], ["turnuva", 7], ["turnuva", 10]] as const) {
+      const dz = pist === "turnuva" ? gT : g;
       const s = seviyeli(pist, n);
-      const y = yerlestir(g, s, pist);
+      const y = yerlestir(dz, s, pist);
       expect(y.hazirlaniyor).toBe(true);
-      const u = g.dersUnite.get(y.oneri!)!;
-      for (const x of g.uniteler.get(u)!.dersler) expect(dersDurumu(g, s, x.kimlik, pist)).not.toBe("gecildi");
-      expect(y.gecildiSiniri).toBe(pistUniteleri(g, pist).findIndex((v) => v.kimlik === u));
+      const u = dz.dersUnite.get(y.oneri!)!;
+      for (const x of dz.uniteler.get(u)!.dersler) expect(dersDurumu(dz, s, x.kimlik, pist)).not.toBe("gecildi");
+      expect(y.gecildiSiniri).toBe(pistUniteleri(dz, pist).findIndex((v) => v.kimlik === u));
       // Önceki üniteler yine "geçildi"
-      expect(dersDurumu(g, s, "o1-d1", pist)).toBe("gecildi");
+      expect(dersDurumu(dz, s, "o1-d1", pist)).toBe("gecildi");
     }
     // Hazır başlangıç ünitesinde sınır başlangıçtır
     expect(yerlestir(g, seviyeli("cash", 5), "cash").gecildiSiniri).toBe(yerlestir(g, seviyeli("cash", 5), "cash").baslangic);
@@ -222,20 +246,6 @@ describe("'Seviyenle geçildi' (S6/4; iskelet §4.1/4–5)", () => {
   });
 });
 
-// İleri turnuva ünitelerine sahte içerik (her derse bir seçmeli soru) koyulmuş kopya: içerik yazıldıktan sonraki davranış.
-const ILERI = ["t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17"];
-function dolu(uniteler: string[]) {
-  const k = JSON.parse(JSON.stringify(gercek)) as Mufredat;
-  for (const u of k.uniteler)
-    if (uniteler.includes(u.kimlik))
-      for (const d of u.dersler)
-        if (d.tur === "ders" || d.tur === "kontrol") {
-          d.durum = "dolu";
-          d.alistirmalar = [{ kimlik: "a1", tip: "secmeli", zorluk: 1, soru: `${d.kimlik}?`, secenekler: ["A", "B"], dogru: 0, neden: "N.", yanilgi: "Y.", dogrulamaGerekli: false }];
-        }
-  return dizinKur(k);
-}
-
 describe("kısa seviye testi (S6/5; iskelet §4.2)", () => {
   const hepsiDogru = (t: KisaTest) => {
     while (t.oneri === null) t = kisaTestCevapla(g, t, true);
@@ -243,7 +253,9 @@ describe("kısa seviye testi (S6/5; iskelet §4.2)", () => {
   };
   it("bantlar: Cash 1, 3, 5, 7; Turnuva 1, 3, 5 (seviye 6 içeriği gelince 1, 3, 5, 6; tavan 6)", () => {
     expect(kisaTestBantlari(g, "cash")).toEqual([1, 3, 5, 7]);
-    expect(kisaTestBantlari(g, "turnuva")).toEqual([1, 3, 5]);
+    expect(kisaTestBantlari(gT, "turnuva")).toEqual([1, 3, 5]);
+    // Gerçek içerikle: ileri bölüm yazıldıkça 6 eklenir, tavanın üstü hiçbir zaman bant olmaz.
+    expect([[1, 3, 5], [1, 3, 5, 6]]).toContainEqual(kisaTestBantlari(g, "turnuva"));
     expect(KISA_TEST_TAVAN).toEqual({ cash: null, turnuva: 6 });
     // İleri bölüm dolunca: tavanın üstündeki seviyeler (7–10) bant olmaz; son bant 6 (tasarim.md 3.3/3).
     expect(kisaTestBantlari(dolu(["t7"]), "turnuva")).toEqual([1, 3, 5, 6]);
@@ -273,12 +285,13 @@ describe("kısa seviye testi (S6/5; iskelet §4.2)", () => {
           expect(["ders", "kontrol"]).toContain(g.dersler.get(s.ders)!.tur);
         }
   });
-  it("hepsi doğru: en fazla 8 soru, öneri son bant (Cash 7, Turnuva bugün 5)", () => {
+  it("hepsi doğru: en fazla 8 soru, öneri son bant (Cash 7; Turnuva ileri bölüm boşken 5, yazılınca 6)", () => {
     for (const tohum of ["1", "2", "3"]) {
       const c = hepsiDogru(kisaTestBaslat(g, "cash", tohum));
       expect(c.sorular.length).toBe(KISA_TEST_EN_FAZLA);
       expect(c.oneri).toBe(7);
-      expect(hepsiDogru(kisaTestBaslat(g, "turnuva", tohum)).oneri).toBe(5);
+      expect(hepsiDogru(kisaTestBaslat(gT, "turnuva", tohum)).oneri).toBe(5);
+      expect(hepsiDogru(kisaTestBaslat(g, "turnuva", tohum)).oneri).toBe(kisaTestBantlari(g, "turnuva").at(-1));
     }
   });
   it("ilk bantta yanlış: test o bantta durur, öneri 1", () => {
