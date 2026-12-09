@@ -90,23 +90,3 @@ export function etkinOnkosul(dz: Dizin, dersKimlik: string): string[] {
   gez(dersKimlik);
   return [...sonuc];
 }
-
-/**
- * Seviye atlama testinin açtığı dersler.
- * "ortak": testin ünitesine kadarki (dahil) ortak üniteler.
- * "pist": testin pistinde, testin ünitesine kadarki (dahil) bütün üniteler.
- * Testin kendisi listeye girmez.
- */
-export function testKapsami(dz: Dizin, testKimlik: string): string[] {
-  const test = dz.dersler.get(testKimlik);
-  const uk = dz.dersUnite.get(testKimlik);
-  if (!test || test.tur !== "test" || !uk) return [];
-  const pist = dz.m.pistler.find((p) => p.uniteler.includes(uk));
-  if (!pist) return [];
-  const sira = pist.uniteler.slice(0, pist.uniteler.indexOf(uk) + 1);
-  const secili = (test.kapsam ?? (ortakMi(uk) ? "ortak" : "pist")) === "ortak" ? sira.filter(ortakMi) : sira;
-  return secili
-    .flatMap((k) => dz.uniteler.get(k)?.dersler ?? [])
-    .map((d) => d.kimlik)
-    .filter((k) => k !== testKimlik);
-}

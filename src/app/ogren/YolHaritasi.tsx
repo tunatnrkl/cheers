@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Ders, Unite } from "@/lib/mufredat/tipler";
 import type { DepoDurumu } from "@/lib/ogren/depo";
-import { type DersDurumu, dersDurumu, eksikOnkosullar, pistOzeti, uniteOzeti } from "@/lib/ogren/ilerleme";
+import { type DersDurumu, dersDurumu, eksikOnkosullar, pistOzeti, uniteOzeti, yerlestir } from "@/lib/ogren/ilerleme";
 import { type Kaynak, ogrenAdresi } from "@/lib/ogren/veri";
-import { type PistKimlik, icerikVar, ortakMi, pistGetir, pistUniteleri, tekrarHavuzu, testKapsami } from "@/lib/ogren/yol";
+import { type PistKimlik, icerikVar, ortakMi, pistGetir, pistUniteleri, tekrarHavuzu } from "@/lib/ogren/yol";
 import { BozukNot, OrnekNotu } from "./AnaEkran";
 import { DURUM_YAZI, Simge, TUR_YAZI, dugumSimgesi } from "./Simge";
 
@@ -21,17 +21,8 @@ export function YolHaritasi({ k, depo, pist }: Props) {
   const p = pistGetir(dz, pist)!;
   const uniteler = useMemo(() => pistUniteleri(dz, pist), [dz, pist]);
   const ozet = pistOzeti(dz, durum, pist);
+  const yer = yerlestir(dz, durum, pist);
   const [acik, setAcik] = useState<string | null>(null);
-
-  // Kapsamı belli bir dersi içeren ilk test: kilitli derste "Teste gir" yolu.
-  const testler = useMemo(
-    () =>
-      uniteler
-        .flatMap((u) => u.dersler)
-        .filter((d) => d.tur === "test" && icerikVar(dz, d))
-        .map((d) => ({ kimlik: d.kimlik, kapsam: new Set(testKapsami(dz, d.kimlik)) })),
-    [dz, uniteler],
-  );
 
   // Yazılı içeriğin bittiği yer: sonrası "içerik hazırlanıyor".
   const sonDolu = uniteler.findLastIndex((u) => u.dersler.some((d) => icerikVar(dz, d)));
@@ -95,7 +86,12 @@ export function YolHaritasi({ k, depo, pist }: Props) {
           <strong className="tabular-nums">%{ozet.yuzde}</strong> tamamlandı · <span className="tabular-nums">{ozet.tamam}/{ozet.toplam}</span> ders ·
           seviye <span className="tabular-nums">{ozet.seviye}</span>
           {ozet.hazirlaniyor && <span className="text-muted"> · yazılmamış dersler hesaba katılmaz</span>}
+          {" · "}
+          <Link href={ogrenAdresi({ adim: "seviye", pist, ornek: k.ornek })} className="link inline-flex min-h-11 items-center">
+            {yer.seviye === null ? "Seviye seç" : "Seviyeyi değiştir"}
+          </Link>
         </p>
+        {yer.hazirlaniyor && <SeviyeHazirlaniyor seviye={yer.seviye!} />}
       </header>
 
       {k.ornek && <OrnekNotu />}
@@ -131,7 +127,7 @@ export function YolHaritasi({ k, depo, pist }: Props) {
                   else bantlar.current.delete(u.kimlik);
                 }}
               >
-                <UniteBandi u={u} sira={ui + 1} tamam={uo.tamam} toplam={uo.toplam} dolu={dolu} />
+                <UniteBandi u={u} sira={ui + 1} tamam={uo.tamam} toplam={uo.toplam} dolu={dolu} gecildi={ui < yer.gecildiSiniri} />
                 {dolu ? (
                   <ol className="og-yol" aria-label={`Ünite ${ui + 1} dersleri`}>
                     {u.dersler.map((d, di) => (
@@ -141,13 +137,14 @@ export function YolHaritasi({ k, depo, pist }: Props) {
                         d={d}
                         pist={pist}
                         kay={KAY[di % KAY.length]}
-                        durumu={dersDurumu(dz, durum, d.kimlik)}
+                        durumu={dersDurumu(dz, durum, d.kimlik, pist)}
                         simdiki={d.kimlik === simdiki}
                         testle={!!durum.dersler[d.kimlik]?.testle}
                         acik={acik === d.kimlik}
                         ac={(v) => setAcik(v ? d.kimlik : null)}
-                        eksik={eksikOnkosullar(dz, durum, d.kimlik).map((x) => dz.dersler.get(x)?.baslik ?? x)}
-                        test={testler.find((t) => t.kapsam.has(d.kimlik))?.kimlik}
+                        eksik={eksikOnkosullar(dz, durum, d.kimlik)
+                          .filter((x) => dersDurumu(dz, durum, x, pist) !== "gecildi")
+                          .map((x) => dz.dersler.get(x)?.baslik ?? x)}
                         soru={d.tur === "tekrar" ? Math.min(tekrarHavuzu(dz, d).length, d.hedefAlistirma || 8) : d.alistirmalar.length}
                       />
                     ))}
@@ -182,7 +179,19 @@ export function YolHaritasi({ k, depo, pist }: Props) {
   );
 }
 
-function UniteBandi({ u, sira, tamam, toplam, dolu }: { u: Unite; sira: number; tamam: number; toplam: number; dolu: boolean }) {
+/** Seçilen seviyenin üniteleri henüz yazılmadı (iskelet §4.1/3). Nötr bilgi satırı, mevcut not kutusu dili. */
+export function SeviyeHazirlaniyor({ seviye }: { seviye: number }) {
+  return (
+    <p className="mt-3 flex items-start gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm">
+      <Simge ad="bilgi" boyut={18} className="mt-0.5 shrink-0 text-accent-text" />
+      <span>
+        Seviye {seviye} üniteleri hazırlanıyor. Şimdilik en yakın hazır dersten devam ediyorsun; yeni üniteler eklenince öneri kendiliğinden ileri kayar.
+      </span>
+    </p>
+  );
+}
+
+function UniteBandi({ u, sira, tamam, toplam, dolu, gecildi }: { u: Unite; sira: number; tamam: number; toplam: number; dolu: boolean; gecildi: boolean }) {
   return (
     <header className="og-bant" style={{ "--unite-renk": u.renk } as React.CSSProperties}>
       <div className="flex items-start justify-between gap-3">
@@ -196,6 +205,7 @@ function UniteBandi({ u, sira, tamam, toplam, dolu }: { u: Unite; sira: number; 
       </div>
       <p className="mt-2 flex flex-wrap gap-x-3 text-xs text-muted">
         {ortakMi(u.kimlik) && <span>Ortak ünite: iki pistte de sayılır</span>}
+        {gecildi && <span>Seviyenle geçildi; istersen çalış</span>}
         {dolu ? (
           <span className="tabular-nums">
             {tamam}/{toplam} ders tamam
@@ -219,15 +229,21 @@ type DugumProps = {
   acik: boolean;
   ac: (v: boolean) => void;
   eksik: string[];
-  test?: string;
   soru: number;
 };
 
-function Dugum({ k, d, pist, kay, durumu, simdiki, testle, acik, ac, eksik, test, soru }: DugumProps) {
+/** "“A” dersine" / "“A” ve “B” derslerine" */
+function onkosulMetni(eksik: string[]): string {
+  const adlar = eksik.map((x) => `“${x}”`);
+  if (adlar.length === 1) return `${adlar[0]} dersine`;
+  return `${adlar.slice(0, -1).join(", ")} ve ${adlar.at(-1)} derslerine`;
+}
+
+function Dugum({ k, d, pist, kay, durumu, simdiki, testle, acik, ac, eksik, soru }: DugumProps) {
   const btn = useRef<HTMLButtonElement>(null);
   const balon = useRef<HTMLDivElement>(null);
-  const yazi = DURUM_YAZI[durumu] + (testle && (durumu === "tamam" || durumu === "usta") ? " · testle açıldı" : "");
-  const girilir = durumu !== "kilitli" && durumu !== "yakinda";
+  const yazi = DURUM_YAZI[durumu] + (testle && (durumu === "tamam" || durumu === "usta") ? " · testle geçildi" : "");
+  const girilir = durumu !== "yakinda";
 
   useEffect(() => {
     if (!acik) return;
@@ -297,29 +313,20 @@ function Dugum({ k, d, pist, kay, durumu, simdiki, testle, acik, ac, eksik, test
               yaklaşık {d.sureDk} dk
             </span>
             {durumu !== "yakinda" && soru > 0 && <span>{soru} soru</span>}
-            {d.tur === "test" && <span>geçmek için %{Math.round(d.ustalik.oran * 100)}</span>}
+            {d.tur === "test" && <span>hedef %{Math.round(d.ustalik.oran * 100)}</span>}
           </p>
-          {d.tur === "test" && durumu !== "yakinda" && (
-            <p className="mt-2 text-sm">
-              {d.kapsam === "ortak" ? "Geçersen ortak temel ünitelerin buraya kadarki dersleri açılır." : "Geçersen bu pistte buraya kadarki bütün dersler açılır."} Kilitliyken de girebilirsin.
-            </p>
-          )}
+          {d.tur === "test" && durumu !== "yakinda" && <p className="mt-2 text-sm">Ünitenin konularından sorular. Sonuç hiçbir dersi açıp kapatmaz.</p>}
+          {durumu === "gecildi" && <p className="mt-2 text-sm">Seviyenle geçildi: tamamlanmış sayılmaz, istediğin zaman çalışabilirsin.</p>}
           {durumu === "yakinda" && <p className="mt-2 text-sm">Bu dersin içeriği hazırlanıyor. Yolun geri kalanını kilitlemez.</p>}
-          {durumu === "kilitli" && (
-            <p className="mt-2 text-sm">
-              Önce {eksik.length === 1 ? "şu dersi" : "şu dersleri"} bitir: <strong>{eksik.join(", ")}</strong>.
-            </p>
+          {girilir && durumu !== "tamam" && durumu !== "usta" && eksik.length > 0 && (
+            <p className="mt-2 text-sm">Bu ders {onkosulMetni(eksik)} dayanıyor; önce {eksik.length === 1 ? "ona" : "onlara"} bakmak isteyebilirsin.</p>
           )}
           <div className="mt-3 flex flex-wrap gap-2">
-            {girilir ? (
+            {girilir && (
               <Link href={ogrenAdresi({ ders: d.kimlik, pist, ornek: k.ornek })} className="btn btn-primary btn-lg w-full tracking-wide">
                 {baslaYazi}
               </Link>
-            ) : durumu === "kilitli" && test ? (
-              <Link href={ogrenAdresi({ ders: test, pist, ornek: k.ornek })} className="btn btn-lg w-full">
-                <Simge ad="merdiven" boyut={20} /> Teste gir, ileri atla
-              </Link>
-            ) : null}
+            )}
           </div>
         </div>
       )}
