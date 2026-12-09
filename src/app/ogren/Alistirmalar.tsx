@@ -229,13 +229,16 @@ function Eslestirme({ a, tohum, cevap, setCevap, sonuc, duyur }: GirisProps) {
                   data-isaret={isaret}
                   disabled={kilit}
                   aria-describedby={`${tohum}-yon`}
-                  aria-label={`Terim ${i + 1}: ${sol}. ${j >= 0 ? `Eşlendi: ${p[j][1]}` : "Eşlenmedi"}${isaret ? (isaret === "dogru" ? ", doğru" : `, yanlış; doğrusu: ${p[i][1]}`) : ""}`}
+                  // Ad görünen metinle ("1 Fold") başlar (WCAG 2.5.3, sesle komut); liste adı "Terimler" bağlamı verir.
+                  aria-label={`${i + 1} ${sol}. ${j >= 0 ? `Eşlendi: ${p[j][1]}` : "Eşlenmedi"}${isaret ? (isaret === "dogru" ? ", doğru" : `, yanlış; doğrusu: ${p[i][1]}`) : ""}`}
                   onClick={() => {
                     setSecili(i);
                     duyur(`${sol} seçildi. Şimdi tanımını seç.`);
                   }}
                 >
                   <span className="og-no">{i + 1}</span>
+                  {/* Flex kapta boşluk çizilmez; görünen metni "1 Fold" yapar, ad ile aynı sözcükler. */}
+                  {" "}
                   <span className="flex-1 text-lg">{sol}</span>
                   {isaret === "dogru" && <Simge ad="tik" boyut={18} className="og-ok-yazi" />}
                   {isaret === "yanlis" && <Simge ad="carpi" boyut={18} className="text-danger" />}
