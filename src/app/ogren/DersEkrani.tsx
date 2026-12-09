@@ -6,9 +6,13 @@ import { type FormEvent, useCallback, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom";
 import { DersSonuIsareti } from "@/components/brand/Kutlama";
 import { GLOSSARY } from "@/data/glossary";
+import type { Ders } from "@/lib/mufredat/tipler";
 import { type Cevap, degerlendir, dogruMetni } from "@/lib/ogren/alistirma";
 import { type DepoDurumu, ogrenGuncelle } from "@/lib/ogren/depo";
 import {
+  ARALIK,
+  HATA_KIMLIK,
+  HATA_OTURUM,
   type OturumCevabi,
   type OturumModu,
   type OturumOzeti,
@@ -23,6 +27,7 @@ import {
   kisaTestCevapla,
   seviyeden,
   dersBaslat,
+  hataOturumu,
   oturumAc,
   oturumSorulari,
   oturumUygula,
@@ -34,26 +39,52 @@ import { type PistKimlik, dersinPisti, pistUniteleri } from "@/lib/ogren/yol";
 import { AlistirmaGirisi, ilkCevap } from "./Alistirmalar";
 import { Simge, TUR_YAZI } from "./Simge";
 
-/** Yanlış cevaplanan alıştırma ders sonunda en fazla bu kadar kez yeniden sorulur. */
-const YENIDEN_EN_FAZLA = 2;
+/** Yanlış cevaplanan alıştırma ders sonunda en fazla bu kadar kez yeniden sorulur (S7/4). */
+export const YENIDEN_EN_FAZLA = 1;
 
 type Sira = { s: OturumSorusu; kez: number };
-type Props = { k: Kaynak; depo: DepoDurumu; kimlik: string; pist: PistKimlik | null; mod: OturumModu };
+type Props = { k: Kaynak; depo: DepoDurumu; kimlik: string; pist: PistKimlik | null; mod: Exclude<OturumModu, "hata"> };
 
 export function DersEkrani({ k, depo, kimlik, pist, mod }: Props) {
   const { dz } = k;
   const d = dz.dersler.get(kimlik);
   const donusPisti = dersinPisti(dz, kimlik, pist);
   const donus = mod === "tekrar" ? ogrenAdresi({ ornek: k.ornek }) : ogrenAdresi({ pist: donusPisti, ornek: k.ornek });
-  // Kilit yok (S4): içeriği olan her ders açılır. Karar açılış anında verilir.
+  // Kilit yok (S4): içeriği olan her ders açılır. Karar ve soru listesi açılış anında verilir.
   const [girilir] = useState(() => !!d && acilabilir(dz, depo.durum, kimlik));
+  const [sorular] = useState(() => (d ? oturumSorulari(dz, depo.durum, kimlik, mod) : []));
 
   if (!d) return <Engel baslik="Ders bulunamadı" metin="Bu adreste bir ders yok. Yol haritasından seçebilirsin." donus={donus} />;
   if (!girilir) return <Engel baslik={d.baslik} metin="Bu dersin içeriği hazırlanıyor. Yol haritasında yerini görebilirsin." donus={donus} />;
-  return <Oturum k={k} depo={depo} kimlik={kimlik} mod={mod} donus={donus} pist={donusPisti} />;
+  return <Oturum k={k} d={d} sorular={sorular} kimlik={kimlik} mod={mod} donus={donus} pist={donusPisti} />;
 }
 
-function Engel({ baslik, metin, donus }: { baslik: string; metin: string; donus: string }) {
+/**
+ * "Hatalarım" oturumu (S7): defterden en fazla 10 soru. Ders kaydı açılmaz; oturum bir sahte
+ * "tekrar" dersi olarak ders ekranının parçalarıyla çizilir.
+ */
+export function HataEkrani({ k, depo }: { k: Kaynak; depo: DepoDurumu }) {
+  const [sorular] = useState(() => hataOturumu(k.dz, depo.durum, String(Date.now())));
+  const donus = ogrenAdresi({ ornek: k.ornek });
+  if (!sorular.length) return <Engel baslik="Hatalarım" metin="Defterinde bekleyen soru yok. Derslerde yanlış yaptığın sorular burada birikir." donus={donus} dugme="Öğrenme yoluna dön" />;
+  const d: Ders = {
+    kimlik: HATA_KIMLIK,
+    baslik: "Hatalarım",
+    tur: "tekrar",
+    onkosul: [],
+    kazanimlar: [],
+    sureDk: Math.max(1, Math.ceil(sorular.length / 2)),
+    anlatim: [],
+    terimler: [],
+    ustalik: { son: HATA_OTURUM, oran: 1 },
+    hedefAlistirma: sorular.length,
+    durum: "dolu",
+    alistirmalar: [],
+  };
+  return <Oturum k={k} d={d} sorular={sorular} kimlik={HATA_KIMLIK} mod="hata" donus={donus} pist={null} />;
+}
+
+function Engel({ baslik, metin, donus, dugme = "Yol haritasına dön" }: { baslik: string; metin: string; donus: string; dugme?: string }) {
   return (
     <section className="card mx-auto flex max-w-xl flex-col items-start gap-3" aria-labelledby="engel-baslik">
       <span className="grid size-12 place-items-center rounded-2xl bg-surface-2 text-muted">
@@ -64,7 +95,7 @@ function Engel({ baslik, metin, donus }: { baslik: string; metin: string; donus:
       </h1>
       <p>{metin}</p>
       <Link href={donus} className="btn btn-primary">
-        Yol haritasına dön
+        {dugme}
       </Link>
     </section>
   );
@@ -89,16 +120,62 @@ function useTamEkran(kap: React.RefObject<HTMLDivElement | null>) {
   }, [kap]);
 }
 
+/**
+ * Klavye kısayolları (S14; iskelet "klavye"): yalnızca ders ya da test iletişim kutusu açıkken
+ * dinlenir (bileşen kalkınca dinleyici de kalkar, harita ve ana ekranda rakamlar bir şey yapmaz).
+ * - 1–9: seçmeli ve spot sorusunda o sıradaki seçenek; doğru/yanlışta 1 = Doğru, 2 = Yanlış.
+ * - Enter: ana düğme (`data-ana`: BAŞLA, KONTROL ET, DEVAM). Odak bir düğme, bağlantı ya da
+ *   yazı alanındaysa tarayıcının kendi davranışı geçerlidir (yazı alanında Enter formu gönderir).
+ * - Odak yazı alanındayken rakamlar yalnızca alana yazılır.
+ * `kapali`: çıkış onayı açıkken kısayollar susar.
+ */
+function useKisayollar(kap: React.RefObject<HTMLDivElement | null>, kapali: boolean) {
+  useEffect(() => {
+    const tus = (e: KeyboardEvent) => {
+      if (kapali || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const kok = kap.current;
+      if (!kok) return;
+      const hedef = e.target instanceof HTMLElement ? e.target : null;
+      const yaziAlani =
+        hedef instanceof HTMLTextAreaElement ||
+        (hedef instanceof HTMLInputElement && hedef.type !== "radio" && hedef.type !== "checkbox") ||
+        !!hedef?.isContentEditable;
+      if (/^[1-9]$/.test(e.key)) {
+        if (yaziAlani) return;
+        const r = kok.querySelectorAll<HTMLInputElement>("form[data-adim] fieldset input[type=radio]")[Number(e.key) - 1];
+        if (r && !r.disabled) {
+          e.preventDefault();
+          r.click();
+          r.focus();
+        }
+        return;
+      }
+      if (e.key === "Enter") {
+        if (yaziAlani || hedef?.closest("button, a[href], summary, [role=gridcell]")) return;
+        const ana = kok.querySelector<HTMLButtonElement>("[data-ana]");
+        if (ana && !ana.disabled) {
+          e.preventDefault();
+          ana.click();
+        }
+      }
+    };
+    document.addEventListener("keydown", tus);
+    return () => document.removeEventListener("keydown", tus);
+  }, [kap, kapali]);
+}
+
 function Oturum({
   k,
-  depo,
+  d,
+  sorular,
   kimlik,
   mod,
   donus,
   pist,
 }: {
   k: Kaynak;
-  depo: DepoDurumu;
+  d: Ders;
+  sorular: OturumSorusu[];
   kimlik: string;
   mod: OturumModu;
   donus: string;
@@ -106,8 +183,7 @@ function Oturum({
 }) {
   const router = useRouter();
   const { dz } = k;
-  const d = dz.dersler.get(kimlik)!;
-  const [kuyruk, setKuyruk] = useState<Sira[]>(() => oturumSorulari(dz, depo.durum, kimlik, mod).map((s) => ({ s, kez: 0 })));
+  const [kuyruk, setKuyruk] = useState<Sira[]>(() => sorular.map((s) => ({ s, kez: 0 })));
   const [asama, setAsama] = useState<Asama>("giris");
   const [i, setI] = useState(0);
   const [cevap, setCevap] = useState<Cevap | null>(null);
@@ -118,32 +194,54 @@ function Oturum({
   const [siradaki, setSiradaki] = useState<string | null>(null);
   const [cikis, setCikis] = useState(false);
   const [duyuru, setDuyuru] = useState("");
+  // "Anlatıma bak" (S9): panel açık mı, bu soruda (cevaptan önce) açıldı mı
+  const [ipucuAcik, setIpucuAcik] = useState(false);
+  const [ipucuBakildi, setIpucuBakildi] = useState(false);
   const baslik = useRef<HTMLHeadingElement>(null);
   const devam = useRef<HTMLButtonElement>(null);
   const kap = useRef<HTMLDivElement>(null);
+  const ipucuDugme = useRef<HTMLButtonElement>(null);
+  const ipucuBaslik = useRef<HTMLHeadingElement>(null);
 
   const su = kuyruk[i];
   const tohum = su ? `${su.s.ders}/${su.s.a.kimlik}/${su.kez}` : "";
   const ilerleme = asama === "sonu" ? 1 : asama === "giris" ? 0 : (i + (sonuc ? 1 : 0)) / Math.max(1, kuyruk.length);
+  // Anlatım, sorunun geldiği dersin anlatımıdır (tekrar ve Hatalarım oturumlarında başka ders olabilir).
+  // Ünite kontrolü ve ünite sonu testinde yok (S9/1); kısa seviye testi ayrı bileşendir.
+  const kaynakDers = su ? dz.dersler.get(su.s.ders) : undefined;
+  const anlatim = d.tur !== "kontrol" && d.tur !== "test" && kaynakDers?.anlatim.length ? kaynakDers : null;
 
   useTamEkran(kap);
+  useKisayollar(kap, cikis);
 
   // Her yeni ekranda odak başlığa: ekran okuyucu soruyu baştan okur.
   useEffect(() => {
     baslik.current?.focus();
   }, [asama, i]);
 
+  const ipucuKapat = useCallback(() => {
+    setIpucuAcik(false);
+    requestAnimationFrame(() => ipucuDugme.current?.focus());
+  }, []);
+
   const cik = useCallback(() => router.push(donus, { scroll: false }), [router, donus]);
   useEffect(() => {
     const tus = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.preventDefault();
-      if (asama === "soru" && ilk.length > 0) setCikis((v) => !v);
+      if (ipucuAcik && !sonuc) ipucuKapat();
+      else if (asama === "soru" && ilk.length > 0) setCikis((v) => !v);
       else cik();
     };
     document.addEventListener("keydown", tus);
     return () => document.removeEventListener("keydown", tus);
-  }, [asama, ilk.length, cik]);
+  }, [asama, ilk.length, cik, ipucuAcik, sonuc, ipucuKapat]);
+
+  function ipucuAc() {
+    setIpucuAcik(true);
+    setIpucuBakildi(true);
+    requestAnimationFrame(() => ipucuBaslik.current?.focus());
+  }
 
   function basla() {
     const simdi = new Date();
@@ -158,7 +256,8 @@ function Oturum({
     const a = su.s.a;
     const r = degerlendir(a, cevap);
     setSonuc(r);
-    if (su.kez === 0) setIlk((x) => [...x, { ders: su.s.ders, alistirma: a.kimlik, sonuc: r }]);
+    setIpucuAcik(false);
+    if (su.kez === 0) setIlk((x) => [...x, { ders: su.s.ders, alistirma: a.kimlik, sonuc: r, ...(ipucuBakildi ? { ipucu: true } : {}) }]);
     if (r === "y" && su.kez < YENIDEN_EN_FAZLA) setKuyruk((q) => [...q, { s: su.s, kez: su.kez + 1 }]);
     const bas = r === "d" ? "Doğru." : r === "k" ? "Kabul edilebilir." : "Doğru değil.";
     setDuyuru(`${bas} ${r !== "d" ? `Doğru cevap: ${dogruMetni(a)}. ` : ""}${a.neden}${r === "y" ? ` Tipik yanılgı: ${a.yanilgi}` : ""}`);
@@ -171,6 +270,8 @@ function Oturum({
       const n = kuyruk[i + 1];
       setI(i + 1);
       setSonuc(null);
+      setIpucuAcik(false);
+      setIpucuBakildi(false);
       setCevap(ilkCevap(n.s.a, `${n.s.ders}/${n.s.a.kimlik}/${n.kez}`));
       return;
     }
