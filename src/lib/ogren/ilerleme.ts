@@ -428,11 +428,23 @@ export const ayrilmaEki = (n: number): string => AYRILMA[n] ?? "den";
 export const seviyeden = (n: number): string => `Seviye ${n}'${ayrilmaEki(n)}`;
 
 /**
- * Serbest yazıdan seviye (iskelet §4): 1–10 arası bir sayı geçiyorsa o; yoksa anahtar kelime.
- * "hiç/yeni/başla/acemi" → 1, "temel/kural" → 3, "orta/düzenli" → 5, "deneyim" → 7, "ileri/uzman/pro" → 9.
+ * Serbest yazıdan seviye (iskelet §4; turnuva tasarımı 3.3/1). Sırayla:
+ * 1. Süre: "2 yıldır", "bir senedir", "yıllardır" → 6; "6 aydır" → 3 (süredeki sayı seviye sayılmaz).
+ * 2. 1–10 arası bir sayı geçiyorsa o.
+ * 3. Anahtar kelime: "hiç/yeni/başla/acemi" → 1, "temel/kural" → 3, "orta/düzenli" → 5,
+ *    kelime başında "iyi" (iyiyim, iyi oynuyorum) → 6, ama olumsuzsa ("iyi değilim", "pek iyi değil") değil,
+ *    "deneyim" → 7, "ileri/uzman/pro" → 9.
  */
+const SAYI_KELIME = "(?:\\d+|birkaç|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on)";
+const SURE_YIL = new RegExp(`(?<![\\p{L}\\d])(?:${SAYI_KELIME}\\s*(?:yıl|sene)|yıllar|senelerdir)`, "u");
+const SURE_AY = new RegExp(`(?<![\\p{L}\\d])${SAYI_KELIME}\\s*ay(?:d[ıi]r|l[ıi]k|[ıi])?(?!\\p{L})`, "u");
+/** Kelime başında "iyi" (kelimenin tamamı alınır, geri dönülmez) ve ardından en fazla bir kelime içinde "değil" yoksa. */
+const IYI = /(?<!\p{L})iyi(?=(\p{L}*))\1(?!(?:\s+\p{L}+)?\s+değil)/u;
+
 export function seviyeOku(metin: string): number | null {
   const s = metin.toLocaleLowerCase("tr");
+  if (SURE_YIL.test(s)) return 6;
+  if (SURE_AY.test(s)) return 3;
   const m = s.match(/\d+/);
   if (m) {
     const n = Number(m[0]);
@@ -441,6 +453,7 @@ export function seviyeOku(metin: string): number | null {
   if (/hiç|yeni|başla|acemi/.test(s)) return 1;
   if (/temel|kural/.test(s)) return 3;
   if (/orta|düzenli/.test(s)) return 5;
+  if (IYI.test(s)) return 6;
   if (/deneyim/.test(s)) return 7;
   if (/ileri|uzman|pro/.test(s)) return 9;
   return null;
@@ -533,11 +546,23 @@ export function kurulumBitir(durum: Durum, hedef: number): Durum {
 export const KISA_TEST_EN_FAZLA = 8;
 
 /**
- * Bantlar: pistte içeriği olan seviyeler sıralanır, ikişer atlanarak seçilir, son seviye her zaman
- * banttır, en fazla 4 bant. Bugün Cash: 1, 3, 5, 7; Turnuva: 1, 3, 5, 6.
+ * Kısa testin yerleştirebileceği en yüksek seviye (turnuva tasarımı 3.3/3). 8 soruluk test kimseyi turnuva
+ * ileri bölümünün başından (seviye 6) öteye yerleştirmez; daha ileri başlamak isteyen seviyeyi elle seçer.
+ */
+export const KISA_TEST_TAVAN: Record<PistKimlik, number | null> = { cash: null, turnuva: 6 };
+/** Son bandın soru aralığının üst sınırı (dahil değil). */
+const bantUstu = (pist: PistKimlik): number => (KISA_TEST_TAVAN[pist] ?? 10) + 1;
+
+/**
+ * Bantlar: pistte içeriği olan seviyeler (tavanın üstündekiler atılır) sıralanır, ikişer atlanarak seçilir,
+ * son seviye her zaman banttır, en fazla 4 bant. Bugün Cash: 1, 3, 5, 7; Turnuva: 1, 3, 5 (seviye 6
+ * içeriği yazılınca 1, 3, 5, 6).
  */
 export function kisaTestBantlari(dz: Dizin, pist: PistKimlik): number[] {
-  const sv = [...new Set(pistUniteleri(dz, pist).filter((u) => u.dersler.some((d) => icerikVar(dz, d))).map((u) => u.seviye))].sort((a, b) => a - b);
+  const tavan = KISA_TEST_TAVAN[pist];
+  const sv = [...new Set(pistUniteleri(dz, pist).filter((u) => u.dersler.some((d) => icerikVar(dz, d))).map((u) => u.seviye))]
+    .filter((n) => tavan === null || n <= tavan)
+    .sort((a, b) => a - b);
   const b: number[] = [];
   for (let i = 0; i < sv.length; i += 2) b.push(sv[i]);
   if (sv.length && b.at(-1) !== sv.at(-1)) b.push(sv.at(-1)!);
@@ -598,7 +623,7 @@ export function kisaTestBaslat(dz: Dizin, pist: PistKimlik, tohum: string): Kisa
   const bantlar = kisaTestBantlari(dz, pist);
   const t: KisaTest = { pist, tohum, bantlar, bi: 0, bantBasi: 0, sorular: [], sonuclar: [], oneri: null };
   if (!bantlar.length) return { ...t, oneri: 1 };
-  const sorular = bantSorulari(dz, pist, bantlar[0], bantlar[1] ?? 11, tohum);
+  const sorular = bantSorulari(dz, pist, bantlar[0], bantlar[1] ?? bantUstu(pist), tohum);
   return sorular.length ? { ...t, sorular } : { ...t, oneri: bantlar[0] };
 }
 
@@ -614,7 +639,7 @@ export function kisaTestCevapla(dz: Dizin, t: KisaTest, dogru: boolean): KisaTes
   const gecti = sonuclar.slice(t.bantBasi).every(Boolean);
   if (gecti && t.bi < t.bantlar.length - 1 && t.sorular.length + 2 <= KISA_TEST_EN_FAZLA) {
     const bi = t.bi + 1;
-    const yeni = bantSorulari(dz, t.pist, t.bantlar[bi], t.bantlar[bi + 1] ?? 11, t.tohum);
+    const yeni = bantSorulari(dz, t.pist, t.bantlar[bi], t.bantlar[bi + 1] ?? bantUstu(t.pist), t.tohum);
     if (yeni.length) return { ...t, bi, bantBasi: t.sorular.length, sonuclar, sorular: [...t.sorular, ...yeni] };
     return { ...t, bi, sonuclar, oneri: t.bantlar[bi] };
   }

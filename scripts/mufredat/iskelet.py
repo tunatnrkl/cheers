@@ -126,88 +126,186 @@ unite("c13", "İleri konular", 10, "ileri", "Çok oyunculu potlar, el okuma, sö
 ], test="Cash bitirme testi")
 
 # ───────────── TURNUVA ─────────────
-unite("t1", "Turnuva nedir", 1, "turnuva", "Formatlar, blind seviyeleri, ante ve ödül yapısı.", [
- ("Turnuva ile cash farkı", "Chip'lerin geri alınamadığını, elenmenin kalıcı olduğunu ve blind'lerin arttığını açıklar.", []),
- ("Formatlar", "Freezeout, re-entry, sit & go ve çok masalı turnuvayı ayırt eder.", []),
- ("Blind seviyeleri", "Seviye süresini ve blind artışının stack'i BB cinsinden nasıl erittiğini hesaplar.", ["o2-d1"]),
- ("Ante ve BB ante", "Ante'nin potu nasıl büyüttüğünü hesaplar.", ["o2-d5"]),
- ("Ödül yapısı", "Paraya girmenin (ITM) ve kademeli ödül dağılımının ne olduğunu açıklar.", []),
+# Harita: docs/poker-uzman/tasarim.md 2.1, 2.4–2.5 (Kapı P, 2026-12-09). Kazanım = dersin "Karar" satırı, kısaltılmış.
+# Ders silinen ya da kimliği taşınan ünitelerde (t1, t6) her ders açık kimlik taşır; emekli kimlikler EMEKLI'de.
+unite("t1", "Turnuva temelleri", 1, "turnuva", "Turnuvayı cash'ten ayıran ne, stack nasıl ölçülür, ödül nereye gider, chip neden eşit değer taşımaz.", [
+ ("Turnuva ile cash farkı", "Elenmenin kalıcı olduğunu ve blind'lerin arttığını; bu yüzden turnuvada hem chip toplamak hem hayatta kalmak gerektiğini açıklar.", [], "t1-d1"),
+ ("Formatlar", "Freezeout, re-entry, sit & go ve çok masalı turnuvayı ayırt eder; re-entry'de geç kayıt bitince oyunun freezeout'a döndüğünü bilir.", [], "t1-d2"),
+ ("Stack'i BB ile oku: blind, ante, seviye", "Kararları chip değil BB ile verir; BB ante'nin el başındaki potu 2,5 BB'ye çıkardığını ve çalmayı değerli yaptığını açıklar.", ["o2-d1", "o2-d5"], "t1-d3"),
+ ("Ödül yapısı: para üst sıralarda", "Ödül basamaklarının finale doğru büyüdüğünü bilir; min-cash için değil, üst sıralar için oynar.", [], "t1-d5"),
+ ("Efektif stack ve kapsama", "Bir elde riskteki miktarın küçük stack olduğunu; seni kapsayan rakibin turnuvanı bitirebildiğini, kapsadığının bitiremediğini açıklar.", [], "t1-d6"),
+ ("Chip'in değeri sabit değil", "Kaybedilen chip'in kazanılandan daha değerli olduğunu ve yazı-tura risklerin ödül yaklaştıkça kötüleştiğini açıklar.", [], "t1-d7"),
+ ("Aşamalar: erken, orta, geç ve balon", "Aşamayı ortalama stack'in BB değeri ve paraya uzaklıkla tanır; önceliğini aşamaya göre seçer.", [], "t1-d8"),
 ])
-unite("t2", "Stack'i ölçmek", 2, "turnuva", "BB cinsinden stack, M oranı, efektif stack ve turnuva aşamaları.", [
- ("Stack kaç BB", "Chip sayısını BB'ye çevirir; derin, orta ve kısa stack bölgelerini tanır.", ["o3-d5"]),
- ("M oranı", "M'yi hesaplar (stack / bir turun maliyeti) ve BB ölçüsüyle ilişkisini açıklar.", ["t1-d4"]),
- ("Efektif stack turnuvada", "Farklı stack'ler karşılaştığında riskteki miktarı bulur.", []),
- ("Ortalama stack ve aşamalar", "Erken, orta ve geç aşamayı blind ve ortalama stack ile tanımlar.", []),
- ("Chip'in değeri sabit değil", "Kaybedilen chip'in kazanılandan neden daha değerli olabildiğini sezgisel olarak açıklar.", ["t1-d5"]),
-], test="Turnuva seviye 1-2 testi")
-unite("t3", "Derin stack oyunu", 3, "turnuva", "40 BB ve üstü: açılış boyutu, ante'li potta çalma, BB savunması.", [
- ("Erken aşama planı", "Derin stack'te pozisyon ve el seçiminin önceliğini açıklar.", ["t2-k", "t1-k", "o4-d4"]),
- ("Turnuvada açılış aralıkları", "Herkes fold ettiğinde pozisyona göre açılış aralığını matriste işaretler; geç pozisyonda aralığın genişlediğini açıklar.", ["o4-d2", "o3-d4"]),
- ("Turnuvada açılış boyutu", "2 ile 2,3 BB arası açılışın neden yaygın olduğunu açıklar.", []),
- ("Ante'li potta çalma", "Ante'nin çalma girişimini neden daha kârlı yaptığını hesaplar.", ["t1-d4"]),
- ("Ante ile BB savunması", "Equity'yi potun uzun vadedeki payı olarak tanır; küçük açılış ve ante karşısında call için gereken equity'yi hesaplar ve geniş savunmayı gerekçelendirir.", []),
- ("3-bet'e kısa giriş", "3-bet'i tanımlar; derin stack'te value ve blöf 3-bet'i ayırır.", []),
+unite("t3", "Derin stack: açılış ve savunma", 3, "turnuva", "40 BB ve üstü: erken aşama planı, açılış aralığı ve boyutu, ante'li potta çalma, BB savunması.", [
+ ("Erken aşama planı", "Spekülatif elleri derin stack'te pozisyonda ve derin rakibe karşı oynar; kısa rakibe karşı oynamaz.", ["t1-k", "o4-d4"]),
+ ("Turnuvada açılış aralıkları", "Herkes fold ettiğinde koltuğa göre açılış aralığını seçer; geç pozisyonda aralığın genişlediğini açıklar.", ["o4-d2", "o3-d4"]),
+ ("Açılış boyutu", "Aynı koltukta her elle aynı boyutta açar; boyutu el gücünün değil stack ve koltuğun değiştirdiğini açıklar.", []),
+ ("Ante'li potta çalma", "Ante varken geç pozisyondan geniş açar; genişliği blind'lerdeki oyunculara göre ayarlar.", ["t1-d3"]),
+ ("BB savunması", "BB ante'li potta geç pozisyonun küçük açılışına karşı geniş, erken pozisyona karşı dar savunur; domine olan offsuit elleri fold eder.", []),
+ ("3-bet'e kısa giriş", "3-bet'in iki amacını (value, fold equity) ayırır; derin stack'te value ve blöf 3-bet'ini ayırt eder.", []),
 ])
-unite("t4", "Orta stack oyunu", 4, "turnuva", "20 ile 40 BB: aralıkların değişmesi, 3-bet/fold ve resteal.", [
- ("Stack kısaldıkça ne değişir", "Açılış aralığının stack kısaldıkça nasıl değiştiğini; spekülatif ellerin değer kaybını, yüksek kartların değer kazanmasını açıklar.", ["t2-d1", "t3-d2"]),
- ("3-bet ya da fold", "Call etmenin neden zorlaştığını ve 3-bet/fold oyununu açıklar.", ["t3-d6"]),
- ("Resteal: 3-bet all-in", "15 ile 25 BB arasında geç pozisyon açılışına all-in adaylarını seçer.", []),
- ("Açılışa call mı, all-in mi", "Stack derinliği ve pozisyona göre iki seçeneği karşılaştırır.", []),
- ("Düşük SPR'de postflop", "SPR'yi hesaplar; top pair ile stack'i koymanın ne zaman doğal olduğunu açıklar.", []),
+unite("t4", "Orta stack: 3-bet/fold ve resteal", 4, "turnuva", "20 ile 40 BB: spekülatif ellerin değer kaybı, 3-bet ya da fold, resteal ve düşük SPR.", [
+ ("Stack kısaldıkça ne değişir", "20–40 BB'de spekülatif ellerin değer kaybettiğini, yüksek kartların ve as'lı ellerin değer kazandığını açıklar.", ["t1-d3", "t3-d2"]),
+ ("3-bet ya da fold", "20–35 BB'de pozisyon dışında açılışa call yerine 3-bet ya da fold seçer; BB'nin istisna olduğunu bilir.", ["t3-d6"]),
+ ("Resteal: 3-bet all-in", "15–25 BB'de geç pozisyon açılışına all-in adaylarını fold equity ve equity'ye göre seçer.", []),
+ ("Açılışa call mı, all-in mi", "Stack ve koltuğa göre call ile all-in'i karşılaştırır; 20 BB altında all-in'in doğal seçenek olduğunu bilir.", []),
+ ("Düşük SPR'de postflop", "Kalan stack potla aşağı yukarı aynıyken top pair ve güçlü draw ile stack'i koymaya hazır olduğunu göz kararıyla tanır.", []),
 ], test="Turnuva seviye 3-4 testi")
 unite("t5", "Push/fold", 5, "turnuva", "Kısa stack: all-in ya da fold, pozisyona göre push aralıkları.", [
  ("Neden all-in ya da fold", "Kısa stack'te küçük açılışın sakıncalarını açıklar.", ["t4-d1"]),
- ("Fold equity", "All-in'in iki kazanma yolunu ayırır; stack kısaldıkça fold equity'nin azaldığını açıklar.", []),
+ ("Fold equity", "Push aralığını arkada kalan oyuncu sayısına ve rakiplerin fold eğilimine göre genişletir ya da daraltır.", []),
  ("10 BB: pozisyona göre push", "10 BB ile pozisyona göre push aralığının genişliğini sıralar ve örnek elleri sınıflar.", ["o4-d2"]),
  ("6 BB ve altı", "Çok kısa stack'te aralığın neden iyice genişlediğini açıklar.", []),
  ("15 BB: push mu, açılış mı", "15 BB'de iki seçeneğin hangi ellerde öne çıktığını ayırır.", []),
  ("SB'den BB'ye karşı", "Tek rakibe karşı push aralığının neden en geniş olduğunu açıklar.", []),
  ("Nash mantığı", "Denge push/fold tablolarının varsayımlarını ve sınırlarını sayar: ödül yapısını hesaba katmaz (ayrıntısı ICM ünitesinde), rakibin de dengede oynadığını varsayar.", []),
 ])
-unite("t6", "All-in'e call", 6, "turnuva", "Fiyat, rakibin itme aralığı ve aralığa karşı equity.", [
- ("Fiyat: gereken equity", "All-in'e call için gereken equity'yi ante ve blind'lerle hesaplar.", ["t3-d5"]),
- ("Rakibin itme aralığı", "Pozisyon ve stack'ten rakibin push aralığının genişliğini tahmin eder.", ["t5-d3"]),
- ("Aralığa karşı equity", "Çiftlerin, as'lı ellerin ve bağlantılı ellerin geniş ve dar aralığa karşı durumunu sıralar.", []),
- ("BB'den call", "Fiyat ile equity'yi karşılaştırarak BB'de call ya da fold kararı verir.", []),
- ("Arkanda oyuncu varken", "Arkada konuşacak oyuncu varken call aralığının neden daraldığını açıklar.", []),
- ("Açılışına all-in gelirse", "Açtıktan sonra gelen all-in'e fiyat ve aralıkla karar verir.", ["t4-d3"]),
-], test="Turnuva seviye 5-6 testi")
-unite("t7", "ICM temeli", 7, "icm", "Chip değeri ile para değeri, ICM hesabı ve risk primi.", [
- ("Chip EV ve para EV", "Chip kazancının ödül payına birebir çevrilmediğini açıklar.", ["t2-d5"]),
- ("ICM nasıl hesaplanır", "Üç oyunculu basit bir örnekte ICM paylarını adım adım hesaplar.", ["t1-d5"]),
- ("Risk primi", "ICM altında call için gereken equity'nin neden chip hesabından yüksek olduğunu açıklar.", ["t6-d1"]),
- ("Stack rolleri", "Büyük, orta ve kısa stack'in ICM altındaki özgürlük ve kısıtlarını sıralar.", []),
- ("ICM'de call aralığı", "Aynı spotta ICM baskısıyla call aralığının daraldığı yönü belirler.", ["t6-d4"]),
+unite("t6", "All-in'e call", 5, "turnuva", "Rakibin itme aralığı, hangi elin hangi aralığa karşı iyi olduğu, BB'den ve açılıştan sonra call.", [
+ ("Rakibin itme aralığı", "Pozisyon ve stack'ten rakibin push aralığının genişliğini tahmin eder.", ["t5-d3"], "t6-d2"),
+ ("Hangi el hangi aralığa karşı iyi", "Geniş push aralığına karşı yüksek kartları ve çiftleri, dar aralığa karşı yalnızca orta-üst çiftleri ve güçlü as'ları call adayı seçer.", [], "t6-d3"),
+ ("BB'den call", "Fiyat iyileştikçe call aralığının genişlediğini bilerek BB'de call ya da fold kararı verir.", ["t3-d5"], "t6-d4"),
+ ("Arkanda oyuncu varken", "Arkada konuşacak oyuncu varken call aralığının neden daraldığını açıklar.", [], "t6-d5"),
+ ("Açılışına all-in gelirse", "Açılış chip'ini batık maliyet sayar; kararı rakibin resteal aralığına ve elinin o aralığa karşı durumuna göre verir.", ["t4-d3"], "t6-d6"),
+], test="Turnuva seviye 5 testi")
+
+# İleri bölüm (seviye 6–10). İçerik yazar gruplarınca doldurulur (tasarim.md 5.2); o zamana kadar "hazırlanıyor".
+unite("t7", "Preflop ileri: stack derinliğine göre", 6, "preflop", "Aynı el 60, 30 ve 18 BB'de farklı oynanır: açılış, flat, 3-bet, reshove, squeeze, izolasyon.", [
+ ("Stack derinliği haritası", "Stack derinliğine göre hangi araçların (açılış, flat, 3-bet, reshove, open-jam, push/fold) kullanılabileceğini belirler.", ["t4-d4", "t5-d5"]),
+ ("Kısa stack'te açılış: arkandaki all-in'leri hesaba kat", "15–25 BB'de açarken arkadaki reshove yapabilecek stack'leri hesaba katar; min-raise ile open-jam arasında seçim yapar.", []),
+ ("Reshove (3-bet all-in) aralığı", "15–25 BB'de geç pozisyon açılışına all-in adaylarını açanın koltuğuna ve genişliğine göre seçer.", ["t4-d3"]),
+ ("Flat call: kim, nereden, ne zaman", "Açılışa flat call'un en çok BB ve BTN'den yapıldığını; arkada squeeze riski varken 3-bet ya da fold seçmeyi uygular.", []),
+ ("Squeeze", "Açılış ve call'dan sonra tavanlı aralığa karşı squeeze adaylarını ve stack'e göre boyutu seçer.", []),
+ ("Limp'e karşı izolasyon", "Zayıf oyuncunun limp'ini pozisyondan, değerli ellerle ve büyük raise ile izole eder.", []),
+ ("BB'de kısa stack: call, rejam ya da fold", "BB'de 12–20 BB ile geç pozisyon açılışına karşı rejam, call ve fold arasında seçim yapar.", ["t6-d4"]),
+ ("Açılış boyutu ileri: koltuk, stack ve masa", "Açılış boyutunu el gücüne göre değil stack'e, koltuğa ve masanın call eğilimine göre, bütün aralık için ayarlar.", ["t3-d3"]),
+ ("BB savunma genişliği: açanın koltuğu ve boyutu", "BB savunma genişliğini açanın koltuğuna ve açılış boyutuna göre ayarlar; suited ve bağlantılı elleri önce savunur.", ["t3-d5"]),
 ])
-unite("t8", "Balon ve final masası", 8, "icm", "Balon oyunu, para atlamaları ve final masa dinamikleri.", [
- ("Balon: baskıyı kim kurar", "Büyük stack'in orta stack'lere baskısını açıklar.", ["t7-d4"]),
- ("Balonda kısa stack", "Kısa stack'in push aralığını ve beklemenin bedelini değerlendirir.", ["t5-d3"]),
- ("Balonda orta stack", "Orta stack'in neden en kısıtlı oyuncu olduğunu açıklar.", []),
- ("Para atlamaları", "Ödül basamağı büyüdükçe risk priminin arttığını örnekle gösterir.", ["t7-d3"]),
- ("Final masa dinamikleri", "Stack dağılımına göre kimin kime baskı kurabildiğini belirler.", []),
- ("Final masada plan", "Kendi stack'ine göre agresiflik düzeyini seçer.", []),
-], test="Turnuva seviye 7-8 testi")
-unite("t9", "Özel formatlar", 9, "turnuva", "Bounty, PKO ve satellite turnuvalarında değişen hesap.", [
- ("Bounty mantığı", "Eleme ödülünün all-in kararına fazladan değer eklediğini açıklar.", ["t6-d1"]),
- ("PKO: ödülün chip karşılığı", "Ödülü yaklaşık chip değerine çevirme fikrini ve bunun basitleştirme olduğunu açıklar.", []),
- ("PKO'da call aralığı", "Rakibi kapsadığında call aralığının genişlediği yönü belirler.", ["t6-d4"]),
- ("Satellite: hedef hayatta kalmak", "Tüm ödüllerin eşit olduğu yapıda chip biriktirmenin sınırlı değerini açıklar.", ["t7-d1"]),
- ("Satellite'ta aşırı ICM", "Balonda çok güçlü ellerin bile fold edilebildiği durumun mantığını açıklar.", ["t7-d5"]),
+unite("t8", "Blind'e karşı blind", 6, "preflop", "Herkes fold edince iki blind arasındaki savaş: SB'nin raise ya da limp planı, BB'nin cevabı, limp potları.", [
+ ("BvB neden farklı", "Herkes fold edince SB ve BB'nin neden çok geniş aralıklarla oynadığını açıklar.", []),
+ ("Derin SB: raise mi, limp mi", "30+ BB'de SB için raise ya da fold planı ile limp ağırlıklı planı ayırır ve seçtiğini tutarlı uygular.", []),
+ ("Kısa SB: all-in, limp-jam", "10–20 BB'de SB'de all-in ve limp-jam araçlarını stack'e göre seçer.", ["t5-d6"]),
+ ("BB, SB limp'ine karşı", "SB limp ettiğinde BB'de büyük raise ile check arasında el gücüne ve SB'nin limp aralığına göre seçim yapar.", []),
+ ("BB, SB raise'ine karşı", "SB'nin açılışına karşı BB'de geniş savunur; 3-bet ve rejam adaylarını seçer.", []),
+ ("BvB postflop: limp potu", "Limp potunda BB olarak tavanlı aralığa karşı küçük bahisle pot alma fırsatını tanır.", []),
+], test="Turnuva seviye 6 testi")
+unite("t9", "Board okuma, c-bet ve boyut", 7, "postflop", "Önce board'u oku: kimin aralığına yarıyor, kimde nut'lar var. Sonra c-bet mi check mi, hangi boyutta.", [
+ ("Board dokusu: altı aile", "Flop'u board ailesine (as-yüksek kuru, papaz/kız-yüksek kuru, orta bağlantılı, düşük, çiftli, monoton) koyar.", ["o1-d5"]),
+ ("Aralık avantajı ve nut avantajı", "Board'un kimin aralığına yaradığını ve en güçlü elleri kimin daha çok tuttuğunu değerlendirir.", []),
+ ("Kuru, yüksek board: küçük ve sık c-bet", "Kuru yüksek board'da pozisyonda açan olarak aralığın büyük kısmıyla küçük c-bet yapar.", []),
+ ("Orta bağlantılı board: daha az bahis, bahiste büyük", "Savunanın aralığına yarayan bağlantılı board'da daha sık check eder, bahiste daha büyük boyut seçer.", []),
+ ("Düşük board", "Düşük board'da overpair ve iyi draw'larla bahis yapar, çoğu overcard elini check eder.", []),
+ ("Çiftli board", "Çiftli board'da çok sık ve çok küçük c-bet'in neden işlediğini açıklar.", []),
+ ("Monoton board", "Monoton board'da c-bet'i seyrek ve küçük tutar; o rengin yüksek kartını taşıyan elleri önceliklendirir.", []),
+ ("Boyut seçiminin mantığı", "Bahis boyutunu (küçük, orta, büyük, overbet) board'a ve hedefe göre seçer.", []),
+ ("Pozisyon dışında c-bet", "Pozisyon dışında c-bet'i seyrekleştirir; check-call ve check-raise planıyla check eder.", []),
+ ("Çok oyunculu potta c-bet", "İki ya da daha çok rakibe karşı c-bet'i değer ve equity ağırlıklı yapar; saf blöfü bırakır.", []),
 ])
-unite("t10", "Heads-up ve ileri oyun", 10, "ileri", "Heads-up, aşama planı, ICM'de sömürücü oyun ve zihinsel dayanıklılık.", [
- ("Heads-up: aralıklar genişler", "İki kişilik oyunda pozisyon ve blind düzenini ve aralıkların genişlemesini açıklar.", ["o3-d1"]),
- ("Heads-up push/fold", "Kısa stack heads-up'ta push ve call aralıklarının yönünü belirler.", ["t5-d6"]),
- ("Aşama planı", "Erken, orta ve geç aşama için öncelikleri sıralar.", ["t2-d4"]),
- ("ICM'de sömürücü oyun", "Rakiplerin ICM hatalarına (fazla call, fazla fold) karşı ayarı seçer.", ["t8-d1"]),
- ("Zihinsel dayanıklılık", "Uzun turnuvada dikkat ve duygu yönetimi için önlemleri sayar.", []),
- ("Turnuvanı gözden geçirme", "Kritik elleri sonuçtan bağımsız, kararın gerekçesiyle değerlendirir.", []),
+unite("t10", "Flop sonrası plan: kovalar ve flop oyunları", 7, "postflop", "Elini dört kovadan birine koy, planı kovaya göre seç; delayed c-bet, probe, check-raise, slow play.", [
+ ("Bucketing: dört kova", "Flop'ta her eli dört kovadan birine (güçlü value, zayıf value, draw, hava) koyar.", []),
+ ("Pozisyonda kova planı", "Pozisyonda her kova için bahis, check-back ya da vazgeçme planını seçer.", []),
+ ("BB'den c-bet'e karşı savunma", "Küçük c-bet'e karşı BB'de call, check-raise ve fold ellerini ayırır.", ["t7-d9"]),
+ ("Delayed c-bet", "Flop'ta check-back yaptığı ve rakibin turn'de check ettiği potta turn'de bahis adaylarını seçer.", []),
+ ("Probe bet", "Açan flop'ta check-back yaptığında BB olarak turn'de probe bet adaylarını seçer.", []),
+ ("Flop check-raise", "BB'de flop check-raise'ini güçlü value ve güçlü draw ile yapar; boyutu c-bet'e ve stack'e göre seçer.", []),
+ ("Donk bet neden nadir", "Savunan olarak flop'ta ilk bahsin neden çoğunlukla yapılmadığını ve istisnasını açıklar.", []),
+ ("Slow play mi, hızlı mı", "Çok güçlü eli ıslak board'da hızlı oynar; slow play'i yalnızca kuru board'da ve agresif rakibe karşı düşünür.", []),
+ ("C-bet'ine check-raise gelince", "C-bet'ine gelen check-raise'e karşı devam edecek ve fold edecek elleri stack'e göre ayırır.", []),
+ ("Çok oyunculu pot: flop sonrası", "Çok oyunculu potta el değerlerinin düştüğünü bilir; blöfü ve ince value'yu bırakır.", ["t9-d10"]),
+ ("Kısa stack postflop (15–25 BB)", "15–25 BB'lik potlarda küçük c-bet, stack'i koyma ve stop-and-go kararlarını verir.", []),
+], test="Turnuva seviye 7 testi")
+unite("t11", "Turn ve river", 8, "postflop", "Turn kartı kime yaradı, barrel mı check mi; river'da polar ol, doğru eli blöfle, ince value'yu kaçırma.", [
+ ("Turn kartı sınıfları", "Turn kartını sınıflar (boş, overcard, draw tamamlayan, board eşleyen) ve hangi aralığa yaradığını değerlendirir.", []),
+ ("İkinci barrel seçimi", "Turn'de ikinci bahsi equity, value ya da kartın aralığına yaramasına göre seçer; kötü turn'de havayla vazgeçer.", []),
+ ("Turn'de check-back ve pot kontrolü", "Orta güçteki elle turn'de check-back yapıp showdown değerini korur.", []),
+ ("Turn'de stack planı", "Büyük value eliyle turn boyutunu, iki sokakta potun aynı oranında bahisle stack'i bitirecek biçimde (geometrik) seçer.", []),
+ ("Turn overbet", "Turn kartı nut'ları kendi aralığına verdiğinde ve rakip tavanlıyken overbet adaylarını seçer.", []),
+ ("River'da polarizasyon", "River'da büyük bahis aralığını çok güçlü eller ve showdown değeri olmayan blöflerle kurar; orta elleri check eder.", []),
+ ("Blöf seçimi", "River blöfünü showdown değeri olmayan ve doğru kartları bloke eden elle seçer.", []),
+ ("Kalın ve ince value", "\"Daha kötü hangi eller call eder?\" sorusuyla river value bet'ini ve boyutunu seçer.", []),
+ ("Bluff catch: hangi elle, kime karşı", "Büyük river bahsine call'u rakibin blöf yapabildiği yerde ve doğru elle yapar.", []),
+ ("River check-raise'e karşı", "İnce value bahsine gelen river check-raise'e karşı tek per'le çoğu zaman fold eder.", []),
+ ("Boyut ve value/blöf dengesi", "Bahis boyutu ile value ve blöf oranı arasındaki ilişkiyi açıklar; tanımadığı rakibe karşı blöfü azaltır.", []),
+ ("River overbet ve overbet'e karşı", "Nut avantajı ve tavanlı rakip varken river overbet'i yapar; overbet'e karşı doğru bluff catcher'ı seçer.", []),
+])
+unite("t12", "3-bet potları ve 4-bet savaşları", 8, "ileri", "3-bet'e karşı stack'e göre devam, 3-bet boyutu ve aralığın yapısı, 4-bet ve 5-bet all-in, düşük SPR'li 3-bet potları.", [
+ ("Açtın, 3-bet geldi", "Açılışına gelen 3-bet'e stack derinliğine ve pozisyona göre call, 4-bet all-in ya da fold ile cevap verir.", []),
+ ("3-bet boyutu ve aralığın yapısı", "3-bet boyutunu pozisyona göre, aralığın lineer ya da polar yapısını flat seçeneğine ve rakibe göre seçer.", []),
+ ("4-bet all-in ve 5-bet all-in", "25–40 BB'de 4-bet all-in ve 5-bet all-in için value ve blöf adaylarını rakibe göre seçer.", []),
+ ("3-bet blöf seçimi", "Blöf 3-bet'ini doğru rakibe karşı, blocker taşıyan ve oynanabilen ellerle yapar.", []),
+ ("Pozisyonda 3-bet potunda c-bet", "Pozisyonda 3-bet potunda yüksek board'da küçük ve sık c-bet yapar; düşük SPR'de stack planını bilir.", ["t9-d3"]),
+ ("Pozisyonsuz 3-bet potu", "Pozisyonsuz 3-bet potunda board'a göre check ile küçük c-bet arasında seçim yapar.", []),
+ ("3-bet'i call ettiğin pot ve stack'i koymak", "Düşük SPR'li 3-bet potunda overpair, top pair ve güçlü draw ile stack'i koyar.", ["t4-d5"]),
+], test="Turnuva seviye 8 testi")
+unite("t13", "Oyuncu tipleri ve sömürü", 9, "ileri", "Rakibi tanı ve neyi değiştireceğini bil: blöf, value boyutu, 3-bet aralığı, savunma. Tanımadığın rakibe popülasyonu varsay.", [
+ ("Tipi tanımak (HUD olmadan)", "Rakibe birkaç kanıta (el sayısı, raise ya da call, boyutlar, showdown) göre tip etiketi koyar.", []),
+ ("Nit", "Nit'e karşı blind çalmayı artırır, 3-bet'ine ve büyük bahsine inanır, ince value'yu azaltır.", []),
+ ("TAG ve düzenli oyuncu (reg)", "Dengeye yakın oyuncuya karşı varsayılan stratejiyi oynar; sömürüyü küçük sızıntılarda arar.", []),
+ ("LAG", "Geniş açan ve sık 3-bet yapana karşı rejam ve 4-bet all-in aralığını genişletir, bluff-catch'i genişletir.", []),
+ ("Maniac", "Her şeyi bahisleyen oyuncuya karşı blöfü bırakır, value'yu büyütür, call down'ı genişletir.", []),
+ ("Calling station ve pasif oyuncu", "Çok call eden oyuncuya blöf yapmaz, value'yu genişletir; pasif oyuncunun büyük aksiyonuna inanır.", []),
+ ("Balina ve eğlence oyuncusu", "Çok el oynayan oyuncuyu pozisyonda izole eder, value bahisler, blöfü azaltır.", ["t7-d6"]),
+ ("Min-cash nit ve balon", "Balonda fazla fold eden orta stack'lere baskı kurar; para patlayınca ayarı geri alır.", []),
+ ("Bounty avcısı", "Seni kapsayan ve bounty için geniş call eden oyuncuya karşı blöf all-in'ini azaltır, value all-in'ini genişletir.", []),
+ ("Geç kayıt kısa stack'i", "Geç kayıtla gelen kısa ve sabırsız stack'lerin all-in'ine karşı call aralığını genişletir.", []),
+ ("Popülasyon eğilimleri", "Tanımadığı rakibe karşı popülasyonun yaygın sızıntılarını varsayar ve kanıt gelince günceller.", []),
+])
+unite("t14", "ICM pratikte ve balon", 9, "icm", "Hesap yok: ICM'nin masadaki etkisi. Kim seni kapsıyor, kime saldırırsın, kimden kaçarsın, balonda her stack'in planı.", [
+ ("ICM'nin özü: risk primi", "Ödüle yakınken all-in'e call için daha güçlü el gerektiğini, all-in yapanın fold equity kazandığını açıklar.", ["t1-d7"]),
+ ("Kapsama: kime saldır, kimden kaç", "Seni kapsamayan stack'lere baskı kurar, seni kapsayan büyük stack'le gereksiz çatışmadan kaçınır.", ["t1-d6"]),
+ ("Balonda büyük stack", "Büyük stack olarak balonda orta stack'lere sürekli baskı kurar.", []),
+ ("Balonda orta stack", "Orta stack olarak büyük stack'in all-in'ine çok dar call eder.", []),
+ ("Balonda kısa stack", "Kısa stack olarak balonda all-in aralığını diğer kısa stack'lere göre ayarlar.", []),
+ ("Para patladıktan sonra", "Balon patlayınca kısa stack'lerin genişleyen all-in'ine karşı call aralığını genişletir.", []),
+ ("ICM'de postflop", "ICM baskısındaki rakibe küçük bahisle baskı kurar; kendisi baskı altındayken büyük potu tek per'le şişirmez.", []),
+ ("ICM'de 3-bet ve 4-bet", "Kapsayan stack'e karşı 3-bet blöfünü azaltır; balonda 4-bet all-in'e call aralığının daraldığını bilir.", []),
+], test="Turnuva seviye 9 testi")
+unite("t15", "Final masası ve heads-up", 10, "icm", "Son masalara giden yol, final masasında stack rolleri, kısa elli oyun ve heads-up.", [
+ ("Final masasına giden yol", "Son masalarda ödül basamaklarının büyüklüğüne göre chip toplama ile ICM arasında öncelik seçer.", []),
+ ("Final masasında roller", "Final masasında her stack'in rolünü belirler ve agresifliğini baskı kurabilecek stack'in koltuğuna göre ayarlar.", []),
+ ("Final masasında kısa stack ve basamak atlamak", "Daha kısa stack'ler varken all-in aralığını daraltır; en kısa kendisiyse fold equity'si varken all-in yapar.", []),
+ ("Final masasında büyük stack", "Lider olarak orta stack'lere baskı kurar, kendisini kapsayan tek rakiple gereksiz büyük pot oynamaz.", []),
+ ("Kısa elli masa (3–6 kişi)", "Masada kişi azaldıkça açılış aralıklarını genişletir.", []),
+ ("Heads-up: ICM biter, aralıklar açılır", "İki kişi kaldığında ICM baskısının kalktığını ve aralıkların çok genişlediğini açıklar.", []),
+ ("Heads-up push/fold", "Heads-up'ta kısa stack ile SB push ve BB call aralıklarının genişliğini bilir.", []),
+ ("Heads-up postflop", "Heads-up'ta c-bet ve pot alma girişimlerinin sıklaştığını, el değerlerinin yükseldiğini uygular.", []),
+])
+unite("t16", "PKO ve özel formatlar", 10, "turnuva", "Bounty kararları nasıl değiştirir, kapsayan ve kapsanan; satellite, hızlı yapılar ve geç kayıt.", [
+ ("Bounty mantığı", "Bounty'nin yalnızca rakibi kapsadığında kendi all-in kararına, kapsandığında rakibin call kararına değer eklediğini açıklar.", []),
+ ("Bounty'yi kabaca chip'e çevirmek", "Bounty'yi kaba bir chip karşılığına çevirme fikrini ve bunun kesin eşik vermediğini açıklar.", []),
+ ("Kapsıyorsan: call geniş", "Kısa stack'i kapsadığında ve bounty büyükken call aralığının genişlediği yönü belirler.", []),
+ ("Kapsanıyorsan", "Kapsandığında daha geniş call edileceğini bilir; blöf all-in'ini azaltır, value all-in'ini korur.", []),
+ ("PKO'da açılış ve izolasyon", "Büyük ödüllü kısa stack'i kapsadığında izolasyon raise'ini genişletir; arkadaki kapsayan oyuncuyu hesaba katar.", []),
+ ("PKO'da geç aşama ve final masası", "Final masasına yaklaştıkça ICM'nin yeniden ağır bastığını ve marjinal bounty call'larının azaldığını açıklar.", []),
+ ("Satellite: hedef bilet", "Bütün ödüllerin eşit olduğu yapıda bileti neredeyse garantilediğinde güçlü elleri de fold eder.", ["t14-d1"]),
+ ("Turbo ve hyper yapılar", "Blind'lerin hızlı arttığı yapıda erken chip toplamanın değerini ve push/fold'a erken geçişi açıklar.", []),
+ ("Kendi geç kaydın ve yeniden giriş", "Geç kayıtla kısa stack'le oturunca kısa stack araçlarıyla oynar; yeniden girişi yalnızca önceden belirlediği bütçe içinde düşünür.", []),
+])
+unite("t17", "Gelişim: sık hatalar, el analizi, zihinsel oyun", 10, "ileri", "Deneyimli oyuncunun en pahalı hataları, elini sonuçtan bağımsız gözden geçirmek, uzun turnuvada odak.", [
+ ("Sık hata: BB'yi fazla fold etmek", "BB ante'li potta geç pozisyonun küçük açılışına karşı suited ve bağlantılı elleri fold etmez.", []),
+ ("Sık hata: her board'a c-bet, turn'de otomatik vazgeçme", "C-bet'i board'a, turn'de vazgeçmeyi turn kartına göre seçer.", []),
+ ("Sık hata: orta stack'te pozisyonsuz 3-bet'e call", "20–35 BB'de pozisyonsuz kaldığı 3-bet'e call yerine all-in ya da fold seçer.", []),
+ ("Sık hata: river'da ince value'yu kaçırmak, kötü yerde hero call", "Daha kötü eller call ediyorsa bahis yapar; pasif rakibin büyük bahsine umutla call etmez.", []),
+ ("Sık hata: balonda yanlış stack rolü", "Büyük stack olarak balonda pasif kalmaz; orta stack olarak hafif call etmez.", []),
+ ("Sık hata: min-cash'e oynamak", "Paraya girmenin hedef değil ara basamak olduğunu bilir; her şeyi fold edip kısa stack'le paraya girmenin bedelini açıklar.", []),
+ ("El gözden geçirme süreci", "Bir eli her karar noktasında aralık, kova, boyut, rakip ve ödül yapısı sırasıyla inceler ve tek bir öğrenme notu çıkarır.", []),
+ ("Sonuç odaklı düşünme ve varyans", "Kararın kalitesini sonuçtan ayırır; doğru kararın kısa vadede kaybedebileceğini açıklar.", []),
+ ("Tilt ve uzun turnuvada odak", "Tilt belirtilerini tanır; mola ve oturum sınırı gibi önlemleri uygular.", []),
+ ("Çalışma planı", "Düzenli küçük çalışmanın seyrek büyük çalışmadan daha etkili olduğunu bilir ve kendine bir plan kurar.", []),
+ ("Canlı ve online turnuva farkları", "Canlı ve online masalardaki yaygın farkları tanır ve ayarını masaya göre yapar.", []),
 ], test="Turnuva bitirme testi")
+
+# Emekli kimlikler (tasarim.md 5.3/1): bir daha hiçbir derste ya da içerik dosyasında kullanılmaz. Eski
+# kullanıcı kayıtları bu kimlikleri taşıyabilir; yeniden kullanılırsa eski "tamamlandı" ve hata kayıtları
+# ilgisiz bir derse bağlanır.
+EMEKLI = {"t1-d4", "t2-d1", "t2-d2", "t2-d3", "t2-d4", "t2-d5", "t2-k", "t2-r", "t2-t", "t6-d1"}
+EMEKLI_UNITE = {"t2"}
 
 PIST = {
  "cash": dict(baslik="Cash", aciklama="6 kişilik masa, 100 BB, 2,5 BB açılış, rake yok sayılır. Hiç bilmeyenden ileri seviyeye.",
               uniteler=["o1","o2","o3","o4","c5","c6","c7","c8","c9","c10","c11","c12","c13"]),
  "turnuva": dict(baslik="Turnuva", aciklama="Temelden başlar; stack derinliği, push/fold, ICM ve özel formatlara uzanır.",
-                 uniteler=["o1","o2","t1","o3","t2","o4","t3","t4","t5","t6","t7","t8","t9","t10"]),
+                 uniteler=["o1","o2","t1","o3","o4","t3","t4","t5","t6","t7","t8","t9","t10","t11","t12","t13","t14","t15","t16","t17"]),
 }
 USTALIK = {"ders": dict(son=10, oran=0.8), "kontrol": dict(son=12, oran=0.8), "test": dict(son=20, oran=0.85), "tekrar": dict(son=8, oran=0.75)}
 SURE = {"ders": 5, "kontrol": 6, "test": 10, "tekrar": 4, "masa": 6}
@@ -232,6 +330,20 @@ def icerik_oku(klasor):
                 raise SystemExit(f"{yol}: {kim} alanları {sorted(ICERIK_ALANLARI)} olmalı (fazla: {sorted(fazla)})")
             icerik[kim] = d
     return icerik
+
+def emekli_denetle(uniteler, icerik):
+    """Emekli ünite ve ders kimlikleri haritada ya da içerik dosyasında görünürse hata verir (tasarim.md 5.3/1).
+    `uniteler`: [(ünite kimliği, [ders kimlikleri])]; `icerik`: içerik dosyalarındaki ders kimlikleri."""
+    hatalar = []
+    for uk, dersler in uniteler:
+        if uk in EMEKLI_UNITE:
+            hatalar.append(f"emekli ünite kimliği haritada: {uk}")
+        hatalar += [f"emekli ders kimliği haritada: {d}" for d in dersler if d in EMEKLI]
+    for kim in sorted(icerik):
+        if kim in EMEKLI or kim.split("-")[0] in EMEKLI_UNITE:
+            hatalar.append(f"emekli ders kimliği içerik dosyasında: {kim}")
+    if hatalar:
+        raise SystemExit("emekli kimlik yeniden kullanılamaz:\n  " + "\n  ".join(hatalar))
 
 def build(icerik):
     uniteler = []
@@ -287,6 +399,7 @@ def build(icerik):
         pistSayisi = sum(u["kimlik"] in p["uniteler"] for p in PIST.values())
         ortak = [a for a in dict.fromkeys(aday) if aday.count(a) == pistSayisi]
         ilk["onkosul"] = ortak + [o for o in ilk["onkosul"] if o not in ortak]
+    emekli_denetle([(u["kimlik"], [d["kimlik"] for d in u["dersler"]]) for u in uniteler], icerik)
     # İçerik birleştirme: içeriği olan ders "dolu" olur.
     tum = {d["kimlik"]: d for u in uniteler for d in u["dersler"]}
     for kim in sorted(icerik):

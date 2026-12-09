@@ -5,6 +5,7 @@ import type { Alistirma, Ders, Mufredat } from "./tipler";
 const TURLER = ["ders", "kontrol", "test", "tekrar"];
 const TIPLER = ["secmeli", "dogruYanlis", "eslestirme", "siralama", "sayi", "range", "spot"];
 const KART = /^([2-9TJQKA][shdc])+$/;
+const KOLTUKLAR = ["UTG", "HJ", "CO", "BTN", "SB", "BB"];
 // Somut bir el: "A♠ K♦", "A♠K♦", "AhKd" gibi iki kartlık yazım. Aralık anlatımında bulunmamalı.
 const SOMUT_EL = /(?<![A-Za-z0-9])[2-9TJQKA][shdc♠♥♦♣]\s?[2-9TJQKA][shdc♠♥♦♣](?![A-Za-z0-9])/g;
 const SIMGE: Record<string, string> = { "♠": "s", "♥": "h", "♦": "d", "♣": "c" };
@@ -14,6 +15,9 @@ function yabanciEller(metin: string, heroEl?: string): string[] {
   const hero = heroEl ? [heroEl, heroEl.slice(2) + heroEl.slice(0, 2)] : [];
   return (metin.match(SOMUT_EL) ?? []).filter((e) => !hero.includes(yalin(e)));
 }
+
+/** Pist başına ünite sayısı sınırı: cash iskelet brifindeki 10–14; turnuva 10–20 (Kapı P, 2026-12-09; tasarim.md 6/1). */
+export const PIST_UNITE_SINIRI: Record<string, [number, number]> = { cash: [10, 14], turnuva: [10, 20] };
 
 export type Baglam = { terimler?: Set<string>; spotKimlikleri?: Set<string> };
 
@@ -80,6 +84,14 @@ function alistirmaHatalari(a: Alistirma, yer: string, b: Baglam): string[] {
       if (s.board && (!KART.test(s.board) || ![6, 8, 10].includes(s.board.length))) e("board 3, 4 ya da 5 kart olmalı");
       if (!(s.oyuncuSayisi >= 2 && s.oyuncuSayisi <= 9)) e("oyuncu sayısı 2 ile 9 arasında olmalı");
       if (!(s.stackBB > 0)) e("stack derinliği pozitif olmalı");
+      if (s.stacklar !== undefined) {
+        if (!s.stacklar || typeof s.stacklar !== "object" || Array.isArray(s.stacklar)) e("koltuk stack'leri { koltuk: BB } biçiminde olmalı");
+        else
+          for (const [k, v] of Object.entries(s.stacklar)) {
+            if (!KOLTUKLAR.includes(k)) e(`koltuk stack'inde geçersiz koltuk: ${k} (UTG, HJ, CO, BTN, SB, BB)`);
+            if (!(typeof v === "number" && Number.isFinite(v) && v > 0)) e(`koltuk stack'i pozitif bir sayı olmalı (${k}: ${String(v)})`);
+          }
+      }
       if (!s.rakipAraligi?.trim()) e("rakip aralığı yazılmalı");
       else if (yabanciEller(s.rakipAraligi).length) e("rakip aralığında somut bir el yazılmış; rakip yalnızca aralıkla anlatılır");
       const kartlar = (s.heroEl + (s.board ?? "")).match(/../g) ?? [];
@@ -184,7 +196,8 @@ export function dogrula(m: Mufredat, b: Baglam = {}): string[] {
       }
     }
     const n = p.uniteler?.length ?? 0;
-    if (n < 10 || n > 14) h.push(`${p.kimlik}: pist 10 ile 14 ünite içermeli (şu an ${n})`);
+    const [alt, ust] = PIST_UNITE_SINIRI[p.kimlik] ?? [10, 14];
+    if (n < alt || n > ust) h.push(`${p.kimlik}: pist ${alt} ile ${ust} ünite içermeli (şu an ${n})`);
   }
   return h;
 }

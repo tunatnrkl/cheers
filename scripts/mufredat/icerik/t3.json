@@ -4,7 +4,7 @@
    "Turnuvanın erken aşamasında stack'ler derindir: blind'ler stack'lere göre küçüktür ve çoğu oyuncunun önünde çok sayıda BB vardır. Ödül sıraları uzakta olduğu için chip'in değeri cash game'deki değerine yakındır (“Chip'in değeri sabit değil” dersi). Bu yüzden erken aşamada oyun cash game'e benzer; öncelik, iyi seçilmiş ellerle ve mümkünse pozisyonda oynamaktır.",
    "Derin stack'te bir el bitmeden çok chip el değiştirebilir. Pozisyon dışında, zayıf ya da domine olmaya yatkın bir elle büyük pota girmek pahalıdır. Erken pozisyonda sıkı, geç pozisyonda daha geniş oynamak (“Pozisyon” ve “Başlangıç elleri” üniteleri) burada da temel ilkedir.",
    "Derin stack'te küçük çiftler ve suited connector'lar gibi spekülatif eller (çoğu zaman tutmayan ama tuttuğunda güçlü el yapan eller) genellikle değer kazanır. Cep çifti flop'ta yaklaşık %11,8 ihtimalle set yapar (cep çiftinle board'daki bir kartın üçlüsü) ya da daha iyisini; yani yaklaşık 7,5 kez tutmaz, 1 kez tutar. Bu eller, tuttuğunda rakipten çok chip alabileceğin derin stack'te karşılığını bulur. Elin tutarsa sonraki sokaklarda kazanmayı beklediğin bu ek chip'lere implied odds denir.",
-   "Elenmemek için yalnızca en güçlü ellerle oynamak da bir çözüm değildir: blind'ler büyüdükçe stack'in BB cinsinden erir (“Blind seviyeleri” dersi). Dengeli plan: pozisyona saygı, marjinal ellerle pozisyon dışında büyük potlardan kaçınmak ve iyi fiyatlı spekülatif oyunlar."
+   "Elenmemek için yalnızca en güçlü ellerle oynamak da bir çözüm değildir: blind'ler büyüdükçe stack'in BB cinsinden erir (“Stack'i BB ile oku: blind, ante, seviye” dersi). Dengeli plan: pozisyona saygı, marjinal ellerle pozisyon dışında büyük potlardan kaçınmak ve iyi fiyatlı spekülatif oyunlar."
   ],
   "terimler": [
    "Derin stack",
@@ -186,7 +186,7 @@
  "t3-d2": {
   "anlatim": [
    "Herkes sana kadar fold ettiğinde hangi ellerle açacağın, arkanda kaç oyuncu kaldığına bağlıdır (“Erken, geç pozisyon ve blind'ler” dersi). Bu müfredat Cheers'ın yaklaşık çalışma aralıklarını kullanır. Bu aralıklar 6 kişilik masa ve derin stack için kendi hesabımızla üretildi; solver (oyunun dengeli stratejisini hesaplayan bilgisayar programı) çıktısı değildir. Bu aralıklarda UTG ellerin yaklaşık %15'iyle, HJ %19'uyla, CO %27'siyle, BTN %43'üyle, SB %38'iyle açar.",
-   "Aralıklar cash game için hazırlandı; turnuvada derin stack'te kabaca benzer biçimde kullanılabilir. Ante potu büyüttüğü için (“Ante ve BB ante” dersi) özellikle geç pozisyonda biraz daha geniş açmak yaygındır. Turnuva masaları çoğunlukla 8–9 kişiliktir ve fazladan erken koltuklardan daha da sıkı açılır; bu ünitede masa 6 kişilik varsayılır.",
+   "Aralıklar cash game için hazırlandı; turnuvada derin stack'te kabaca benzer biçimde kullanılabilir. Ante potu büyüttüğü için (“Stack'i BB ile oku: blind, ante, seviye” dersi) özellikle geç pozisyonda biraz daha geniş açmak yaygındır. Turnuva masaları çoğunlukla 8–9 kişiliktir ve fazladan erken koltuklardan daha da sıkı açılır; bu ünitede masa 6 kişilik varsayılır.",
    "UTG aralığı kabaca 44 ve üstü çiftlerden, suited asların çoğundan, güçlü suited broadway'lerden ve AKo, AQo gibi en güçlü offsuit ellerden oluşur. Geç pozisyonda aralık genişler, çünkü arkada daha az oyuncu kalır ve postflop'ta çoğunlukla pozisyonda oynarsın: BTN aralığı küçük çiftleri, offsuit asların hepsini ve K9o, Q9o, T9o gibi elleri de içerir.",
    "Aralığın kenarındaki eller masaya ve rakiplere göre açılabilir ya da fold edilebilir; kenardaki eller için tek doğru cevap yoktur. Bu ünitenin sorularında kenardaki eller kullanılmaz. Range sorularında elleri range matrisinde (“Range matrisini okumak” dersi) işaretlersin. Aralıktaki el limp ile değil açılışla oynanır (“Limp neden çoğunlukla zayıf” dersi)."
   ],
@@ -723,7 +723,7 @@
     "kimlik": "a7",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Butondasın, 35 BB, herkes sana kadar fold etti. Blind'lerdeki oyuncular sıkı oynuyor (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack oyunu” ünitesinde). Hamlen?",
+    "soru": "Butondasın, 35 BB, herkes sana kadar fold etti. Blind'lerdeki oyuncular sıkı oynuyor (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack: 3-bet/fold ve resteal” ünitesinde). Hamlen?",
     "secenekler": [
      "Fold",
      "2,1 BB'ye aç",
@@ -952,7 +952,7 @@
     "kimlik": "a9",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "BB ante 1 BB. Buton 2,2 BB açtı (geniş açan bir oyuncu), SB fold etti. BB'desin, 30 BB (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack oyunu” ünitesinde). Hamlen?",
+    "soru": "BB ante 1 BB. Buton 2,2 BB açtı (geniş açan bir oyuncu), SB fold etti. BB'desin, 30 BB (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack: 3-bet/fold ve resteal” ünitesinde). Hamlen?",
     "secenekler": [
      "Fold",
      "Call (1,2 BB daha)",
@@ -1008,7 +1008,7 @@
    "3-bet, preflop'ta açılışın üzerine yapılan yeniden raise'dir. Adı sayımdan gelir: büyük blind birinci bahis, açılış ikinci, onun üstündeki raise üçüncü bahistir. 3-bet'in üstüne yapılan raise'e 4-bet denir.",
    "3-bet iki amaçla yapılır. Value 3-bet'te elin, rakibin devam edeceği ellerin çoğundan güçlüdür ve potu büyütmek istersin; AA, KK, QQ ve AK en açık örneklerdir. Blöf 3-bet'te elin call için zayıf kalır ama rakibin daha iyi ellerini fold ettirerek potu almayı umarsın; çoğu oyuncu bunun için, call edildiğinde de oynayabilen elleri (ör. suited bir as) seçer.",
    "Derin stack'te 3-bet boyutu genellikle açılışın birkaç katıdır ve pozisyon dışındayken daha büyük tutulur. Örnek: BB ante 1 BB, CO 2 BB'ye açtı, SB fold etti, BB 7 BB'ye 3-bet yaptı. Pot artık 0,5 + 1 (ante) + 2 + 7 = 10,5 BB'dir; CO call etmek için 5 BB ekler.",
-   "3-bet'e karşı rakip fold, call ya da 4-bet ile cevap verebilir. Stack kısaldıkça bu seçenekler değişir; bunu “Orta stack oyunu” ünitesinde göreceksin. Bu derste amaç iki 3-bet türünü ayırt etmektir."
+   "3-bet'e karşı rakip fold, call ya da 4-bet ile cevap verebilir. Stack kısaldıkça bu seçenekler değişir; bunu “Orta stack: 3-bet/fold ve resteal” ünitesinde göreceksin. Bu derste amaç iki 3-bet türünü ayırt etmektir."
   ],
   "terimler": [
    "3-bet",
@@ -1300,7 +1300,7 @@
     "kimlik": "a6",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Butondasın, 25 BB, herkes sana kadar fold etti. Elin KTs (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack oyunu” ünitesinde). Hangi boyutu seçersin?",
+    "soru": "Butondasın, 25 BB, herkes sana kadar fold etti. Elin KTs (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack: 3-bet/fold ve resteal” ünitesinde). Hangi boyutu seçersin?",
     "secenekler": [
      "2,2 BB'ye aç",
      "3,5 BB'ye aç",

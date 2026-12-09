@@ -10,6 +10,7 @@ import {
   ESKI_ANAHTAR,
   HATA_SINIRI,
   KISA_TEST_EN_FAZLA,
+  KISA_TEST_TAVAN,
   type KisaTest,
   type OturumCevabi,
   SEVIYE_GRUBU,
@@ -21,6 +22,7 @@ import {
   dersDurumu,
   disaAktar,
   durumCoz,
+  gecerliHatalar,
   iceAktar,
   kisaTestBantlari,
   kisaTestBaslat,
@@ -36,7 +38,9 @@ import {
   seviyeAyarla,
   seviyeOku,
   seviyeden,
+  tekrarVadeleri,
   yerlestir,
+  zayifDersler,
 } from "./ilerleme";
 import { type PistKimlik, dizinKur, icerikVar, pistUniteleri } from "./yol";
 
@@ -74,6 +78,24 @@ describe("seviye ekranı metinleri (S6/2)", () => {
     expect(seviyeOku("İLERİ")).toBe(9);
     expect(seviyeOku("uzman")).toBe(9);
     expect(seviyeOku("12")).toBeNull();
+    // Süre (turnuva tasarımı 3.3/1): süredeki sayı seviye sayılmaz.
+    expect(seviyeOku("2 yıldır oynuyorum")).toBe(6);
+    expect(seviyeOku("2 YILDIR")).toBe(6);
+    expect(seviyeOku("10 yıldır")).toBe(6);
+    expect(seviyeOku("bir senedir turnuva oynuyorum")).toBe(6);
+    expect(seviyeOku("yıllardır oynuyorum")).toBe(6);
+    expect(seviyeOku("birkaç yıldır")).toBe(6);
+    expect(seviyeOku("6 aydır")).toBe(3);
+    expect(seviyeOku("5 ayrı turnuva")).toBe(5);
+    // "iyi": kelime başında; olumsuz 6 vermez.
+    expect(seviyeOku("iyiyim")).toBe(6);
+    expect(seviyeOku("İyi oynuyorum")).toBe(6);
+    expect(seviyeOku("iyi değilim")).not.toBe(6);
+    expect(seviyeOku("pek iyi değil")).not.toBe(6);
+    expect(seviyeOku("iyi oynamıyorum değil")).not.toBe(6);
+    expect(seviyeOku("iyiyim değil")).not.toBe(6);
+    expect(seviyeOku("giyim")).toBeNull();
+    expect(seviyeOku("biriyim")).toBeNull();
     expect(seviyeOku("")).toBeNull();
     expect(seviyeOku("bilmem")).toBeNull();
   });
@@ -85,7 +107,8 @@ describe("seviye ekranı metinleri (S6/2)", () => {
     const bos = pistUniteleri(g, "cash").filter((u) => !u.dersler.some((d) => icerikVar(g, d))).map((u) => u.seviye);
     expect(bos).toEqual([8, 9, 10]);
     const bosT = pistUniteleri(g, "turnuva").filter((u) => !u.dersler.some((d) => icerikVar(g, d))).map((u) => u.seviye);
-    expect(bosT).toEqual([7, 8, 9, 10]);
+    // Turnuva ileri bölümü (t7–t17; tasarim.md 2.5) yazar gruplarınca doldurulana kadar boş.
+    expect(bosT).toEqual([6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 10]);
   });
 });
 
@@ -97,7 +120,10 @@ describe("yerleştirme (S6/3; iskelet §4.1, §12/3–5, 12)", () => {
     expect(us[baslangicSirasi(g, "cash", 3)].kimlik).toBe("o4");
     expect(us[baslangicSirasi(g, "cash", 10)].kimlik).toBe("c13");
     expect(baslangicSirasi(g, "cash", null)).toBe(0);
-    expect(pistUniteleri(g, "turnuva")[baslangicSirasi(g, "turnuva", 8)].kimlik).toBe("t8");
+    expect(pistUniteleri(g, "turnuva")[baslangicSirasi(g, "turnuva", 8)].kimlik).toBe("t11");
+    // "1–2 yıl oynuyorum / iyiyim" = seviye 6 → "Preflop ileri" (tasarim.md 3.2)
+    expect(pistUniteleri(g, "turnuva")[baslangicSirasi(g, "turnuva", seviyeOku("2 yıldır oynuyorum"))].baslik).toBe("Preflop ileri: stack derinliğine göre");
+    expect(pistUniteleri(g, "turnuva").map((u) => u.kimlik)).toEqual(["o1", "o2", "t1", "o3", "o4", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17"]);
   });
   it("Cash seviye 5: öneri '3-bet nedir, neden yapılır'; uyarı yok", () => {
     const y = yerlestir(g, seviyeli("cash", 5), "cash");
@@ -196,14 +222,43 @@ describe("'Seviyenle geçildi' (S6/4; iskelet §4.1/4–5)", () => {
   });
 });
 
+// İleri turnuva ünitelerine sahte içerik (her derse bir seçmeli soru) koyulmuş kopya: içerik yazıldıktan sonraki davranış.
+const ILERI = ["t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17"];
+function dolu(uniteler: string[]) {
+  const k = JSON.parse(JSON.stringify(gercek)) as Mufredat;
+  for (const u of k.uniteler)
+    if (uniteler.includes(u.kimlik))
+      for (const d of u.dersler)
+        if (d.tur === "ders" || d.tur === "kontrol") {
+          d.durum = "dolu";
+          d.alistirmalar = [{ kimlik: "a1", tip: "secmeli", zorluk: 1, soru: `${d.kimlik}?`, secenekler: ["A", "B"], dogru: 0, neden: "N.", yanilgi: "Y.", dogrulamaGerekli: false }];
+        }
+  return dizinKur(k);
+}
+
 describe("kısa seviye testi (S6/5; iskelet §4.2)", () => {
   const hepsiDogru = (t: KisaTest) => {
     while (t.oneri === null) t = kisaTestCevapla(g, t, true);
     return t;
   };
-  it("bantlar: Cash 1, 3, 5, 7; Turnuva 1, 3, 5, 6", () => {
+  it("bantlar: Cash 1, 3, 5, 7; Turnuva 1, 3, 5 (seviye 6 içeriği gelince 1, 3, 5, 6; tavan 6)", () => {
     expect(kisaTestBantlari(g, "cash")).toEqual([1, 3, 5, 7]);
-    expect(kisaTestBantlari(g, "turnuva")).toEqual([1, 3, 5, 6]);
+    expect(kisaTestBantlari(g, "turnuva")).toEqual([1, 3, 5]);
+    expect(KISA_TEST_TAVAN).toEqual({ cash: null, turnuva: 6 });
+    // İleri bölüm dolunca: tavanın üstündeki seviyeler (7–10) bant olmaz; son bant 6 (tasarim.md 3.3/3).
+    expect(kisaTestBantlari(dolu(["t7"]), "turnuva")).toEqual([1, 3, 5, 6]);
+    expect(kisaTestBantlari(dolu(ILERI), "turnuva")).toEqual([1, 3, 5, 6]);
+    expect(kisaTestBantlari(dolu(ILERI), "cash")).toEqual([1, 3, 5, 7]);
+  });
+  it("tavan: ileri bölüm doluyken de hepsi doğru → Seviye 6; son bandın soruları yalnızca seviye 6'dan", () => {
+    const dz = dolu(ILERI);
+    for (const tohum of ["1", "2", "3"]) {
+      let t = kisaTestBaslat(dz, "turnuva", tohum);
+      while (t.oneri === null) t = kisaTestCevapla(dz, t, true);
+      expect(t.oneri).toBe(6);
+      expect(t.sorular.length).toBeLessThanOrEqual(KISA_TEST_EN_FAZLA);
+      for (const s of t.sorular) expect(dz.uniteler.get(dz.dersUnite.get(s.ders)!)!.seviye).toBeLessThanOrEqual(6);
+    }
   });
   it("bant soruları: tohumla aynı, yalnızca seçmeli ve doğru/yanlış, yalnızca bandın ünitelerinden", () => {
     const a = bantSorulari(g, "cash", 3, 5, "t1");
@@ -218,12 +273,12 @@ describe("kısa seviye testi (S6/5; iskelet §4.2)", () => {
           expect(["ders", "kontrol"]).toContain(g.dersler.get(s.ders)!.tur);
         }
   });
-  it("hepsi doğru: en fazla 8 soru, öneri son bant (Cash 7, Turnuva 6)", () => {
+  it("hepsi doğru: en fazla 8 soru, öneri son bant (Cash 7, Turnuva bugün 5)", () => {
     for (const tohum of ["1", "2", "3"]) {
       const c = hepsiDogru(kisaTestBaslat(g, "cash", tohum));
       expect(c.sorular.length).toBe(KISA_TEST_EN_FAZLA);
       expect(c.oneri).toBe(7);
-      expect(hepsiDogru(kisaTestBaslat(g, "turnuva", tohum)).oneri).toBe(6);
+      expect(hepsiDogru(kisaTestBaslat(g, "turnuva", tohum)).oneri).toBe(5);
     }
   });
   it("ilk bantta yanlış: test o bantta durur, öneri 1", () => {
@@ -296,6 +351,31 @@ describe("mola notu (S6/7)", () => {
       return r.ozet.mola;
     });
     expect(molalar).toEqual([false, false, false, true]);
+  });
+});
+
+describe("emekli ders kayıtları (turnuva tasarımı 5.3; Adım 0)", () => {
+  it("t2-d1 tamamlanmış eski v2 kaydı hatasız yüklenir; kayıt silinmez, listelerde görünmez, defterden düşer", () => {
+    const tamam = { tamam: "2026-12-01T10:00:00.000Z", sonuclar: ["d", "y"] as ("d" | "y")[], yanlis: ["a2"], tur: 1 };
+    const eski: Durum = {
+      ...bosDurum(),
+      kurulum: { tamam: true },
+      seviye: { cash: null, turnuva: 2 },
+      dersler: { "t2-d1": tamam, "t2-d2": tamam, "t1-d4": tamam, "t6-d1": tamam, "t1-d1": tamam },
+      hata: [{ d: "t2-d1", a: "a2", g: "2026-12-01" }, { d: "t6-d1", a: "a3", g: "2026-12-01" }],
+      tekrar: { "t2-d1": { kutu: 1, vade: "2026-12-02" } },
+    };
+    const y = depoYukle(JSON.stringify(eski), null);
+    expect("durum" in y && y.durum).toEqual(eski); // kayıt olduğu gibi okunur, emekli kimlikler silinmez
+    const d = (y as { durum: Durum }).durum;
+    expect(kurulumGerekli(d)).toBe(false); // ana ekran açılır
+    expect(() => pistOzeti(g, d, "turnuva")).not.toThrow();
+    expect(pistOzeti(g, d, "turnuva").siradaki).not.toBeNull();
+    expect(yerlestir(g, d, "turnuva").oneri).not.toMatch(/^t2-|^t1-d4$|^t6-d1$/);
+    expect(gecerliHatalar(g, d)).toEqual([]);
+    expect(tekrarVadeleri(g, d, an(20)).map((t) => t.kimlik)).not.toContain("t2-d1");
+    expect(zayifDersler(g, d).map((z) => z.kimlik)).toEqual(expect.not.arrayContaining(["t2-d1", "t1-d4", "t6-d1"]));
+    expect(disaAktar(d, an(20))).toContain("t2-d1"); // indirilen dosyada kalır
   });
 });
 

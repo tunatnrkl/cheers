@@ -135,7 +135,9 @@ export function spotEl(a: Alistirma): Hand | null {
   const n = Math.min(6, Math.max(2, Math.round(s.oyuncuSayisi)));
   // Eksik oyuncular erken pozisyonlardan düşer; kahramanın koltuğu her zaman masadadır.
   const players = POSITIONS.filter((p, i) => i >= POSITIONS.length - n || p === s.heroPoz);
-  const girdi = { heroPos: s.heroPoz as Pos, stackBB: s.stackBB, seq: s.aksiyonlar ?? [], ante: s.ante, players };
+  // `stacklar` yoksa girdi ve çıktı eskisiyle birebir aynıdır (alan hiç eklenmez).
+  const stacks = s.stacklar && Object.keys(s.stacklar).length ? { ...s.stacklar } : undefined;
+  const girdi = { heroPos: s.heroPoz as Pos, stackBB: s.stackBB, seq: s.aksiyonlar ?? [], ante: s.ante, players, ...(stacks ? { stacks } : {}) };
   const r = replay(girdi);
   const board = s.board || r.board || undefined;
   return {
@@ -150,6 +152,7 @@ export function spotEl(a: Alistirma): Hand | null {
     potBB: r.pot,
     seq: girdi.seq,
     ante: s.ante,
+    ...(stacks ? { stacks } : {}),
     players: n < 6 ? players : undefined,
     note: s.rakipAraligi,
     options: secenekler,

@@ -14,11 +14,14 @@ describe("müfredat verisi", () => {
     expect(dogrula(m, baglam)).toEqual([]);
   });
 
-  it("ölçek: pist başına 10–14 ünite, ünite başına 4–8 normal ders, her ünitede kontrol ve tekrar", () => {
+  it("ölçek: pist başına ünite (cash 10–14, turnuva 10–20), ünite başına normal ders (4–8; turnuva ileri bölümü 6–12), her ünitede kontrol ve tekrar", () => {
+    expect(m.pistler.map((p) => [p.kimlik, p.uniteler.length])).toEqual([["cash", 13], ["turnuva", 20]]);
     for (const u of m.uniteler) {
       const n = u.dersler.filter((d) => d.tur === "ders").length;
-      expect(n, u.kimlik).toBeGreaterThanOrEqual(4);
-      expect(n, u.kimlik).toBeLessThanOrEqual(8);
+      // Turnuva ileri bölümü (seviye 6–10; tasarim.md 2.5): ünite başına 6–12 ders.
+      const ileri = u.kimlik.startsWith("t") && u.seviye >= 6;
+      expect(n, u.kimlik).toBeGreaterThanOrEqual(ileri ? 6 : 4);
+      expect(n, u.kimlik).toBeLessThanOrEqual(ileri ? 12 : 8);
       expect(u.dersler.filter((d) => d.tur === "kontrol").length, u.kimlik).toBe(1);
       // "-m" düğümleri ("Masada karar", Dalga 4) isteğe bağlı ek tekrardır; ünitenin kendi tekrarı yine tektir.
       expect(u.dersler.filter((d) => d.tur === "tekrar" && !d.kimlik.endsWith("-m")).length, u.kimlik).toBe(1);
@@ -121,6 +124,35 @@ describe("doğrulayıcı hataları yakalar", () => {
     expect(dene("Elin AhKd, BB'desin.", "BTN'nin açılış aralığı: 77+, AKs, A5s–A2s, KQo")).not.toMatch(/somut bir el/);
     expect(dene("Elin A♥ K♦.", "geniş aralık")).not.toMatch(/somut bir el/);
   });
+  it("pist ünite sınırı pist bazlı: turnuva 10–20, cash 10–14 (Kapı P)", () => {
+    expect(dogrula(m).join("\n")).not.toMatch(/ünite içermeli/);
+    const k = kopya();
+    const pist = (id: string) => k.pistler.find((p) => p.kimlik === id)!;
+    pist("turnuva").uniteler.push("t17"); // 21 ünite
+    pist("cash").uniteler.push("c13", "c13"); // 15 ünite
+    const h = dogrula(k).join("\n");
+    expect(h).toMatch(/turnuva: pist 10 ile 20 ünite içermeli \(şu an 21\)/);
+    expect(h).toMatch(/cash: pist 10 ile 14 ünite içermeli \(şu an 15\)/);
+  });
+  it("spot koltuk stack'leri (stacklar): geçersiz koltuk ve pozitif olmayan değer reddedilir", () => {
+    const dene = (stacklar: unknown) => {
+      const k = kopya();
+      const d = k.uniteler[0].dersler[0];
+      d.durum = "dolu";
+      d.anlatim = ["Bir.", "İki."];
+      d.alistirmalar = [{
+        kimlik: "a1", tip: "spot", zorluk: 1, soru: "Hamlen?", secenekler: ["Fold", "Call"], dogru: 0, neden: "N.", yanilgi: "Y.", dogrulamaGerekli: false,
+        spot: { oyun: "turnuva", oyuncuSayisi: 6, stackBB: 40, heroPoz: "BB", heroEl: "AhKd", aksiyonlar: ["SB a"], ante: 1, rakipAraligi: "geniş", stacklar } as never,
+      }];
+      return dogrula(k).join("\n");
+    };
+    expect(dene({ SB: 12 })).not.toMatch(/koltuk stack/);
+    expect(dene({ LJ: 12 })).toMatch(/koltuk stack'inde geçersiz koltuk: LJ/);
+    expect(dene({ SB: 0 })).toMatch(/koltuk stack'i pozitif bir sayı olmalı \(SB: 0\)/);
+    expect(dene({ SB: -5 })).toMatch(/pozitif bir sayı olmalı/);
+    expect(dene({ SB: "12" })).toMatch(/pozitif bir sayı olmalı/);
+    expect(dene([12])).toMatch(/\{ koltuk: BB \} biçiminde/);
+  });
   it("sayı sorusunda tolerans, seçmelide geçersiz cevap", () => {
     const k = kopya();
     const d = k.uniteler[0].dersler[0];
@@ -164,11 +196,12 @@ describe("görünen metin temizliği (S2, iskelet 8.4)", () => {
     expect(JSON.stringify(k.uniteler[0].dersler[0].kimlik)).toMatch(/o1-d1/);
   });
 
-  it("ders içi terimler: dersin bütün terimleri sözlükte var (152 terim)", () => {
+  // 151: "BB ante" yalnızca emekli "Ante ve BB ante" dersindeydi (Adım 0); sözlükte kalır.
+  it("ders içi terimler: dersin bütün terimleri sözlükte var (151 terim)", () => {
     const terimler = new Set(m.uniteler.flatMap((u) => u.dersler.flatMap((d) => d.terimler ?? [])));
     const sozluk = new Set(GLOSSARY.map((g) => g.term));
     expect([...terimler].filter((t) => !sozluk.has(t))).toEqual([]);
-    expect(terimler.size).toBeGreaterThanOrEqual(152);
+    expect(terimler.size).toBeGreaterThanOrEqual(151);
     for (const g of GLOSSARY) expect(g.def.trim().length, g.term).toBeGreaterThan(10);
   });
 });

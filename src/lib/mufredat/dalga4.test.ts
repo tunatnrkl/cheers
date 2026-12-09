@@ -202,6 +202,24 @@ describe("S15 · Spot masasının metin özeti", () => {
     }
   });
 
+  it("koltuk stack'leri (stacklar): farklı stack'li satır içi spot; alan yoksa masa eskisi gibi (Adım 0)", () => {
+    const a: Alistirma = {
+      kimlik: "a1", tip: "spot", zorluk: 1, soru: "Hamlen?", secenekler: ["Fold", "Call"], dogru: 1, neden: "N.", yanilgi: "Y.", dogrulamaGerekli: false,
+      spot: { oyun: "turnuva", oyuncuSayisi: 6, stackBB: 40, heroPoz: "BB", heroEl: "AhKd", aksiyonlar: ["UTG f", "HJ f", "CO f", "BTN f", "SB a"], ante: 1, rakipAraligi: "geniş", stacklar: { SB: 12 } },
+    };
+    const h = spotEl(a)!;
+    const r = replay(h);
+    expect(h.stacks).toEqual({ SB: 12 });
+    expect([r.seats.SB.start, r.seats.BB.start, r.seats.BTN.start]).toEqual([12, 40, 40]);
+    expect(spotOzeti(h, r)).toBe("Preflop: UTG, HJ, CO ve BTN fold etti; SB all-in yaptı (12 BB). Sen BB'desin, kartların A♥ K♦. Pot 14 BB, call için 11 BB. Sıra sende.");
+    // Alan yoksa herkes stackBB ile başlar ve masa verisine `stacks` anahtarı hiç eklenmez (mevcut spotlar bayt aynı).
+    const { stacklar: _, ...yalin } = a.spot!;
+    const h2 = spotEl({ ...a, spot: yalin })!;
+    expect("stacks" in h2).toBe(false);
+    expect(spotOzeti(h2, replay(h2))).toContain("SB all-in yaptı (40 BB)");
+    for (const d of dersler) for (const x of d.alistirmalar) if (x.tip === "spot" && x.spot && !x.spot.stacklar) expect("stacks" in (spotEl(x) ?? {}), `${d.kimlik}/${x.kimlik}`).toBe(false);
+  });
+
   it("Türkçe ekler ve ondalık virgül", () => {
     const oz = (id: string) => {
       const h = HAND_BY_ID.get(id)!;

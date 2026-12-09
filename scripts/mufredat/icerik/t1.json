@@ -599,224 +599,6 @@
    }
   ]
  },
- "t1-d4": {
-  "anlatim": [
-   "Ante, blind'lere ek olarak her elde pota konan küçük zorunlu bahistir; turnuvaya göre ilk seviyeden ya da birkaç seviye sonra başlar. Ante ölü paradır: potu büyütür ama kimsenin bahsine sayılmaz. Büyük blind'in 1 BB'si bahsine sayılır; ante sayılmaz.",
-   "Klasik ante'de masadaki her oyuncu el başlamadan aynı miktarı koyar: 9 kişilik masada 25 chip'lik ante, pota 9 × 25 = 225 chip ekler. BB ante'de ise büyük blind'i koyan oyuncu masanın tamamı için tek bir ante öder. Bugün birçok turnuvada BB ante kullanılır; her elde ante'yi tek kişi koyduğu için toplamak daha hızlıdır.",
-   "Müfredat varsayımı: aksi yazılmadıkça BB ante 1 BB'dir. O zaman el başında potta 0,5 (küçük blind) + 1 (büyük blind) + 1 (ante) = 2,5 BB vardır; ante'siz masada bu 1,5 BB'dir.",
-   "Ante bahse sayılmadığı için call hesabı değişmez: biri 2,5 BB'ye raise yaptığında büyük blind call etmek için yine 2,5 − 1 = 1,5 BB ekler. Pot ise ante kadar büyüktür: küçük blind fold eder, büyük blind call ederse pot 0,5 (küçük blind) + 1 (ante) + 2,5 (raise) + 2,5 (büyük blind'in toplamı) = 6,5 BB olur."
-  ],
-  "terimler": [
-   "Ante",
-   "BB ante",
-   "Pot",
-   "BB (Big Blind)"
-  ],
-  "alistirmalar": [
-   {
-    "kimlik": "a1",
-    "tip": "dogruYanlis",
-    "zorluk": 1,
-    "soru": "BB ante'de masadaki her oyuncu ayrı ayrı ante koyar.",
-    "dogru": false,
-    "neden": "BB ante'de büyük blind'i koyan oyuncu masanın tamamı için tek bir ante öder. Herkesin koyduğu, klasik ante'dir.",
-    "yanilgi": "BB ante ile klasik ante'yi karıştırmak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 1,
-    "soru": "Müfredat varsayımıyla (BB ante 1 BB) el başlarken, kimse bir şey yapmadan potta kaç BB vardır?",
-    "dogru": 2.5,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "0,5 (küçük blind) + 1 (büyük blind) + 1 (ante) = 2,5 BB.",
-    "yanilgi": "Ante'yi unutup 1,5 BB demek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1
-    }
-   },
-   {
-    "kimlik": "a3",
-    "tip": "secmeli",
-    "zorluk": 2,
-    "soru": "Klasik ante: 9 kişilik masada her oyuncu 25 chip ante koyuyor. Ante'ler pota toplam kaç chip ekler?",
-    "secenekler": [
-     "25",
-     "200",
-     "225",
-     "250"
-    ],
-    "dogru": 2,
-    "neden": "9 × 25 = 225 chip.",
-    "yanilgi": "Ante'yi tek kişinin ödediğini sanıp 25 demek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "carpim",
-     "terimler": [
-      9,
-      25
-     ]
-    }
-   },
-   {
-    "kimlik": "a4",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "Klasik ante: 9 oyuncu, blind'ler 100 / 200, ante 25. El başında potta kaç chip vardır?",
-    "dogru": 525,
-    "tolerans": 0,
-    "birim": "chip",
-    "neden": "100 + 200 + 9 × 25 = 525 chip.",
-    "yanilgi": "Ante'yi yalnızca bir kez sayıp 325 bulmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 100,
-     "bb": 200,
-     "ante": 25,
-     "anteTuru": "klasik",
-     "oyuncu": 9
-    }
-   },
-   {
-    "kimlik": "a5",
-    "tip": "sayi",
-    "zorluk": 3,
-    "soru": "Blind'ler 100 / 200, BB ante 200. El başında potta kaç chip vardır?",
-    "dogru": 500,
-    "tolerans": 0,
-    "birim": "chip",
-    "neden": "100 + 200 + 200 = 500 chip. BB ante tek ante'dir.",
-    "yanilgi": "BB ante'yi oyuncu sayısıyla çarpmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 100,
-     "bb": 200,
-     "ante": 200
-    }
-   },
-   {
-    "kimlik": "a6",
-    "tip": "dogruYanlis",
-    "zorluk": 3,
-    "soru": "Ante büyük blind'in bahsine sayılır; bu yüzden BB ante ödeyen oyuncu bir raise'i görmek için daha az ekler.",
-    "dogru": false,
-    "neden": "Ante ölü paradır, kimsenin bahsine sayılmaz. Büyük blind yalnızca 1 BB'lik blind'ini düşer.",
-    "yanilgi": "Ante'yi bahse saymak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a7",
-    "tip": "eslestirme",
-    "zorluk": 3,
-    "soru": "Eşleştir.",
-    "secenekler": [
-     [
-      "Klasik ante",
-      "Masadaki her oyuncu ante koyar"
-     ],
-     [
-      "BB ante",
-      "Büyük blind'i koyan oyuncu tek ante öder"
-     ],
-     [
-      "Ante'siz masa",
-      "El başında pot 1,5 BB"
-     ],
-     [
-      "BB ante 1 BB olan masa",
-      "El başında pot 2,5 BB"
-     ]
-    ],
-    "neden": "Klasik ante'de herkes öder, BB ante'de tek kişi. El başındaki pot ante'siz 0,5 + 1 = 1,5 BB, BB ante 1 BB ile 2,5 BB'dir.",
-    "yanilgi": "BB ante'li potu 1,5 BB sanmak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a8",
-    "tip": "sayi",
-    "zorluk": 4,
-    "soru": "BB ante 1 BB. Biri 2,5 BB'ye raise yaptı, küçük blind fold etti, büyük blind call etti. Pot kaç BB?",
-    "dogru": 6.5,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "0,5 (küçük blind) + 1 (ante) + 2,5 (raise) + 2,5 (büyük blind'in toplamı) = 6,5 BB.",
-    "yanilgi": "Ante'yi ya da fold eden küçük blind'in 0,5 BB'sini unutmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1,
-     "ekler": [
-      2.5,
-      1.5
-     ]
-    }
-   },
-   {
-    "kimlik": "a9",
-    "tip": "sayi",
-    "zorluk": 4,
-    "soru": "Aynı elde büyük blind call etmek için kaç BB ekledi?",
-    "dogru": 1.5,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "2,5 − 1 = 1,5 BB. Ante bahse sayılmaz, düşülmez.",
-    "yanilgi": "Ante'yi de düşüp 0,5 BB demek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "toplam",
-     "terimler": [
-      2.5,
-      -1
-     ]
-    }
-   },
-   {
-    "kimlik": "a10",
-    "tip": "secmeli",
-    "zorluk": 5,
-    "soru": "Blind'ler 200 / 400, BB ante 400. Biri 1.000'e raise yaptı, küçük blind fold etti; büyük blind henüz konuşmadı. Potta kaç chip var?",
-    "secenekler": [
-     "1.600",
-     "2.000",
-     "2.400",
-     "1.000"
-    ],
-    "dogru": 1,
-    "neden": "200 (küçük blind) + 400 (büyük blind) + 400 (ante) + 1.000 (raise) = 2.000 chip.",
-    "yanilgi": "Fold eden küçük blind'in chip'ini ya da ante'yi unutmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 200,
-     "bb": 400,
-     "ante": 400,
-     "ekler": [
-      1000
-     ]
-    }
-   },
-   {
-    "kimlik": "a11",
-    "tip": "dogruYanlis",
-    "zorluk": 5,
-    "soru": "BB ante 1 BB'li masada el başındaki pot, ante'siz masadakinden 1 BB büyüktür; ama büyük blind'in bir raise'i görmek için eklemesi gereken miktar değişmez.",
-    "dogru": true,
-    "neden": "El başı pot 2,5 BB'ye karşı 1,5 BB. Ante bahse sayılmadığı için call miktarı aynıdır.",
-    "yanilgi": "Ante'nin call miktarını da değiştirdiğini sanmak.",
-    "dogrulamaGerekli": false
-   }
-  ]
- },
  "t1-d5": {
   "anlatim": [
    "Turnuvada ödülü üst sıralar alır. Hangi sıraların ödül alacağını ve her sıranın payını gösteren tabloya ödül yapısı denir. Genellikle katılımcıların yaklaşık %10–20'si ödül alır; oran turnuvaya göre değişir ve turnuva başlamadan duyurulur.",
@@ -1055,6 +837,605 @@
     "dogru": 0,
     "neden": "Ödül kademelidir ve turnuva başlamadan duyurulur. Ödül alan oranı turnuvaya göre değişir; ödül sıraya göre dağıtılır.",
     "yanilgi": "Yaklaşık bir oranı her turnuva için kesin kural sanmak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t1-d6": {
+  "anlatim": [
+   "İki oyuncu arasında oynanabilecek en fazla miktar küçük stack'tir: efektif stack. Turnuvada bunun ikinci bir anlamı var: bütün chip'lerini kaybedersen elenirsin. Stack'i seninkine eşit ya da ondan büyük olan rakip seni kapsar (cover); ona karşı bütün chip'lerini kaybedebilirsin, yani o elde turnuvan da risktedir.",
+   "Senden kısa stack'li rakip seni eleyemez: ona karşı en fazla onun stack'i kadar kaybedersin. Örnek: büyük blind 500; sen 20.000 chip (40 BB), rakibin 7.500 chip (15 BB). Efektif stack 15 BB'dir. İkiniz de all-in olsanız ve kaybetsen 25 BB ile oyunda kalırsın; rakip kaybederse elenir.",
+   "Elde birden fazla rakip varsa, en fazla kaybedebileceğin miktar senin stack'in ile en büyük rakip stack'inden küçük olanıdır. Her rakip yalnızca kendi stack'i kadarını karşılayabilir; bahsinin kimsenin karşılamadığı kısmı sana geri döner. Bu yüzden tek elde ancak seni kapsayan bir rakip varsa elenebilirsin.",
+   "Turnuvada yalnızca efektif stack'e değil, kimin kimi kapsadığına da bakılır: seni kapsayan rakibe karşı kaybettiğin bir all-in turnuvanı bitirir, senden kısa olana karşı kaybettiğin bitirmez."
+  ],
+  "terimler": [
+   "Efektif stack",
+   "Kapsamak (cover)",
+   "All-in",
+   "Stack"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Efektif stack, iki stack'ten küçük olanıdır.",
+    "dogru": true,
+    "neden": "Kimse önündekinden fazlasını koyamaz; oynanabilecek miktarı küçük stack sınırlar.",
+    "yanilgi": "Büyük stack'i efektif stack sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "sayi",
+    "zorluk": 1,
+    "soru": "Sen 45 BB, rakibin 18 BB. Efektif stack kaç BB?",
+    "dogru": 18,
+    "tolerans": 0,
+    "birim": "BB",
+    "neden": "Küçük olan stack: 18 BB.",
+    "yanilgi": "Büyük stack'i ya da toplamı almak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "efektif",
+     "stackler": [
+      45,
+      18
+     ]
+    }
+   },
+   {
+    "kimlik": "a3",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Sen 20 BB, rakibin 35 BB. Kim kimi kapsar?",
+    "secenekler": [
+     "Rakibin seni kapsar",
+     "Sen rakibini kapsarsın",
+     "İkiniz de birbirinizi kapsarsınız"
+    ],
+    "dogru": 0,
+    "neden": "Rakibin stack'i seninkinden büyük; ona bütün chip'lerini kaybedebilirsin.",
+    "yanilgi": "Kapsamayı kısa stack'ten büyüğe doğru okumak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "sayi",
+    "zorluk": 2,
+    "soru": "Büyük blind 400. Sen 16.000 chip, rakibin 9.200 chip. Efektif stack kaç BB?",
+    "dogru": 23,
+    "tolerans": 0,
+    "birim": "BB",
+    "neden": "Küçük stack 9.200; 9.200 / 400 = 23 BB.",
+    "yanilgi": "Büyük stack'i BB'ye çevirip 40 demek.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "efektif",
+     "stackler": [
+      "16.000",
+      "9.200"
+     ],
+     "bb": 400
+    }
+   },
+   {
+    "kimlik": "a5",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Senden kısa stack'li bir rakibe karşı tek bir elde elenebilirsin.",
+    "dogru": false,
+    "neden": "Kısa stack'li rakip en fazla kendi stack'i kadar kazanabilir; geri kalan chip'lerin sende kalır.",
+    "yanilgi": "Her all-in'in iki taraf için de turnuvayı bitirdiğini sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "sayi",
+    "zorluk": 3,
+    "soru": "Sen 40 BB, rakibin 15 BB. İkiniz de all-in oldunuz ve kaybettin. Kaç BB'n kalır?",
+    "dogru": 25,
+    "tolerans": 0,
+    "birim": "BB",
+    "neden": "Rakip yalnızca 15 BB'ni karşılayabilir: 40 − 15 = 25 BB.",
+    "yanilgi": "Bütün stack'ini kaybettiğini sanıp 0 demek.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "toplam",
+     "terimler": [
+      40,
+      -15
+     ]
+    }
+   },
+   {
+    "kimlik": "a7",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "İki oyuncunun stack'i eşit: ikisi de 30 BB. Hangisi doğru?",
+    "secenekler": [
+     "İkisi de birbirini kapsar; all-in olurlarsa kaybedenin turnuvası biter",
+     "Kimse kimseyi kapsamaz",
+     "Yalnızca büyük blind'deki oyuncu risktedir"
+    ],
+    "dogru": 0,
+    "neden": "Kapsamak, eşit ya da büyük stack'e sahip olmaktır; eşit stack'lerde ikisi de birbirini kapsar.",
+    "yanilgi": "Kapsamak için kesin olarak büyük stack gerektiğini sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "sayi",
+    "zorluk": 4,
+    "soru": "Üç oyuncu all-in: sen 50 BB, Ali 30 BB, Berk 20 BB. Bu elde en fazla kaç BB kaybedebilirsin?",
+    "dogru": 30,
+    "tolerans": 0,
+    "birim": "BB",
+    "neden": "Senin stack'in (50) ile en büyük rakip stack'inden (30) küçük olanı: 30 BB. Kalan 20 BB'n kimse karşılayamadığı için sana döner.",
+    "yanilgi": "Rakiplerin stack'lerini toplayıp 50 demek.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "efektif",
+     "stackler": [
+      50,
+      30
+     ]
+    }
+   },
+   {
+    "kimlik": "a9",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Aynı elde (sen 50, Ali 30, Berk 20 BB) potu kaybetsen bile elenmezsin.",
+    "dogru": true,
+    "neden": "En fazla 30 BB kaybedersin; 50 − 30 = 20 BB ile oyunda kalırsın.",
+    "yanilgi": "Çok oyunculu all-in'de rakip stack'lerinin toplanıp seni kapsayabileceğini sanmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "toplam",
+     "terimler": [
+      50,
+      -30
+     ],
+     "iddia": 20
+    }
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Sen 22 BB'sin. Elde 60 BB'lik ve 12 BB'lik iki rakip var. Hangisine karşı kaybettiğin bir all-in turnuvanı bitirebilir?",
+    "secenekler": [
+     "Yalnızca 60 BB'lik rakibe karşı",
+     "Yalnızca 12 BB'lik rakibe karşı",
+     "İkisine karşı da",
+     "Hiçbirine karşı"
+    ],
+    "dogru": 0,
+    "neden": "Yalnızca 60 BB'lik rakip seni kapsar. 12 BB'lik rakibe karşı en fazla 12 BB kaybedersin.",
+    "yanilgi": "Kısa stack'li rakibin de seni eleyebileceğini sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a11",
+    "tip": "sayi",
+    "zorluk": 5,
+    "soru": "Büyük blind 1.000. Sen 26.000 chip; elde 15.000 ve 9.000 chip'lik iki rakip var. Üçünüz de all-in olursanız en fazla kaç BB kaybedebilirsin?",
+    "dogru": 15,
+    "tolerans": 0,
+    "birim": "BB",
+    "neden": "En büyük rakip stack'i 15.000 chip; seninki daha büyük. 15.000 / 1.000 = 15 BB. Kaybetsen de 11 BB ile kalırsın.",
+    "yanilgi": "Rakip stack'lerini toplayıp 24 BB demek.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "efektif",
+     "stackler": [
+      "26.000",
+      "15.000"
+     ],
+     "bb": 1000
+    }
+   }
+  ]
+ },
+ "t1-d7": {
+  "anlatim": [
+   "Cash game'de kazandığın her chip ile kaybettiğin her chip aynı değerdedir. Turnuvada öyle değildir, çünkü ödül chip sayına göre değil, bitirdiğin sıraya göre dağıtılır. Chip'lerin, sıranı yükseltmeye yardım ettikleri ölçüde değerlidir.",
+   "Örnek: final masasında üç kişi kaldınız, ödül payları %50, %30 ve %20. Üçünüz de en az %20'yi garantilediniz ve bütün chip'leri toplayan oyuncu bile %50'den fazlasını alamaz. Yani chip'lerini iki katına çıkarmak ödül payını iki katına çıkarmaz; ama bütün chip'lerini kaybedersen %20 ile kalırsın.",
+   "Bu yüzden turnuvada kaybedilen chip, çoğu zaman kazanılan aynı sayıda chip'ten daha değerlidir: kaybetmek seni elenmeye ve sonraki bütün fırsatları kaçırmaya yaklaştırır, kazanmak ise ödül payını aynı oranda büyütmez. Bu etki turnuvanın başında genellikle küçüktür; ödül sıralarına yaklaştıkça, özellikle bubble'da ve final masasında büyür. İki kişi kaldığında ortadan kalkar.",
+   "Bunun masadaki etkisi “ICM pratikte ve balon” ünitesinde ele alınacak. Şimdilik sezgi yeter: aynı sayıda chip'i kazanma ve kaybetme ihtimalin eşitse, bu risk turnuvada ödül payın açısından çoğu zaman kötü bir anlaşmadır."
+  ],
+  "terimler": [
+   "Cash game",
+   "Bubble",
+   "Final masası"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Turnuvada ödül, bitirdiğin sıraya göre dağıtılır; elindeki chip sayısına göre değil.",
+    "dogru": true,
+    "neden": "Chip'ler yalnızca sıranı yükseltmeye yardım ettiği ölçüde değerlidir.",
+    "yanilgi": "Chip'leri doğrudan ödül payı gibi düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 1,
+    "soru": "Cash game'de kazanılan bir chip ile kaybedilen bir chip için hangisi doğru?",
+    "secenekler": [
+     "Aynı değerdedir",
+     "Kaybedilen daha değerlidir",
+     "Kazanılan daha değerlidir"
+    ],
+    "dogru": 0,
+    "neden": "Cash game'de chip'in değeri sabittir; turnuvadaki fark ödülün sıraya göre dağıtılmasından gelir.",
+    "yanilgi": "Turnuvadaki etkiyi cash game'e taşımak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "dogruYanlis",
+    "zorluk": 2,
+    "soru": "Final masasında üç kişi kaldı, paylar %50, %30, %20. Bütün chip'leri toplayan oyuncu bile %50'den fazlasını alamaz.",
+    "dogru": true,
+    "neden": "En büyük pay birincinin payıdır: %50.",
+    "yanilgi": "Bütün chip'lerin bütün ödüle denk geldiğini sanmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "odul",
+     "paylar": [
+      50,
+      30,
+      20
+     ],
+     "soru": "pay",
+     "sira": 1,
+     "iddia": 50
+    }
+   },
+   {
+    "kimlik": "a4",
+    "tip": "sayi",
+    "zorluk": 2,
+    "soru": "Aynı masada kalan üç oyuncunun her biri en az yüzde kaç ödül payını garantilemiştir?",
+    "dogru": 20,
+    "tolerans": 0,
+    "birim": "%",
+    "neden": "Üçüncü sıranın payı %20'dir; kalan herkes en az onu alır.",
+    "yanilgi": "Garantiyi sıfır sanmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "odul",
+     "paylar": [
+      50,
+      30,
+      20
+     ],
+     "soru": "pay",
+     "sira": 3
+    }
+   },
+   {
+    "kimlik": "a5",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Aynı masada chip'lerini iki katına çıkarırsan beklediğin ödül payı ne olur?",
+    "secenekler": [
+     "Büyür ama iki katına çıkmaz: herkes en az %20'yi garantilemiştir, birincilik de %50 ile sınırlıdır.",
+     "Tam iki katına çıkar",
+     "Hiç değişmez",
+     "Yarıya iner"
+    ],
+    "dogru": 0,
+    "neden": "Daha çok chip üst sıralara çıkma ihtimalini artırır, ama paylar sabit olduğu için payın chip'inle aynı oranda büyümez.",
+    "yanilgi": "Chip ile ödül payının birebir orantılı olduğunu sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Turnuvada kaybedilen chip, kazanılan aynı sayıda chip'ten çoğu zaman daha değerlidir.",
+    "dogru": true,
+    "neden": "Kaybetmek elenmeye yaklaştırır; kazanmak ödül payını aynı oranda büyütmez.",
+    "yanilgi": "Turnuvada da her chip'in aynı değerde olduğunu sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Kaybedilen chip'in kazanılan chip'ten daha değerli olması etkisi ne zaman genellikle en küçüktür?",
+    "secenekler": [
+     "Turnuvanın başında, ödül sıraları henüz uzaktayken",
+     "Bubble'da",
+     "Final masasında üç kişi kalmışken"
+    ],
+    "dogru": 0,
+    "neden": "Ödül sıralarına yaklaştıkça etki büyür; başta genellikle küçüktür.",
+    "yanilgi": "Etkinin turnuva boyunca aynı kaldığını sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "sayi",
+    "zorluk": 4,
+    "soru": "Bir elde %50 ihtimalle 20 BB kazanacak, %50 ihtimalle 20 BB kaybedeceksin. Bu durum çok kez tekrarlansa ortalama chip kazancın kaç BB olur?",
+    "dogru": 0,
+    "tolerans": 0,
+    "birim": "BB",
+    "neden": "0,5 × 20 − 0,5 × 20 = 0 BB. Chip olarak artı da eksi de değildir.",
+    "yanilgi": "Kazanma ihtimali yarı yarıya diye ortalamayı 10 BB sanmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "toplam",
+     "terimler": [
+      10,
+      -10
+     ]
+    }
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Bubble'da 20 BB'n var. Bir elde bütün chip'lerini koyup kazanırsan 40 BB'ye çıkacaksın, kaybedersen eleneceksin; ihtimaller eşit. Hangisi doğru?",
+    "secenekler": [
+     "Chip olarak ortalaman sıfırdır, ama ödül payın açısından bu risk genellikle zararlıdır",
+     "Chip ortalaması sıfır olduğu için ödül payına etkisi de sıfırdır",
+     "Kazanırsan ödül payın tam iki katına çıkar",
+     "Bubble'da elenmenin ödül payına etkisi yoktur"
+    ],
+    "dogru": 0,
+    "neden": "Kaybedersen ödül sıralarına giremeden elenirsin; kazanırsan payın iki katına çıkmaz. Bu yüzden chip olarak eşit bir risk, ödül payı açısından genellikle eksidir.",
+    "yanilgi": "Chip hesabını doğrudan ödül hesabı sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "İki kişi kaldığında, kaybedilen chip ile kazanılan chip'in değeri arasındaki fark ortadan kalkar.",
+    "dogru": true,
+    "neden": "İkisi de en az ikinciliğin payını almıştır; kalan tek fark birinciliktir ve her chip ona aynı ölçüde katkı yapar.",
+    "yanilgi": "Etkinin turnuvanın sonuna kadar büyüdüğünü sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a11",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Final masasında 4 kişi kaldı; paylar %40, %30, %20, %10. Sen en kısa stack'sin. Hangi ifade doğrudur?",
+    "secenekler": [
+     "Senden önce biri elenirse garanti payın 10 puan büyür; bütün chip'lerini riske atmanın bedeli chip sayısının gösterdiğinden büyüktür",
+     "Elenme sırası ödül payını etkilemez",
+     "Ödül sıçraması yalnızca birincilikte olur",
+     "Kısa stack olduğun için chip kaybetmenin bir bedeli yoktur"
+    ],
+    "dogru": 0,
+    "neden": "4.'lükten 3.'lüğe sıçrama 20 − 10 = 10 puandır. Elenirsen bu sıçramayı kaçırırsın.",
+    "yanilgi": "Kısa stack'in kaybedecek bir şeyi olmadığını sanmak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t1-d8": {
+  "anlatim": [
+   "Ortalama stack, turnuvada kalan toplam chip'in kalan oyuncu sayısına bölümüdür. Chip'ler turnuvadan çıkmadığı için toplam chip = başlangıç stack'i × giriş sayısıdır; re-entry'ler de birer giriştir (rebuy ile alınan chip varsa o da eklenir). Örnek: 200 giriş ve 20.000 chip'lik başlangıç stack'i: toplam 4.000.000 chip. 50 oyuncu kaldıysa ortalama 80.000 chip'tir; büyük blind 2.000 ise 40 BB.",
+   "Ortalama stack, kendi stack'ini sahayla karşılaştırmanı sağlar. Ama tek başına yeterli değildir: kararların için asıl önemli olan senin kaç BB'n olduğu ve turnuvanın hangi aşamada olduğudur.",
+   "Aşamaların kesin sınırı yoktur; yaygın bir ayrım şöyledir. Erken aşama: ilk seviyeler, çoğunlukla geç kayıt sürerken; blind'ler stack'lere göre küçüktür. Orta aşama: geç kayıt bitmiştir, blind'ler ve ante stack'lere göre büyümüştür, ödül sıralarına daha vardır. Geç aşama: bubble yaklaşır ya da geçilmiştir; ödül sıçramaları önem kazanır ve final masasına doğru gidilir.",
+   "Turnuva ilerledikçe ortalama stack BB cinsinden genellikle azalır: başta stack'ler çok derindir, geç aşamada ortalama çoğu zaman birkaç düzine BB'ye iner. Kesin değerler turnuvanın yapısına göre değişir."
+  ],
+  "terimler": [
+   "Ortalama stack",
+   "Geç kayıt",
+   "Bubble",
+   "Ödül sıçraması",
+   "Final masası"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Ortalama stack, kalan toplam chip'in kalan oyuncu sayısına bölümüdür.",
+    "dogru": true,
+    "neden": "Tanım budur: kalan chip / kalan oyuncu.",
+    "yanilgi": "Başlangıç stack'ini ortalama stack sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 1,
+    "soru": "Kalan toplam chip 600.000, kalan oyuncu 30. Ortalama stack kaç chip?",
+    "secenekler": [
+     "2.000",
+     "18.000",
+     "20.000",
+     "200.000"
+    ],
+    "dogru": 2,
+    "neden": "600.000 / 30 = 20.000 chip.",
+    "yanilgi": "Bölmede bir basamak kaydırmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "bolum",
+     "terimler": [
+      600000,
+      30
+     ]
+    }
+   },
+   {
+    "kimlik": "a3",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "100 giriş, başlangıç stack'i 10.000 chip. Turnuvadaki toplam chip kaçtır?",
+    "secenekler": [
+     "100.000",
+     "1.000.000",
+     "10.000.000",
+     "110.000"
+    ],
+    "dogru": 1,
+    "neden": "100 × 10.000 = 1.000.000 chip.",
+    "yanilgi": "Giriş sayısı ile stack'i toplamak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "carpim",
+     "terimler": [
+      100,
+      10000
+     ]
+    }
+   },
+   {
+    "kimlik": "a4",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Aynı turnuvada (100 giriş, 10.000 chip) 25 oyuncu kaldı. Ortalama stack kaç chip?",
+    "secenekler": [
+     "4.000",
+     "25.000",
+     "40.000",
+     "100.000"
+    ],
+    "dogru": 2,
+    "neden": "1.000.000 / 25 = 40.000 chip.",
+    "yanilgi": "Başlangıç stack'ini ortalama sanmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "ortalamaStack",
+     "baslangic": "10.000",
+     "giris": 100,
+     "kalan": 25
+    }
+   },
+   {
+    "kimlik": "a5",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Re-entry turnuvası: 150 farklı oyuncu ve 50 yeniden giriş; başlangıç stack'i 20.000 chip. 40 oyuncu kaldı. Ortalama stack kaç chip?",
+    "secenekler": [
+     "75.000",
+     "100.000",
+     "50.000",
+     "20.000"
+    ],
+    "dogru": 1,
+    "neden": "Giriş 150 + 50 = 200; toplam 200 × 20.000 = 4.000.000; 4.000.000 / 40 = 100.000 chip.",
+    "yanilgi": "Yeniden girişleri saymayıp 75.000 bulmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "ortalamaStack",
+     "baslangic": "20.000",
+     "giris": 200,
+     "kalan": 40
+    }
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Re-entry turnuvasında ortalama stack hesaplanırken yalnızca farklı oyuncu sayısı kullanılır; yeniden girişler sayılmaz.",
+    "dogru": false,
+    "neden": "Her yeniden giriş turnuvaya başlangıç stack'i kadar chip ekler; toplam chip giriş sayısıyla hesaplanır.",
+    "yanilgi": "Yeniden girişlerin chip eklemediğini sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "sayi",
+    "zorluk": 3,
+    "soru": "Ortalama stack 60.000 chip, büyük blind 2.000. Ortalama stack kaç BB?",
+    "dogru": 30,
+    "tolerans": 0,
+    "birim": "BB",
+    "neden": "60.000 / 2.000 = 30 BB.",
+    "yanilgi": "Chip sayısını küçük blind'e bölmek.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "bolum",
+     "terimler": [
+      60000,
+      2000
+     ]
+    }
+   },
+   {
+    "kimlik": "a8",
+    "tip": "eslestirme",
+    "zorluk": 4,
+    "soru": "Aşamayı tipik görünümüyle eşleştir.",
+    "secenekler": [
+     [
+      "Erken aşama",
+      "Geç kayıt sürüyor, blind'ler stack'lere göre küçük"
+     ],
+     [
+      "Orta aşama",
+      "Geç kayıt bitti, ödül sıralarına daha var"
+     ],
+     [
+      "Geç aşama",
+      "Bubble yakın ya da geçildi, final masasına gidiliyor"
+     ]
+    ],
+    "neden": "Aşamaların kesin sınırı yoktur; bu eşleştirme yaygın ayrımı izler.",
+    "yanilgi": "Aşamayı yalnızca geçen süreyle tanımlamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a9",
+    "tip": "sayi",
+    "zorluk": 4,
+    "soru": "200 giriş, başlangıç stack'i 15.000 chip; 60 oyuncu kaldı; büyük blind 2.500. Ortalama stack kaç BB?",
+    "dogru": 20,
+    "tolerans": 0,
+    "birim": "BB",
+    "neden": "Toplam 200 × 15.000 = 3.000.000; ortalama 3.000.000 / 60 = 50.000 chip; 50.000 / 2.500 = 20 BB.",
+    "yanilgi": "Ortalamayı bulduktan sonra BB'ye çevirmeyi unutmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "ortalamaStack",
+     "baslangic": "15.000",
+     "giris": 200,
+     "kalan": 60,
+     "bb": 2500
+    }
+   },
+   {
+    "kimlik": "a10",
+    "tip": "sayi",
+    "zorluk": 5,
+    "soru": "100 giriş, başlangıç stack'i 10.000 chip; 20 oyuncu kaldı. Stack'in 45.000 chip. Stack'in, ortalama stack'in yüzde kaçıdır?",
+    "dogru": 90,
+    "tolerans": 0,
+    "birim": "%",
+    "neden": "Ortalama 1.000.000 / 20 = 50.000; 45.000 / 50.000 = %90. Ortalamanın biraz altındasın.",
+    "yanilgi": "Başlangıç stack'ine göre oranlayıp %450 bulmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "ortalamaStack",
+     "baslangic": "10.000",
+     "giris": 100,
+     "kalan": 20,
+     "stack": "45.000"
+    }
+   },
+   {
+    "kimlik": "a11",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Ortalama stack'in BB cinsinden azalması, turnuvanın ilerlediğini gösteren işaretlerden biridir.",
+    "dogru": true,
+    "neden": "Blind'ler kalan oyuncu sayısının azalmasından daha hızlı büyüdükçe ortalama stack BB cinsinden genellikle azalır.",
+    "yanilgi": "Ortalama stack chip olarak arttığı için turnuvanın derinleştiğini sanmak.",
     "dogrulamaGerekli": false
    }
   ]

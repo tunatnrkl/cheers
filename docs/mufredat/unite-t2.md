@@ -1,5 +1,7 @@
 # Ünite t2 · Stack'i ölçmek: öz denetim
 
+> **Emekli (2026-12-09, Adım 0).** Bu ünite turnuva pistinden kaldırıldı; içeriği t1'e taşındı (`docs/poker-uzman/tasarim.md` 1.3 ve 5.1): t2-d3 → t1-d6 "Efektif stack ve kapsama", t2-d5 → t1-d7 "Chip'in değeri sabit değil", t2-d4 → t1-d8 "Aşamalar: erken, orta, geç ve balon". t2-d1 t1-d3'e birleşir, t2-d2 (M oranı) silindi; t2-k, t2-r, t2-t kalktı. `scripts/mufredat/icerik/t2.json` silindi. Ünite kimliği `t2` ve ders kimlikleri `t2-*` emeklidir, bir daha kullanılmaz (`iskelet.py` `EMEKLI` denetler). Aşağıdaki rapor tarihî kayıttır.
+
 Kaynak: `scripts/mufredat/icerik/t2.json`. 8 ders (5 normal + kontrol + tekrar + `t2-t` Turnuva seviye 1-2 testi, kapsam "pist": turnuva pistinde o1, o2, t1, o3, t2), 95 alıştırma; hepsi `dogrulamaGerekli: false`. Spot tipi kullanılmadı.
 
 | Ders | Tür | Paragraf | Alıştırma | Tipler | Zorluk | Denetimli | dogrulamaGerekli | Sözlük terimleri |

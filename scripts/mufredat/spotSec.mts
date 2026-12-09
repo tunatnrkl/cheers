@@ -81,9 +81,16 @@ export function icerikOku(): Record<string, Record<string, { alistirmalar: Al[] 
   return s;
 }
 
-/** Masada karar düğümleri dışında, müfredatta kullanılan spot kimlikleri */
+/**
+ * Derse ayrılmış spotlar: bugün hiçbir derste değil ama bir derse taşınacak; masada karar setine girmez.
+ * Emekli "Fiyat: gereken equity" dersinin iki all-in'e call spotu "BB'den call" dersine yeni kimlikle taşınacak
+ * (docs/poker-uzman/tasarim.md 2.4, t6-d4). Ayrılmasa t6-m seçimi değişirdi; t6-m aynen kalır.
+ */
+export const AYRILMIS = new Set(["s6-SB-33", "s10-BTN-J7o"]);
+
+/** Masada karar düğümleri dışında, müfredatta kullanılan (ya da bir derse ayrılmış) spot kimlikleri */
 export function kullanilanSpotlar(icerik = icerikOku()): Set<string> {
-  const k = new Set<string>();
+  const k = new Set<string>(AYRILMIS);
   for (const dersler of Object.values(icerik))
     for (const [kim, d] of Object.entries(dersler)) if (!kim.endsWith("-m")) for (const a of d.alistirmalar) if (a.spotKimlik) k.add(a.spotKimlik);
   return k;

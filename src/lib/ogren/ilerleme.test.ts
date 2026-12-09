@@ -50,7 +50,7 @@ const sirayla = (kimlikler: string[], simdi = gun(1)) => kimlikler.reduce((d, k)
 describe("örnek müfredat", () => {
   it("ders ve alıştırma düzeyinde doğrulayıcıdan geçer (ölçek kuralı hariç)", () => {
     const baglam = { terimler: new Set(GLOSSARY.map((g) => g.term)), spotKimlikleri: new Set(HANDS.map((h) => h.id)) };
-    const hatalar = dogrula(ORNEK_MUFREDAT, baglam).filter((h) => !/pist 10 ile 14 ünite içermeli/.test(h));
+    const hatalar = dogrula(ORNEK_MUFREDAT, baglam).filter((h) => !/pist \d+ ile \d+ ünite içermeli/.test(h));
     expect(hatalar).toEqual([]);
   });
 
@@ -110,7 +110,7 @@ describe("gerçek müfredat (iskelet) ile uyum", () => {
       expect(s).toBe(icerikVar(g, d) ? "acik" : "yakinda");
       expect(acilabilir(g, bosDurum(), d.kimlik)).toBe(icerikVar(g, d));
     }
-    expect(n).toBe(193); // Dalga 4: 4 "Masada karar" düğümü + c8-d7 + o1-d6
+    expect(n).toBe(283); // Dalga 4: 4 "Masada karar" düğümü + c8-d7 + o1-d6; Adım 0: 16 ünitelik turnuva haritası (t2 emekli, t7–t17 yeni)
     expect(acilabilir(g, bosDurum(), "c9-d1")).toBe(true);
   });
 });

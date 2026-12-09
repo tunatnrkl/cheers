@@ -192,7 +192,7 @@
  },
  "t5-d2": {
   "anlatim": [
-   "All-in iki yolla kazandırır. Birincisi: herkes fold eder ve potu hemen alırsın. Rakiplerin fold etmesinin sana kazandırdığı bu paya fold equity denir. İkincisi: biri call eder, kartlar sonuna kadar açılır ve elin kazanır; burada elinin equity'si (“Ante ile BB savunması” dersi) işe yarar. İyi bir push ikisini birleştirir.",
+   "All-in iki yolla kazandırır. Birincisi: herkes fold eder ve potu hemen alırsın. Rakiplerin fold etmesinin sana kazandırdığı bu paya fold equity denir. İkincisi: biri call eder, kartlar sonuna kadar açılır ve elin kazanır; burada elinin equity'si (“BB savunması” dersi) işe yarar. İyi bir push ikisini birleştirir.",
    "Fold equity'yi ölçmenin en sade yolu başabaş fold oranıdır (“Ante'li potta çalma” dersi): risk / (risk + mevcut pot). Örnek: BB ante 1 BB, pot 2,5 BB, UTG'den 10 BB push: 10 / 12,5 = %80. Bu hesap call edildiğinde hiç kazanmadığını varsayar; görüldüğünde de bir equity payın olduğu için gerçekte daha az fold yeter.",
    "Stack kısaldıkça fold equity azalır, çünkü rakibin call fiyatı ucuzlar. SB 10 BB ile itince BB 9 BB ödeyip 21 BB'lik pota girer: gereken equity 9 / 21 ≈ %42,9. SB 6 BB ile itince 5 / 13 ≈ %38,5 yeter. Daha az equity yettiği için BB daha çok elle call eder. Bu yüzden çok kısa stack'te push'un kazancı daha çok görüldüğündeki equity'den gelir.",
    "Fold equity'yi başka şeyler de etkiler: arkanda kaç oyuncu olduğu (her biri fold etmeli), rakiplerin eğilimleri ve stack'leri. Stack'in 1–2 BB'ye inerse fold equity'n neredeyse kalmaz."
@@ -619,7 +619,7 @@
  },
  "t5-d4": {
   "anlatim": [
-   "6 BB ve altında el başındaki pot (BB ante 1 BB ile 2,5 BB) stack'inin %40'ından fazlasıdır. Beklemenin bedeli de büyüktür: 6 kişilik masada bir tur (SB, BB ve BB ante) 2,5 BB tutar; 6 BB'de M oranın 2,4'tür (“M oranı” dersi), yani kabaca iki tur sonra stack'in tükenir.",
+   "6 BB ve altında el başındaki pot (BB ante 1 BB ile 2,5 BB) stack'inin %40'ından fazlasıdır. Beklemenin bedeli de büyüktür: 6 kişilik masada bir tur (SB, BB ve BB ante) 2,5 BB tutar; 6 BB'de M oranın 2,4'tür, yani kabaca iki tur sonra stack'in tükenir.",
    "Push'un fiyatı da değişir: risk küçük, pot görece büyük. Başabaş fold oranı 15 BB'de 15 / 17,5 ≈ %85,7, 10 BB'de %80, 6 BB'de 6 / 8,5 ≈ %70,6. Daha az fold yeterli olduğu için daha çok el kârlı hâle gelir.",
    "Öte yandan rakipler daha ucuza call ettiği için daha geniş call eder (“Fold equity” dersi); kazanç daha çok görüldüğündeki equity'den gelir. Bu yüzden genişleyen aralığa önce rastgele ele karşı iyi duran eller girer: as'lı ve papazlı eller, çiftler, iki yüksek kartlı eller. Cheers'ın aralıklarında 6 BB'de UTG ~%20, HJ ~%25, CO ~%33, BTN ~%48, SB ~%68 iter.",
    "Genişlemek her eli itmek demek değildir: 6 BB'de bile UTG'den J6o gibi eller aralığın dışında kalır. Aynı koltukta 15 BB'den 6 BB'ye inerken aralık adım adım genişler; 10 BB'de itilen her el 6 BB'de de itilir."
@@ -850,7 +850,7 @@
    "15 BB, push/fold tanımındaki sınırın (kabaca 10–12 BB) biraz üstündedir. Burada ilk girişte iki makul seçenek vardır: küçük açılış (2–2,2 BB) ya da doğrudan all-in. Cheers'ın aralıkları 15 BB için de bir push aralığı verir (UTG ~%9, HJ ~%12, CO ~%17, BTN ~%26, SB ~%40). Cheers'ın 15 BB push aralığı salt push/fold modelidir; AA gibi küçük açılışla oynanabilecek elleri de içerir. Hangi ellerin küçük açılışla oynanacağına dair bir verimiz yok; aşağıdakiler genel kabul gören yönlerdir.",
    "Push'un öne çıktığı eller: görüldüğünde makul equity taşıyan ama küçük açılıştan sonra gelen resteal'e (“Resteal: 3-bet all-in” dersi) karşı rahat devam edemeyeceğin eller. Özellikle geç pozisyonda küçük ve orta çiftler, AJo ve ATo gibi as'lı eller tipik örneklerdir. Bu elleri 2,2 BB'ye açıp arkadan gelen all-in'e fold etmek stack'inin yaklaşık %15'ini kaybettirir; all-in ise fold equity'yi tam kullanır.",
    "Küçük açılışın öne çıktığı eller: çok güçlü eller (ör. AA, KK). All-in'e call etmekten memnunsun; küçük açılış daha zayıf ellerin devam etmesine ya da all-in yapmasına izin verir. Bazı oyuncular geç pozisyonda all-in gelirse fold edecekleri ellerle de küçük açar; risk 2,2 BB ile sınırlı kalır.",
-   "Bu kesin bir tablo değil, bir yöndür. Masada sık resteal yapan oyuncular varsa orta güçteki eller için push daha çekicidir; blind'ler çok sık fold ediyorsa küçük açılış aynı işi daha ucuza yapar. 25 BB'de ise all-in çoğunlukla fazla risklidir; orada küçük açılış standarttır (“Turnuvada açılış boyutu” dersi)."
+   "Bu kesin bir tablo değil, bir yöndür. Masada sık resteal yapan oyuncular varsa orta güçteki eller için push daha çekicidir; blind'ler çok sık fold ediyorsa küçük açılış aynı işi daha ucuza yapar. 25 BB'de ise all-in çoğunlukla fazla risklidir; orada küçük açılış standarttır (“Açılış boyutu” dersi)."
   ],
   "terimler": [
    "Open (açılış)",
@@ -1267,7 +1267,7 @@
   "anlatim": [
    "Push/fold'da oyun iki aralığa iner: kısa stack'in push aralığı ve rakibin call aralığı (all-in'e call ettiği ellerin tamamı). Nash dengesi, iki tarafın da yalnızca kendi stratejisini değiştirerek daha fazla kazanamadığı strateji çiftidir: push eden, call edenin aralığına karşı en iyisini yapıyordur; call eden de push edenin aralığına karşı. \"Nash push/fold tabloları\" bu dengeyi stack'e ve koltuğa göre listeler.",
    "Dengenin önemli bir özelliği sömürülemezliktir: iki oyunculu durumda (ör. SB–BB) denge aralığıyla itersen, rakip call aralığını nasıl değiştirirse değiştirsin senin beklenen kazancını denge değerinin altına düşüremez. Arkanda birden çok oyuncu varken bu garanti tam değildir. Sömürülemezlik en çok kazanmak demek değildir: rakip çok sık fold ediyorsa daha geniş, çok sık call ediyorsa daha dar itmek daha kârlı olabilir; dengeden bilinçli sapmaya exploit (sömürü) denir.",
-   "Tablolar varsayımlara dayanır: (1) Yalnızca chip sayılır (chip EV); ödül yapısını hesaba katmaz, yani bubble ve final masası baskısı yoktur. Ayrıntısı “ICM temeli” ünitesindedir. (2) Rakip de dengede oynar. (3) Belirli bir ante yapısı, oyuncu sayısı ve çoğunlukla herkesin aynı efektif stack'i. (4) Yalnızca all-in ya da fold vardır; küçük açılış ve limp yoktur.",
+   "Tablolar varsayımlara dayanır: (1) Yalnızca chip sayılır (chip EV); ödül yapısını hesaba katmaz, yani bubble ve final masası baskısı yoktur. Ayrıntısı “ICM pratikte ve balon” ünitesindedir. (2) Rakip de dengede oynar. (3) Belirli bir ante yapısı, oyuncu sayısı ve çoğunlukla herkesin aynı efektif stack'i. (4) Yalnızca all-in ya da fold vardır; küçük açılış ve limp yoktur.",
    "Bu yüzden tablolar kaynağa ve varsayıma göre değişir; tek bir \"doğru yüzde\" yoktur. Bu müfredat Nash yüzdesi vermez. Cheers'ın push aralıkları da Nash tablosu değildir: kendi hesabımızla üretilmiş temkinli, yaklaşık çalışma aralıklarıdır."
   ],
   "terimler": [
@@ -1311,7 +1311,7 @@
     "zorluk": 2,
     "soru": "Nash push/fold tabloları ödül yapısını (ICM) hesaba katar.",
     "dogru": false,
-    "neden": "Tablolar yalnızca chip sayar (chip EV); ödül baskısı “ICM temeli” ünitesinde ele alınır.",
+    "neden": "Tablolar yalnızca chip sayar (chip EV); ödül baskısı “ICM pratikte ve balon” ünitesinde ele alınır.",
     "yanilgi": "Tabloyu bubble'da olduğu gibi kullanmak.",
     "dogrulamaGerekli": false
    },
@@ -1413,7 +1413,7 @@
     "zorluk": 5,
     "soru": "Bubble'da kısa stack'sin. Nash push/fold tablosunu olduğu gibi kullanmanın sakıncası nedir?",
     "secenekler": [
-     "Tablo ödül yapısını hesaba katmaz; ICM baskısı aralıkları değiştirir (“ICM temeli” ünitesi)",
+     "Tablo ödül yapısını hesaba katmaz; ICM baskısı aralıkları değiştirir (“ICM pratikte ve balon” ünitesi)",
      "Tablo bubble için ayrıca hesaplanmıştır",
      "Hiçbir sakıncası yoktur"
     ],
@@ -1634,7 +1634,7 @@
     "zorluk": 5,
     "soru": "Nash push/fold tabloları bubble'daki ödül baskısını hesaba katar.",
     "dogru": false,
-    "neden": "Tablolar chip EV ile hesaplanır; ödül baskısı “ICM temeli” ünitesinde.",
+    "neden": "Tablolar chip EV ile hesaplanır; ödül baskısı “ICM pratikte ve balon” ünitesinde.",
     "yanilgi": "Denge tablosunu her aşamada aynen kullanmak.",
     "dogrulamaGerekli": false
    },
@@ -1781,7 +1781,7 @@
      "Yalnızca all-in ya da fold"
     ],
     "dogru": 0,
-    "neden": "Tablolar ödül yapısını hesaba katmaz; bu yüzden bubble'da ayrıca düşünmek gerekir (“ICM temeli” ünitesi).",
+    "neden": "Tablolar ödül yapısını hesaba katmaz; bu yüzden bubble'da ayrıca düşünmek gerekir (“ICM pratikte ve balon” ünitesi).",
     "yanilgi": "Tabloyu ICM'li sanmak.",
     "dogrulamaGerekli": false
    },

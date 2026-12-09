@@ -14,6 +14,11 @@ export type SpotTanimi = {
   /** Aksiyon geçmişi (biçim: src/lib/poker/replay.ts) */
   aksiyonlar: string[];
   ante?: number;
+  /**
+   * İsteğe bağlı koltuk stack'leri (BB): verilen koltuk `stackBB` yerine bu stack'le başlar (kapsama, kısa stack
+   * all-in'i, ICM). Yoksa herkes `stackBB` ile başlar. Stack farkı kararı belirliyorsa soru metninde de yazılır.
+   */
+  stacklar?: Partial<Record<"UTG" | "HJ" | "CO" | "BTN" | "SB" | "BB", number>>;
   /** Rakibin ARALIĞI, sade Türkçe. Somut bir el asla yazılmaz. */
   rakipAraligi: string;
 };

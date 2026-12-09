@@ -22,6 +22,27 @@ describe("müfredat olgu denetimi (scripts/mufredat/denetle.mts)", () => {
     expect(() => execFileSync("python3", [path.join(kok, "scripts/mufredat/iskelet.py"), "--kontrol"], { stdio: "pipe" })).not.toThrow();
   });
 
+  it("emekli kimlikler (tasarim.md 5.3/1) haritada yok; iskelet.py yeniden kullanımı reddeder (negatif test)", () => {
+    const EMEKLI = ["t1-d4", "t2-d1", "t2-d2", "t2-d3", "t2-d4", "t2-d5", "t2-k", "t2-r", "t2-t", "t6-d1"];
+    const mm = veri as unknown as { uniteler: { kimlik: string; dersler: { kimlik: string }[] }[] };
+    const kimlikler = new Set(mm.uniteler.flatMap((u) => [u.kimlik, ...u.dersler.map((d) => d.kimlik)]));
+    expect([...EMEKLI, "t2"].filter((k) => kimlikler.has(k))).toEqual([]);
+    // iskelet.py'nin denetimini doğrudan çağırır: geçerli harita geçer; emekli ders, ünite ya da içerik kimliği hata verir.
+    const py = (govde: string) =>
+      execFileSync("python3", ["-B", "-c", `import importlib.util as u, sys
+s = u.spec_from_file_location("iskelet", sys.argv[1]); i = u.module_from_spec(s); s.loader.exec_module(i)
+assert i.EMEKLI == set(${JSON.stringify(EMEKLI)}) and i.EMEKLI_UNITE == {"t2"}
+${govde}`, path.join(kok, "scripts/mufredat/iskelet.py")], { stdio: "pipe" }).toString();
+    expect(() => py(`i.emekli_denetle([("t1", ["t1-d1", "t1-d3"])], {"t1-d1": {}})`)).not.toThrow();
+    expect(() => py(`i.emekli_denetle([("t1", ["t1-d1", "t1-d4"])], {})`)).toThrow(/emekli ders kimliği haritada: t1-d4/);
+    expect(() => py(`i.emekli_denetle([("t2", ["t2-d9"])], {})`)).toThrow(/emekli ünite kimliği haritada: t2/);
+    expect(() => py(`i.emekli_denetle([], {"t6-d1": {}})`)).toThrow(/içerik dosyasında: t6-d1/);
+    expect(() => py(`i.emekli_denetle([], {"t2-d7": {}})`)).toThrow(/içerik dosyasında: t2-d7/);
+    // Uçtan uca: içerik dosyası emekli bir dersi taşırsa build durur.
+    expect(() => py(`i.build({"t1-d4": {"alistirmalar": []}})`)).toThrow(/emekli kimlik yeniden kullanılamaz/);
+    expect(() => py(`i.build({})`)).not.toThrow();
+  });
+
   const temel = { kimlik: "a1", soru: "", neden: "", yanilgi: "" };
   const s = (soru: string, secenekler: string[], dogru: number, denetim: Al["denetim"]): Al => ({ ...temel, tip: "secmeli", soru, secenekler, dogru, denetim });
 
