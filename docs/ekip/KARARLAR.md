@@ -234,3 +234,13 @@ Açık sorulara kararlar (tasarım bölüm 6):
 7. Taşınan t2 derslerinin tamamlama kaydı: taşınmaz (kayıt silinmiyor, değişmez 2 sağlanıyor; eş ad tablosunun kod yükü faydasından büyük).
 
 Adım 0 ve yazar gruplarının kapısında ayrıca istenecek: `dogrula.ts` pist bazlı sınır testi; `stacklar` için mevcut spotların değişmediği kanıtı; Kurulum metni önce/sonra ekran görüntüsü; her ünite raporunda ikinci uzman örneklemi (ders başına ≥2 alıştırma) ve `tasarim.md` bölüm 7'deki "yazarlara ek kural"ın uygulandığı.
+
+## 2026-12-09 · Adım 0 (turnuva haritası, kod, sözlük) · TASLAK, Onay Ajanı kapısı bekliyor
+
+Uygulayan ajanın kanıt özeti (karar değildir; kapı Onay Ajanı'nındır). Ayrıntı: `docs/poker-uzman/tasarim.md` 5.1 ve 5.2 "Adım 0 sonrası yazar notu".
+- Harita: turnuva pisti 20 ünite (o1, o2, t1, o3, o4, t3–t17), 132 turnuva dersi; t7–t17 "hazırlanıyor". Emekli kimlikler (`t1-d4`, `t2-*`, `t6-d1`, ünite `t2`) `iskelet.py`'de denetleniyor; negatif test kırmızıya düşürülerek denendi.
+- İçerik: t2-d3/d5/d4 → t1-d6/d7/d8 mekanik taşındı; t1-d4 ve t6-d1 çıktı; hesap alıştırmalarına dokunulmadı (A grubu). `t6-m` aynen (iki spot `spotSec.mts`'de t6-d4'e ayrıldı).
+- `dogrula.ts` pist sınırı pist bazlı (turnuva 10–20, cash 10–14), testli. `stacklar`: doğrulayıcı + test; mevcut 146 satır içi ve bağlı spotun masa verisi ve özeti önce/sonra bayt aynı.
+- `seviyeOku`: "2 yıldır oynuyorum" → 6, "6 aydır" → 3, "iyiyim" → 6, "iyi değilim" 6 değil. Kısa test tavanı turnuva 6 (bugün bantlar 1, 3, 5; seviye 6 içeriği gelince 1, 3, 5, 6).
+- Kurulum (değişmez 9, beklenen fark): ipucu metni tasarımdaki gibi; placeholder 390 px'te taştığı için "ör. “6”, “2 yıldır” ya da “orta seviyedeyim”" olarak kısaltıldı. 390x844 ve 1440x900 önce/sonra: fark yalnızca bu iki metin satırının pikselleri, sayfa boyu ve ipucu satır sayısı (390'da 2, 1440'ta 1) aynı. Seviye listesindeki ünite adları yeni haritadan gelir (içerik farkı; seviye 6–10 satırları uzadı).
+- Kapılar: `tsc`, `vitest` (834), `iskelet.py --kontrol`, `denetle.mts`, statik derleme, `baglanti-tara` (0 hata) yeşil.

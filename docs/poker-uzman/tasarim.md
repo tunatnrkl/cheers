@@ -1062,6 +1062,33 @@ Seviye testleri t8-t, t10-t, t12-t, t14-t, t17-t gruplar arası içerik istediğ
 6. Ünite raporu yazıldı; ikinci bir uzman ajan (aynı skill, bağımsız) her dersten en az 2 alıştırmayı denetledi ve bulguları raporda.
 7. Emekli kimlik ve eski alıştırma kimliği yeniden kullanılmadı (5.3).
 
+#### Adım 0 sonrası yazar notu (2026-12-09)
+
+Adım 0 tamamlandı (dal `claude/wizardly-meitner-ch8abk`). Harita `iskelet.py`'de, üretilen hâli `docs/mufredat/01-iskelet.md`'de: ders kimlikleri, başlıklar, kazanımlar ve önkoşullar oradan okunur. Yazar grupları başka bir hazırlık beklemeden başlayabilir.
+
+**İçerik dosyaları ve `iskelet.py`'nin okuması.** `iskelet.py` `scripts/mufredat/icerik/*.json` dosyalarının hepsini ad sırasıyla okur; dosya adı ünite kimliğidir (`t9.json` → `t9`). Biçim: `{"t9-d1": {"anlatim": [...], "terimler": [...], "alistirmalar": [...]}, ...}`. Kurallar (betik ihlalde durur): her anahtar `<ünite>-` ile başlar ve haritada vardır (`t7-d1`…`t7-d9`, `t7-k`, `t7-r`; ders sayıları 2.4–2.5'teki gibi); yalnızca bu üç alan; aynı kimlik iki kez yok; emekli kimlik (`t1-d4`, `t2-*`, `t6-d1`, ünite `t2`) yok. Dosyada bulunan ders "dolu" olur ve tam doğrulamaya girer (anlatım 2–4 paragraf, 8–12 alıştırma, ≥3 tip, artan zorluk; kontrol/test ≥8); dosyada olmayan ders "hazırlanıyor" kalır. Yani dosya kısmi olabilir, ama içine yarım ders konmaz.
+
+| Grup | Dosyalar | Durum |
+|---|---|---|
+| A | `t1.json`, `t3.json`, `t4.json`, `t5.json`, `t6.json` | Var. `t1.json`: d1, d2, d3, d5, d6, d7, d8, k, r (d6–d8 eski t2-d3/d5/d4 içeriği, alıştırmalar olduğu gibi). `t6.json`: d2–d6, k, r, t, m (d1 çıktı). Hesap alıştırmaları yerinde, A çıkarır. |
+| B | `t7.json`, `t8.json`, `t9.json`, `t12.json` | Yok; grup oluşturur. |
+| C | `t10.json`, `t11.json`, `t13.json` | Yok; grup oluşturur. |
+| D | `t14.json`, `t15.json`, `t16.json`, `t17.json` | Yok; grup oluşturur. |
+
+Seviye testleri (`t8-t`, `t10-t`, `t12-t`, `t14-t`, `t17-t`) birleştirme adımına kalır: yazar dosyasına koymaz. `docs/mufredat/unite-t*.md` raporları da grup oluşturur (B–D için yok; A için `unite-t1.md`, `unite-t3.md`… var, `unite-t2.md` emekli notlu).
+
+**Hazır olan kod.** Pist sınırı turnuva 10–20 (`dogrula.ts`). Spot şemasında isteğe bağlı `stacklar: {"SB": 12}` (geçerli koltuk, pozitif sayı; masa ve özet buna göre çizilir; stack farkı kararı belirliyorsa soru metninde de yaz). Sözlükte 4.8 terimleri şu adlarla: "Maniac", "Balina (whale)", "Eğlence oyuncusu (fish)", "Reg (düzenli oyuncu)", "Kova (bucketing)", "Aralık bahsi (range bet)", "Delayed c-bet", "Tavanlı aralık (capped range)", "BvB (blind'e karşı blind)", "PKO (progressive knockout)", "Ladder (basamak atlamak)", "Min-cash", "Turbo / hyper", "VPIP / PFR", "Popülasyon eğilimi", "Kalın value", "Sonuç odaklı düşünme"; reshove ve flat call için `terimler`'e "Resteal" ve "Cold call" yazılır (eş ad). Turnuvaya özgü yerleştirme ve bant testleri ileri bölümü boş bir kopyada çalışır; ileri üniteler doldukça paylaşılan testler kırmızıya düşmez (t7'ye örnek bir dolu dersle denendi: 834 test yeşil). Kısa test bantları bugün 1, 3, 5; seviye 6 içeriği (t7 ya da t8) gelince kendiliğinden 1, 3, 5, 6 olur (tavan 6).
+
+**Dikkat (dosya çakışması).** `scripts/mufredat/spotSec.mts` "Masada karar" setlerini (`c5-m`, `c8-m`, `t5-m`, `t6-m`) drills.json'dan, **herhangi bir derste kullanılmayan** spotlardan sabit tohumla seçer; dalga 4 testi bunun güncel olduğunu denetler. Bir ders drills.json spotuna (`r-…`, `o-…`, `p…-…`, `s…-…`) `spotKimlik` ile bağlanırsa aday listesi değişir ve `t5.json`/`t6.json` (A grubunun) ya da cash dosyaları yeniden üretilmek zorunda kalır. Bu yüzden B, C, D **drills.json spotlarına bağlanmaz**: satır içi `spot` yazar; kısa stack push kararlarında betikli denetim satır içi spotla da çalışır (`denetim: {"tur": "push", "stack": 15, "poz": "SB", "el": "K9o"}`; push listeleri 6, 10 ve 15 BB içindir; betik satır içi spotun koltuk/el/stack'ini denetimle karşılaştırmaz, eşlemeyi yazar yapar). `callShove` denetimi drills kimliği ister; gerekirse birleştirme adımına bırakılır. hands.ts kimliklerine (`t01`–`t26`, `c…`) bağlanmak serbesttir (spotSec onları kullanmaz). A grubu drills spotu eklerse `node scripts/mufredat/spotSec.mts` ile `t5-m`/`t6-m`'yi kendi dosyalarında yeniden üretir.
+
+**A grubuna ayrıca.**
+- Başlık ve kazanımlar yeni haritaya geçti, içerik eski: `t1-d3` (artık "Stack'i BB ile oku: blind, ante, seviye"; içerik hâlâ eski "Blind seviyeleri"; eski "Ante ve BB ante" dersinin özü buraya yazılacak, "BB ante" terimi şu an hiçbir derste yok), `t1-d5` "Ödül yapısı: para üst sıralarda", `t3-d3` "Açılış boyutu", `t3-d5` "BB savunması", `t6-d3` "Hangi el hangi aralığa karşı iyi". Ünite adları: "Turnuva temelleri", "Derin stack: açılış ve savunma", "Orta stack: 3-bet/fold ve resteal"; t6 seviye 5, `t6-t` "Turnuva seviye 5 testi".
+- Mekanik atıf düzeltmeleri yapıldı (emekli/yeniden adlandırılan derslere "“…” dersi" atıfları ve "ICM temeli" ünitesi → "ICM pratikte ve balon"). Kalan içerik borçları: `t1-k` anlatımı "ünitenin beş dersinden" diyor (artık yedi); `t1-k`, `t1-r`, `t6-k`, `t6-r`, `t6-t` emekli derslerin (ante hesabı, gereken equity) sorularını taşıyabilir; t1-d6/7/8'in hesap soruları (ortalama stack yüzdesi vb.) yerinde.
+- `t6-d1`'in iki all-in'e call spotu `s6-SB-33` ve `s10-BTN-J7o`'dur (2.4'te "A7o" yazıyor; doğrusu J7o). `spotSec.mts` bunları `AYRILMIS` kümesinde tutar, `t6-m` değişmesin diye; `t6-d4`'e yeni alıştırma kimliğiyle (ör. `a12`, `a13`) taşındığında küme olduğu gibi kalabilir.
+- `t3-d1` önkoşulu `t1-k` + `o4-d4` (t2-k çıktı); `t4-d1` önkoşulu `t1-d3` + `t3-d2`.
+
+**Her grup bitirirken** (5.2 ortak talimat): `python3 scripts/mufredat/iskelet.py && node scripts/mufredat/denetle.mts && npx vitest run` yerelde yeşil; üretilen `src/data/mufredat.json` ve `docs/mufredat/01-iskelet.md` commit edilmez (`git checkout -- src/data/mufredat.json docs/mufredat/01-iskelet.md`). Not: bu iki dosya commit edilmediği sürece grubun dalında `iskelet.py --kontrol` testi kırmızıdır; bu beklenen durumdur ve birleştirme adımında üretilir. Grup dalında yeşil test isteniyorsa üretilen dosyalar ayrı, en son commit'e konur ve birleştirmede yeniden üretilir (çakışma olursa üretilen dosyada `iskelet.py` yeniden çalıştırılır).
+
 ### 5.3 Kullanıcı ilerlemesinin korunması (`cheers:ogren:v2`)
 
 Kod okundu (`src/lib/ogren/ilerleme.ts`, `depo.ts`, `DersEkrani.tsx`):
