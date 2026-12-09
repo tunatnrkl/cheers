@@ -55,7 +55,8 @@ function lastAction(r: Replay, s: Seat) {
   return null;
 }
 
-export function PokerTable({ hand, r }: { hand: Hand; r: Replay }) {
+/** `ozet` verilirse masa tek bir görsel olarak okunur (role="img", aria-label = özet); koltuk ve kart metinleri ekran okuyucudan gizlenir. */
+export function PokerTable({ hand, r, ozet }: { hand: Hand; r: Replay; ozet?: string }) {
   const heroIdx = SEATS.indexOf(hand.heroPos);
   const board = splitCards(hand.board);
 
@@ -64,6 +65,8 @@ export function PokerTable({ hand, r }: { hand: Hand; r: Replay }) {
     <div
       className="relative mx-auto aspect-[6/5] w-full sm:aspect-[16/10]"
       style={{ maxWidth: "min(860px, max(440px, calc((100dvh - 390px) * 1.6)))" }}
+      role={ozet ? "img" : undefined}
+      aria-label={ozet}
     >
       {/* Masa */}
       <div className="absolute inset-x-[13%] inset-y-[17%] rounded-[999px] bg-[#0a0d0c] p-[1.2%] shadow-[0_20px_60px_rgb(0_0_0/0.5)] sm:inset-x-[15%]">
@@ -74,6 +77,7 @@ export function PokerTable({ hand, r }: { hand: Hand; r: Replay }) {
       <div
         className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 sm:gap-2"
         style={{ left: `${CENTER[0]}%`, top: `${CENTER[1]}%` }}
+        aria-hidden={ozet ? true : undefined}
       >
         <p className="rounded-full bg-black/35 px-3 py-0.5 text-xs font-bold text-white tabular-nums sm:text-sm">
           Pot {fmt(r.pot)} BB
@@ -98,7 +102,7 @@ export function PokerTable({ hand, r }: { hand: Hand; r: Replay }) {
         const bx = x + (CENTER[0] - x) * (hero ? 0.42 : 0.4);
         const by = y + (CENTER[1] - y) * (hero ? 0.42 : 0.4);
         return (
-          <div key={pos}>
+          <div key={pos} aria-hidden={ozet ? true : undefined}>
             {st.bet > 0 && (
               <div
                 className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full bg-black/45 py-0.5 pr-2 pl-0.5 text-[11px] font-bold text-white tabular-nums sm:text-xs"

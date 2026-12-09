@@ -36,7 +36,7 @@ import {
 } from "@/lib/ogren/ilerleme";
 import { kisayolKarari } from "@/lib/ogren/kisayol";
 import { type Kaynak, ogrenAdresi } from "@/lib/ogren/veri";
-import { type PistKimlik, dersinPisti, pistUniteleri } from "@/lib/ogren/yol";
+import { type PistKimlik, dersinPisti, masadaKararMi, pistUniteleri } from "@/lib/ogren/yol";
 import { AlistirmaGirisi, ilkCevap } from "./Alistirmalar";
 import { Simge, TUR_YAZI } from "./Simge";
 
@@ -445,7 +445,9 @@ function Giris({
         ? "Ünitenin derslerinden karışık sorular. Yanlışlar sonda yeniden sorulur."
         : d.tur === "test"
           ? `Ünite sonu testi: ünitenin konularından sorular. Hedef, ilk denemelerde en az %${Math.round(d.ustalik.oran * 100)} doğruluk. Sonuç hiçbir dersi açıp kapatmaz.`
-          : d.tur === "tekrar"
+          : masadaKararMi(d)
+            ? "Bu ünitenin konusunda gerçek masa kararları. Cevaplar, daha önce betikle doğrulanmış spotlardan gelir."
+            : d.tur === "tekrar"
             ? "Ünitenin derslerinden sorular; önce geçmişte zorlandıkların gelir."
             : null;
   return (
