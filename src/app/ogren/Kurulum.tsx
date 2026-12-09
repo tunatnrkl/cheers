@@ -96,7 +96,7 @@ export function SeviyeSecimi({ k, depo, pist }: Ortak & { pist: PistKimlik }) {
     if (n) {
       setSecili(n);
       setIpucu(`Seviye ${n} seçildi.`);
-    } else setIpucu(v ? "1 ile 10 arasında bir sayı ya da “yeni, temel, orta, deneyimli, ileri” yaz." : "");
+    } else setIpucu(v ? "1 ile 10 arasında bir sayı, kaç yıldır oynadığın ya da “yeni, temel, orta, deneyimli, ileri” yaz." : "");
   }
 
   return (
@@ -118,7 +118,7 @@ export function SeviyeSecimi({ k, depo, pist }: Ortak & { pist: PistKimlik }) {
         <label htmlFor={`${id}-y`} className="label">
           Seviyeni yaz
         </label>
-        <input id={`${id}-y`} className="field" value={yazi} onChange={(e) => yaz(e.target.value)} placeholder="ör. “5” ya da “orta seviyedeyim”" autoComplete="off" />
+        <input id={`${id}-y`} className="field" value={yazi} onChange={(e) => yaz(e.target.value)} placeholder="ör. “6”, “2 yıldır” ya da “orta seviyedeyim”" autoComplete="off" />
         <p className="mt-1 min-h-5 text-sm text-muted" aria-live="polite">
           {ipucu}
         </p>
