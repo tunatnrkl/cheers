@@ -1646,5 +1646,218 @@
     "dogrulamaGerekli": false
    }
   ]
+ },
+ "c5-m": {
+  "alistirmalar": [
+   {
+    "kimlik": "m1",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "HJ'de TT. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp (1 BB)",
+     "2,5 BB aç"
+    ],
+    "dogru": 2,
+    "neden": "TT HJ'den açılacak kadar güçlü: ellerin en iyi ~%2'sinde, HJ ise yaklaşık en iyi %19 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-HJ-TT",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "HJ",
+     "el": "TT"
+    }
+   },
+   {
+    "kimlik": "m2",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "HJ'de 95s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp (1 BB)",
+     "2,5 BB aç"
+    ],
+    "dogru": 0,
+    "neden": "95s, HJ için fazla zayıf: ellerin en iyi ~%44'ünde, HJ ise yaklaşık en iyi %19 ile açar. Arkanda 4 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-HJ-95s",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "HJ",
+     "el": "95s"
+    }
+   },
+   {
+    "kimlik": "m3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "HJ'de QTs. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp (1 BB)",
+     "2,5 BB aç"
+    ],
+    "dogru": 2,
+    "neden": "QTs HJ'den açılacak kadar güçlü: ellerin en iyi ~%9'unda, HJ ise yaklaşık en iyi %19 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-HJ-QTs",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "HJ",
+     "el": "QTs"
+    }
+   },
+   {
+    "kimlik": "m4",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "HJ'de Q9o. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp (1 BB)",
+     "2,5 BB aç"
+    ],
+    "dogru": 0,
+    "neden": "Q9o, HJ için fazla zayıf: ellerin en iyi ~%34'ünde, HJ ise yaklaşık en iyi %19 ile açar. Arkanda 4 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-HJ-Q9o",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "HJ",
+     "el": "Q9o"
+    }
+   },
+   {
+    "kimlik": "m5",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "HJ'de 99. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp (1 BB)",
+     "2,5 BB aç"
+    ],
+    "dogru": 2,
+    "neden": "99 HJ'den açılacak kadar güçlü: ellerin en iyi ~%3'ünde, HJ ise yaklaşık en iyi %19 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-HJ-99",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "HJ",
+     "el": "99"
+    }
+   },
+   {
+    "kimlik": "m6",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "HJ'de Q6s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp (1 BB)",
+     "2,5 BB aç"
+    ],
+    "dogru": 0,
+    "neden": "Q6s, HJ için fazla zayıf: ellerin en iyi ~%33'ünde, HJ ise yaklaşık en iyi %19 ile açar. Arkanda 4 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-HJ-Q6s",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "HJ",
+     "el": "Q6s"
+    }
+   },
+   {
+    "kimlik": "m7",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "HJ'de 66. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp (1 BB)",
+     "2,5 BB aç"
+    ],
+    "dogru": 2,
+    "neden": "66 HJ'den açılacak kadar güçlü: ellerin en iyi ~%6'sında, HJ ise yaklaşık en iyi %19 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-HJ-66",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "HJ",
+     "el": "66"
+    }
+   },
+   {
+    "kimlik": "m8",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "CO'da K5o. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp (1 BB)",
+     "2,5 BB aç"
+    ],
+    "dogru": 0,
+    "neden": "K5o, CO için fazla zayıf: ellerin en iyi ~%51'inde, CO ise yaklaşık en iyi %27 ile açar. Arkanda 3 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-CO-K5o",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "CO",
+     "el": "K5o"
+    }
+   },
+   {
+    "kimlik": "m9",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "SB'de AA. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "3 BB aç"
+    ],
+    "dogru": 1,
+    "neden": "AA SB'den açılacak kadar güçlü: ellerin en iyi ~%1'inde, SB ise yaklaşık en iyi %38 ile açar. Önünde herkes fold etti; raise ile ya blind'ları hemen alırsın ya da inisiyatifle oynarsın. Limp ise inisiyatifi verir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-SB-AA",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "SB",
+     "el": "AA"
+    }
+   },
+   {
+    "kimlik": "m10",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "CO'da 84s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp (1 BB)",
+     "2,5 BB aç"
+    ],
+    "dogru": 0,
+    "neden": "84s, CO için fazla zayıf: ellerin en iyi ~%54'ünde, CO ise yaklaşık en iyi %27 ile açar. Arkanda 3 oyuncu varken bu el görüldüğünde çoğu zaman geride kalır; limp de kârlı değildir.",
+    "yanilgi": "Bir eli her koltukta aynı oynamak: aynı el geç pozisyonda açılabilir, erken pozisyonda fold edilebilir.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "r-CO-84s",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "CO",
+     "el": "84s"
+    }
+   }
+  ]
  }
 }

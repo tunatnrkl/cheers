@@ -36,7 +36,7 @@ import {
 } from "@/lib/ogren/ilerleme";
 import { kisayolKarari } from "@/lib/ogren/kisayol";
 import { type Kaynak, ogrenAdresi } from "@/lib/ogren/veri";
-import { type PistKimlik, dersinPisti, pistUniteleri } from "@/lib/ogren/yol";
+import { type PistKimlik, dersinPisti, masadaKararMi, pistUniteleri } from "@/lib/ogren/yol";
 import { AlistirmaGirisi, ilkCevap } from "./Alistirmalar";
 import { Simge, TUR_YAZI } from "./Simge";
 
@@ -367,7 +367,8 @@ function Oturum({
 
       {asama === "soru" && su && (
         <form className="flex min-h-0 flex-1 flex-col" onSubmit={kontrol} noValidate data-adim={i}>
-          <div className="og-ders-govde">
+          {/* Kaydırılabilir soru alanı klavyeyle de kaydırılabilsin (geri bildirimden sonra içinde odaklanacak öğe kalmayabilir). */}
+          <div className="og-ders-govde" tabIndex={0} role="region" aria-label="Soru">
             <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6" key={tohum}>
               {su.kez > 0 && <span className="tag self-start">Yeniden soruluyor</span>}
               <h2 ref={baslik} tabIndex={-1} className="font-sans text-xl leading-snug font-bold sm:text-2xl">
@@ -452,7 +453,9 @@ function Giris({
         ? "Ünitenin derslerinden karışık sorular. Yanlışlar sonda yeniden sorulur."
         : d.tur === "test"
           ? `Ünite sonu testi: ünitenin konularından sorular. Hedef, ilk denemelerde en az %${Math.round(d.ustalik.oran * 100)} doğruluk. Sonuç hiçbir dersi açıp kapatmaz.`
-          : d.tur === "tekrar"
+          : masadaKararMi(d)
+            ? "Bu ünitenin konusunda gerçek masa kararları. Cevaplar, daha önce betikle doğrulanmış spotlardan gelir."
+            : d.tur === "tekrar"
             ? "Ünitenin derslerinden sorular; önce geçmişte zorlandıkların gelir."
             : null;
   return (
@@ -808,7 +811,8 @@ export function KisaTestEkrani({ k, pist, donus, sec }: { k: Kaynak; pist: PistK
 
       {asama === "soru" && su && (
         <form className="flex min-h-0 flex-1 flex-col" onSubmit={kontrol} noValidate data-adim={i}>
-          <div className="og-ders-govde">
+          {/* Kaydırılabilir soru alanı klavyeyle de kaydırılabilsin (geri bildirimden sonra içinde odaklanacak öğe kalmayabilir). */}
+          <div className="og-ders-govde" tabIndex={0} role="region" aria-label="Soru">
             <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6" key={tohum}>
               <h2 ref={baslik} tabIndex={-1} className="font-sans text-xl leading-snug font-bold sm:text-2xl">
                 {su.a.soru}

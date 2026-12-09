@@ -1997,5 +1997,473 @@
         }
       }
     ]
+  },
+  "c8-m": {
+    "alistirmalar": [
+      {
+        "kimlik": "m1",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: cep çiftiyle call?",
+        "secenekler": [
+          "Fold",
+          "Call (9,75 BB)"
+        ],
+        "dogru": 1,
+        "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 457 kombinasyon var; yaklaşık %75'i hazır el, kalanı çekiş. Cep çifti ile bu aralığa karşı equity'n yaklaşık %47 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-2c8c-Td4dAs4c",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-2c8c-Td4dAs4c"
+        }
+      },
+      {
+        "kimlik": "m2",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: içten kent çekişiyle call?",
+        "secenekler": [
+          "Fold",
+          "Call (9,75 BB)"
+        ],
+        "dogru": 0,
+        "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 749 kombinasyon var; yaklaşık %39'u hazır el, kalanı çekiş. İçten kent çekişi ile bu aralığa karşı equity'n yaklaşık %27 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-Jc4c-7h6h8c8d",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-Jc4c-7h6h8c8d"
+        }
+      },
+      {
+        "kimlik": "m3",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: üst çiftle call?",
+        "secenekler": [
+          "Fold",
+          "Call (19,75 BB)"
+        ],
+        "dogru": 1,
+        "neden": "Call için 19,75 BB ödeyip 50,5 BB'lik pota giriyorsun; gereken equity %39. Varsayılan aralıkta 179 kombinasyon var; yaklaşık %70'i hazır el, kalanı çekiş. Üst çift ile bu aralığa karşı equity'n yaklaşık %54 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-Qh9s-2sAdTd6c",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-Qh9s-2sAdTd6c"
+        }
+      },
+      {
+        "kimlik": "m4",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: içten kent çekişiyle call?",
+        "secenekler": [
+          "Fold",
+          "Call (54,75 BB)"
+        ],
+        "dogru": 0,
+        "neden": "Call için 54,75 BB ödeyip 120,5 BB'lik pota giriyorsun; gereken equity %45. Varsayılan aralıkta 243 kombinasyon var; yaklaşık %54'ü hazır el, kalanı çekiş. İçten kent çekişi ile bu aralığa karşı equity'n yaklaşık %19 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-5dKd-9d8s7s3h",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-5dKd-9d8s7s3h"
+        }
+      },
+      {
+        "kimlik": "m5",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: cep çiftiyle call?",
+        "secenekler": [
+          "Fold",
+          "Call (9,75 BB)"
+        ],
+        "dogru": 1,
+        "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 496 kombinasyon var; yaklaşık %70'i hazır el, kalanı çekiş. Cep çifti ile bu aralığa karşı equity'n yaklaşık %49 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-5c8d-2hTh2sAs",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-5c8d-2hTh2sAs"
+        }
+      },
+      {
+        "kimlik": "m6",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: floş ve kent çekişiyle call?",
+        "secenekler": [
+          "Fold",
+          "Call (19,75 BB)"
+        ],
+        "dogru": 0,
+        "neden": "Call için 19,75 BB ödeyip 50,5 BB'lik pota giriyorsun; gereken equity %39. Varsayılan aralıkta 247 kombinasyon var; yaklaşık %57'si hazır el, kalanı çekiş. Floş ve kent çekişi ile bu aralığa karşı equity'n yaklaşık %32 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-Qs7c-9s6sKsTc",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-Qs7c-9s6sKsTc"
+        }
+      },
+      {
+        "kimlik": "m7",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: floş çekişiyle call?",
+        "secenekler": [
+          "Fold",
+          "Call (14,75 BB)"
+        ],
+        "dogru": 1,
+        "neden": "Call için 14,75 BB ödeyip 40,5 BB'lik pota giriyorsun; gereken equity %36. Varsayılan aralıkta 696 kombinasyon var; yaklaşık %59'u hazır el, kalanı çekiş. Floş çekişi ile bu aralığa karşı equity'n yaklaşık %56 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-7s7c-2d5c2cTc",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-7s7c-2d5c2cTc"
+        }
+      },
+      {
+        "kimlik": "m8",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: floş çekişiyle call?",
+        "secenekler": [
+          "Fold",
+          "Call (54,75 BB)"
+        ],
+        "dogru": 0,
+        "neden": "Call için 54,75 BB ödeyip 120,5 BB'lik pota giriyorsun; gereken equity %45. Varsayılan aralıkta 224 kombinasyon var; yaklaşık %64'ü hazır el, kalanı çekiş. Floş çekişi ile bu aralığa karşı equity'n yaklaşık %41 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-AsQh-Td3sTsKs",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-AsQh-Td3sTsKs"
+        }
+      },
+      {
+        "kimlik": "m9",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: floş çekişiyle call?",
+        "secenekler": [
+          "Fold",
+          "Call (9,75 BB)"
+        ],
+        "dogru": 1,
+        "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 870 kombinasyon var; yaklaşık %40'ı hazır el, kalanı çekiş. Floş çekişi ile bu aralığa karşı equity'n yaklaşık %63 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan yüksek, call kârlı. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-Ah8d-JhKhTs8h",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-Ah8d-JhKhTs8h"
+        }
+      },
+      {
+        "kimlik": "m10",
+        "tip": "spot",
+        "zorluk": 3,
+        "soru": "Turn all-in: iki uçlu kent çekişiyle call?",
+        "secenekler": [
+          "Fold",
+          "Call (9,75 BB)"
+        ],
+        "dogru": 0,
+        "neden": "Call için 9,75 BB ödeyip 30,5 BB'lik pota giriyorsun; gereken equity %32. Varsayılan aralıkta 206 kombinasyon var; yaklaşık %61'i hazır el, kalanı çekiş. İki uçlu kent çekişi ile bu aralığa karşı equity'n yaklaşık %20 (her kombinasyon için kalan 44 river kartı tek tek sayıldı). Equity'n fiyattan düşük, fold. All-in olduğu için sonradan kazanılacak ek chip yok; yalnızca bu hesap önemli. Aralık yaklaşık bir varsayımdır.",
+        "yanilgi": "Çekişin equity'sini fiyatla karşılaştırmadan karar vermek: call, ancak aralığa karşı equity gereken equity'nin üstündeyse kârlıdır.",
+        "dogrulamaGerekli": false,
+        "spotKimlik": "o-9c7c-8sJs8c5h",
+        "denetim": {
+          "tur": "potOddsSpot",
+          "spot": "o-9c7c-8sJs8c5h"
+        }
+      }
+    ]
+  },
+  "c8-d7": {
+    "anlatim": [
+      "Bu derste kartlar masadaki gibi çizilir: üstte kendi elin, altta board. Her soru hedef el çeşidini açıkça söyler; örneğin “elini floş ya da daha güçlü bir el yapan kaç kart var?” Out, görmediğin ve sıradaki kart olarak geldiğinde elini bu hedefe çıkaran karttır. Rakiplerin kartlarını bilmediğin için onlar da görmediğin kartların içinde sayılır.",
+      "Saymanın en güvenli yolu: önce hedefi tamamlayan rengi ya da değerleri bul, sonra elinde ve board'da zaten görünen kartları düş. Hem floş hem kent çekişin varsa iki sayıyı toplamadan önce ikisini birden yapan kartları bir kez say. Board'daki bir kartla per yapan kart elini üçlü yapmaz; onu da sayma.",
+      "Cevaptan sonra geri bildirimde tamamlayan kartların listesi yazar; kendi saydıklarınla karşılaştır. Burada yalnızca kendi elinin hedefe ulaşıp ulaşmadığı sayılır. Bir out'un rakibe daha iyi bir el verip vermediğini (kirli out) masada bilemezsin."
+    ],
+    "terimler": [
+      "Outs",
+      "Floş çekişi",
+      "Çift uçlu kent çekişi (OESD)",
+      "Gutshot",
+      "Combo draw"
+    ],
+    "alistirmalar": [
+      {
+        "kimlik": "a1",
+        "zorluk": 1,
+        "kartlar": {
+          "el": "5h3h",
+          "board": "Jh7h3s"
+        },
+        "tip": "sayi",
+        "soru": "Flop açıldı. Sıradaki kartta elini floş (ya da daha güçlü bir el) yapan kaç kart var?",
+        "dogru": 9,
+        "tolerans": 0,
+        "birim": "out",
+        "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Görünen kupa kartı 4; 13 − 4 = 9. Floş yapan kartlar: 2♥, 4♥, 6♥, 8♥, 9♥, 10♥, Q♥, K♥, A♥.",
+        "yanilgi": "Görünen kupa kartlarını (elindekileri ve board'dakileri) düşmeden 13 kartın hepsini saymak.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "5♥ 3♥",
+          "board": "J♥ 7♥ 3♠",
+          "hedef": "Floş",
+          "liste": true
+        }
+      },
+      {
+        "kimlik": "a2",
+        "zorluk": 1,
+        "kartlar": {
+          "el": "9d7h",
+          "board": "6sQh8h"
+        },
+        "tip": "sayi",
+        "soru": "Flop açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan kaç kart var?",
+        "dogru": 8,
+        "tolerans": 0,
+        "birim": "out",
+        "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Elini kent yapan 8 kart var: 5♠, 5♥, 5♦, 5♣, 10♠, 10♥, 10♦, 10♣.",
+        "yanilgi": "Kenti tamamlayan iki değerden yalnızca birini saymak ya da her değerden dört kart olduğunu unutmak.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "9♦ 7♥",
+          "board": "6♠ Q♥ 8♥",
+          "hedef": "Kent",
+          "liste": true
+        }
+      },
+      {
+        "kimlik": "a3",
+        "zorluk": 2,
+        "kartlar": {
+          "el": "Tc2h",
+          "board": "9d7hJc"
+        },
+        "tip": "sayi",
+        "soru": "Flop açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan kaç kart var?",
+        "dogru": 4,
+        "tolerans": 0,
+        "birim": "out",
+        "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Elini kent yapan 4 kart var: 8♠, 8♥, 8♦, 8♣.",
+        "yanilgi": "İçten kent çekişini iki uçlu sanmak: bu kenti yalnızca tek bir değer tamamlar.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "T♣ 2♥",
+          "board": "9♦ 7♥ J♣",
+          "hedef": "Kent",
+          "liste": true
+        }
+      },
+      {
+        "kimlik": "a4",
+        "zorluk": 2,
+        "kartlar": {
+          "el": "KcJc",
+          "board": "AhQd2c4c"
+        },
+        "tip": "dogruYanlis",
+        "soru": "Turn açıldı. Sıradaki kartta elini floş (ya da daha güçlü bir el) yapan 9 kart var.",
+        "dogru": true,
+        "neden": "Görmediğin 46 kart tek tek denendi (52 − 6). Görünen sinek kartı 4; 13 − 4 = 9. Floş yapan kartlar: 3♣, 5♣, 6♣, 7♣, 8♣, 9♣, 10♣, Q♣, A♣.",
+        "yanilgi": "Görünen sinek kartlarını (elindekileri ve board'dakileri) düşmeden 13 kartın hepsini saymak.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "K♣ J♣",
+          "board": "A♥ Q♦ 2♣ 4♣",
+          "hedef": "Floş",
+          "liste": true,
+          "iddia": 9
+        }
+      },
+      {
+        "kimlik": "a5",
+        "zorluk": 2,
+        "kartlar": {
+          "el": "6s6d",
+          "board": "9hKh7d"
+        },
+        "tip": "secmeli",
+        "soru": "Flop açıldı. Sıradaki kartta elini üçlü (ya da daha güçlü bir el) yapan kaç kart var?",
+        "secenekler": [
+          "2 kart",
+          "4 kart",
+          "11 kart"
+        ],
+        "dogru": 0,
+        "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Elini üçlü yapan 2 kart var: 6♥, 6♣.",
+        "yanilgi": "Board'daki kartlarla per yapan kartları da out saymak: onlar elini üçlü yapmaz.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "6♠ 6♦",
+          "board": "9♥ K♥ 7♦",
+          "hedef": "Üçlü",
+          "liste": true
+        }
+      },
+      {
+        "kimlik": "a6",
+        "zorluk": 3,
+        "kartlar": {
+          "el": "Kh4s",
+          "board": "JsQhTs4c"
+        },
+        "tip": "sayi",
+        "soru": "Turn açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan kaç kart var?",
+        "dogru": 8,
+        "tolerans": 0,
+        "birim": "out",
+        "neden": "Görmediğin 46 kart tek tek denendi (52 − 6). Elini kent yapan 8 kart var: 9♠, 9♥, 9♦, 9♣, A♠, A♥, A♦, A♣.",
+        "yanilgi": "Kenti tamamlayan iki değerden yalnızca birini saymak ya da her değerden dört kart olduğunu unutmak.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "K♥ 4♠",
+          "board": "J♠ Q♥ T♠ 4♣",
+          "hedef": "Kent",
+          "liste": true
+        }
+      },
+      {
+        "kimlik": "a7",
+        "zorluk": 3,
+        "kartlar": {
+          "el": "8s5d",
+          "board": "9s7dJs"
+        },
+        "tip": "sayi",
+        "soru": "Flop açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan kaç kart var?",
+        "dogru": 8,
+        "tolerans": 0,
+        "birim": "out",
+        "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Elini kent yapan 8 kart var: 6♠, 6♥, 6♦, 6♣, 10♠, 10♥, 10♦, 10♣.",
+        "yanilgi": "İki ayrı boşluğu görmeyip yalnızca bir değeri saymak.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "8♠ 5♦",
+          "board": "9♠ 7♦ J♠",
+          "hedef": "Kent",
+          "liste": true
+        }
+      },
+      {
+        "kimlik": "a8",
+        "zorluk": 3,
+        "kartlar": {
+          "el": "Td6s",
+          "board": "4h9h2c8d"
+        },
+        "tip": "dogruYanlis",
+        "soru": "Turn açıldı. Sıradaki kartta elini kent (ya da daha güçlü bir el) yapan 8 kart var.",
+        "dogru": false,
+        "neden": "Görmediğin 46 kart tek tek denendi (52 − 6). Elini kent yapan 4 kart var: 7♠, 7♥, 7♦, 7♣.",
+        "yanilgi": "İçten kent çekişini iki uçlu sanmak: bu kenti yalnızca tek bir değer tamamlar.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "T♦ 6♠",
+          "board": "4♥ 9♥ 2♣ 8♦",
+          "hedef": "Kent",
+          "liste": true,
+          "iddia": 8
+        }
+      },
+      {
+        "kimlik": "a9",
+        "zorluk": 4,
+        "kartlar": {
+          "el": "9h8h",
+          "board": "6h7dKh"
+        },
+        "tip": "sayi",
+        "soru": "Flop açıldı. Sıradaki kartta elini en az kent (kent, floş ya da daha güçlü bir el) yapan kaç kart var?",
+        "dogru": 15,
+        "tolerans": 0,
+        "birim": "out",
+        "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Floş yapan 9, kent yapan 8 kart var; 2 kart ikisini birden yapar ve bir kez sayılır: 9 + 8 − 2 = 15. Elini en az kent yapan kartlar: 2♥, 3♥, 4♥, 5♠, 5♥, 5♦, 5♣, 7♥, 10♠, 10♥, 10♦, 10♣, J♥, Q♥, A♥.",
+        "yanilgi": "Floş ve kent outs'larını ayrı ayrı toplayıp hem floş hem kent yapan kartları iki kez saymak.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "9♥ 8♥",
+          "board": "6♥ 7♦ K♥",
+          "hedef": "Kent",
+          "liste": true
+        }
+      },
+      {
+        "kimlik": "a10",
+        "zorluk": 4,
+        "kartlar": {
+          "el": "Ac5c",
+          "board": "8c9h6c"
+        },
+        "tip": "secmeli",
+        "soru": "Flop açıldı. Sıradaki kartta elini en az kent (kent, floş ya da daha güçlü bir el) yapan kaç kart var?",
+        "secenekler": [
+          "4 kart",
+          "9 kart",
+          "12 kart",
+          "13 kart"
+        ],
+        "dogru": 2,
+        "neden": "Görmediğin 47 kart tek tek denendi (52 − 5). Floş yapan 9, kent yapan 4 kart var; 1 kart ikisini birden yapar ve bir kez sayılır: 9 + 4 − 1 = 12. Elini en az kent yapan kartlar: 2♣, 3♣, 4♣, 7♠, 7♥, 7♦, 7♣, 9♣, 10♣, J♣, Q♣, K♣.",
+        "yanilgi": "Floş ve kent outs'larını ayrı ayrı toplayıp hem floş hem kent yapan kartları iki kez saymak.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "A♣ 5♣",
+          "board": "8♣ 9♥ 6♣",
+          "hedef": "Kent",
+          "liste": true
+        }
+      },
+      {
+        "kimlik": "a11",
+        "zorluk": 5,
+        "kartlar": {
+          "el": "7d4c",
+          "board": "4hKd9dJs"
+        },
+        "tip": "sayi",
+        "soru": "Turn açıldı. Sıradaki kartta elini üçlü (ya da daha güçlü bir el) yapan kaç kart var?",
+        "dogru": 2,
+        "tolerans": 0,
+        "birim": "out",
+        "neden": "Görmediğin 46 kart tek tek denendi (52 − 6). Elini üçlü yapan 2 kart var: 4♠, 4♦.",
+        "yanilgi": "Elindeki diğer kartla per yapan kartları da saymak: onlar elini iki per yapar, üçlü değil.",
+        "dogrulamaGerekli": false,
+        "denetim": {
+          "tur": "outs",
+          "el": "7♦ 4♣",
+          "board": "4♥ K♦ 9♦ J♠",
+          "hedef": "Üçlü",
+          "liste": true
+        }
+      }
+    ]
   }
 }

@@ -1801,5 +1801,219 @@
     "dogrulamaGerekli": false
    }
   ]
+ },
+ "t5-m": {
+  "alistirmalar": [
+   {
+    "kimlik": "m1",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "6 BB ile HJ'de AA. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (6 BB)"
+    ],
+    "dogru": 1,
+    "neden": "6 BB ile HJ'den AA rahat bir all-in: ellerin en iyi ~%1'inde, bu spotta en az en iyi %25 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p6-HJ-AA",
+    "denetim": {
+     "tur": "push",
+     "stack": 6,
+     "poz": "HJ",
+     "el": "AA"
+    }
+   },
+   {
+    "kimlik": "m2",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "10 BB ile UTG'de 92s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (10 BB)"
+    ],
+    "dogru": 0,
+    "neden": "92s, 10 BB ile UTG'den itmek için fazla zayıf: ellerin ancak en iyi ~%71'inde. Arkanda 5 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p10-UTG-92s",
+    "denetim": {
+     "tur": "push",
+     "stack": 10,
+     "poz": "UTG",
+     "el": "92s"
+    }
+   },
+   {
+    "kimlik": "m3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "6 BB ile SB'de KJo. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (6 BB)"
+    ],
+    "dogru": 1,
+    "neden": "6 BB ile SB'den KJo rahat bir all-in: ellerin en iyi ~%15'inde, bu spotta en az en iyi %68 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p6-SB-KJo",
+    "denetim": {
+     "tur": "push",
+     "stack": 6,
+     "poz": "SB",
+     "el": "KJo"
+    }
+   },
+   {
+    "kimlik": "m4",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "10 BB ile HJ'de 73s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (10 BB)"
+    ],
+    "dogru": 0,
+    "neden": "73s, 10 BB ile HJ'den itmek için fazla zayıf: ellerin ancak en iyi ~%74'ünde. Arkanda 4 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p10-HJ-73s",
+    "denetim": {
+     "tur": "push",
+     "stack": 10,
+     "poz": "HJ",
+     "el": "73s"
+    }
+   },
+   {
+    "kimlik": "m5",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "6 BB ile SB'de K5o. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (6 BB)"
+    ],
+    "dogru": 1,
+    "neden": "6 BB ile SB'den K5o rahat bir all-in: ellerin en iyi ~%44'ünde, bu spotta en az en iyi %68 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p6-SB-K5o",
+    "denetim": {
+     "tur": "push",
+     "stack": 6,
+     "poz": "SB",
+     "el": "K5o"
+    }
+   },
+   {
+    "kimlik": "m6",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "15 BB ile HJ'de T8o. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (15 BB)"
+    ],
+    "dogru": 0,
+    "neden": "T8o, 15 BB ile HJ'den itmek için fazla zayıf: ellerin ancak en iyi ~%46'sında. Arkanda 4 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p15-HJ-T8o",
+    "denetim": {
+     "tur": "push",
+     "stack": 15,
+     "poz": "HJ",
+     "el": "T8o"
+    }
+   },
+   {
+    "kimlik": "m7",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "15 BB ile BTN'de Q9s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (15 BB)"
+    ],
+    "dogru": 1,
+    "neden": "15 BB ile BTN'den Q9s rahat bir all-in: ellerin en iyi ~%16'sında, bu spotta en az en iyi %26 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p15-BTN-Q9s",
+    "denetim": {
+     "tur": "push",
+     "stack": 15,
+     "poz": "BTN",
+     "el": "Q9s"
+    }
+   },
+   {
+    "kimlik": "m8",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "6 BB ile UTG'de 86s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (6 BB)"
+    ],
+    "dogru": 0,
+    "neden": "86s, 6 BB ile UTG'den itmek için fazla zayıf: ellerin ancak en iyi ~%48'inde. Arkanda 5 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p6-UTG-86s",
+    "denetim": {
+     "tur": "push",
+     "stack": 6,
+     "poz": "UTG",
+     "el": "86s"
+    }
+   },
+   {
+    "kimlik": "m9",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "15 BB ile SB'de A6o. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (15 BB)"
+    ],
+    "dogru": 1,
+    "neden": "15 BB ile SB'den A6o rahat bir all-in: ellerin en iyi ~%25'inde, bu spotta en az en iyi %40 itilir. Herkes fold ederse 2,5 BB'lik pot senin; görülürsen de yeterli equity taşırsın. Bu stack'te açıp fold etmek pahalıdır.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p15-SB-A6o",
+    "denetim": {
+     "tur": "push",
+     "stack": 15,
+     "poz": "SB",
+     "el": "A6o"
+    }
+   },
+   {
+    "kimlik": "m10",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "15 BB ile BTN'de Q2o. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (15 BB)"
+    ],
+    "dogru": 0,
+    "neden": "Q2o, 15 BB ile BTN'den itmek için fazla zayıf: ellerin ancak en iyi ~%67'sinde. Arkanda 2 oyuncu varken görülme ihtimali yüksek ve görüldüğünde çoğunlukla geride kalırsın. Daha iyi bir spot beklemek daha az chip kaybettirir.",
+    "yanilgi": "Kısa stack'te koltuğu ve stack'i hesaba katmadan aynı eli her yerde itmek ya da her yerde fold etmek.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "p15-BTN-Q2o",
+    "denetim": {
+     "tur": "push",
+     "stack": 15,
+     "poz": "BTN",
+     "el": "Q2o"
+    }
+   }
+  ]
  }
 }

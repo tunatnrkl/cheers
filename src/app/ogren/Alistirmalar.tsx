@@ -1,12 +1,14 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
+import { PlayingCard, cardName } from "@/components/Cards";
 import { PokerTable } from "@/components/PokerTable";
 import type { Alistirma } from "@/lib/mufredat/tipler";
 import { type Cevap, TUM_ELLER, ciftler, karistir, ogeler, rangeEvreni, sayiCoz, spotEl } from "@/lib/ogren/alistirma";
 import type { Sonuc } from "@/lib/ogren/ilerleme";
-import { MATRIX_RANKS, matrixLabel } from "@/lib/poker/cards";
+import { MATRIX_RANKS, matrixLabel, splitCards } from "@/lib/poker/cards";
 import { fmt, replay } from "@/lib/poker/replay";
+import { spotOzeti } from "@/lib/poker/spotMetni";
 import { Simge } from "./Simge";
 
 // Her alıştırma tipi için kontrollü giriş bileşeni. `cevap` hazır değilse null'dur.
@@ -29,6 +31,52 @@ export function ilkCevap(a: Alistirma, tohum: string): Cevap | null {
 }
 
 export function AlistirmaGirisi(p: GirisProps) {
+  if (!p.a.kartlar) return <Giris {...p} />;
+  return (
+    <div className="flex flex-col gap-3">
+      <KartPanel kartlar={p.a.kartlar} />
+      <Giris {...p} />
+    </div>
+  );
+}
+
+// ───────────── Soruyla çizilen açık kartlar (outs, showdown) ─────────────
+// Kartlar soru metninde yazılmaz, burada çizilir. Panel tek görsel olarak okunur: "Senin kartların: kupa as, kupa papaz. Board: …".
+// Showdown sorularında el bitmiştir: iki oyuncunun kartı da açıktır.
+function KartSatiri({ ad, kartlar }: { ad: string; kartlar: string }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="px-1 text-[13px] text-t-muted">{ad}</span>
+      <span className="flex flex-wrap gap-1.5 px-1">
+        {splitCards(kartlar).map((c) => (
+          <PlayingCard key={c} card={c} size="md" />
+        ))}
+      </span>
+    </div>
+  );
+}
+
+function KartPanel({ kartlar }: { kartlar: NonNullable<Alistirma["kartlar"]> }) {
+  const [ilk, ikinci] = kartlar.eller ?? [];
+  const satirlar: [string, string][] = [
+    ...(kartlar.el ? [["Senin kartların", kartlar.el] as [string, string]] : []),
+    ...(ilk ? [ilk] : []),
+    ["Board", kartlar.board],
+    ...(ikinci ? [ikinci] : []),
+  ];
+  const etiket = satirlar.map(([ad, k]) => `${ad}: ${splitCards(k).map(cardName).join(", ")}.`).join(" ");
+  return (
+    <div role="img" aria-label={etiket} className="trainer flex flex-col gap-3 rounded-2xl border border-t-line bg-t-bg p-2 text-t-ink sm:p-3">
+      <div aria-hidden="true" className="contents">
+        {satirlar.map(([ad, k]) => (
+          <KartSatiri key={ad} ad={ad} kartlar={k} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Giris(p: GirisProps) {
   switch (p.a.tip) {
     case "secmeli":
       return <Secenekler {...p} secenekler={ogeler(p.a)} />;
@@ -414,6 +462,7 @@ function RangeLejant() {
 function Spot(p: GirisProps) {
   const el = useMemo(() => spotEl(p.a), [p.a]);
   const r = useMemo(() => (el ? replay(el) : null), [el]);
+  const ozet = useMemo(() => (el && r ? spotOzeti(el, r) : ""), [el, r]);
   if (!el || !r) return <Secenekler {...p} secenekler={ogeler(p.a)} />;
   return (
     <div className="flex flex-col gap-3">
@@ -422,7 +471,11 @@ function Spot(p: GirisProps) {
           {el.game === "cash" ? "Cash" : "Turnuva"} · {el.stackBB} BB{el.ante ? ` · Ante ${fmt(el.ante)}` : ""} · Pot {fmt(r.pot)} BB
           {r.toCall > 0 ? ` · Call için ${fmt(r.toCall)} BB` : ""}
         </p>
-        <PokerTable hand={el} r={r} />
+        <PokerTable hand={el} r={r} ozet={ozet} />
+        {/* S15: masanın metin özeti. Ekran okuyucu aynı metni masanın etiketinden duyar; burada tekrar okunmaz. */}
+        <p aria-hidden="true" className="px-1 pt-1 text-[13px] leading-snug text-t-muted">
+          {ozet}
+        </p>
         {el.note && (
           <p className="mt-1 flex gap-2 rounded-xl border border-t-line bg-t-panel px-3 py-1.5 text-[13px] leading-snug">
             <span aria-hidden="true" className="text-t-act">

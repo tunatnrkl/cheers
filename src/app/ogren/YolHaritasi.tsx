@@ -6,7 +6,7 @@ import type { Ders, Unite } from "@/lib/mufredat/tipler";
 import type { DepoDurumu } from "@/lib/ogren/depo";
 import { type DersDurumu, dersDurumu, eksikOnkosullar, pistOzeti, uniteOzeti, yerlestir } from "@/lib/ogren/ilerleme";
 import { type Kaynak, ogrenAdresi } from "@/lib/ogren/veri";
-import { type PistKimlik, icerikVar, ortakMi, pistGetir, pistUniteleri, tekrarHavuzu } from "@/lib/ogren/yol";
+import { type PistKimlik, icerikVar, masadaKararMi, ortakMi, pistGetir, pistUniteleri, tekrarHavuzu } from "@/lib/ogren/yol";
 import { BozukNot, OrnekNotu } from "./AnaEkran";
 import { DURUM_YAZI, Simge, TUR_YAZI, dugumSimgesi } from "./Simge";
 
@@ -280,13 +280,13 @@ function Dugum({ k, d, pist, kay, durumu, simdiki, testle, acik, ac, eksik, soru
           data-simdiki={simdiki || undefined}
           aria-expanded={acik}
           aria-controls={`balon-${d.kimlik}`}
-          aria-label={`${d.baslik.startsWith(TUR_YAZI[d.tur]) ? "" : `${TUR_YAZI[d.tur]}: `}${d.baslik}. ${yazi}${simdiki ? ", şu anki ders" : ""}`}
+          aria-label={`${d.baslik.startsWith(TUR_YAZI[d.tur]) || masadaKararMi(d) ? "" : `${TUR_YAZI[d.tur]}: `}${d.baslik}. ${yazi}${simdiki ? ", şu anki ders" : ""}`}
           onClick={() => ac(!acik)}
         >
           <Simge ad={dugumSimgesi(durumu, d.tur)} boyut={d.tur === "tekrar" ? 22 : 28} />
         </button>
         <span className="text-[13px] leading-tight font-semibold" aria-hidden="true">
-          {d.tur === "ders" ? d.baslik : TUR_YAZI[d.tur]}
+          {d.tur === "ders" ? d.baslik : masadaKararMi(d) ? "Masada karar" : TUR_YAZI[d.tur]}
         </span>
         <span className="og-durum" data-durum={durumu} aria-hidden="true">
           {simdiki ? "Şu an · " : ""}

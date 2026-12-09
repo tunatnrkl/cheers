@@ -110,7 +110,7 @@ describe("gerçek müfredat (iskelet) ile uyum", () => {
       expect(s).toBe(icerikVar(g, d) ? "acik" : "yakinda");
       expect(acilabilir(g, bosDurum(), d.kimlik)).toBe(icerikVar(g, d));
     }
-    expect(n).toBe(187);
+    expect(n).toBe(193); // Dalga 4: 4 "Masada karar" düğümü + c8-d7 + o1-d6
     expect(acilabilir(g, bosDurum(), "c9-d1")).toBe(true);
   });
 });
