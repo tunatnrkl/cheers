@@ -143,7 +143,7 @@ Yöntem Dalga 3'teki gibi: aynı `ekran.cjs` betiği, aynı tohum, Dalga 3 "sonr
 - `9b49d01` S11–S13 üreticiler, denetimler ve içerik
 - `06bf73b` açık kart paneli, spot metin özeti (S15), Masada karar etiketi, testler
 - `249c295` soru alanı klavyeyle kaydırılabilir (axe)
-- (bu belge ve ekran görüntüleri)
+- `5555e6b` bu belge ve ekran görüntüleri
 
 ## 8. Onay Ajanı
 
