@@ -20,7 +20,9 @@ describe("müfredat verisi", () => {
       expect(n, u.kimlik).toBeGreaterThanOrEqual(4);
       expect(n, u.kimlik).toBeLessThanOrEqual(8);
       expect(u.dersler.filter((d) => d.tur === "kontrol").length, u.kimlik).toBe(1);
-      expect(u.dersler.filter((d) => d.tur === "tekrar").length, u.kimlik).toBe(1);
+      // "-m" düğümleri ("Masada karar", Dalga 4) isteğe bağlı ek tekrardır; ünitenin kendi tekrarı yine tektir.
+      expect(u.dersler.filter((d) => d.tur === "tekrar" && !d.kimlik.endsWith("-m")).length, u.kimlik).toBe(1);
+      expect(u.dersler.filter((d) => d.kimlik.endsWith("-m")).every((d) => d.tur === "tekrar" && !d.zorunlu), u.kimlik).toBe(true);
     }
   });
 

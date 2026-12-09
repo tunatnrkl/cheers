@@ -19,6 +19,20 @@ export type SpotTanimi = {
 };
 
 /**
+ * Soruyla birlikte çizilen açık kartlar (kısa yazım: "AhKh"). Yalnızca kendi elin ve board ya da
+ * el bittikten sonra açılan iki el (showdown karşılaştırması, "Oyuncu A" / "Oyuncu B"; hero yok).
+ * Arayüz kartları Cards bileşeniyle çizer ve metin karşılığını erişilebilir ad olarak verir.
+ */
+export type AcikKartlar = {
+  /** Kendi elin (outs sorusu) */
+  el?: string;
+  /** Board: 3, 4 ya da 5 kart */
+  board: string;
+  /** El bitti, kartlar açıldı: [ad, el] çiftleri (showdown karşılaştırması) */
+  eller?: [string, string][];
+};
+
+/**
  * Makinece okunur olgu denetimi (scripts/mufredat/denetle.mts). Cevap, projedeki el değerlendiriciyle
  * ya da yeniden toplamayla bağımsız olarak hesaplanır ve `dogru` ile karşılaştırılır. Arayüz kullanmaz.
  * Kartlar "A♠ K♦" biçimindedir. Türler: kategori, kazanan, enIyiBes, cepKartSayisi, nuts, nutsKategori,
@@ -55,6 +69,8 @@ export type Alistirma = {
   spotKimlik?: string;
   /** ... ya da yeni bir spot tanımı taşır */
   spot?: SpotTanimi;
+  /** İsteğe bağlı: soruyla birlikte çizilen açık kartlar (outs ve showdown alıştırmaları) */
+  kartlar?: AcikKartlar;
   /** İsteğe bağlı olgu denetimi; yalnızca betik ve testler okur */
   denetim?: Denetim;
 };

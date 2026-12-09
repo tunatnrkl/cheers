@@ -1984,5 +1984,199 @@
     "dogrulamaGerekli": false
    }
   ]
+ },
+ "t6-m": {
+  "alistirmalar": [
+   {
+    "kimlik": "m1",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "SB 10 BB all-in, BB'de 44. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (9 BB)"
+    ],
+    "dogru": 1,
+    "neden": "Call için 9 BB ödeyip 21 BB'lik pota giriyorsun; gereken equity %43. 4♥ 4♦, SB'nin bu all-in aralığına karşı yaklaşık %51 equity taşır, yani call kârlı.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s10-SB-44",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s10-SB-44"
+    }
+   },
+   {
+    "kimlik": "m2",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "CO 15 BB all-in, BB'de K4s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (14 BB)"
+    ],
+    "dogru": 0,
+    "neden": "Call için 14 BB ödeyip 31,5 BB'lik pota giriyorsun; gereken equity %44. K♠ 4♠, CO'nun bu all-in aralığına karşı yaklaşık %35 equity taşır, bu yetmez; fold.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s15-CO-K4s",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s15-CO-K4s"
+    }
+   },
+   {
+    "kimlik": "m3",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "CO 10 BB all-in, BB'de AJs. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (9 BB)"
+    ],
+    "dogru": 1,
+    "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. A♠ J♠, CO'nun bu all-in aralığına karşı yaklaşık %58 equity taşır, yani call kârlı.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s10-CO-AJs",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s10-CO-AJs"
+    }
+   },
+   {
+    "kimlik": "m4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "BTN 15 BB all-in, BB'de Q5s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (14 BB)"
+    ],
+    "dogru": 0,
+    "neden": "Call için 14 BB ödeyip 31,5 BB'lik pota giriyorsun; gereken equity %44. Q♣ 5♣, BTN'nin bu all-in aralığına karşı yaklaşık %36 equity taşır, bu yetmez; fold.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s15-BTN-Q5s",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s15-BTN-Q5s"
+    }
+   },
+   {
+    "kimlik": "m5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "SB 6 BB all-in, BB'de K9s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (5 BB)"
+    ],
+    "dogru": 1,
+    "neden": "Call için 5 BB ödeyip 13 BB'lik pota giriyorsun; gereken equity %38. K♣ 9♣, SB'nin bu all-in aralığına karşı yaklaşık %56 equity taşır, yani call kârlı.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s6-SB-K9s",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s6-SB-K9s"
+    }
+   },
+   {
+    "kimlik": "m6",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "BTN 10 BB all-in, BB'de T7o. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (9 BB)"
+    ],
+    "dogru": 0,
+    "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. 10♠ 7♣, BTN'nin bu all-in aralığına karşı yaklaşık %34 equity taşır, bu yetmez; fold.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s10-BTN-T7o",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s10-BTN-T7o"
+    }
+   },
+   {
+    "kimlik": "m7",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "CO 10 BB all-in, BB'de AQo. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (9 BB)"
+    ],
+    "dogru": 1,
+    "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. A♠ Q♣, CO'nun bu all-in aralığına karşı yaklaşık %59 equity taşır, yani call kârlı.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s10-CO-AQo",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s10-CO-AQo"
+    }
+   },
+   {
+    "kimlik": "m8",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "BTN 10 BB all-in, BB'de T9o. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (9 BB)"
+    ],
+    "dogru": 0,
+    "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. 10♠ 9♥, BTN'nin bu all-in aralığına karşı yaklaşık %38 equity taşır, bu yetmez; fold.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s10-BTN-T9o",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s10-BTN-T9o"
+    }
+   },
+   {
+    "kimlik": "m9",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "BTN 10 BB all-in, BB'de QJs. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (9 BB)"
+    ],
+    "dogru": 1,
+    "neden": "Call için 9 BB ödeyip 21,5 BB'lik pota giriyorsun; gereken equity %42. Q♦ J♦, BTN'nin bu all-in aralığına karşı yaklaşık %47 equity taşır, yani call kârlı.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s10-BTN-QJs",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s10-BTN-QJs"
+    }
+   },
+   {
+    "kimlik": "m10",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "BTN 15 BB all-in, BB'de 32s. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (14 BB)"
+    ],
+    "dogru": 0,
+    "neden": "Call için 14 BB ödeyip 31,5 BB'lik pota giriyorsun; gereken equity %44. 3♣ 2♣, BTN'nin bu all-in aralığına karşı yaklaşık %33 equity taşır, bu yetmez; fold.",
+    "yanilgi": "All-in'e yalnızca elin gücüne bakarak karar vermek: fiyat (gereken equity) ile rakibin itme aralığına karşı equity birlikte düşünülür.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "s15-BTN-32s",
+    "denetim": {
+     "tur": "callShove",
+     "spot": "s15-BTN-32s"
+    }
+   }
+  ]
  }
 }
