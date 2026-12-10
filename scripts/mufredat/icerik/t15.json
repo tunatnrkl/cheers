@@ -1,0 +1,2165 @@
+{
+ "t15-d1": {
+  "anlatim": [
+   "Kural: paraya girdikten sonra, son iki-üç masaya kadar ödül basamakları genellikle küçüktür; bu dönemde öncelik chip toplamaktır. Basamaklar büyüdükçe (final masasının hemen öncesi ve final masası) ICM yeniden ağırlık kazanır. Her aşamada kararını \"bir sonraki basamak ne kadar büyük?\" sorusuyla ayarla.",
+   "Neden: ödüllerin büyük kısmı final masasının üst sıralarındadır. Küçük bir basamak için fold etmek, stack'ini o büyük ödüllere taşıyacak chip'lerden vazgeçmektir. Final masasına iyi bir stack'le girmek, orada baskı kuran taraf olmanı sağlar; kısa stack'le girmek ise seni basamak hesabına mahkûm eder.",
+   "Ne zaman bozulur: final masası balonu (son masaya bir-iki kişi kala) ve basamağın aniden büyüdüğü yerler küçük birer balondur; orada kapsama ve orta stack'in dar call'u geri gelir. Masa kırılınca yeni masada rakipleri ve stack'leri yeniden oku: kim kimi kapsıyor, kim sıkı, kim agresif. İlk turlarda sen de onlar için bilinmezsin; bu, çalma için kısa bir fırsattır.",
+   "Masada örnek: kalan 20 oyuncu, iki masa, basamaklar şimdilik küçük. 30 BB'lik orta stack'sin: ante'li potlarda çalmaya ve resteal'e devam. Final masası balonunda (10 kişi kaldı, final masası basamağı belirgin büyük) aynı 30 BB'yle seni kapsayan liderin all-in'ine call aralığın çok daralır."
+  ],
+  "terimler": [
+   "Final masası",
+   "Ödül sıçraması",
+   "ICM",
+   "Chip EV (cEV)",
+   "Ödül yapısı",
+   "Resteal"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Paraya girdikten sonra ödül basamakları küçükken öncelik genellikle chip toplamaktır.",
+    "dogru": true,
+    "neden": "Küçük basamaklar ödül beklentini az değiştirir; asıl para final masasının üst sıralarındadır. Oraya ancak chip'le gidilir.",
+    "yanilgi": "Paraya girdikten sonra her basamağı tek tek atlamaya çalışmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Kalan 20 oyuncu, iki masa. Ödül basamakları şimdilik küçük. 30 BB'lik orta stack'sin. Önceliğin ne?",
+    "secenekler": [
+     "Basamak atlamak için fold etmek",
+     "Ante'li potlarda chip toplamaya devam etmek",
+     "Her eli all-in yapmak"
+    ],
+    "dogru": 1,
+    "neden": "Küçük basamaklar için fold etmek, stack'ini final masasına taşıyacak chip'lerden vazgeçmektir. Çalma ve resteal fırsatlarını kullanmaya devam et.",
+    "yanilgi": "Paraya girdim, artık her basamak önemli.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a3",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Masan kırıldı ve yeni bir masaya geçtin. İlk yapman gereken ne?",
+    "secenekler": [
+     "Stack'leri, kimin kimi kapsadığını ve rakip tiplerini okumak",
+     "İlk elde agresif olup masaya mesaj vermek",
+     "Hiçbir şeyi değiştirmeden eski masadaki gibi oynamak"
+    ],
+    "dogru": 0,
+    "neden": "Yeni masada rakipler ve stack'ler farklıdır; açılış ve call kararların bunlara bağlıdır. Eski masadaki okumalar burada geçersizdir.",
+    "yanilgi": "Masa değişse de oyunun aynı kaldığını düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Turnuva aşamasını önceliğiyle eşleştir.",
+    "secenekler": [
+     [
+      "Paraya yeni girildi, basamaklar küçük",
+      "Chip toplamak"
+     ],
+     [
+      "Final masası balonu, final masası basamağı büyük",
+      "Balon kuralları: kapsama ve dar call"
+     ],
+     [
+      "Final masası, üst sıralarda büyük sıçramalar",
+      "Stack rollerine göre ICM'li oyun"
+     ],
+     [
+      "Heads-up",
+      "ICM yok; chip EV"
+     ]
+    ],
+    "neden": "ICM'nin ağırlığı basamağın büyüklüğüne bağlıdır: küçük basamaklarda chip, büyük basamaklarda ICM öne geçer; heads-up'ta ICM biter.",
+    "yanilgi": "Paradan sonra bütün aşamaları aynı ICM ağırlığıyla oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Kalan 25 oyuncu, ödül basamakları küçük. CO'daki 35 BB'lik oyuncu 2,2 BB açtı, BTN ve SB fold etti. BB'desin, 30 BB. K♦9♠. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Kd9s",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2.2",
+      "BTN f",
+      "SB f"
+     ],
+     "stacklar": {
+      "CO": 35
+     },
+     "rakipAraligi": "CO geç pozisyondan normal açıyor: çiftler, as'lı eller, broadway'ler, suited bağlantılar."
+    },
+    "neden": "Küçük basamaklarda ICM baskısı düşüktür; normal BB savunmasını sürdür. Potta 4,7 BB varken 1,2 BB ödersin ve K9o CO'nun açılışına karşı savunulur. All-in, bu elle ve bu derinlikte gereksiz risk.",
+    "yanilgi": "Paradayım; ödülü korumak için marjinal elleri fold ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Kalan 25 oyuncu, ödül basamakları küçük. CO'daki 40 BB'lik oyuncu 2,2 BB açtı. BTN'desin, 22 BB; blind'ler 25 ve 30 BB. A♠T♥. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 22,
+     "heroPoz": "BTN",
+     "heroEl": "AsTh",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2.2"
+     ],
+     "stacklar": {
+      "CO": 40,
+      "SB": 25,
+      "BB": 30
+     },
+     "rakipAraligi": "CO geç pozisyondan geniş açıyor; all-in'e güçlü ellerle call ediyor."
+    },
+    "neden": "22 BB'de ATo, CO açılışına karşı güçlü bir resteal elidir: all-in açılışın büyük kısmını fold ettirir, call gelince de çoğu zaman makul equity'n vardır. Küçük basamaklarda chip EV kararına yakın oyna.",
+    "yanilgi": "Paradayım, büyük pot oynamam; call edip flop'a bakarım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Final masasına bir-iki kişi kala (final masası balonu), ödül basamağı büyükse balon kuralları yeniden geçerlidir.",
+    "dogru": true,
+    "neden": "Basamak büyüdükçe risk primi büyür; kapsama, orta stack'in dar call'u ve büyük stack'in baskısı aynen geri gelir.",
+    "yanilgi": "Balonun yalnızca paraya girerken bir kez yaşandığını düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Final masası balonu: 10 oyuncu kaldı, final masası basamağı belirgin büyük. BB'desin, 28 BB. Herkes fold etti, SB'deki 70 BB'lik chip lideri all-in yaptı. A♣T♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 28,
+     "heroPoz": "BB",
+     "heroEl": "AcTd",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 70
+     },
+     "rakipAraligi": "Chip lideri final masası balonunda SB'den çok geniş all-in yapıyor."
+    },
+    "neden": "Lider seni kapsıyor ve basamak büyük: kaybedersen final masasına giremeden elenirsin. Liderin aralığı geniş olsa da ATo risk primini karşılamaz. Küçük basamaklarda call olabilecek el, burada fold'dur.",
+    "yanilgi": "Paradayım zaten, ATo ile lidere call ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Kalan 30 oyuncu; 12 BB'n var ve bir sonraki basamak çok küçük. Herkes sana kadar fold etti, BTN'desin, K♠8♣. Hamlen?",
+    "secenekler": [
+     "All-in",
+     "Fold; bir basamak daha atlamak için beklerim"
+    ],
+    "dogru": 0,
+    "neden": "Küçük bir basamak için beklemek, stack'ini blind'lere kaptırmaktır. K8o butondan bu stack'te iyi bir all-in'dir ve chip toplamak öncelik.",
+    "yanilgi": "Bir basamak daha atlarsam biraz daha para alırım.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Final masasına 18 kişi var; sen 60 BB ile ikinci büyük stack'sin, lider 70 BB. En yaygın doğru plan hangisi?",
+    "secenekler": [
+     "Kapsadığın orta stack'lere baskı kurup liderle büyük pottan kaçınmak",
+     "Liderle her potu oynayıp liderliği almak",
+     "Her eli fold edip final masasını beklemek"
+    ],
+    "dogru": 0,
+    "neden": "Final masasına iyi stack'le girmek değerlidir. Orta stack'ler sana karşı oynarken elenme riskini taşır; lider ise seni kapsıyor ve onunla çatışma ikinize de zarar verir.",
+    "yanilgi": "İkinci büyük stack olarak hedefin liderliği almak olduğunu düşünmek.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ },
+ "t15-d2": {
+  "anlatim": [
+   "Kural: final masasında önce her stack'in rolünü belirle: lider, ikinci büyük, orta stack'ler, kısa stack'ler. Sonra agresifliğini, sana baskı kurabilecek stack'in koltuğuna göre ayarla. Seni kapsayan büyük stack solundaysa (senden sonra konuşuyorsa) açılışlarını daralt. Solunda kapsadığın orta stack'ler varsa açılışlarını genişlet.",
+   "Neden: senden sonra konuşan büyük stack her açılışına 3-bet ya da all-in'le karşılık verebilir ve sen ICM yüzünden çoğu zaman call edemezsin. Senden önce konuşan büyük stack ise kararını senden önce verir; o fold ettiğinde arkanda kalanlar senin kapsadıkların olabilir. Kapsadığın, basamak için sıkı oynayan oyuncuların senden sonra konuşması, çalma için en rahat düzendir.",
+   "Ne zaman bozulur: lider pasifse ya da ICM'yi kullanmıyorsa solunda olması seni az kısıtlar. Lider sağındaysa onun geniş açılışlarına karşı resteal cazip görünür, ama seni kapsıyorsa all-in'ine geniş call edebilir: resteal'i güçlü ellerle sınırla. Masanın en kısa stack'i blind'deyse, açılışına geniş all-in ya da call gelebileceğini hesaba kat.",
+   "Masada örnek: 9 kişilik final masası. 35 BB ile 3. büyük stack'sin; 80 BB'lik lider hemen solunda. Açılış aralığını biraz daralt: aralığının en alttaki ellerini bırak. Lider sağında olsaydı ve fold etseydi, blind'lerdeki orta stack'lere karşı normal açılışlarla çalardın."
+  ],
+  "terimler": [
+   "Final masası",
+   "Chip lideri",
+   "Kapsamak (cover)",
+   "Pozisyon",
+   "Resteal",
+   "ICM"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Final masasında seni kapsayan büyük stack'in senden sonra konuşması, açılışlarını kısıtlar.",
+    "dogru": true,
+    "neden": "Senden sonra konuşan kapsayan oyuncu açılışına all-in'le karşılık verebilir; ICM yüzünden call edemezsin ve açılışın kayba döner.",
+    "yanilgi": "Koltuk düzeninin yalnızca postflop pozisyon için önemli olduğunu düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "9 kişilik final masası. 35 BB ile 3. büyük stack'sin; 80 BB'lik lider hemen solunda, senden sonra konuşuyor. Açılış aralığını nasıl ayarlarsın?",
+    "secenekler": [
+     "Biraz daraltırım",
+     "Genişletirim",
+     "Değiştirmem"
+    ],
+    "dogru": 0,
+    "neden": "Lider her açılışına senden sonra karşılık verebilir ve seni kapsıyor. Aralığının en altındaki elleri bırakmak, all-in'e fold edip chip kaybetmeni azaltır.",
+    "yanilgi": "Final masasında her zaman agresif olmalıyım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a3",
+    "tip": "eslestirme",
+    "zorluk": 2,
+    "soru": "Koltuk düzenini doğru ayarla eşleştir.",
+    "secenekler": [
+     [
+      "Seni kapsayan agresif lider hemen solunda",
+      "Açılışları daralt"
+     ],
+     [
+      "Kapsadığın, basamak için sıkı oynayan orta stack'ler solunda",
+      "Açılışları genişlet"
+     ],
+     [
+      "Lider hemen sağında ve çok geniş açıyor",
+      "Ona karşı güçlü ellerle resteal"
+     ],
+     [
+      "Masanın en kısa stack'i BB'de",
+      "Açılışını, onun all-in'ine call edebileceğin ellerden seç"
+     ]
+    ],
+    "neden": "Senden sonra konuşan oyuncuların stack'i ve eğilimi açılışını belirler; senden önce konuşanlara karşı ise resteal ve call kararların değişir.",
+    "yanilgi": "Final masasında bütün koltuklardan aynı aralıkla açmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Final masası, 6 kişi. Herkes sana kadar fold etti. CO'dasın, 35 BB. Arkanda BTN'de sık 3-bet all-in yapan 80 BB'lik lider, SB'de 20, BB'de 25 BB'lik oyuncu var. Q♦9♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,2 BB aç"
+    ],
+    "dogru": 0,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "CO",
+     "heroEl": "Qd9c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "BTN": 80,
+      "SB": 20,
+      "BB": 25
+     },
+     "rakipAraligi": "BTN'deki lider CO açılışlarına sık 3-bet all-in yapıyor."
+    },
+    "neden": "Q9o CO'dan sınırda bir açılıştır. Hemen solundaki lider seni kapsıyor ve sık all-in'le karşılık veriyor; geldiğinde fold etmek zorundasın. Bu koltuk düzeninde aralığının en alttaki ellerini bırak.",
+    "yanilgi": "Final masasında pasif kalırsam blind'ler beni eritir.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Final masası, 6 kişi. CO'daki 80 BB'lik lider fold etti. BTN'desin, 35 BB; SB'de 20, BB'de 25 BB'lik iki orta stack var, ikisini de kapsıyorsun ve basamak için sıkı oynuyorlar. Q♦9♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,2 BB aç"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BTN",
+     "heroEl": "Qd9c",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO f"
+     ],
+     "stacklar": {
+      "CO": 80,
+      "SB": 20,
+      "BB": 25
+     },
+     "rakipAraligi": "Blind'lerdeki orta stack'ler basamak için sıkı: açılışa çoğunlukla fold."
+    },
+    "neden": "Aynı el, farklı düzen: lider senden önce konuştu ve çekildi. Arkadakiler senin tarafından kapsanıyor ve sana karşı oynamak onlar için elenme riski. Q9o butondan normal bir açılıştır.",
+    "yanilgi": "Final masasındayım, marjinal ellerle hiç açmam.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Lider senden önce konuşup fold ettiyse, arkadaki kapsadığın orta stack'lere karşı açılışın normale yakın ya da daha geniş olabilir.",
+    "dogru": true,
+    "neden": "Asıl tehdit, seni kapsayan ve senden sonra konuşan oyuncuydu. O elden çıkınca arkada kalanlar senden kısa ve baskı altında.",
+    "yanilgi": "Lider masadayken her elde aynı sıkılıkla oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Final masası, 6 kişi. Hemen sağındaki 85 BB'lik lider CO'dan 2 BB açtı; çok geniş açıyor. BTN'desin, 30 BB; SB 15, BB 20 BB. A♠Q♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "AsQc",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2"
+     ],
+     "stacklar": {
+      "CO": 85,
+      "SB": 15,
+      "BB": 20
+     },
+     "rakipAraligi": "CO'daki lider final masasında çok geniş açıyor; all-in'e güçlü ellerle ve bazen orta ellerle call ediyor."
+    },
+    "neden": "Lider sağında ve çok geniş açıyor; AQo bu aralığa karşı güçlü. All-in açılışın büyük kısmını fold ettirir, call gelince de AQo iyi durumdadır. Lider seni kapsadığı için resteal'i bu tür güçlü ellerle sınırla; call da savunulabilir.",
+    "yanilgi": "Lider beni eleyebilir; AQ'yu bile yalnızca call ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Final masası. Masanın en kısa stack'i (6 BB) BB'de. Sen BTN'desin, 40 BB, herkes fold etti. Hangisi doğru düşünce?",
+    "secenekler": [
+     "Kısa stack geniş call ya da all-in yapacak; açılışımı buna karşı devam edebileceğim ellerden seçerim",
+     "Kısa stack basamak için çok sıkı oynar; her elle açarım",
+     "Kısa stack BB'deyken hiç açmam"
+    ],
+    "dogru": 0,
+    "neden": "6 BB'lik oyuncu BB'de zaten pota 1 BB koymuştur ve elenmeye yakındır; açılışına sık all-in'le karşılık verir. Ona karşı açtığın elle all-in'e call edebilmelisin.",
+    "yanilgi": "Kısa stack'in her zaman basamak için fold ettiğini varsaymak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Final masasında lider olmak, her koltuğa karşı aynı genişlikte açmak demektir.",
+    "dogru": false,
+    "neden": "Lider de koltuk düzenine bakar: arkada ikinci büyük stack ya da ICM'yi umursamayan agresif bir oyuncu varsa marjinal açılışlarını azaltır; sıkı orta stack'lere karşı genişletir.",
+    "yanilgi": "Liderin rakiplerine bakmadan her şeyi açabileceğini düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Final masası, 7 kişi. 90 BB'lik lider hemen sağında, 60 BB'lik ikinci büyük stack hemen solunda; sen 35 BB'sin. Açılışlarında hangisi seni daha çok kısıtlar?",
+    "secenekler": [
+     "Solundaki ikinci büyük stack",
+     "Sağındaki lider",
+     "İkisi eşit"
+    ],
+    "dogru": 0,
+    "neden": "Solundaki oyuncu senden sonra konuşur ve seni kapsar; açılışına karşılık verme hakkı onda. Lider ise senden önce konuşur; açtığında onun kararını görürsün, fold ettiğinde senin açılışını etkileyemez.",
+    "yanilgi": "En büyük stack'in her zaman en büyük tehdit olduğunu düşünmek.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ },
+ "t15-d3": {
+  "anlatim": [
+   "Kural: final masasında en kısa stack sen değilsen ve masada senden belirgin kısa stack'ler varsa all-in aralığını daralt: onların elenmesi seni bir basamak yukarı taşır. En kısa stack sensen, fold equity'n hâlâ varken all-in yap; blind'lerin seni eritmesini bekleme.",
+   "Neden: final masasında her elenme herkese bir basamak kazandırır ve basamaklar artık büyüktür. 7 BB'lik bir oyuncu, 2 ve 3 BB'lik iki oyuncu varken marjinal bir all-in'le elenirse birkaç basamağı birlikte kaybeder. En kısa stack için tersine: beklemek yalnızca blind ödemektir; 3–4 BB'ye düşünce all-in'in kimseyi fold ettiremez.",
+   "Ne zaman bozulur: ladder'ın değeri basamağın büyüklüğüne bağlıdır; basamaklar küçükse chip toplamak öne geçer. Kısa stack'ler senden sonra blind'e girecekse beklemenin değeri azalır. Güçlü eller (iyi as'lar, orta ve büyük çiftler) ladder için fold edilmez. Senden kısa stack'in elenmesi de kesin değildir; ikiye katlarsa önüne geçer.",
+   "Masada örnek: 7 kişi kaldı. Sen 7 BB'sin; masada 2 ve 3 BB'lik iki stack var. UTG'desin, Q♦T♣: fold çoğu ödül yapısında doğrudur. Aynı el ve aynı stack'le masanın en kısa stack'i sen olsaydın, all-in."
+  ],
+  "terimler": [
+   "Ladder (basamak atlamak)",
+   "Final masası",
+   "Kısa stack",
+   "Fold equity",
+   "Ödül sıçraması"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Final masasında en kısa stack sensen, beklemek çoğu zaman en pahalı seçenektir.",
+    "dogru": true,
+    "neden": "Senden önce elenecek kimse yoksa beklemek yalnızca blind ödemektir; stack küçüldükçe all-in'inin fold ettirme gücü de azalır.",
+    "yanilgi": "Final masasında her basamak için mümkün olduğunca beklemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Basamak atlamak için fold etmenin değeri en çok neye bağlıdır?",
+    "secenekler": [
+     "Basamakların büyüklüğüne ve senden kısa stack'lerin varlığına",
+     "Yalnızca elinin gücüne",
+     "Masadaki oyuncu sayısına"
+    ],
+    "dogru": 0,
+    "neden": "Ladder, senden önce elenecek biri olduğunda ve onun elenmesi sana anlamlı bir basamak kazandırdığında değerlidir.",
+    "yanilgi": "Final masasında her durumda basamak için beklemek gerektiğini düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Final masası, 6 kişi kaldı; en kısa stack sensin. UTG'desin, 7 BB, ilk konuşan sensin; diğerlerinin 20–40 BB'si var. A♣4♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "UTG",
+     "heroEl": "Ac4c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "UTG": 7,
+      "HJ": 20,
+      "CO": 40,
+      "BTN": 25,
+      "SB": 35
+     },
+     "rakipAraligi": "Arkadaki orta stack'ler final masasında dikkatli; kısa stack'in all-in'ine güçlü ellerle call ediyor."
+    },
+    "neden": "Senden kısa stack yok; beklemek yalnızca blind ödemek. Gelecek turda stack'in 5 BB civarına iner ve fold equity'n azalır. A4s, 7 BB ile UTG'den bile güçlü bir all-in'dir: as blocker'ı güçlü call ellerini azaltır.",
+    "yanilgi": "UTG'den yalnızca premium ellerle oynanır.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Final masası, 7 kişi. Sen 7 BB'sin; masada 2 ve 3 BB'lik iki stack daha var. UTG'desin, ilk konuşan sensin, Q♦T♣. Hamlen?",
+    "secenekler": [
+     "All-in",
+     "Fold"
+    ],
+    "dogru": 1,
+    "kabulEdilebilir": [
+     0
+    ],
+    "neden": "İki stack senden belirgin kısa ve her elde elenmeye yakın. QTo UTG'den, arkanda altı oyuncu varken marjinal bir all-in'dir. Elenirsen iki basamağı birlikte kaybedersin. All-in da savunulabilir, ama bu ödül yapısında fold varsayılandır.",
+    "yanilgi": "Final masasında pasif kalırsam eririm.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Final masasında kısa stack'in durumunu planla eşleştir.",
+    "secenekler": [
+     [
+      "En kısa stack sensin, 6 BB",
+      "Fold equity'n varken geniş all-in"
+     ],
+     [
+      "Sen 8 BB'sin, 2 BB'lik biri gelecek elde BB'ye girecek",
+      "Marjinal elleri fold et"
+     ],
+     [
+      "Sen 8 BB'sin, basamaklar küçük",
+      "Push/fold aralığınla chip topla"
+     ],
+     [
+      "Sen 8 BB'sin, daha kısa biri var ama elinde güçlü bir as var",
+      "Yine all-in"
+     ]
+    ],
+    "neden": "Ladder marjinal ellerle ve senden önce elenecek biri varken işe yarar; güçlü eller ve en kısa stack olmak bekleme gerekçesini ortadan kaldırır.",
+    "yanilgi": "Ladder'ı her elde ve her stack'te geçerli bir kural sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Final masası, 3 kişi kaldı. BTN fold etti, SB'deki 50 BB'lik lider all-in yaptı. BB'desin, 30 BB; BTN'nin 6 BB'si var. K♥J♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (29 BB daha)"
+    ],
+    "dogru": 0,
+    "neden": "Kaybedersen 6 BB'lik oyuncunun arkasında üçüncü olursun; fold edersen kısa stack'in elenmesiyle ikinciliğe çok yaklaşırsın. Bu basamak büyük olduğu için call, chip hesabının istediğinden belirgin güçlü bir el ister. KJo liderin geniş aralığına karşı önde olsa da bu farkı kapatmaz. Lider de bunu bildiği için geniş itiyor.",
+    "yanilgi": "Lider her şeyi itiyor, KJ önde; call ederim.",
+    "dogrulamaGerekli": true,
+    "spotKimlik": "t10"
+   },
+   {
+    "kimlik": "a7",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Final masasında senden kısa stack'ler varken, güçlü bir elle (ör. AQ) bile basamak için fold etmek doğrudur.",
+    "dogru": false,
+    "neden": "Ladder marjinal eller içindir. AQ gibi güçlü bir el, all-in'de büyük çoğunlukla iyi durumdadır; onu fold etmek en iyi fırsatını harcamaktır.",
+    "yanilgi": "Kısa stack'ler varken her eli fold etmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Final masası, 6 kişi. UTG'deki 2 BB'lik oyuncu fold etti; gelecek elde BB'ye girecek. HJ ve CO fold etti. BTN'desin, 8 BB; SB 30, BB 40 BB. K♣7♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 0,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "Kc7d",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f"
+     ],
+     "stacklar": {
+      "UTG": 2,
+      "BTN": 8,
+      "BB": 40
+     },
+     "rakipAraligi": "Blind'lerdeki iki büyük stack final masasında kısa stack'in all-in'ine oldukça geniş call ediyor."
+    },
+    "neden": "K7o, 8 BB'de butondan chip hesabında sınırda bir all-in'dir. 2 BB'lik oyuncu gelecek elde BB'ye girecek ve büyük ihtimalle elenecek; büyük stack'lere karşı marjinal bir elle risk almak bu basamağı tehlikeye atar. All-in da savunulabilir.",
+    "yanilgi": "Butondayım, 8 BB'de K7 her zaman itilir.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Final masası, 5 kişi. Sen 10 BB'sin; 4 BB'lik oyuncu senden sonra blind'e girecek (senin BB'n önce geliyor). SB'desin, herkes fold etti, J♠9♠. Hamlen?",
+    "secenekler": [
+     "All-in",
+     "Fold"
+    ],
+    "dogru": 0,
+    "neden": "Diğer kısa stack senden sonra blind'e girecek: sen önce blind ödeyip eriyeceksin, bekleme değeri düşük. J9s, SB'den 10 BB'de BB'ye karşı iyi bir all-in'dir.",
+    "yanilgi": "Daha kısa biri var, onun elenmesini beklerim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Senden kısa stack'in elenmesi kesin değildir; ikiye katlarsa önüne geçebilir. Bu yüzden ladder için fold ettiğin her el bir bedeldir.",
+    "dogru": true,
+    "neden": "Ladder, olasılıklı bir kazanç için kesin bir chip kaybıdır (blind ve fold ettiğin equity). Değeri, basamak ve kısa stack'in elenme ihtimali bu bedeli geçtiğinde vardır.",
+    "yanilgi": "Kısa stack'in mutlaka senden önce eleneceğini varsaymak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t15-d4": {
+  "anlatim": [
+   "Kural: lider olarak orta stack'lere geniş açılış ve gerektiğinde all-in'le baskı kur. Seni kapsayabilecek tek rakip olan ikinci büyük stack'le gereksiz büyük pot oynama.",
+   "Neden: final masasında orta stack'ler, kısa stack'ler elenirken basamak atlamak için senin açılışlarına fold eder; senin risk primin en düşük, onlarınki en yüksektir. İkinci büyük stack'le çatışmada ise ikiniz de büyük şey kaybedersiniz; kazanan masadaki diğer oyuncular olur.",
+   "Ne zaman bozulur: liderin klasik hatası, \"risk primim düşük\" diye her all-in'e her elle call etmektir. Kısa stack'lerin all-in'ine call aralığın geniştir ama sınırsız değildir: çok zayıf eller fold'dur. Orta stack'in senin açılışına yaptığı all-in ise güçlüdür; ona dar call et. Bir orta stack baskına sürekli karşılık vermeye başlarsa ona karşı aralığını daralt.",
+   "Masada örnek: 90 BB ile lidersin, BTN'desin; blind'lerde 25 ve 30 BB'lik iki orta stack var. 8♥6♥ ile 2 BB aç. Kısa stack all-in yaparsa geniş call; orta stack all-in yaparsa güçlü ellerle call."
+  ],
+  "terimler": [
+   "Chip lideri",
+   "Final masası",
+   "Kapsamak (cover)",
+   "Risk primi",
+   "Steal (blind çalma)",
+   "3-bet"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Final masasında lider, orta stack'lerle oynadığı potlarda en az risk primini ödeyen oyuncudur.",
+    "dogru": true,
+    "neden": "Lider kaybetse de oyunda kalır; orta stack kaybederse elenir. Bu asimetri liderin baskısını kârlı yapar.",
+    "yanilgi": "Liderin de herkes kadar dikkatli olması gerektiğini düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. Final masası. Herkes sana kadar fold etti. Sen 90 BB ile lidersin, BTN'desin; SB 25, BB 30 BB. 8♥6♥. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2 BB aç",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "8h6h",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "BTN": 90,
+      "SB": 25
+     },
+     "rakipAraligi": "Blind'lerdeki orta stack'ler final masasında basamak için sıkı oynuyor."
+    },
+    "neden": "Blind'lerdeki iki orta stack basamak için sıkı oynar ve senin tarafından kapsanır. Küçük açılış potu sık alır; all-in ise küçük bir pot için 90 BB'yi riske atar.",
+    "yanilgi": "86s zayıf, final masasında fold ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Final masasında liderin, kendisini neredeyse kapsayan ikinci büyük stack'le büyük bir pot oynaması kime yarar?",
+    "secenekler": [
+     "Lidere",
+     "Masadaki diğer oyunculara",
+     "İkinci büyük stack'e"
+    ],
+    "dogru": 1,
+    "neden": "İki büyük stack'in çatışmasında ikisinin toplam ödül beklentisi düşer; biri elenir ya da çok küçülürse diğer herkes basamak kazanır.",
+    "yanilgi": "Büyük pot kazanmanın lideri her zaman güçlendireceğini düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Final masası. Herkes fold etti, SB'deki 8 BB'lik oyuncu all-in yaptı. BB'desin, 90 BB ile lidersin. K♦4♠. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Kd4s",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 8,
+      "BB": 90
+     },
+     "rakipAraligi": "SB 8 BB'de herkes fold edince çok geniş all-in yapıyor."
+    },
+    "neden": "SB'nin 8 BB'lik all-in aralığı çok geniştir; potta 10 BB varken 7 BB ödersin. K4o ona karşı yeterlidir. Lider olarak risk primin düşük ve kısa stack'i elemek herkesi bir basamak taşır, en çok seni.",
+    "yanilgi": "Zayıf elle call edip kısa stack'i ikiye katlatmak istemem.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Final masası. CO'daki 7 BB'lik oyuncu all-in yaptı, BTN (35 BB) ve SB (30 BB) fold etti. BB'desin, 90 BB ile lidersin. 9♣4♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "9c4d",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO a",
+      "BTN f",
+      "SB f"
+     ],
+     "stacklar": {
+      "CO": 7,
+      "BTN": 35,
+      "BB": 90
+     },
+     "rakipAraligi": "CO 7 BB'de orta genişlikte all-in yapıyor: çiftler, as'lı eller, iyi papazlı ve broadway eller."
+    },
+    "neden": "Geniş call sınırsız değildir. CO'nun aralığı SB'ninki kadar geniş değil ve 94o ona karşı çok geride kalır. Lider olmak her eli call etmek demek değildir.",
+    "yanilgi": "Lider benim, kısa stack'in her all-in'ine call ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Lider olarak rakibi planınla eşleştir.",
+    "secenekler": [
+     [
+      "Basamak için sıkı oynayan orta stack",
+      "Geniş açılışla baskı"
+     ],
+     [
+      "Stack'i sana yakın ikinci büyük stack",
+      "Büyük pottan kaçın"
+     ],
+     [
+      "4 BB'lik kısa stack'in all-in'i",
+      "Geniş call"
+     ],
+     [
+      "Orta stack'in senin açılışına all-in'i",
+      "Yalnızca güçlü ellerle call"
+     ]
+    ],
+    "neden": "Liderin baskısı korkan orta stack'lere, geniş call'u kısa stack'lere yöneliktir. İkinci büyük stack'le çatışma ve orta stack'in güçlü all-in'i ayrı ele alınır.",
+    "yanilgi": "Bütün masaya aynı planla yaklaşmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Lider olarak, orta stack'in senin açılışına yaptığı 3-bet all-in'e risk primin düşük olduğu için zayıf ellerle de call edebilirsin.",
+    "dogru": false,
+    "neden": "Orta stack de ICM'yi bilir; lidere karşı all-in'i güçlüdür. Risk primin düşük olsa da zayıf elinin bu aralığa karşı equity'si yetmez.",
+    "yanilgi": "Lider olmanın her call'u kârlı yaptığını düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Final masası, 6 kişi. Sen 90 BB ile lidersin; ikinci büyük stack (70 BB) CO'dan 2,2 BB açtı. BTN'desin, A♠J♣. En yaygın doğru plan hangisi?",
+    "secenekler": [
+     "3-bet yapıp büyük pot oynamak",
+     "Call ya da fold; büyük 3-bet potundan kaçınmak",
+     "All-in"
+    ],
+    "dogru": 1,
+    "neden": "İkinci büyük stack seni neredeyse kapsıyor; 3-bet'e 4-bet all-in gelirse ikiniz de büyük risk alırsınız ve kazanan diğerleri olur. AJo ile pozisyonda call ya da fold, potu kontrol altında tutar.",
+    "yanilgi": "Lider olarak ikinci büyük stack'i de baskı altına almalıyım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "spot",
+    "zorluk": 5,
+    "soru": "Turnuva, BB ante. Final masası. CO'daki 30 BB'lik orta stack 2,2 BB açtı, BTN ve SB fold etti. BB'desin, 90 BB ile lidersin. A♣5♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 8 BB"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Ac5c",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2.2",
+      "BTN f",
+      "SB f"
+     ],
+     "stacklar": {
+      "BB": 90
+     },
+     "rakipAraligi": "CO final masasında orta stack; geç pozisyondan normal açıyor, lidere karşı 3-bet'e çoğunlukla fold ediyor."
+    },
+    "neden": "CO senin tarafından kapsanıyor; 3-bet'ine devam etmek onun için elenme riski, çoğu zaman fold eder. A5s iyi bir 3-bet adayıdır: as blocker'ı güçlü devam ellerini azaltır. Call da savunulabilir ama liderin baskı gücünü kullanmaz.",
+    "yanilgi": "Pozisyon dışındayım, yalnızca call ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Final masasında orta stack'ler basamak için sıkılaştıkça liderin çalma aralığı genişler; ama bir orta stack baskıya karşılık vermeye başlarsa ona karşı aralık daralır.",
+    "dogru": true,
+    "neden": "Baskının kârı rakibin fold etmesinden gelir. Karşılık veren oyuncuya karşı marjinal açılışlar kayba döner; diğerlerine baskı sürer.",
+    "yanilgi": "Lider planının rakiplerin tepkisinden bağımsız olduğunu düşünmek.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t15-d5": {
+  "anlatim": [
+   "Kural: masada kişi azaldıkça açılış aralıkları genişler. Aralığı koltuğun adına göre değil, arkanda kaç oyuncu kaldığına göre seç: 4 kişilik masada ilk konuşan oyuncu, 9 kişilik masanın CO'su gibi oynar; arkasında yalnızca üç oyuncu vardır.",
+   "Neden: açılışın kâr etmesi için arkadakilerin hepsinin fold etmesi gerekir; arkada ne kadar az oyuncu varsa bu o kadar sık olur. Ayrıca blind'ler daha sık gelir: 9 kişilik masada blind ödemeden geçen eller kısa elli masada azalır, beklemek pahalılaşır. Blind'e karşı blind ve BB savunması da çok daha sık karşına çıkar.",
+   "Ne zaman bozulur: final masasında kısa elli oyun ICM'yle birlikte gelir; aralıklar genişler ama kapsama ve basamak kuralları sürer. Stack'ler kısaysa (15 BB civarı ve altı) genişleyen açılışlar çoğunlukla all-in biçiminde olur. BB ante potu büyüttüğü için genişleme daha da belirgindir; ante yoksa biraz daha dar kalır.",
+   "Masada örnek: final masasında 4 kişi kaldı, ilk konuşan sensin, 30 BB, K♠8♦: aç. 9 kişilik masanın UTG'sinde bu el fold'dur. 3 kişi kaldığında butondan ellerin çok geniş bir kısmıyla açarsın."
+  ],
+  "terimler": [
+   "Final masası",
+   "Pozisyon",
+   "Open (açılış)",
+   "BvB (blind'e karşı blind)",
+   "Blind savunması",
+   "BB ante"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Masada 4 kişi kaldığında, ilk konuşan oyuncu 9 kişilik masadaki UTG aralığıyla açmalıdır.",
+    "dogru": false,
+    "neden": "4 kişilik masada ilk konuşanın arkasında yalnızca üç oyuncu vardır; bu, 9 kişilik masanın CO'suna benzer. Aralık koltuğun adına değil, arkadaki oyuncu sayısına bağlıdır.",
+    "yanilgi": "\"İlk konuşan UTG'dir, UTG dar açar\" diye ezberle oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Kısa elli masada açılış aralığını en çok ne belirler?",
+    "secenekler": [
+     "Arkanda kaç oyuncu kaldığı",
+     "Koltuğun adı",
+     "Elinin suited olup olmaması"
+    ],
+    "dogru": 0,
+    "neden": "Açılış, arkadakilerin hepsi fold ettiğinde kâr eder. Arkadaki oyuncu sayısı azaldıkça aynı açılış daha sık başarılı olur.",
+    "yanilgi": "Koltuk adlarını masadaki kişi sayısından bağımsız okumak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. Final masasında 4 kişi kaldı. İlk konuşan sensin (CO koltuğu), 30 BB. Arkanda BTN 40, SB 25, BB 30 BB. K♠8♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,2 BB aç"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 4,
+     "stackBB": 30,
+     "heroPoz": "CO",
+     "heroEl": "Ks8d",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "BTN": 40,
+      "SB": 25
+     },
+     "rakipAraligi": "Arkadaki üç oyuncu final masasında normal savunuyor."
+    },
+    "neden": "Arkanda üç oyuncu var; bu, 9 kişilik masanın CO'su gibidir ve K8o oradan açılır. BB ante potu büyütür, çalmanın değeri artar.",
+    "yanilgi": "İlk konuşan benim, ilk konuşan dar açar.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Final masasında 3 kişi kaldı. BTN'desin, ilk konuşan sensin, 25 BB; SB 30, BB 35 BB. Q♣6♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2 BB aç",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 3,
+     "stackBB": 25,
+     "heroPoz": "BTN",
+     "heroEl": "Qc6d",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "SB": 30,
+      "BB": 35
+     },
+     "rakipAraligi": "Blind'ler 3 kişilik masada geniş savunuyor."
+    },
+    "neden": "3 kişilik masada butonun arkasında yalnızca iki blind var; Q6o buradan rahat bir açılıştır. All-in, 25 BB'de küçük bir pot için gereksiz risk.",
+    "yanilgi": "Q6 offsuit zayıf, fold.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Masadaki kişi sayısını, ilk konuşanın açılış genişliğiyle eşleştir.",
+    "secenekler": [
+     [
+      "9 kişi, UTG",
+      "Dar: güçlü çiftler, güçlü as'lar, en iyi broadway'ler"
+     ],
+     [
+      "6 kişi, UTG",
+      "Orta: 9 kişilik masanın orta koltuklarına yakın"
+     ],
+     [
+      "4 kişi, ilk konuşan",
+      "Geniş: 9 kişilik masanın CO'suna yakın"
+     ],
+     [
+      "3 kişi, buton",
+      "Çok geniş"
+     ]
+    ],
+    "neden": "Arkada kalan oyuncu sayısı azaldıkça ilk konuşanın aralığı genişler; 3 kişide buton ellerin çok büyük bir kısmıyla açar.",
+    "yanilgi": "Her masada ilk konuşanı aynı dar aralıkla oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Kısa elli masada blind'ler daha sık geldiği için beklemek daha pahalıdır.",
+    "dogru": true,
+    "neden": "Daha az oyuncuyla blind sırası daha hızlı döner; fold ederek geçen her tur stack'inden daha büyük bir pay götürür.",
+    "yanilgi": "Kısa elli masada da 9 kişilik masadaki sabırla oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Final masasında 4 kişi kaldı. İlk konuşan CO 2 BB açtı, BTN ve SB fold etti. BB'desin, 30 BB. T♠7♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 7 BB"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 4,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Ts7d",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2",
+      "BTN f",
+      "SB f"
+     ],
+     "rakipAraligi": "CO 4 kişilik masada ilk konuşan olarak geniş açıyor."
+    },
+    "neden": "Potta 4,5 BB varken 1 BB ödersin: fiyat çok iyi. 4 kişilik masada ilk konuşanın aralığı geniştir; T7o bu fiyata savunulur.",
+    "yanilgi": "İlk konuşan açtı; güçlü bir eli vardır, fold ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Final masasında 5 kişi kaldı ve stack'lerin çoğu 10–15 BB civarında. Kısa elli masada genişleyen açılışlar çoğunlukla hangi biçimde olur?",
+    "secenekler": [
+     "All-in",
+     "Limp",
+     "3–4 BB'lik büyük açılış"
+    ],
+    "dogru": 0,
+    "neden": "Bu derinlikte açılıp 3-bet all-in'e fold etmek pahalıdır; genişleyen aralık çoğunlukla doğrudan all-in olarak oynanır. 15–20 BB'de min-raise de karışır.",
+    "yanilgi": "Kısa elli masada her stack'te aynı açılış boyutunu kullanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a9",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Final masası 4 kişiye inince ICM'nin etkisi kalkar; yalnızca açılış aralığını genişletmek yeterlidir.",
+    "dogru": false,
+    "neden": "ICM heads-up'a kadar sürer; 4 kişide basamaklar genellikle büyüktür. Aralıklar genişler ama kapsama, dar call ve basamak kuralları geçerliliğini korur.",
+    "yanilgi": "Kısa elli masayı ICM'siz bir masa gibi oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "spot",
+    "zorluk": 5,
+    "soru": "Turnuva, BB ante. Final masasında 3 kişi kaldı. BTN'deki 40 BB'lik oyuncu 2 BB açtı, SB'deki 8 BB'lik oyuncu fold etti. BB'desin, 25 BB. 9♠6♠. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 7 BB"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 3,
+     "stackBB": 25,
+     "heroPoz": "BB",
+     "heroEl": "9s6s",
+     "ante": 1,
+     "aksiyonlar": [
+      "BTN r2",
+      "SB f"
+     ],
+     "stacklar": {
+      "BTN": 40,
+      "SB": 8
+     },
+     "rakipAraligi": "BTN 3 kişilik masada çok geniş açıyor; 3-bet'lere sık all-in'le karşılık veriyor."
+    },
+    "neden": "BTN 3 kişide çok geniş açıyor ve fiyat iyi: 4,5 BB'lik pota 1 BB. 96s oynanabilir bir eldir. 3-bet blöfü ise seni kapsayan oyuncuya karşı, masada 8 BB'lik bir stack varken pahalıdır: all-in gelirse fold etmek zorunda kalırsın.",
+    "yanilgi": "3 kişide herkes agresif olmalı; 3-bet yaparım.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ },
+ "t15-d6": {
+  "anlatim": [
+   "Kural: iki kişi kaldığında ICM etkisi biter: birincilik ile ikincilik arasındaki fark chip'le orantılı paylaşılır, her chip aynı değerdedir. Risk primi kalkar ve aralıklar çok genişler: SB (heads-up'ta buton) ellerin büyük kısmıyla oynar, BB de çok geniş savunur.",
+   "Neden: iki kişilik masada blind'ler her elde sana gelir; beklemek çok pahalıdır. Rastgele iki el arasında güç farkları küçüktür; as'lı ve papazlı eller, 9 kişilik masada fold edilen birçok el burada güçlüdür. Heads-up'ta SB butondur: preflop ilk, postflop son konuşur; pozisyon avantajı SB'dedir.",
+   "Ne zaman bozulur: 3 kişiden 2'ye geçişte davranışın değişmesi gerekir; 3 kişiyken ICM yüzünden sıkı oynayan oyuncunun heads-up'ta da sıkı kalması en yaygın hatadır. Derin stack'lerde (40 BB ve üstü) heads-up karmaşık bir postflop oyunudur; kısa stack'lerde push/fold'a döner. Rakip çok pasif ya da çok agresifse aralıklar sömürüye göre ayarlanır.",
+   "Masada örnek: heads-up, 30 BB. SB'desin, Q♣6♦: küçük bir açılışla oyna (2 BB civarı yaygın başlangıç noktasıdır). 9 kişilik masanın UTG'sinde fold olan bu el, heads-up'ta rahat bir açılıştır."
+  ],
+  "terimler": [
+   "Heads-up",
+   "ICM",
+   "Chip EV (cEV)",
+   "Risk primi",
+   "Pozisyon",
+   "Blind savunması"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Heads-up'ta chip kazancı ile ödül kazancı arasındaki fark ortadan kalkar.",
+    "dogru": true,
+    "neden": "İki kişi kaldığında kalan ödül farkı chip'le orantılı paylaşılır; risk primi yoktur, chip EV ile ödül beklentisi aynı yönü gösterir.",
+    "yanilgi": "Final masasındaki ICM sıkılığını heads-up'a taşımak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Heads-up'ta SB'nin konuşma sırası nasıldır?",
+    "secenekler": [
+     "Butondur: preflop ilk, postflop son konuşur",
+     "Preflop son, postflop ilk konuşur",
+     "Her sokakta ilk konuşur"
+    ],
+    "dogru": 0,
+    "neden": "Heads-up'ta buton SB'yi de koyar. Preflop'ta ilk konuşur, flop'tan itibaren son konuşur; pozisyon avantajı ondadır.",
+    "yanilgi": "Heads-up'ta da SB'nin postflop ilk konuştuğunu sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. Heads-up, 30 BB efektif. SB'desin (buton), Q♣6♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2 BB aç"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 30,
+     "heroPoz": "SB",
+     "heroEl": "Qc6d",
+     "ante": 1,
+     "aksiyonlar": [],
+     "rakipAraligi": "BB heads-up'ta geniş savunuyor."
+    },
+    "neden": "Heads-up'ta SB ellerin büyük kısmıyla oynar; Q6o rastgele bir ele karşı önde ve pozisyon sende. Fold, her elde blind kaybetmektir.",
+    "yanilgi": "Q6 offsuit zayıf bir el, fold.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Heads-up durumunu doğru ayarla eşleştir.",
+    "secenekler": [
+     [
+      "SB'de orta güçte offsuit el",
+      "Aç"
+     ],
+     [
+      "BB'de, SB 2 BB açtı, orta güçte el",
+      "Savun"
+     ],
+     [
+      "3 kişiden heads-up'a geçtin",
+      "ICM sıkılığını bırak"
+     ],
+     [
+      "Stack'ler 10 BB ve altında",
+      "Push/fold"
+     ]
+    ],
+    "neden": "Heads-up'ta ICM yoktur ve aralıklar çok geniştir; stack kısaldıkça oyun push/fold'a döner.",
+    "yanilgi": "Heads-up'ı kısa elli bir final masası gibi oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "3 kişi kalmışken ICM yüzünden sıkı oynamak doğruysa, heads-up'ta da aynı sıkılıkla oynamak doğrudur.",
+    "dogru": false,
+    "neden": "3 kişide üçüncülük ile ikincilik arasındaki fark risk primi yaratır; heads-up'ta bu fark kalmaz. Sıkılığın gerekçesi ortadan kalktığı için aralıklar açılır.",
+    "yanilgi": "Heads-up'a girerken oyun tarzını değiştirmemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Heads-up, 30 BB efektif. SB 2 BB açtı. BB'desin, J♦4♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 7 BB"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Jd4c",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB r2"
+     ],
+     "rakipAraligi": "SB heads-up'ta ellerin büyük çoğunluğuyla oynuyor."
+    },
+    "neden": "Potta 4 BB varken 1 BB ödersin. SB heads-up'ta çok geniş açar; J4o bu fiyata savunulur. 3-bet bu elle gereksiz büyük pot.",
+    "yanilgi": "J4 offsuit ile savunulmaz.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Heads-up'ta postflop pozisyon avantajı SB'dedir.",
+    "dogru": true,
+    "neden": "SB buton olduğu için flop, turn ve river'da son konuşur.",
+    "yanilgi": "Pozisyonun heads-up'ta BB'de olduğunu düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Heads-up. Rakip SB'den neredeyse her eli 2 BB'ye açıyor ve 3-bet'e çok fold ediyor. BB'de ayarın ne?",
+    "secenekler": [
+     "3-bet aralığını genişlet",
+     "Daha çok fold et",
+     "Yalnızca call et"
+    ],
+    "dogru": 0,
+    "neden": "Rakip 3-bet'e sık fold ediyorsa 3-bet doğrudan kâr eder. Bu, geniş açan ve kolay pes eden rakibe karşı en doğrudan sömürüdür.",
+    "yanilgi": "Heads-up'ta her rakibe aynı savunmayla karşılık vermek.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB'desin (buton), K♠2♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2 BB aç",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 25,
+     "heroPoz": "SB",
+     "heroEl": "Ks2d",
+     "ante": 1,
+     "aksiyonlar": [],
+     "rakipAraligi": "BB heads-up'ta geniş savunuyor."
+    },
+    "neden": "Papazlı her el heads-up'ta rastgele bir ele karşı önde; K2o SB'den açılır. 25 BB'de all-in, küçük pot için gereksiz risk.",
+    "yanilgi": "Kicker'ı çok zayıf, fold ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Final masasında 3 kişiyken basamak farkı büyük olduğu için bir eli fold etmiştin. Kısa stack elendi, heads-up'tasın. Aynı el ve aynı koltukta ne yaparsın?",
+    "secenekler": [
+     "Yine fold ederim; o el zayıftı",
+     "Kararı yeniden veririm; heads-up'ta bu el çoğu zaman oynanır"
+    ],
+    "dogru": 1,
+    "neden": "3 kişide fold'u haklı kılan risk primiydi; heads-up'ta o kalmadı. Aralıklar genişler ve aynı el artık kârlı bir açılış ya da call olabilir.",
+    "yanilgi": "Bir elin değerini masadaki kişi sayısından ve ICM'den bağımsız saymak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t15-d7": {
+  "anlatim": [
+   "Kural: heads-up'ta 10 BB civarı ve altında SB'den all-in aralığı çok geniştir: as'lı ve papazlı ellerin hepsi, çiftlerin hepsi ve kızlı ellerin büyük kısmı ile daha fazlası. BB'nin call aralığı da geniştir: as'lı ve papazlı ellerin çoğu, çiftler ve iyi kızlı eller.",
+   "Neden: tek rakibin aralığı geniştir ve fold ederek her elde blind kaybedersin. İki rastgele el arasında equity farkları küçüktür; fold equity ve her elde gelen blind, geniş aralığı kârlı kılar. BB'nin call kararında da potta zaten blind ve ante olduğu için fiyat iyidir.",
+   "Ne zaman bozulur: 15–20 BB'de saf push/fold yerine min-raise ve limp de yaygın araçlardır. Rakip çok sıkı call ediyorsa all-in aralığın genişler; her şeye call ediyorsa daralır: yalnızca call edildiğinde de iyi durumda olan ellerle all-in yap.",
+   "Masada örnek: heads-up, 8 BB. SB'desin, K♦4♣: all-in. BB'desin, SB 10 BB all-in yaptı, K♠7♦: call. İkisi de 9 kişilik masada fold edilen eller."
+  ],
+  "terimler": [
+   "Heads-up",
+   "Push/fold",
+   "Push aralığı",
+   "Call aralığı",
+   "Fold equity"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Heads-up'ta 8 BB ile SB'den all-in aralığı, 9 kişilik masanın UTG'sindeki all-in aralığından çok daha geniştir.",
+    "dogru": true,
+    "neden": "UTG'nin arkasında sekiz oyuncu vardır; heads-up'ta yalnızca bir. Tek rakibin call aralığı daha seyrek güçlü olur.",
+    "yanilgi": "Push aralığını masadaki kişi sayısından bağımsız ezberlemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. Heads-up, 8 BB efektif. SB'desin (buton), K♦4♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Min-raise",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 8,
+     "heroPoz": "SB",
+     "heroEl": "Kd4c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "rakipAraligi": "BB heads-up'ta all-in'e geniş call ediyor."
+    },
+    "neden": "Papazlı eller heads-up'ta rastgele ele karşı öndedir; 8 BB'de K4o rahat bir all-in'dir. Min-raise, all-in gelince zor bir karar bırakır ve fold equity'yi tam kullanmaz.",
+    "yanilgi": "Kicker'ım zayıf; fold ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Heads-up, 8 BB efektif, ante yok. SB'desin (buton), Q♠5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp",
+     "All-in (8 BB)"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": [
+     1
+    ],
+    "neden": "Heads-up'ta ICM yoktur, her chip aynı değerdedir. Q5o rastgele bir ele karşı ortalamanın üstündedir ve rakip 8 BB'yi her elle göremez. Fold, blind'ı karşılıksız vermektir. Limp de heads-up'ta kullanılan bir araçtır ama bu el ve derinlikte all-in en basit kârlı yoldur.",
+    "yanilgi": "Q5 zayıf; limp edip ucuza flop görürüm ya da fold ederim.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "t18"
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Heads-up, 10 BB efektif. SB all-in yaptı. BB'desin, K♠7♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 10,
+     "heroPoz": "BB",
+     "heroEl": "Ks7d",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "rakipAraligi": "SB heads-up'ta 10 BB'de ellerin büyük çoğunluğuyla all-in yapıyor."
+    },
+    "neden": "Potta 12 BB varken 9 BB ödersin. SB heads-up'ta 10 BB'de çok geniş itiyor; K7o bu aralığa karşı önde ya da yakındır. Call.",
+    "yanilgi": "Yalnızca as'lı ellerle call ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Heads-up push/fold koşulunu doğru ayarla eşleştir.",
+    "secenekler": [
+     [
+      "Rakip all-in'lere çok sıkı call ediyor",
+      "All-in aralığını genişlet"
+     ],
+     [
+      "Rakip her all-in'e call ediyor",
+      "Yalnızca call edildiğinde de iyi olan ellerle all-in"
+     ],
+     [
+      "Stack'ler 15–20 BB",
+      "Min-raise ve limp de kullan"
+     ],
+     [
+      "Stack'ler 6 BB ve altında",
+      "Ellerin büyük çoğunluğuyla all-in"
+     ]
+    ],
+    "neden": "Push aralığı rakibin call eğilimine ve stack derinliğine göre ayarlanır.",
+    "yanilgi": "Tek bir heads-up tablosunu her rakibe ve derinliğe uygulamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Heads-up'ta BB, SB'nin 10 BB'lik all-in'ine yalnızca as'lı ellerle ve büyük çiftlerle call etmelidir.",
+    "dogru": false,
+    "neden": "SB'nin aralığı çok geniştir; papazlı ellerin çoğu, çiftlerin hepsi ve iyi kızlı eller de call için yeterlidir.",
+    "yanilgi": "9 kişilik masadaki call aralığını heads-up'a taşımak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Heads-up, 12 BB efektif. SB all-in yaptı. BB'desin, A♦2♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 12,
+     "heroPoz": "BB",
+     "heroEl": "Ad2c",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "rakipAraligi": "SB heads-up'ta 12 BB'de çok geniş all-in yapıyor."
+    },
+    "neden": "Heads-up'ta en zayıf as bile SB'nin geniş aralığına karşı çoğu zaman öndedir. Potta 14 BB varken 11 BB ödersin; call.",
+    "yanilgi": "Kicker'ım en zayıfı; domine olurum.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Heads-up, 9 BB. Rakip BB'de çok sıkı: all-in'e yalnızca güçlü ellerle call ediyor. SB'desin, 8♠6♣. Hamlen?",
+    "secenekler": [
+     "All-in",
+     "Fold"
+    ],
+    "dogru": 0,
+    "neden": "Rakip çok sıkı call ettikçe fold equity'n artar; all-in aralığını genişletirsin. 86o bu rakibe karşı kârlı bir all-in'dir.",
+    "yanilgi": "Elim zayıf; yalnızca iyi ellerle all-in yaparım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Heads-up, 8 BB. Rakip her all-in'ine call ediyor. SB'desin, 7♠3♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 0,
+    "neden": "Her şeye call eden rakibe karşı fold equity yoktur; all-in yalnızca rastgele ele karşı önde olan ellerle kârlıdır. 73o rastgele ele karşı geride; fold.",
+    "yanilgi": "Heads-up'ta her eli itmek gerekir.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Heads-up'ta 15–20 BB'de saf push/fold yerine min-raise ve limp de yaygın araçlardır.",
+    "dogru": true,
+    "neden": "Bu derinlikte all-in, küçük potlar için fazla chip riske atar; küçük açılış ve limp postflop oynamaya yer bırakır.",
+    "yanilgi": "Heads-up'ın her derinlikte push/fold olduğunu düşünmek.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ },
+ "t15-d8": {
+  "anlatim": [
+   "Kural: heads-up'ta c-bet ve pot alma girişimleri sıklaşır, el değerleri yükselir. Top pair çok güçlü bir eldir; ikinci per ve as yüksek çoğu zaman showdown elidir. Kuru board'larda küçük c-bet (potun üçte biri civarı) yaygın başlangıç noktasıdır.",
+   "Neden: preflop aralıklar çok geniş olduğu için flop'u iki oyuncu da çoğu zaman ıskalar; ilk bahis eden potu sık alır. BB geniş savunduğu için flop'ta da geniş savunmak zorundadır; aksi hâlde her küçük bahis otomatik kâr eder.",
+   "Ne zaman bozulur: ıslak ve orta kartlı board'lar BB'nin geniş aralığına daha çok yarar; orada c-bet sıklığı düşer, check daha sık olur. Rakip küçük c-bet'lere sık check-raise yapıyorsa blöf c-bet'lerini azalt. BB'yken SB flop'ta check ederse (pozisyonda vazgeçti) turn'de probe bahsi güçlü bir araçtır.",
+   "Masada örnek: heads-up, 25 BB. SB'den 2 BB açtın, BB call etti. Flop Q♣7♦3♠, BB check: 9♠5♠ ile potun üçte biri civarı c-bet. Çok oyunculu bir masada bu el çoğu zaman check'tir."
+  ],
+  "terimler": [
+   "Heads-up",
+   "C-bet (continuation bet)",
+   "Showdown değeri",
+   "Probe bet",
+   "Check-raise",
+   "Kuru board"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Heads-up'ta top pair, 9 kişilik masadakinden daha güçlü bir eldir.",
+    "dogru": true,
+    "neden": "Aralıklar geniş olduğu için rakibin top pair'i yenen bir eli tutma ihtimali düşüktür.",
+    "yanilgi": "El değerlerini masadaki kişi sayısından bağımsız saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Heads-up'ta kuru bir board'da c-bet için yaygın başlangıç boyutu hangisi?",
+    "secenekler": [
+     "Potun üçte biri civarı",
+     "Pot",
+     "Overbet"
+    ],
+    "dogru": 0,
+    "neden": "Rakip flop'u çoğu zaman ıskalar; küçük bahis aynı fold'u ucuza alır ve aralığının çoğuyla bahis yapmana izin verir.",
+    "yanilgi": "Heads-up'ta da her c-bet'i büyük yapmak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB'den 2 BB açtın, BB call etti. Flop Q♣7♦3♠, BB check. 9♠5♠. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Potun üçte biri",
+     "Pot"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 25,
+     "heroPoz": "SB",
+     "heroEl": "9s5s",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB r2",
+      "BB c",
+      "F Qc7d3s",
+      "BB x"
+     ],
+     "rakipAraligi": "BB heads-up'ta ellerin büyük kısmıyla savunuyor; flop'ta check etti."
+    },
+    "neden": "BB'nin geniş aralığı bu flop'u çoğu zaman ıskalar. 9♠5♠'in backdoor floş (3♠) ve backdoor kent çekişi var; küçük bahis potu sık alır, call gelince de devam edebileceğin turn kartları vardır.",
+    "yanilgi": "Elim yok, check ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB 2 BB açtı, sen BB'den call ettin. Flop K♥8♣4♦; check ettin, SB 1,7 BB bahis yaptı. 8♦6♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "Check-raise"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 25,
+     "heroPoz": "BB",
+     "heroEl": "8d6d",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB r2",
+      "BB c",
+      "F Kh8c4d",
+      "BB x",
+      "SB b1.7"
+     ],
+     "rakipAraligi": "SB heads-up'ta geniş açıyor ve kuru board'larda aralığının çoğuyla küçük c-bet yapıyor."
+    },
+    "neden": "Heads-up'ta ikinci per, küçük bir c-bet'e karşı rahat call'dur; SB'nin aralığı çok geniş ve sık blöf içerir. Check-raise, daha zayıf elleri fold ettirip daha güçlülerden call alır.",
+    "yanilgi": "Papaz düştü, ikinci per'le devam etmem.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Heads-up'ta flop sonrası el sınıfını tipik planla eşleştir.",
+    "secenekler": [
+     [
+      "Top pair",
+      "Value için bahis"
+     ],
+     [
+      "İkinci per",
+      "Showdown eli: potu küçük tut"
+     ],
+     [
+      "Çekişi olmayan as yüksek",
+      "Ucuza showdown'a git"
+     ],
+     [
+      "Hiçbir şey, çekiş yok, küçük kartlar",
+      "Blöf adayı"
+     ]
+    ],
+    "neden": "Heads-up'ta el değerleri yükselir: top pair value, ikinci per ve as yüksek showdown eli olur; showdown değeri olmayan eller blöf adayıdır.",
+    "yanilgi": "Heads-up'ta ikinci per'i 9 kişilik masadaki gibi zayıf saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Heads-up'ta BB flop'ta çok sık fold ederse, SB'nin küçük c-bet'leri kendi başına kâr eder.",
+    "dogru": true,
+    "neden": "Küçük bahis az şey riske atar; rakip yeterince sık devam etmiyorsa her ıskalamış elle bahis yapmak kârlıdır. BB bu yüzden geniş savunmak zorundadır.",
+    "yanilgi": "Heads-up'ta flop'ta yalnızca isabetli ellerle devam etmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Heads-up, 30 BB efektif. SB'den 2 BB açtın, BB call etti. Flop 9♥8♥6♣, BB check. A♠K♦. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Potun üçte biri",
+     "Pot"
+    ],
+    "dogru": 0,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 30,
+     "heroPoz": "SB",
+     "heroEl": "AsKd",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB r2",
+      "BB c",
+      "F 9h8h6c",
+      "BB x"
+     ],
+     "rakipAraligi": "BB heads-up'ta geniş savunuyor; bu dokuda çok iki per, kent ve floş çekişi taşıyor."
+    },
+    "neden": "Islak, orta kartlı board BB'nin geniş aralığına yarar: iki per, kent ve floş çekişleri onda daha sık. A♠K♦'nin backdoor floşu ve kent çekişi yok; bahis yaparsan check-raise'e karşı zorlanırsın. Check, as ya da papaz turn'ünü bedava görür. Küçük c-bet de savunulabilir.",
+    "yanilgi": "Ben açtım, her board'da c-bet yaparım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB 2 BB açtı, sen BB'den call ettin. Flop T♠6♦2♣: check ettin, SB de check etti. Turn 4♥. Q♦9♣. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Yarım pot",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 25,
+     "heroPoz": "BB",
+     "heroEl": "Qd9c",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB r2",
+      "BB c",
+      "F Ts6d2c",
+      "BB x",
+      "SB x",
+      "T 4h"
+     ],
+     "rakipAraligi": "SB flop'ta check etti; aralığı çoğunlukla ıskalamış ve orta eller."
+    },
+    "neden": "SB flop'ta pozisyonda check etti: aralığı çoğunlukla zayıf ve orta eller. Turn'de probe bahsi bu elleri sık fold ettirir; Q9o'nun showdown değeri az. All-in küçük pot için gereksiz risk.",
+    "yanilgi": "Elim yok; check edip pes ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Heads-up. Rakip küçük c-bet'lerine sık check-raise yapıyor. Ayarın ne?",
+    "secenekler": [
+     "Blöf c-bet'lerini azalt; bahis yaptığın ellerin check-raise'e devam edebilmesine dikkat et",
+     "C-bet boyutunu büyüt",
+     "Hiç c-bet yapma"
+    ],
+    "dogru": 0,
+    "neden": "Sık check-raise, küçük blöf c-bet'lerinin kârını yer. Blöfleri azaltıp bahsi devam edebileceğin ellere kaydırırsın; check'lediğin ellerle de showdown'a ucuz gidersin.",
+    "yanilgi": "Check-raise'e karşı daha çok bahis yaparak \"karşılık vermek\".",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Heads-up'ta ikinci per, river'da büyük bir bahse karşı her zaman call edilir, çünkü el değerleri yükseldi.",
+    "dogru": false,
+    "neden": "El değerleri yükselir ama \"her zaman\" yanlıştır: büyük river bahsi rakibin aralığını güçlendirir. Kararı rakibin bahis aralığı ve eğilimi belirler.",
+    "yanilgi": "Heads-up'ta her eli showdown'a götürmek.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ },
+ "t15-k": {
+  "anlatim": [
+   "Bu kontrol, ünitenin sekiz dersinden karışık sorular içerir: final masasına giden yol, stack rolleri, basamak atlamak, kısa elli masa ve heads-up. Aksi yazılmadıkça BB ante 1 BB'dir."
+  ],
+  "terimler": [],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Final masasında seni kapsayan büyük stack solundaysa açılışların daralır.",
+    "dogru": true,
+    "neden": "Senden sonra konuşan kapsayan oyuncu açılışına all-in'le karşılık verebilir.",
+    "yanilgi": "Koltuk düzenini önemsememek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Kalan 25 oyuncu, ödül basamakları küçük. Önceliğin ne?",
+    "secenekler": [
+     "Chip toplamak",
+     "Her basamak için fold etmek",
+     "Yalnızca premium ellerle oynamak"
+    ],
+    "dogru": 0,
+    "neden": "Küçük basamaklar ödül beklentini az değiştirir; final masasına iyi stack'le gitmek daha değerlidir.",
+    "yanilgi": "Paraya girdikten sonra her basamağı tek tek kovalamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. Heads-up, 9 BB efektif. SB'desin (buton), K♣3♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Min-raise",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 9,
+     "heroPoz": "SB",
+     "heroEl": "Kc3d",
+     "ante": 1,
+     "aksiyonlar": [],
+     "rakipAraligi": "BB heads-up'ta all-in'e geniş call ediyor."
+    },
+    "neden": "Papazlı her el heads-up'ta 9 BB'de rahat bir all-in'dir; rakip bu derinlikte her eli göremez.",
+    "yanilgi": "Kicker'ım zayıf, fold ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Final masası. Herkes sana kadar fold etti. Sen 85 BB ile lidersin, BTN'desin; SB 22, BB 28 BB. 7♠5♠. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2 BB aç",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "7s5s",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "BTN": 85,
+      "SB": 22,
+      "BB": 28
+     },
+     "rakipAraligi": "Blind'lerdeki orta stack'ler final masasında sıkı."
+    },
+    "neden": "Blind'lerdeki orta stack'ler basamak için sıkı ve senin tarafından kapsanıyor; küçük açılış sık fold alır.",
+    "yanilgi": "75s zayıf, final masasında fold.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Durumu doğru öncelikle eşleştir.",
+    "secenekler": [
+     [
+      "İki masa kaldı, basamaklar küçük",
+      "Chip topla"
+     ],
+     [
+      "Final masası, sen 7 BB'sin ve senden kısa iki stack var",
+      "Marjinal all-in'leri bırak"
+     ],
+     [
+      "Heads-up",
+      "Aralıkları çok genişlet"
+     ],
+     [
+      "Final masasında lidersin",
+      "Orta stack'lere baskı kur"
+     ]
+    ],
+    "neden": "Aşama, stack rolü ve masadaki kişi sayısı önceliği belirler.",
+    "yanilgi": "Bütün aşamaları aynı planla oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Final masasında 4 kişi kaldı. İlk konuşan sensin (CO koltuğu), 28 BB. Q♥8♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,2 BB aç"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 4,
+     "stackBB": 28,
+     "heroPoz": "CO",
+     "heroEl": "Qh8c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "rakipAraligi": "Arkadaki üç oyuncu normal savunuyor."
+    },
+    "neden": "Arkanda yalnızca üç oyuncu var; bu koltuk 9 kişilik masanın CO'su gibidir ve Q8o oradan açılır.",
+    "yanilgi": "İlk konuşan dar açar.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Heads-up, 10 BB efektif. SB all-in yaptı. BB'desin, Q♥8♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 10,
+     "heroPoz": "BB",
+     "heroEl": "Qh8d",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "rakipAraligi": "SB heads-up'ta 10 BB'de ellerin büyük çoğunluğuyla all-in yapıyor."
+    },
+    "neden": "Potta 12 BB varken 9 BB ödersin; SB heads-up'ta çok geniş itiyor ve Q8o bu aralığa karşı yeterlidir.",
+    "yanilgi": "Yalnızca as'larla call ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Final masası, 7 kişi. Sen 6 BB ile masanın en kısa stack'isin. CO'dasın, herkes fold etti, K♠9♦. Hamlen?",
+    "secenekler": [
+     "All-in",
+     "Fold"
+    ],
+    "dogru": 0,
+    "neden": "Senden kısa stack yok; beklemek yalnızca blind ödemek. K9o CO'dan 6 BB'de iyi bir all-in'dir.",
+    "yanilgi": "Final masasında bir basamak daha atlamak için beklerim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a9",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Final masası. BTN'deki 6 BB'lik oyuncu all-in yaptı, SB fold etti. BB'desin, 80 BB ile lidersin. J♣6♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Jc6d",
+     "ante": 1,
+     "aksiyonlar": [
+      "BTN a",
+      "SB f"
+     ],
+     "stacklar": {
+      "BTN": 6,
+      "BB": 80
+     },
+     "rakipAraligi": "BTN 6 BB'de geniş all-in yapıyor."
+    },
+    "neden": "Potta 8,5 BB varken 5 BB ödersin; BTN'nin 6 BB'lik aralığı geniştir. Lider olarak risk primin düşük ve kısa stack'i elemek seni de bir basamak taşır.",
+    "yanilgi": "Zayıf elle kısa stack'i ikiye katlatmak istemem.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Heads-up, 20 BB efektif. SB'den 2 BB açtın, BB call etti. Flop A♦7♣2♥, BB check. T♠8♠. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Potun üçte biri",
+     "Pot"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 20,
+     "heroPoz": "SB",
+     "heroEl": "Ts8s",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB r2",
+      "BB c",
+      "F Ad7c2h",
+      "BB x"
+     ],
+     "rakipAraligi": "BB heads-up'ta geniş savunuyor; flop'ta check etti."
+    },
+    "neden": "As yüksek kuru board'u BB'nin geniş aralığı çoğu zaman ıskalar; küçük c-bet sık fold alır. T♠8♠'in backdoor kent çekişi var. Pot boyutu aynı fold'u pahalıya alır.",
+    "yanilgi": "As düştü, rakipte vardır; check ederim.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a11",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Heads-up'ta ICM baskısı sürdüğü için kısa stack'in all-in'ine call aralığı final masasındakiyle aynıdır.",
+    "dogru": false,
+    "neden": "Heads-up'ta ICM biter; call aralığı chip EV'ye göre belirlenir ve final masasındakinden genişler.",
+    "yanilgi": "Final masasındaki sıkılığı heads-up'a taşımak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a12",
+    "tip": "spot",
+    "zorluk": 5,
+    "soru": "Turnuva, BB ante. Final masası, 6 kişi. Hemen sağındaki 75 BB'lik lider CO'dan 2 BB açtı; çok geniş açıyor. BTN'desin, 30 BB; SB 18, BB 22 BB. A♠Q♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "AsQd",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2"
+     ],
+     "stacklar": {
+      "CO": 75,
+      "SB": 18,
+      "BB": 22
+     },
+     "rakipAraligi": "CO'daki lider final masasında çok geniş açıyor."
+    },
+    "neden": "Lider sağında ve geniş açıyor; AQo ona karşı güçlü bir resteal elidir. All-in açılışın çoğunu fold ettirir, call gelince de iyi durumdasın. Call da savunulabilir.",
+    "yanilgi": "Lider beni kapsıyor, büyük pot oynamam.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ },
+ "t15-r": {
+  "anlatim": [
+   "Bu tekrar, ünitede en sık yapılan hataların üzerinden geçer: final masasında koltuk düzenini unutmak, ladder'ı güçlü ellere uygulamak, heads-up'ta sıkı kalmak."
+  ],
+  "terimler": [],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 2,
+    "soru": "Masada kişi azaldıkça açılış aralıkları genişler.",
+    "dogru": true,
+    "neden": "Arkada daha az oyuncu kalır ve blind'ler daha sık gelir.",
+    "yanilgi": "Koltuk adını kişi sayısından bağımsız okumak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Heads-up'ta SB postflop'ta ne zaman konuşur?",
+    "secenekler": [
+     "Son",
+     "İlk",
+     "Sokağa göre değişir"
+    ],
+    "dogru": 0,
+    "neden": "Heads-up'ta SB butondur; flop'tan itibaren son konuşur.",
+    "yanilgi": "Heads-up'ta da SB'nin postflop ilk konuştuğunu sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Heads-up, 7 BB efektif. SB'desin (buton), K♥5♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Min-raise",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 7,
+     "heroPoz": "SB",
+     "heroEl": "Kh5c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "rakipAraligi": "BB heads-up'ta all-in'e geniş call ediyor."
+    },
+    "neden": "7 BB'de heads-up'ta papazlı her el rahat bir all-in'dir.",
+    "yanilgi": "Kicker'ım zayıf, fold.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Final masası. Herkes sana kadar fold etti. SB'desin, 85 BB ile lidersin; BB'deki oyuncu 25 BB ve basamak için sıkı. K♣3♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp",
+     "2,5 BB aç"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "SB",
+     "heroEl": "Kc3d",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "SB": 85,
+      "BB": 25
+     },
+     "rakipAraligi": "BB final masasında basamak için sıkı oynuyor."
+    },
+    "neden": "BB senin tarafından kapsanıyor ve basamak için sıkı; küçük açılış sık fold alır. Limp de kullanılabilir ama sıkı rakibe karşı açılış fold'u hemen alır.",
+    "yanilgi": "K3 zayıf, blind'e karşı bile fold.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Final masası. Gelecek elde 2 BB'lik bir oyuncu BB'ye girecek. Sen 9 BB'sin, UTG'desin, K♦T♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 0,
+    "kabulEdilebilir": [
+     1
+    ],
+    "neden": "KTo UTG'den, arkanda beş oyuncu varken 9 BB'de marjinal bir all-in'dir. 2 BB'lik oyuncu büyük ihtimalle gelecek elde elenecek; basamak için beklemek değerli. All-in da savunulabilir.",
+    "yanilgi": "Final masasında pasif kalmam.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Heads-up'ta BB, SB'nin 2 BB'lik açılışına karşı ellerin büyük kısmıyla savunmalıdır.",
+    "dogru": true,
+    "neden": "Fiyat çok iyidir ve SB'nin aralığı geniştir; dar savunma SB'nin her açılışını kârlı yapar.",
+    "yanilgi": "Heads-up'ta BB'den yalnızca iyi ellerle oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB 2 BB açtı, sen BB'den call ettin. Flop K♦7♠2♣; check ettin, SB 1,7 BB bahis yaptı. 7♥5♥. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "Check-raise"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 2,
+     "stackBB": 25,
+     "heroPoz": "BB",
+     "heroEl": "7h5h",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB r2",
+      "BB c",
+      "F Kd7s2c",
+      "BB x",
+      "SB b1.7"
+     ],
+     "rakipAraligi": "SB heads-up'ta kuru board'larda aralığının çoğuyla küçük c-bet yapıyor."
+    },
+    "neden": "Heads-up'ta ikinci per küçük c-bet'e karşı rahat call'dur; SB'nin aralığı geniş ve sık blöf içerir.",
+    "yanilgi": "Papaz var, ikinci per'le devam etmem.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Final masasında 90 BB ile lidersin. 70 BB'lik ikinci büyük stack BTN'den all-in yaptı; BB'desin ve chip hesabında az farkla call olan bir elin var. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "neden": "İkinci büyük stack seni neredeyse kapsıyor; kaybedersen liderlikten çok kısa stack'e düşersin. Chip hesabında küçük bir avantaj, iki büyük stack'in çatışmasının ICM bedelini karşılamaz.",
+    "yanilgi": "Lider olarak her all-in'e call edebilirim.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ }
+}
