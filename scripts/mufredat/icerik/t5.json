@@ -26,25 +26,6 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 1,
-    "soru": "Stack'in 10 BB. 2 BB'ye açarsan stack'inin yüzde kaçını koymuş olursun?",
-    "dogru": 20,
-    "tolerans": 0,
-    "birim": "%",
-    "neden": "2 / 10 = 0,2, yani %20: stack'inin beşte biri.",
-    "yanilgi": "Açılışı küçük görüp stack'e oranını hesaplamamak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "oranYuzde",
-     "terimler": [
-      2,
-      10
-     ]
-    }
-   },
-   {
     "kimlik": "a3",
     "tip": "sayi",
     "zorluk": 2,
@@ -78,25 +59,6 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a5",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB. Stack'in 10 BB, herkes fold etti. All-in yaparsın ve herkes fold eder. Aldığın 2,5 BB'lik pot stack'inin yüzde kaçıdır?",
-    "dogru": 25,
-    "tolerans": 0,
-    "birim": "%",
-    "neden": "2,5 / 10 = %25. Kısa stack'te potu hemen almak stack'i belirgin biçimde büyütür.",
-    "yanilgi": "Potu küçük sanıp önemsememek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "oranYuzde",
-     "terimler": [
-      2.5,
-      10
-     ]
-    }
-   },
-   {
     "kimlik": "a6",
     "tip": "secmeli",
     "zorluk": 3,
@@ -112,23 +74,34 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a7",
-    "tip": "sayi",
+    "kimlik": "a12",
+    "tip": "spot",
     "zorluk": 3,
-    "soru": "BB ante 1 BB. BTN 2 BB'ye açtı, yalnızca BB call etti. Flop'ta potta 5,5 BB var (SB'nin 0,5'i, ante 1 ve ikisinin 2'şer BB'si); BTN'nin 8 BB'si, BB'nin 7 BB'si kaldı (BB ante de ödedi). Efektif stack'e göre SPR kaçtır? (bir ondalık basamak)",
-    "dogru": 1.3,
-    "tolerans": 0.1,
-    "birim": "",
-    "neden": "Efektif stack küçük olandır: 7 / 5,5 ≈ 1,27, yani yaklaşık 1,3. Kalan stack potun kabaca bir katı: el çoğunlukla all-in'e gider.",
-    "yanilgi": "Başlangıç stack'ini (10 BB) kullanmak.",
+    "soru": "BB ante 1 BB. Herkesin 10 BB'si var. CO'dasın, herkes sana kadar fold etti. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Min-raise (2 BB)",
+     "All-in (10 BB)"
+    ],
+    "dogru": 2,
+    "neden": "KQo 10 BB'de CO'dan rahat bir push'tur: arkadaki üç oyuncu çoğu zaman fold eder, call edilince de çoğu zaman yarışabilecek durumdasın. Min-raise'in sorunu, BTN ya da blind'lerden gelen all-in'e karşı stack'inin beşte birini bağlamış olman ve call mu fold mu diye zor bir karar vermendir.",
+    "yanilgi": "KQo gibi \"güzel\" bir elle min-raise yapıp arkadan gelen all-in'e karşı zor kararda kalmak.",
     "dogrulamaGerekli": false,
     "denetim": {
-     "tur": "spr",
-     "stackler": [
-      8,
-      7
-     ],
-     "pot": 5.5
+     "tur": "push",
+     "stack": 10,
+     "poz": "CO",
+     "el": "KQo"
+    },
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 10,
+     "heroPoz": "CO",
+     "heroEl": "KhQc",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "Arkandaki oyuncular 10 BB'lik push'lara karşı çoğunlukla güçlü ellerle call eder: orta ve büyük çiftler, iyi as'lar, KQ."
     }
    },
    {
@@ -192,176 +165,192 @@
  },
  "t5-d2": {
   "anlatim": [
-   "All-in iki yolla kazandırır. Birincisi: herkes fold eder ve potu hemen alırsın. Rakiplerin fold etmesinin sana kazandırdığı bu paya fold equity denir. İkincisi: biri call eder, kartlar sonuna kadar açılır ve elin kazanır; burada elinin equity'si (“BB savunması” dersi) işe yarar. İyi bir push ikisini birleştirir.",
-   "Fold equity'yi ölçmenin en sade yolu başabaş fold oranıdır (“Ante'li potta çalma” dersi): risk / (risk + mevcut pot). Örnek: BB ante 1 BB, pot 2,5 BB, UTG'den 10 BB push: 10 / 12,5 = %80. Bu hesap call edildiğinde hiç kazanmadığını varsayar; görüldüğünde de bir equity payın olduğu için gerçekte daha az fold yeter.",
-   "Stack kısaldıkça fold equity azalır, çünkü rakibin call fiyatı ucuzlar. SB 10 BB ile itince BB 9 BB ödeyip 21 BB'lik pota girer: gereken equity 9 / 21 ≈ %42,9. SB 6 BB ile itince 5 / 13 ≈ %38,5 yeter. Daha az equity yettiği için BB daha çok elle call eder. Bu yüzden çok kısa stack'te push'un kazancı daha çok görüldüğündeki equity'den gelir.",
-   "Fold equity'yi başka şeyler de etkiler: arkanda kaç oyuncu olduğu (her biri fold etmeli), rakiplerin eğilimleri ve stack'leri. Stack'in 1–2 BB'ye inerse fold equity'n neredeyse kalmaz."
+   "All-in iki yolla kazandırır. Birincisi: herkes fold eder ve potu hemen alırsın; rakiplerin fold etmesinin sana kazandırdığı bu paya fold equity denir. İkincisi: biri call eder ve elin showdown'da kazanır; burada elin equity'si işe yarar. İyi bir push ikisini birleştirir. Push aralığının genişliğini belirleyen soru şudur: bu koltukta, bu rakiplere karşı fold equity'm ne kadar?",
+   "Fold equity'yi büyüten iki şey vardır. Arkanda az oyuncu kalması: UTG'den itince beş oyuncunun hepsi fold etmeli, SB'den itince yalnızca BB. Rakiplerin sık fold etmesi: sıkı oynayan, bubble'da ödüle girmek için temkinli davranan ya da büyük bir pota kısa stack'le girmek istemeyen oyuncular. Bu iki şey arttıkça push aralığın genişler; azaldıkça daralır.",
+   "Her şeyi call eden bir rakibe karşı fold equity yoktur; push'un değeri yalnızca elinin gücüne kalır. Aralığını daraltırsın, ama sanıldığı kadar değil: potta blind'ler ve ante gibi ölü para olduğu için call edildiğinde rastgele bir ele karşı kabaca yarı yarıya kazanan eller (ör. Q7o, K5o, A2o, küçük çiftler) hâlâ itilir. Çıkan, görüldüğünde kötü duran ellerdir: 7♠4♦, 8♣3♦ gibi. \"Yalnızca premium'la it\" ise fazla dardır ve sana ölü parayı bırakır.",
+   "Stack çok kısalınca (2–3 BB) fold equity neredeyse kalmaz: rakip bu kadar ucuz bir all-in'e çok geniş call eder. Bu noktada beklemek de pahalıdır; blind ve ante stack'ini hızla bitirir. Ortalamanın üstündeki ilk makul elde, koltuğu fazla düşünmeden itersin. Rakiplerin call eğilimini okumak için en iyi kaynak masadır: kimin hangi ellerle all-in'e call ettiğini showdown'larda not et."
   ],
   "terimler": [
    "Fold equity",
    "Equity",
-   "Başabaş noktası",
-   "Pot odds",
-   "Kısa stack"
+   "Kısa stack",
+   "Push aralığı",
+   "Bubble"
   ],
   "alistirmalar": [
    {
-    "kimlik": "a1",
+    "kimlik": "b1",
     "tip": "dogruYanlis",
     "zorluk": 1,
-    "soru": "Fold equity, rakiplerin fold etmesiyle potu alman sayesinde kazandığın paydır.",
+    "soru": "Push iki yolla kazandırır: herkes fold eder ve potu alırsın ya da görülür ve showdown'da kazanırsın.",
     "dogru": true,
-    "neden": "All-in'in iki kazanma yolundan biridir.",
-    "yanilgi": "Fold equity'yi elin showdown'daki kazanma payıyla karıştırmak.",
+    "neden": "Fold equity ile görüldüğündeki equity'nin toplamı push'un değerini verir. İkisinden biri zayıfladığında diğeri daha çok iş görmek zorundadır.",
+    "yanilgi": "Push'u yalnızca \"herkesi fold ettirme\" hamlesi sanmak ve call edildiğinde elin ne durumda olduğunu hiç düşünmemek.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
+    "kimlik": "b2",
     "tip": "secmeli",
-    "zorluk": 1,
-    "soru": "All-in'in iki kazanma yolu hangisidir?",
-    "secenekler": [
-     "Herkes fold eder ya da görülür ve showdown'da kazanırsın",
-     "Yalnızca herkes fold ederse",
-     "Yalnızca görülüp kazanırsan"
-    ],
-    "dogru": 0,
-    "neden": "İkisi birlikte değerlendirilir: fold equity ve görüldüğündeki equity.",
-    "yanilgi": "Yalnızca birine bakıp kararı vermek.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a3",
-    "tip": "sayi",
     "zorluk": 2,
-    "soru": "BB ante 1 BB, pot 2,5 BB. UTG'den 10 BB push yaptın. Call edildiğinde hiç kazanmadığını varsayarsan, push'un başabaş olması için rakiplerin en az yüzde kaç sıklıkla fold etmesi gerekir?",
-    "dogru": 80,
-    "tolerans": 0,
-    "birim": "%",
-    "neden": "10 / (10 + 2,5) = 10 / 12,5 = %80.",
-    "yanilgi": "Paydaya yalnızca potu koyup 10 / 2,5 demek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 10,
-     "pot": 2.5
-    }
-   },
-   {
-    "kimlik": "a4",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "Aynı durumda stack'in 6 BB. Başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 70.6,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "6 / (6 + 2,5) = 6 / 8,5 ≈ %70,6. Risk küçüldükçe daha az fold yeter.",
-    "yanilgi": "Stack küçüldüğünde başabaşın değişmediğini sanmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 6,
-     "pot": 2.5
-    }
-   },
-   {
-    "kimlik": "a5",
-    "tip": "dogruYanlis",
-    "zorluk": 3,
-    "soru": "Başabaş fold oranı %80 çıktıysa, push ancak rakipler %80'den sık fold ederse kârlıdır.",
-    "dogru": false,
-    "neden": "Bu hesap call edildiğinde hiç kazanmadığını varsayar. Görüldüğünde de equity'n olduğu için gerçekte daha az fold yeter.",
-    "yanilgi": "En kötü durum varsayımını kesin eşik sanmak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a6",
-    "tip": "sayi",
-    "zorluk": 3,
-    "soru": "BB ante 1 BB. SB 10 BB ile all-in yaptı. BB'desin; blind'ın (1 BB) ve ante potta. Call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 42.9,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "Pot 10 + 1 + 1 = 12 BB; 9 BB ödersin: 9 / 21 ≈ %42,9.",
-    "yanilgi": "Blind'ını ödenecek miktara yeniden ekleyip 10 / 22 demek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "gerekenEquity",
-     "call": 9,
-     "pot": 12
-    }
-   },
-   {
-    "kimlik": "a7",
-    "tip": "sayi",
-    "zorluk": 3,
-    "soru": "Aynı durumda SB 6 BB ile all-in yaptı. BB'nin call için gereken equity'si yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 38.5,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "Pot 6 + 1 + 1 = 8 BB; 5 BB ödersin: 5 / 13 ≈ %38,5.",
-    "yanilgi": "Ante'yi pottan unutmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "gerekenEquity",
-     "call": 5,
-     "pot": 8
-    }
-   },
-   {
-    "kimlik": "a8",
-    "tip": "secmeli",
-    "zorluk": 4,
-    "soru": "SB 6 BB ile itince BB'nin call için gereken equity'si 10 BB'ye göre düşer. Bu, SB'nin fold equity'sini nasıl etkiler?",
-    "secenekler": [
-     "Azaltır: BB daha geniş call edebilir",
-     "Artırır: BB daha çok fold eder",
-     "Etkilemez"
-    ],
-    "dogru": 0,
-    "neden": "Daha ucuz fiyat, daha geniş call aralığı demektir; fold eden ellerin payı küçülür.",
-    "yanilgi": "Kısa stack'in all-in'inin daha korkutucu olduğunu sanmak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a9",
-    "tip": "secmeli",
-    "zorluk": 4,
-    "soru": "Aynı stack'le (10 BB) herkes fold ettiğinde push'un fold equity'si genellikle en yüksek hangi koltuktadır?",
+    "soru": "10 BB'lik stack'le herkes sana kadar fold etti. Aynı elle push'un fold equity'si genellikle en yüksek hangi koltuktadır?",
     "secenekler": [
      "SB: yalnızca BB'nin fold etmesi gerekir",
-     "UTG: beş oyuncunun fold etmesi gerekir",
-     "Koltuk fark etmez"
+     "UTG: arkanda beş oyuncu olduğu için",
+     "Koltuk fark etmez; fold equity yalnızca stack'e bağlıdır"
     ],
     "dogru": 0,
-    "neden": "Arkadaki her oyuncu güçlü bir elle seni görebilir; geçmen gereken oyuncu azaldıkça herkesin fold etme ihtimali artar.",
-    "yanilgi": "Koltuğun fold equity'yi etkilemediğini sanmak.",
+    "neden": "Arkanda konuşacak her oyuncu güçlü bir elle uyanabilir. SB'den tek bir rakibi geçmen gerekir; UTG'den beş kişinin hepsi fold etmelidir. Bu yüzden push aralıkları koltuk ilerledikçe genişler.",
+    "yanilgi": "Push aralığını yalnızca stack'e göre ezberleyip koltuğu hesaba katmamak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a10",
+    "kimlik": "b3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "BB ante 1 BB. Herkesin 10 BB'si var. SB'desin, herkes sana kadar fold etti. BB'deki oyuncu bu turnuvada all-in'lerin neredeyse hepsine call etti. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Min-raise (2 BB)",
+     "All-in (10 BB)"
+    ],
+    "dogru": 0,
+    "neden": "Fold equity yokken push'un değeri elin gücüne kalır. 74o görüldüğünde rastgele bir ele karşı bile belirgin biçimde geridedir; her şeyi call eden rakibe karşı bu el kaybettirir. Min-raise de aynı rakibe karşı sorunu çözmez: all-in gelirse ya kötü fiyattan devam edersin ya da chip'i bırakırsın.",
+    "yanilgi": "\"SB'den her şey itilir\" ezberiyle, call eğilimini hiç hesaba katmadan zayıf eli itmek.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "push",
+     "stack": 10,
+     "poz": "SB",
+     "el": "74o"
+    },
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 10,
+     "heroPoz": "SB",
+     "heroEl": "7s4d",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "BB'deki oyuncu all-in'lere çok geniş call ediyor: as'lı ve papazlı ellerin neredeyse hepsi, her çift, iki yüksek kartlı eller ve birçok rastgele el."
+    }
+   },
+   {
+    "kimlik": "b4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "BB ante 1 BB. Herkesin 10 BB'si var. SB'desin, herkes sana kadar fold etti. BB'deki oyuncu yine her all-in'e call eden oyuncu. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Min-raise (2 BB)",
+     "All-in (10 BB)"
+    ],
+    "dogru": 2,
+    "neden": "K5o görüldüğünde rastgele bir ele karşı yarının biraz üstünde kazanır. Potta blind'ler ve ante gibi ölü para olduğu için, her şeyi call eden bir rakibe karşı bile bu push kârlıdır. Call eğilimli rakibe karşı aralık daralır, ama ölü para yüzünden sanıldığı kadar değil.",
+    "yanilgi": "Call eden rakibe karşı \"yalnızca premium'la iterim\" diye fazla daralıp ölü parayı bırakmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "push",
+     "stack": 10,
+     "poz": "SB",
+     "el": "K5o"
+    },
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 10,
+     "heroPoz": "SB",
+     "heroEl": "Kd5c",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "BB'deki oyuncu all-in'lere çok geniş call ediyor: as'lı ve papazlı ellerin neredeyse hepsi, her çift, iki yüksek kartlı eller ve birçok rastgele el."
+    }
+   },
+   {
+    "kimlik": "b5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Masa bilgisini push aralığına etkisiyle eşleştir.",
+    "secenekler": [
+     [
+      "BB neredeyse her all-in'e call ediyor",
+      "Daralt: görüldüğünde iyi duran eller"
+     ],
+     [
+      "Blind'ler all-in'lere çok sık fold ediyor",
+      "Genişlet: fold equity büyük"
+     ],
+     [
+      "UTG'desin, arkanda beş oyuncu var",
+      "Dar tut: fold etmesi gereken çok kişi var"
+     ],
+     [
+      "Stack'in 2 BB'ye indi",
+      "Fold equity yok: ilk makul elde it"
+     ]
+    ],
+    "neden": "Push aralığı sabit bir liste değil, fold equity'ye verilen bir cevaptır. Fold equity'yi arkadaki oyuncu sayısı, rakiplerin eğilimi ve stack derinliği belirler.",
+    "yanilgi": "Her koşulda aynı aralığı uygulamak; masadaki bilgiyi push kararına taşımamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "b6",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "BB ante 1 BB. Herkesin 10 BB'si var. SB'desin, herkes sana kadar fold etti. BB'deki oyuncu saatlerdir yalnızca güçlü ellerle oynuyor ve all-in'lere çok nadir call ediyor. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Min-raise (2 BB)",
+     "All-in (10 BB)"
+    ],
+    "dogru": 2,
+    "neden": "J5o ortalama bir BB'ye karşı SB'nin aralığının biraz dışında kalır. Bu BB ise yalnızca güçlü ellerle call ediyor; potu çoğu zaman hemen alırsın, görüldüğünde de tamamen ölü değilsin. Fold equity büyüdükçe aralık genişler. Bu bir sömürü kararıdır; rakip hakkındaki bilgin zayıfsa fold da savunulabilir.",
+    "yanilgi": "Rakip çok sık fold ettiği hâlde ezber listeye takılıp bedava potları bırakmak.",
+    "dogrulamaGerekli": true,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 10,
+     "heroPoz": "SB",
+     "heroEl": "Js5d",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "BB'deki oyuncu all-in'lere yalnızca güçlü ellerle call ediyor: orta ve büyük çiftler, iyi as'lar, KQ."
+    }
+   },
+   {
+    "kimlik": "b7",
     "tip": "dogruYanlis",
-    "zorluk": 5,
-    "soru": "Stack'in 2 BB'ye inerse fold equity'n neredeyse kalmaz; push'un değeri çoğunlukla görüldüğündeki equity'den gelir.",
-    "dogru": true,
-    "neden": "Pot stack'ine göre çok büyüktür ve rakip çok ucuza call edebilir; çoğu el call eder.",
-    "yanilgi": "Çok kısa stack'te de rakiplerin sık fold edeceğini sanmak.",
+    "zorluk": 4,
+    "soru": "Her all-in'e call eden bir rakibe karşı push aralığını yalnızca premium ellere (ör. TT+, AQ+) daraltmalısın.",
+    "dogru": false,
+    "neden": "Rakip her şeyi call ediyorsa aralık daralır ama premium'a inmez. Potta blind'ler ve ante gibi ölü para vardır; call edildiğinde rastgele bir ele karşı kabaca yarı yarıya kazanan eller (Q7o, K5o, A2o, küçük çiftler) hâlâ kâr eder.",
+    "yanilgi": "Calling station'a karşı aşırı daralıp ölü parayı rakibe bırakmak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a11",
+    "kimlik": "b8",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Stack'in 2 BB'ye indi ve UTG'desin; elin K♣7♦. Fold equity'n neredeyse olmadığı için daha iyi bir el beklemelisin.",
+    "dogru": false,
+    "neden": "2 BB'de rakipler çok geniş call eder, ama beklemenin bedeli daha büyüktür: blind ve ante kalan stack'ini bir turda bitirir. K7o bu stack'te ortalamanın üstünde bir eldir ve rakiplerin geniş call aralığına karşı yeterince iyi durur; itilir.",
+    "yanilgi": "Çok kısa stack'te \"premium bekleme\" ve blind'de zorunlu, çok daha kötü bir elle all-in olmak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "b9",
     "tip": "secmeli",
     "zorluk": 5,
-    "soru": "Hangisi push'un fold equity'sini genellikle azaltır?",
+    "soru": "Bubble'a yakınsın ve SB'de 10 BB'n var; herkes sana kadar fold etti. BB'de 30 BB'lik, ödüle girmek için temkinli oynayan bir oyuncu var. Ortalama bir BB'ye göre push aralığın nasıl değişir?",
     "secenekler": [
-     "Arkanda konuşacak oyuncu sayısının artması",
-     "Rakiplerin sık fold eden oyuncular olması",
-     "Rakiplerin call için daha kötü fiyat alması"
+     "Genişler: BB senin push'una geniş call ederse elerken kaybetme riski büyük, daha sık fold eder",
+     "Daralır: bubble'da kısa stack hiç risk almamalı",
+     "Değişmez: push aralığı yalnızca stack ve koltuğa bağlıdır"
     ],
     "dogru": 0,
-    "neden": "Her ek oyuncu fold etmesi gereken bir kişi daha demektir. Sık fold eden rakip ve kötü fiyat fold equity'yi artırır.",
-    "yanilgi": "Fold equity'nin yalnızca elinle ilgili olduğunu sanmak.",
-    "dogrulamaGerekli": false
+    "neden": "Bubble'da orta stack'ler all-in'e call ederken ödül baskısı hisseder; call aralıkları daralır. Senin fold equity'n artar ve push aralığın genişler. Aynı baskı senin call kararlarını daraltır, push kararlarını genişletir (ayrıntısı “ICM pratikte ve balon” ünitesinde).",
+    "yanilgi": "Bubble'da kısa stack'le tamamen kabuğuna çekilip blind'lerin stack'i eritmesine izin vermek.",
+    "dogrulamaGerekli": true
    }
   ]
  },
@@ -409,27 +398,6 @@
     "denetim": {
      "tur": "pushSirasi",
      "stack": 10
-    }
-   },
-   {
-    "kimlik": "a3",
-    "tip": "secmeli",
-    "zorluk": 2,
-    "soru": "Cheers'ın çalışma aralıklarında 10 BB'de SB'nin push aralığı ellerin yaklaşık yüzde kaçıdır?",
-    "secenekler": [
-     "%13",
-     "%24",
-     "%36",
-     "%54"
-    ],
-    "dogru": 3,
-    "neden": "Kombinasyonlar sayıldığında yaklaşık %54. SB'de yalnızca BB'yi geçmen gerekir.",
-    "yanilgi": "UTG'nin sıkı aralığını SB'ye taşımak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "pushYuzde",
-     "stack": 10,
-     "poz": "SB"
     }
    },
    {
@@ -619,73 +587,17 @@
  },
  "t5-d4": {
   "anlatim": [
-   "6 BB ve altında el başındaki pot (BB ante 1 BB ile 2,5 BB) stack'inin %40'ından fazlasıdır. Beklemenin bedeli de büyüktür: 6 kişilik masada bir tur (SB, BB ve BB ante) 2,5 BB tutar; 6 BB'de M oranın 2,4'tür, yani kabaca iki tur sonra stack'in tükenir.",
-   "Push'un fiyatı da değişir: risk küçük, pot görece büyük. Başabaş fold oranı 15 BB'de 15 / 17,5 ≈ %85,7, 10 BB'de %80, 6 BB'de 6 / 8,5 ≈ %70,6. Daha az fold yeterli olduğu için daha çok el kârlı hâle gelir.",
+   "6 BB ve altında el başındaki pot (BB ante 1 BB ile 2,5 BB) stack'inin büyük bir parçasıdır. Beklemenin bedeli de büyüktür: 6 kişilik masada bir tur (SB, BB ve BB ante) 2,5 BB tutar; 6 BB ile kabaca iki tur sonra stack'in tükenir ve blind'de zorunlu, çoğu zaman kötü bir elle all-in olursun.",
+   "Push'un fiyatı da değişir: riske ettiğin chip azalır, potta bekleyen 2,5 BB aynı kalır. Push'un kâr etmesi için rakiplerin daha az fold etmesi yeterlidir; bu yüzden daha çok el kârlı hâle gelir.",
    "Öte yandan rakipler daha ucuza call ettiği için daha geniş call eder (“Fold equity” dersi); kazanç daha çok görüldüğündeki equity'den gelir. Bu yüzden genişleyen aralığa önce rastgele ele karşı iyi duran eller girer: as'lı ve papazlı eller, çiftler, iki yüksek kartlı eller. Cheers'ın aralıklarında 6 BB'de UTG ~%20, HJ ~%25, CO ~%33, BTN ~%48, SB ~%68 iter.",
    "Genişlemek her eli itmek demek değildir: 6 BB'de bile UTG'den J6o gibi eller aralığın dışında kalır. Aynı koltukta 15 BB'den 6 BB'ye inerken aralık adım adım genişler; 10 BB'de itilen her el 6 BB'de de itilir."
   ],
   "terimler": [
    "Kısa stack",
-   "M oranı",
    "Fold equity",
-   "Başabaş noktası"
+   "Push aralığı"
   ],
   "alistirmalar": [
-   {
-    "kimlik": "a1",
-    "tip": "sayi",
-    "zorluk": 1,
-    "soru": "BB ante 1 BB. Stack'in 6 BB. El başındaki 2,5 BB'lik pot stack'inin yüzde kaçıdır? (bir ondalık basamak)",
-    "dogru": 41.7,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "2,5 / 6 ≈ %41,7.",
-    "yanilgi": "Potu stack'e oranlamadan küçük saymak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "oranYuzde",
-     "terimler": [
-      2.5,
-      6
-     ]
-    }
-   },
-   {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB'li 6 kişilik masada stack'in 6 BB. M oranın kaçtır? (bir ondalık basamak)",
-    "dogru": 2.4,
-    "tolerans": 0,
-    "birim": "",
-    "neden": "Bir tur 0,5 + 1 + 1 = 2,5 BB; 6 / 2,5 = 2,4.",
-    "yanilgi": "Ante'yi unutup 6 / 1,5 = 4 bulmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "mOrani",
-     "stack": 6,
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1
-    }
-   },
-   {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB, pot 2,5 BB. 6 BB ile push yaptın. Call edildiğinde hiç kazanmadığını varsayarsan başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 70.6,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "6 / 8,5 ≈ %70,6. 10 BB'de %80'di.",
-    "yanilgi": "Paydaya yalnızca potu koymak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 6,
-     "pot": 2.5
-    }
-   },
    {
     "kimlik": "a4",
     "tip": "siralama",
@@ -747,6 +659,37 @@
     }
    },
    {
+    "kimlik": "a12",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "BB ante 1 BB. Herkesin 6 BB'si var. CO'dasın, herkes sana kadar fold etti. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Min-raise (2 BB)",
+     "All-in (6 BB)"
+    ],
+    "dogru": 2,
+    "neden": "6 BB'de CO'nun aralığı 10 BB'ye göre belirgin genişler; K9o rahatça içindedir. Min-raise 6 BB'nin üçte birini bağlar; arkadan all-in gelince zaten devam etmek zorunda kalırsın. Doğrudan all-in fold equity'yi tam kullanır.",
+    "yanilgi": "6 BB'de \"ucuza bakayım\" diye min-raise yapıp aynı chip'i fold equity'siz koymak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "push",
+     "stack": 6,
+     "poz": "CO",
+     "el": "K9o"
+    },
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 6,
+     "heroPoz": "CO",
+     "heroEl": "Ks9d",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "Arkandaki oyuncular 6 BB'lik push'lara geniş call eder: her as, çoğu papaz, her çift ve iki yüksek kartlı eller."
+    }
+   },
+   {
     "kimlik": "a7",
     "tip": "spot",
     "zorluk": 4,
@@ -786,6 +729,36 @@
      "stack": 6,
      "poz": "UTG",
      "el": "J6o"
+    }
+   },
+   {
+    "kimlik": "a13",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "BB ante 1 BB. Herkesin 6 BB'si var. BTN'desin, herkes sana kadar fold etti. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in (6 BB)"
+    ],
+    "dogru": 0,
+    "neden": "6 BB'de BTN'nin aralığı geniştir ama her eli kapsamaz. Q4o görüldüğünde blind'lerin geniş call aralığına karşı kötü durur ve fold equity'n de 10 BB'ye göre azdır. Bir sonraki tur daha iyi bir el için hâlâ zamanın var.",
+    "yanilgi": "\"Stack kısa, BTN'deyim\" diye kartlara bakmadan itmek.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "push",
+     "stack": 6,
+     "poz": "BTN",
+     "el": "Q4o"
+    },
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 6,
+     "heroPoz": "BTN",
+     "heroEl": "Qc4d",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "Blind'ler 6 BB'lik push'lara geniş call eder: her as, çoğu papaz, her çift ve iki yüksek kartlı eller."
     }
    },
    {
@@ -869,59 +842,6 @@
     "neden": "15 BB push/fold sınırının biraz üstündedir; iki seçenek de kullanılır.",
     "yanilgi": "15 BB'de yalnızca birinin doğru olduğunu sanmak.",
     "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "Stack'in 15 BB. 2,2 BB'ye açarsan stack'inin yüzde kaçını koyarsın? (bir ondalık basamak)",
-    "dogru": 14.7,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "2,2 / 15 ≈ %14,7.",
-    "yanilgi": "Açılışı stack'e oranlamamak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "oranYuzde",
-     "terimler": [
-      2.2,
-      15
-     ]
-    }
-   },
-   {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB, pot 2,5 BB. CO'dan 15 BB push yaptın. Call edildiğinde hiç kazanmadığını varsayarsan başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 85.7,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "15 / 17,5 ≈ %85,7.",
-    "yanilgi": "Paydaya yalnızca potu koymak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 15,
-     "pot": 2.5
-    }
-   },
-   {
-    "kimlik": "a4",
-    "tip": "sayi",
-    "zorluk": 3,
-    "soru": "Aynı durumda 2,2 BB'lik açılışın başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 46.8,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "2,2 / 4,7 ≈ %46,8. Açılış çok daha az fold'la kârlı, ama all-in gelirse devam edip edemeyeceğin ayrı bir sorudur.",
-    "yanilgi": "Açılış ile push'un başabaşını aynı sanmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 2.2,
-     "pot": 2.5
-    }
    },
    {
     "kimlik": "a5",
@@ -1048,7 +968,7 @@
  "t5-d6": {
   "anlatim": [
    "Herkes SB'ye kadar fold ettiyse yalnızca BB'yi geçmen gerekir. UTG'den itince beş oyuncunun hepsi fold etmeliydi; SB'de tek bir oyuncu kaldı. Bu yüzden SB'nin push aralığı en geniştir: Cheers'ın aralıklarında 15 BB'de ellerin ~%40'ı, 10 BB'de ~%54'ü, 6 BB'de ~%68'i.",
-   "Fiyat da yardımcı olur: SB'de 0,5 BB'n zaten potta. BB ante 1 BB ile 10 BB push için 9,5 BB daha koyarsın; pot 2,5 BB. Call edildiğinde hiç kazanmama varsayımıyla başabaş fold oranı 9,5 / 12 ≈ %79,2'dir. BB'nin call için gereken equity'si ise 9 / 21 ≈ %42,9: rastgele bir elin önemli bir kısmı bu all-in'e call edecek kadar güçlü değildir.",
+   "Fiyat da yardımcı olur: SB'de 0,5 BB'n zaten potta, yani push'un riski biraz küçüktür. Öte yandan BB de iyi bir fiyat alır: blind'ı ve ante'si potta olduğu için 10 BB'lik push'a rastgele ellerin önemli bir kısmıyla call edebilir. SB'nin geniş aralığı bu yüzden \"her zaman fold ettirmek\" üzerine değil, \"sık fold ettirmek ve görüldüğünde yeterince equity taşımak\" üzerine kuruludur.",
    "SB postflop'ta BB'ye karşı pozisyon dışındadır (OOP). Küçük açılış ya da limp ile flop'a gidersen bütün sokakları önce konuşarak oynarsın; push bu dezavantajı ortadan kaldırır. Limp de bazı stratejilerde kullanılır; bu ünite push ya da fold kararına odaklanır.",
    "Geniş aralığın zayıf elleri (ör. 6 BB'de Q7o) görüldüğünde çoğunlukla geride kalır. Push'u kârlı yapan, BB'nin sık fold etmesiyle görüldüğündeki equity'nin birleşimidir. BB çok sık call eden biriyse aralık daralır (“Nash mantığı” dersi)."
   ],
@@ -1069,44 +989,6 @@
     "neden": "SB'den sonra yalnızca BB konuşur.",
     "yanilgi": "Fold etmiş oyuncuların hâlâ eli olduğunu sanmak.",
     "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a2",
-    "tip": "secmeli",
-    "zorluk": 2,
-    "soru": "Cheers'ın çalışma aralıklarında 6 BB'de SB'nin push aralığı ellerin yaklaşık yüzde kaçıdır?",
-    "secenekler": [
-     "%20",
-     "%33",
-     "%48",
-     "%68"
-    ],
-    "dogru": 3,
-    "neden": "Kombinasyonlar sayıldığında yaklaşık %68: SB'de tek rakip kaldı ve stack çok kısa.",
-    "yanilgi": "UTG'nin aralığını SB'ye taşımak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "pushYuzde",
-     "stack": 6,
-     "poz": "SB"
-    }
-   },
-   {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB, pot 2,5 BB. SB'desin (0,5 BB'n potta) ve 10 BB ile push yaptın (9,5 BB daha koydun). Call edildiğinde hiç kazanmadığını varsayarsan başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 79.2,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "9,5 / (9,5 + 2,5) = 9,5 / 12 ≈ %79,2.",
-    "yanilgi": "SB'de koyduğun 0,5 BB'yi riske ayrıca katmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 9.5,
-     "pot": 2.5
-    }
    },
    {
     "kimlik": "a4",
@@ -1233,23 +1115,6 @@
     "neden": "Push ile flop'ta karar vermek zorunda kalmazsın; pozisyon dezavantajı ortadan kalkar.",
     "yanilgi": "SB'de limp ya da küçük açılışın pozisyon sorunu yaratmadığını sanmak.",
     "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a10",
-    "tip": "sayi",
-    "zorluk": 5,
-    "soru": "BB ante 1 BB. SB 15 BB ile all-in yaptı. BB'desin; blind'ın (1 BB) ve ante potta. Call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 45.2,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "Pot 15 + 1 + 1 = 17 BB; 14 BB ödersin: 14 / 31 ≈ %45,2.",
-    "yanilgi": "Blind'ını ödenecek miktara eklemek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "gerekenEquity",
-     "call": 14,
-     "pot": 17
-    }
    },
    {
     "kimlik": "a11",
@@ -1451,23 +1316,6 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB, pot 2,5 BB. 8 BB ile push yaptın. Call edildiğinde hiç kazanmadığını varsayarsan başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 76.2,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "8 / 10,5 ≈ %76,2.",
-    "yanilgi": "Paydaya yalnızca potu koymak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 8,
-     "pot": 2.5
-    }
-   },
-   {
     "kimlik": "a3",
     "tip": "siralama",
     "zorluk": 2,
@@ -1662,23 +1510,6 @@
   "terimler": [],
   "alistirmalar": [
    {
-    "kimlik": "a1",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB, pot 2,5 BB. 15 BB ile push yaptın. Call edildiğinde hiç kazanmadığını varsayarsan başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 85.7,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "15 / 17,5 ≈ %85,7.",
-    "yanilgi": "Paydaya yalnızca potu koymak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 15,
-     "pot": 2.5
-    }
-   },
-   {
     "kimlik": "a2",
     "tip": "dogruYanlis",
     "zorluk": 2,
@@ -1716,6 +1547,37 @@
        "fold"
       ]
      ]
+    }
+   },
+   {
+    "kimlik": "a9",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "BB ante 1 BB. Herkesin 10 BB'si var. BTN'desin, herkes sana kadar fold etti. BB'deki oyuncu all-in'lere neredeyse her elle call ediyor. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Min-raise (2 BB)",
+     "All-in (10 BB)"
+    ],
+    "dogru": 2,
+    "neden": "Call eğilimli bir rakip aralığı daraltır, ama QTo gibi iki yüksek kartlı bir el görüldüğünde rastgele ellere karşı iyi durur. Potta ölü para da varken bu push kârlıdır. Daraltırken çıkardığın eller görüldüğünde kötü duran zayıf offsuit ellerdir.",
+    "yanilgi": "Calling station'a karşı aralığı premium ellere kadar daraltmak.",
+    "dogrulamaGerekli": false,
+    "denetim": {
+     "tur": "push",
+     "stack": 10,
+     "poz": "BTN",
+     "el": "QTo"
+    },
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 10,
+     "heroPoz": "BTN",
+     "heroEl": "QsTd",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "BB'deki oyuncu all-in'lere çok geniş call ediyor: as'lı ve papazlı ellerin neredeyse hepsi, her çift, iki yüksek kartlı eller ve birçok rastgele el."
     }
    },
    {
