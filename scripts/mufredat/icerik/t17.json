@@ -1265,5 +1265,1792 @@
     "dogrulamaGerekli": true
    }
   ]
+ },
+ "t17-d6": {
+  "anlatim": [
+   "Kural: paraya girmek turnuvanın hedefi değil, ara basamağıdır. Para hâlâ uzaktayken her şeyi fold edip kısa stack'le paraya girmek çoğu zaman pahalıdır: en küçük ödülü garantilersin ama büyük ödüllere ulaşacak chip'i kaybedersin.",
+   "Neden: ödüllerin büyük kısmı final masasının üst sıralarındadır. Hap bilgi: min-cash çoğu turnuvada giriş ücretinin kabaca bir buçuk ile iki katı civarıdır; final masası basamakları bunun çok üstündedir. Paraya 15–20 kişi varken 18 BB'lik stack'le fold'a geçen oyuncu, blind'ler ve ante'ler yüzünden paraya 8–10 BB ile girer ve orada ilk elenenlerden olur.",
+   "Ne zaman bozulur: gerçek balonda (ödüle bir iki kişi kaldığında) ve masada senden çok daha kısa stack'ler varken sabır değerlidir; o anda marjinal elleri fold etmek doğrudur. Ödül yapısı min-cash'e çok ağırlık veriyorsa (bazı canlı ve satellite benzeri yapılar) bu ayar da değişir.",
+   "Masada örnek: paraya 15 kişi var, 18 BB'n var, BTN'desin, herkes fold etti, A♥9♣: all-in ya da açılış; fold değil. Aynı stack'le ödüle 1 kişi kala, başka masada 1 BB'lik bir oyuncu elenmek üzereyken CO'dan Q♣9♦ ise fold'dur. “Min-cash nit ve balon” dersi rakip tarafını işler."
+  ],
+  "terimler": [
+   "Min-cash",
+   "ITM (in the money)",
+   "Bubble",
+   "Ödül yapısı",
+   "Push/fold",
+   "Kısa stack"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Paraya girmek turnuvanın asıl hedefidir; ondan sonrası bonustur.",
+    "dogru": false,
+    "neden": "Ödüllerin büyük kısmı üst sıralardadır. Paraya girmek bir ara basamaktır; oraya chip'siz girmek üst sıralara ulaşma şansını düşürür.",
+    "yanilgi": "Min-cash'i başarı ölçütü saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Paraya 15 kişi var, 18 BB'n var. BTN'den herkes fold etti, A♥9♣. Paraya girmek için fold etmeyi düşünüyorsun. Hangisi doğru?",
+    "secenekler": [
+     "Fold; paraya girmek öncelik",
+     "All-in ya da açılış; para uzak ve stack'in eriyor"
+    ],
+    "dogru": 1,
+    "neden": "Para hâlâ birkaç masa uzakta. Bu stack'le güçlü bir eli fold etmek, paraya çok kısa girmeni ve orada hemen elenmeni sağlar.",
+    "yanilgi": "\"Bir kaç el daha bekleyeyim\" düşüncesi.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. Paraya 15 kişi var. Herkes fold etti. BTN'desin, 18 BB. SB 30, BB 35 BB. A♥9♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2 BB aç",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "Ah9c",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f"
+     ],
+     "stacklar": {
+      "BTN": 18,
+      "BB": 35
+     },
+     "rakipAraligi": "SB ve BB normal turnuva oyuncuları; 18 BB'lik all-in'e güçlü çiftler ve güçlü as'larla call ediyorlar."
+    },
+    "neden": "18 BB'de A9o butondan rahat bir all-in'dir; blind'lerin call aralığı dar ve call aldığında da çoğu zaman iyi durumdasın. Açılış da oynanabilir. Fold ise balonun çok uzağında stack'i eritir.",
+    "yanilgi": "Paraya yakınız, riske girmem.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a4",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Durumu en yaygın doğru planla eşleştir.",
+    "secenekler": [
+     [
+      "Paraya 3 masa var, 20 BB",
+      "Normal oyun: çal, resteal yap"
+     ],
+     [
+      "Ödüle 1 kişi, masada 2 BB'lik bir oyuncu var, sen 15 BB",
+      "Marjinal elleri fold et"
+     ],
+     [
+      "Para yeni patladı, 12 BB",
+      "Push/fold'a devam; basamaklar küçük"
+     ],
+     [
+      "Final masasına 2 kişi, büyük basamak",
+      "Balon kuralları geri gelir"
+     ]
+    ],
+    "neden": "Sabır yalnızca gerçek balonlarda ve basamağın büyük olduğu yerlerde değerlidir.",
+    "yanilgi": "Paraya yaklaşmayı tek başına sıkılaşma nedeni saymak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Paraya 20 kişi var. Herkes fold etti. SB'desin, 10 BB. BB 30 BB. K♠8♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "SB",
+     "heroEl": "Ks8c",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f",
+      "BTN f"
+     ],
+     "stacklar": {
+      "SB": 10
+     },
+     "rakipAraligi": "BB normal bir oyuncu; 10 BB'lik all-in'e çiftler, güçlü as'lar ve iyi broadway'lerle call ediyor."
+    },
+    "denetim": {
+     "tur": "push",
+     "stack": 10,
+     "poz": "SB",
+     "el": "K8o"
+    },
+    "neden": "10 BB'de SB'den K8o yalnızca BB'ye karşı rahat bir all-in'dir. Para uzakta; fold etmek blind'lerini bedavaya bırakmaktır.",
+    "yanilgi": "Paraya az kaldı, beklerim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Paraya 18 kişi var. BTN'deki 40 BB'lik oyuncu 2,1 BB açtı, SB fold etti. BB'desin, 15 BB. A♣5♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Ac5c",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f",
+      "BTN r2.1",
+      "SB f"
+     ],
+     "stacklar": {
+      "BTN": 40,
+      "BB": 15
+     },
+     "rakipAraligi": "BTN geç pozisyondan geniş açıyor; resteal'e yalnızca güçlü ellerle devam ediyor."
+    },
+    "neden": "BTN geniş açar; 15 BB'de A5s bu açılışa karşı iyi bir resteal'dir. Fold equity'si yüksek, call aldığında da çoğu zaman oynanabilir durumdadır. Paraya yakınlık bu kararı değiştirmez.",
+    "yanilgi": "Paraya yakın, büyük pottan kaçarım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Paraya 25 kişi var. Son yarım saattir yalnızca çok güçlü ellerle oynuyorsun ve stack'in 30 BB'den 16 BB'ye indi. Nasıl bir değerlendirme yaparsın?",
+    "secenekler": [
+     "Doğru yapıyorum; paraya girmek önemli",
+     "Min-cash'e oynuyorum; para uzakken çalma ve resteal fırsatlarını kaçırıp stack'imi eritiyorum"
+    ],
+    "dogru": 1,
+    "neden": "Paraya 25 kişi varken ICM baskısı düşüktür. Sıkılaşmak, ante'li potları başkalarına bırakır ve seni kısa stack'e iter.",
+    "yanilgi": "Stack'in erimesini kaçınılmaz saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Balon: ödüle 1 kişi kaldı. Başka masada 1 BB'lik bir oyuncu var ve gelecek elde BB'ye giriyor. Herkes fold etti. CO'dasın, 8 BB. BTN, SB ve BB 30'ar BB. Q♣9♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "CO",
+     "heroEl": "Qc9d",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f"
+     ],
+     "stacklar": {
+      "CO": 8
+     },
+     "rakipAraligi": "BTN, SB ve BB balonda kısa stack'e karşı orta genişlikte call ediyor."
+    },
+    "neden": "Bu gerçek balondur ve senden çok daha kısa bir oyuncu bir iki elde elenmek üzere. Q9o ile all-in, arkandaki üç büyük stack'ten call alabilir; fold seni büyük ihtimalle paraya sokar. İşte sabrın doğru olduğu yer burasıdır.",
+    "yanilgi": "Kısa stack'im, her zaman itmeliyim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Min-cash'e oynamak, ödül yapısında min-cash'in ağırlığı ne olursa olsun her zaman hatadır.",
+    "dogru": false,
+    "neden": "Ödül yapısı min-cash'e çok ağırlık veriyorsa ya da gerçek balondaysan sabır doğrudur. Hata, para uzakken ve basamak küçükken sıkılaşmaktır.",
+    "yanilgi": "Kuralı ödül yapısından bağımsız uygulamak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Turnuva öncesi kendine bir hedef koyuyorsun. Hangisi uzun vadede daha sağlıklı bir hedeftir?",
+    "secenekler": [
+     "Her turnuvada paraya girmek",
+     "Her balonda ve her stack derinliğinde doğru kararı vermek"
+    ],
+    "dogru": 1,
+    "neden": "Sonuca dayalı hedefler varyansla bozulur ve seni min-cash'e oynamaya iter. Karar kalitesine dayalı hedef, kontrol edebildiğin tek şeydir.",
+    "yanilgi": "Başarıyı para sayısıyla ölçmek.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t17-d7": {
+  "anlatim": [
+   "Kural: bir eli sonuca göre değil, her karar noktasında aynı sırayla incele: preflop'ta aralıklar ve stack'ler, flop'ta kendi kovan ve rakibin aralığı, boyut ve alternatif hamleler, rakip tipi ve ödül yapısı. Sonunda tek cümlelik bir öğrenme notu çıkar.",
+   "Neden: rakibin kartlarını görmüş olarak geriye doğru düşünürsen her kararı yanlış değerlendirirsin: \"call etmeliydim, blöfmüş\" ya da \"fold etmeliydim, setmiş\". Masada rakibin elini değil, aralığını biliyordun. Sabit bir sıra, sonucun seni yanıltmasını engeller ve hatanın hangi sokakta başladığını gösterir.",
+   "Ne zaman bozulur: her eli incelemek zaman kaybıdır. Büyük potları, zor kararları ve emin olmadığın spotları seç. Sonuçta kazandığın elleri de incele: kazanmak, kararın doğru olduğunu göstermez.",
+   "Masada örnek: 30 BB'de HJ'den açtın, BTN 3-bet yaptı, call ettin, flop'ta check-fold. İnceleme: preflop'ta bu derinlikte pozisyonsuz call doğru muydu? Not: \"25–35 BB'de pozisyonsuz 3-bet'e call yerine all-in ya da fold.\" “Hand history” kayıtları bu iş için en iyi kaynaktır."
+  ],
+  "terimler": [
+   "Hand history",
+   "Range (aralık)",
+   "Sonuç odaklı düşünme",
+   "Ödül yapısı",
+   "Popülasyon eğilimi"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Bir eli gözden geçirirken yalnızca river kararına bakmak çoğu zaman yeterlidir.",
+    "dogru": false,
+    "neden": "Hatalar çoğu zaman daha önce başlar: preflop call'u, flop boyutu ya da turn planı river'ı zorlaştırır. Her sokak sırayla incelenir.",
+    "yanilgi": "Yalnızca en pahalı anı incelemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "siralama",
+    "zorluk": 2,
+    "soru": "El gözden geçirme adımlarını sırala.",
+    "secenekler": [
+     "Preflop aralıklar ve stack'ler",
+     "Flop'ta kendi kovan ve rakibin aralığı",
+     "Boyut ve alternatif hamleler",
+     "Rakip tipi ve ödül yapısı",
+     "Tek cümlelik öğrenme notu"
+    ],
+    "neden": "Sabit sıra, sonucu görmeden kararları masadaki bilgiyle değerlendirmeni sağlar ve tek bir uygulanabilir notla biter.",
+    "yanilgi": "Eli sondan başa, sonucu bilerek incelemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "El incelemesinde en sık yapılan hata hangisi?",
+    "secenekler": [
+     "Rakibin gördüğün kartlarına göre geriye doğru düşünmek",
+     "Her sokağı ayrı ayrı incelemek",
+     "Not almak"
+    ],
+    "dogru": 0,
+    "neden": "Masada rakibin elini bilmiyordun, aralığını biliyordun. Gördüğün kartla karar değerlendirmek sonuç odaklı düşünmektir.",
+    "yanilgi": "\"Blöfmüş, call etmeliydim\" demek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "İnceleme hatasını düzeltmesiyle eşleştir.",
+    "secenekler": [
+     [
+      "\"Rakip setmiş, fold etmeliydim\"",
+      "Rakibin o anki aralığını düşün"
+     ],
+     [
+      "Yalnızca kaybedilen elleri incelemek",
+      "Kazanılan büyük elleri de incele"
+     ],
+     [
+      "Her eli incelemek",
+      "Büyük ve zor kararları seç"
+     ],
+     [
+      "Uzun ve dağınık notlar",
+      "Tek cümlelik uygulanabilir not"
+     ]
+    ],
+    "neden": "İyi inceleme seçici, sıralı ve sonuçtan bağımsızdır; bir sonraki oturumda uygulanacak tek bir notla biter.",
+    "yanilgi": "İncelemeyi sonuçla başlatmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "30 BB'de HJ'den açtın, BTN 3-bet yaptı, call ettin; flop'ta ıskalayıp fold ettin. İncelemenin öğrenme notu hangisi olmalı?",
+    "secenekler": [
+     "Flop kötü geldi",
+     "Bu derinlikte pozisyonsuz 3-bet'e call yerine elin gücüne göre all-in ya da fold seç",
+     "BTN çok agresif"
+    ],
+    "dogru": 1,
+    "neden": "Not, bir sonraki benzer elde uygulanacak bir karar kuralı olmalı. Sorun flop değil, preflop call'uydu.",
+    "yanilgi": "Sonucu suçlayıp karar hatasını kaçırmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Bir önceki turnuvada 15 BB'de SB'den A♠K♦ ile all-in yaptın, BB call etti ve daha zayıf bir elle kazandı. İncelemede ne yazarsın?",
+    "secenekler": [
+     "All-in hataydı, limp etmeliydim",
+     "Karar doğruydu; sonuç varyans. Değişiklik yok",
+     "Bir dahaki sefere call beklerim"
+    ],
+    "dogru": 1,
+    "neden": "15 BB'de SB'den AK ile all-in çok güçlü bir karardır. Kaybetmek karar kalitesini değiştirmez; not \"değişiklik yok\" olabilir.",
+    "yanilgi": "Her kaybedilen eli hata saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "İnceleme: geç kayıtla 20 BB ile oturmuştun. Turnuva, BB ante. CO'daki 40 BB'lik oyuncu 2,2 BB açtı, herkes sana kadar fold etti. BTN'deydin; blind'ler 30 ve 35 BB. A♦J♣. Masada call etmiştin. En yaygın doğru karar hangisiydi?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "AdJc",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO r2.2"
+     ],
+     "stacklar": {
+      "BTN": 20,
+      "CO": 40,
+      "BB": 35
+     },
+     "rakipAraligi": "CO geç pozisyondan geniş açıyor; resteal'e güçlü ellerle devam ediyor."
+    },
+    "neden": "20 BB'de AJo, CO açılışına karşı güçlü bir resteal'dir. Call, düşük SPR'li ve sık domine olan bir pot bırakır; all-in fold equity'yi ve elin gücünü birlikte kullanır.",
+    "yanilgi": "Call ettim ve flop'ta kazandım, demek ki doğruydu.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "İnceleme: Turnuva, BB ante. BB'deydin. BTN 2,2 BB açtı, call ettin. Flop K♠9♦4♣: check ettin, BTN 2 BB bahis yaptı, call ettin. Turn 2♥: check, BTN potun üçte ikisi kadar bahis yaptı. BTN sıkı ve pasif bir oyuncu. Q♣9♣. Masada call etmiştin. Hangisi doğru karardı?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "Check-raise"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BB",
+     "heroEl": "Qc9c",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f",
+      "BTN r2.2",
+      "SB f",
+      "BB c",
+      "F Ks9d4c",
+      "BB x",
+      "BTN b2",
+      "BB c",
+      "T 2h",
+      "BB x",
+      "BTN b6.6"
+     ],
+     "rakipAraligi": "BTN sıkı ve pasif: turn'de ikinci bahsi güçlü ellerle yapıyor, blöf nadir."
+    },
+    "neden": "Sıkı ve pasif bir oyuncu turn'de ikinci büyük bahsi çoğu zaman K'lı ya da daha güçlü elle yapar. Orta çift bu aralığa karşı geridedir ve river'da da baskı gelir.",
+    "yanilgi": "Çiftim vardı, bırakamazdım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Kazandığın büyük bir eli incelemek, kaybettiğin bir eli incelemek kadar değerlidir.",
+    "dogru": true,
+    "neden": "Kazanmak kararın doğru olduğunu göstermez; şanslı bir sonuç kötü bir alışkanlığı gizleyebilir.",
+    "yanilgi": "Yalnızca kaybedilen elleri incelemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Haftada incelemek için en verimli el seçimi hangisi?",
+    "secenekler": [
+     "Bütün eller",
+     "Büyük potlar, zor kararlar ve emin olmadığın spotlar",
+     "Yalnızca kaybettiğin all-in'ler"
+    ],
+    "dogru": 1,
+    "neden": "Seçici inceleme zamanı en çok öğreten ellere ayırır. Her eli incelemek yorar; yalnızca all-in'leri incelemek sonuç odaklıdır.",
+    "yanilgi": "Bütün elleri eşit önemde saymak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t17-d8": {
+  "anlatim": [
+   "Kural: kararın kalitesini sonuçtan ayır. Doğru bir karar kısa vadede çok kez kaybedebilir; yanlış bir karar da kazanabilir. Tek bir elden, tek bir turnuvadan ya da kötü bir haftadan strateji dersi çıkarma.",
+   "Neden: turnuva pokerinde varyans çok yüksektir. Hap bilgi: önde olduğun bir all-in'i bile kabaca beşte bir ile üçte bir arasında kaybedersin; iyi oynayan bir oyuncu da uzun süre ödülsüz kalabilir. Sonuca göre strateji değiştirmek, doğru kararları terk edip yanlışlara geçmene yol açar.",
+   "Sorumlu oyun: kayıpları kovalamak yok. Kötü bir oturumdan sonra daha pahalı turnuvaya girmek, plansız yeniden giriş ya da \"bugün çıkarmalıyım\" düşüncesi bütçeni ve kararlarını bozar. Oturumdan önce belirlediğin bütçeye ve giriş sayısına uy; poker bir gelir kaynağı değil, bütçesi önceden belirlenmiş bir oyundur.",
+   "Masada örnek: dün 15 BB'de CO'dan A♠K♦ ile all-in yaptın, call geldi ve kaybettin. Bugün aynı spot geldi: yine all-in. Kötü bir haftanın ardından \"kayıpları çıkarmak\" için giriş ücreti daha yüksek bir turnuvaya girmek yerine planına uy."
+  ],
+  "terimler": [
+   "Sonuç odaklı düşünme",
+   "Varyans",
+   "Bankroll",
+   "Tilt",
+   "EV (beklenen değer)"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Bir all-in'i kaybetmen, kararının kötü olduğunu gösterir.",
+    "dogru": false,
+    "neden": "Karar o anki aralık, stack ve fiyatla ölçülür. Önde olduğun bir all-in'i de sık kaybedersin; bu varyanstır.",
+    "yanilgi": "Sonucu kararın kanıtı saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Üç turnuva üst üste, önde olduğun all-in'leri kaybederek elendin. En doğru tepki hangisi?",
+    "secenekler": [
+     "Daha sıkı oynayıp all-in'lerden kaçınmak",
+     "Kararları incelemek; doğruysa stratejiyi korumak",
+     "Daha agresif oynayıp telafi etmek"
+    ],
+    "dogru": 1,
+    "neden": "Üç turnuva çok küçük bir örnektir. Kararlar doğruysa değişiklik gerekmez; stratejiyi sonuca göre değiştirmek uzun vadede zarar verir.",
+    "yanilgi": "Kısa bir kötü seriden strateji dersi çıkarmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "eslestirme",
+    "zorluk": 2,
+    "soru": "Karar ve sonuç birleşimini doğru değerlendirmeyle eşleştir.",
+    "secenekler": [
+     [
+      "İyi karar, kötü sonuç",
+      "Varyans; stratejini koru"
+     ],
+     [
+      "Kötü karar, iyi sonuç",
+      "Şanslıydın; hatayı yine düzelt"
+     ],
+     [
+      "İyi karar, iyi sonuç",
+      "Stratejini koru"
+     ],
+     [
+      "Kötü karar, kötü sonuç",
+      "Hatayı düzelt"
+     ]
+    ],
+    "neden": "Değerlendirme yalnızca kararın kalitesine bakar; sonuç ancak uzun vadede kararların ortalamasını gösterir.",
+    "yanilgi": "Kötü karar ve iyi sonucu \"iyi oynadım\" saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Kötü bir haftanın ardından \"kayıpları çıkarmak\" için giriş ücreti daha yüksek bir turnuvaya girmeyi düşünüyorsun. En doğru adım hangisi?",
+    "secenekler": [
+     "Girmek; bir kazanç her şeyi düzeltir",
+     "Önceden belirlediğin bütçe ve giriş sayısına uymak",
+     "İki turnuvaya birden girmek"
+    ],
+    "dogru": 1,
+    "neden": "Kayıp kovalamak bütçeni ve kararlarını bozar. Bütçe, kötü haftalarda da aynı kalır.",
+    "yanilgi": "Kayıpları daha büyük riskle telafi etmeye çalışmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Dün aynı spotta A♠K♦ ile all-in yapıp kaybetmiştin. Bugün herkes sana kadar fold etti. CO'dasın, 15 BB. BTN, SB ve BB 30'ar BB. A♠K♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2 BB aç",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "CO",
+     "heroEl": "AsKd",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f"
+     ],
+     "stacklar": {
+      "CO": 15
+     },
+     "rakipAraligi": "BTN, SB ve BB 15 BB'lik all-in'e güçlü çiftler ve güçlü as'larla call ediyor."
+    },
+    "neden": "15 BB'de CO'dan AK güçlü bir all-in'dir; dünkü sonuç bu kararın kalitesini değiştirmez. Açılış da oynanabilir ama all-in, re-steal'e karşı kalan stack'i koruma derdini ortadan kaldırır.",
+    "yanilgi": "Dün bu elle kaybettim, bugün dikkatli olurum.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Bir ayda iki büyük turnuvada derin gittin ve kazandın. Bu sonuçtan sonra en sağlıklı adım hangisi?",
+    "secenekler": [
+     "Bütçeni hemen büyütüp daha pahalı turnuvalara geçmek",
+     "Bütçe planına göre ve yalnızca planladığın sınırda kalmak; kararlarını incelemeye devam etmek",
+     "Çalışmayı bırakmak; artık hazırım"
+    ],
+    "dogru": 1,
+    "neden": "İyi sonuçlar da varyansın parçasıdır. Bütçe kararlarını tek bir iyi seriye göre değil, önceden belirlediğin plana göre ver.",
+    "yanilgi": "İyi bir seriyi kalıcı başarı saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Doğru kararlarla oynayan bir oyuncu da uzun ödülsüz seriler yaşayabilir.",
+    "dogru": true,
+    "neden": "Turnuvada ödüller seyrektir ve büyük ödüller çok seyrektir. Uzun seriler doğru oyunun da parçasıdır; bu yüzden bütçe planı şarttır.",
+    "yanilgi": "Kötü seriyi hep kötü oyuna bağlamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Bir eli incelerken \"sonuç odaklı\" düşündüğünü nasıl anlarsın?",
+    "secenekler": [
+     "Kararı, rakibin gördüğün kartına ya da kazanıp kaybettiğine göre değerlendiriyorsan",
+     "Rakibin aralığını düşünüyorsan",
+     "Stack derinliğini hesaba katıyorsan"
+    ],
+    "dogru": 0,
+    "neden": "Sonuç odaklı düşünme, kararın kalitesini sonuçla karıştırmaktır. Masadaki bilgiyle değerlendirmek bunun ilacıdır.",
+    "yanilgi": "Sonucu bilip \"belliydi\" demek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Oturumdan önce iki giriş planladın; ikisinde de elendin ve geç kayıt hâlâ açık. En doğru adım hangisi?",
+    "secenekler": [
+     "\"Bu kez olacak\" deyip yeniden girmek",
+     "Planına uyup oturumu bitirmek",
+     "Kaybı çıkarmak için daha pahalı bir turnuvaya girmek"
+    ],
+    "dogru": 1,
+    "neden": "Önceden belirlenen sınır, tam da bu an için vardır. Kayıp sonrası verilen kararlar duyguyla verilir ve bütçeyi bozar.",
+    "yanilgi": "Planı kötü sonuçtan sonra değiştirmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Bir oyuncunun gerçek seviyesini görmek için birkaç turnuvanın sonucu yeterlidir.",
+    "dogru": false,
+    "neden": "Turnuvada varyans o kadar yüksektir ki birkaç turnuva neredeyse hiçbir şey göstermez. Seviyeyi karar kalitesi ve uzun dönem gösterir.",
+    "yanilgi": "Kısa dönemli sonucu seviye ölçütü saymak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t17-d9": {
+  "anlatim": [
+   "Kural: tilt belirtilerini tanı: aceleyle verilen kararlar, \"intikam\" call'ları, sıkılıp el oynamak, kaybedilen potu düşünmeye devam etmek. Belirtilerden birini fark ettiğinde mola ver; oturumdan önce süre ve harcama sınırı belirle ve ona uy.",
+   "Neden: uzun turnuvalar saatler sürer; yorgunluk ve öfke dikkatini düşürür ve en çok marjinal kararlarda hata yaptırır. Bu hatalar tek tek küçük görünür ama birikince stack'ini ve bütçeni bozar. \"B-oyunu\" (en iyi oyununun altında oynadığın saatler) çoğu zaman fark edilmeden başlar.",
+   "Sorumlu oyun: poker bir gelir kaynağı değil, bütçesi önceden belirlenmiş bir oyundur. Oyunu kontrol etmekte zorlanıyorsan, kayıpları kovalıyorsan ya da sınırlarını aşıyorsan dur ve Sorumlu Oyun sayfasındaki destek kaynaklarına başvur.",
+   "Masada örnek: üç saattir oynuyorsun ve son iki büyük potu kaybettin. BB'de Q♦8♣ ile UTG'deki sıkı oyuncunun açılışına \"artık sırası geldi\" diye call etmek istiyorsun: fold et ve bir sonraki molada kısa bir ara ver."
+  ],
+  "terimler": [
+   "Tilt",
+   "Varyans",
+   "Sonuç odaklı düşünme",
+   "Bankroll"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Oturumdan önce süre ve harcama sınırı belirlemek, tilt'in zararını sınırlamanın en etkili yollarındandır.",
+    "dogru": true,
+    "neden": "Sınırlar duygusal anlarda karar vermeni gerektirmez; önceden verilmiş bir karara uyarsın.",
+    "yanilgi": "Sınırı oturum sırasında, ruh haline göre belirlemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Üç saattir oynuyorsun ve son iki büyük potu kaybettin; bir sonraki elde \"artık sırası geldi\" diye zayıf bir elle call etmek istiyorsun. En doğru adım?",
+    "secenekler": [
+     "Call etmek",
+     "Bir mola vermek ve kararı aceleyle vermemek",
+     "Daha büyük potlar oynamak"
+    ],
+    "dogru": 1,
+    "neden": "\"Sırası geldi\" düşüncesi tilt belirtisidir; kartlar önceki elleri hatırlamaz. Kısa bir mola kararlarını yeniden masadaki bilgiye bağlar.",
+    "yanilgi": "Kayıp sonrası telafi arayışı.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "eslestirme",
+    "zorluk": 2,
+    "soru": "Tilt belirtisini en uygun önlemle eşleştir.",
+    "secenekler": [
+     [
+      "Kaybedilen potu düşünmeye devam etmek",
+      "Kısa mola, nefes"
+     ],
+     [
+      "Sıkılıp zayıf ellerle oyuna girmek",
+      "Açılış aralığına dönmek; gerekirse oturumu bitirmek"
+     ],
+     [
+      "Saatlerdir aralıksız oynamak, dikkat dağınık",
+      "Molalarda masadan kalkmak, su ve hareket"
+     ],
+     [
+      "Planlanan harcama sınırına ulaşmak",
+      "Oturumu bitirmek"
+     ]
+    ],
+    "neden": "Her belirtinin basit ve önceden planlanmış bir karşılığı olmalı; tilt anında yeni karar vermek zordur.",
+    "yanilgi": "Tilt'i yalnızca öfke patlaması sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Son iki büyük potu kaybettin. UTG'deki sıkı oyuncu 2,2 BB açtı, diğerleri fold etti. BB'desin, 30 BB. Q♦8♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 9 BB"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Qd8c",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG r2.2",
+      "HJ f",
+      "CO f",
+      "BTN f",
+      "SB f"
+     ],
+     "rakipAraligi": "UTG sıkı bir oyuncu: orta ve büyük çiftler, güçlü as'lar, iyi broadway'ler."
+    },
+    "neden": "Sıkı UTG'nin aralığına karşı Q8o sık domine olur ve flop'ta zor durumlar bırakır. Önceki kayıplar bu kararı değiştirmez; \"intikam\" call'u tilt belirtisidir.",
+    "yanilgi": "Kaybettiğimi geri almak için oyuna girmeliyim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Hangisi \"B-oyunu\" oynamaya başladığının erken işaretidir?",
+    "secenekler": [
+     "Kararları aceleyle, düşünmeden vermek",
+     "Mola vermek",
+     "Rakipleri gözlemlemek"
+    ],
+    "dogru": 0,
+    "neden": "Aceleyle verilen kararlar yorgunluk ve tilt'in ilk işaretidir; bu noktada mola vermek en ucuz düzeltmedir.",
+    "yanilgi": "B-oyununu yalnızca büyük hatalardan tanımak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Beşinci saatindesin ve son yarım saattir neredeyse hiç el oynamadın; sıkıldın. Herkes fold etti. UTG'desin, 40 BB. 9♣7♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,2 BB aç"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "UTG",
+     "heroEl": "9c7c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "rakipAraligi": "Arkanda beş oyuncu var; UTG açılışına karşı normal aralıklarla oynuyorlar."
+    },
+    "neden": "97s UTG açılış aralığının dışındadır. Sıkılıp el oynamak tilt'in sessiz biçimidir; aralığına sadık kal.",
+    "yanilgi": "Uzun süredir oynamıyorum, bir el oynamam lazım.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Uzun bir canlı turnuvada dikkatini korumak için en etkili alışkanlık hangisi?",
+    "secenekler": [
+     "Her molada masadan kalkmak, su içmek, kısa yürüyüş",
+     "Molaları atlayıp daha çok el oynamak",
+     "Telefonla vakit geçirip yorgunluğu unutmak"
+    ],
+    "dogru": 0,
+    "neden": "Fiziksel mola dikkati tazeler. Molaları atlamak ya da dikkati dağıtmak yorgunluğu artırır.",
+    "yanilgi": "Yorgunluğun kararlarını etkilemediğini düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Tilt yalnızca kayıplardan sonra olur.",
+    "dogru": false,
+    "neden": "Büyük bir kazanç sonrası aşırı özgüven, sıkılma ya da yorgunluk da kararlarını bozar. Belirtiler aynıdır: acele, aralık dışı eller, plansız riskler.",
+    "yanilgi": "Kazanırken tilt olmayacağını sanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Kendini birkaç oturumdur sınırlarını aşarken, kayıpları kovalarken buluyorsun. En doğru adım hangisi?",
+    "secenekler": [
+     "Daha çok oynayıp telafi etmek",
+     "Oyuna ara vermek ve Sorumlu Oyun sayfasındaki destek kaynaklarına başvurmak",
+     "Sınırları kaldırmak"
+    ],
+    "dogru": 1,
+    "neden": "Sınırları tekrar tekrar aşmak ve kayıp kovalamak kontrol kaybının işaretidir. Ara vermek ve destek almak en doğru adımdır.",
+    "yanilgi": "Sorunu daha çok oynayarak çözmeye çalışmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Turnuvada ilk saatte büyük bir pot kazandın ve kendini çok iyi hissediyorsun. Hangi risk en belirgindir?",
+    "secenekler": [
+     "Aşırı özgüvenle aralık dışı ellerle oynamak",
+     "Hiç risk yok",
+     "Çok sıkı oynamak"
+    ],
+    "dogru": 0,
+    "neden": "Kazanç sonrası \"her şey yolunda\" hissi de kararları gevşetir. Aralığına ve planına sadık kalmak her iki yönde de korur.",
+    "yanilgi": "Tilt'i yalnızca öfkeyle ilişkilendirmek.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t17-d10": {
+  "anlatim": [
+   "Kural: düzenli küçük çalışma, büyük ama seyrek çalışmadan daha etkilidir. Haftada birkaç kez kısa oturumlar: bir konu seç, birkaç el gözden geçir, kısa bir tekrar yap. İlerlemeyi kazanılan parayla değil, karar kalitesiyle ölç.",
+   "Neden: kısa ve sık tekrar bilgiyi kalıcı yapar; uzun ve seyrek oturumlar yorar ve unutulur. Para sonuçları varyans yüzünden aylarca yanıltıcı olabilir; karar kalitesi (hatalar listende azalan maddeler, tekrar sorularında doğru oranı) ise doğrudan kontrol ettiğin şeydir.",
+   "Ne zaman bozulur: tek konuya haftalarca takılmak da verimsizdir; bir konu oturuncaya kadar çalış, sonra listedeki bir sonraki hataya geç. Çok fazla konuyu aynı anda çalışmak hiçbirini oturtmaz.",
+   "Masada örnek: \"Hatalarım\" listesinde üç kez pozisyonsuz 3-bet'e call hatası var. Bu haftanın konusu “3-bet'i call ettiğin pot ve stack'i koymak”: üç kısa oturum, her birinde birkaç el incelemesi ve kısa bir tekrar."
+  ],
+  "terimler": [
+   "Hand history",
+   "Sonuç odaklı düşünme",
+   "Varyans"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "İlerlemeyi kazandığın parayla ölçmek en güvenilir yoldur.",
+    "dogru": false,
+    "neden": "Para sonuçları varyansla aylarca yanıltabilir. Karar kalitesi, kontrol ettiğin ve doğrudan ölçebildiğin şeydir.",
+    "yanilgi": "Kötü bir ayı \"geriledim\" diye okumak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Hangisi daha etkili bir çalışma düzenidir?",
+    "secenekler": [
+     "Ayda bir uzun oturum",
+     "Haftada üç kez 20 dakika: bir konu, birkaç el gözden geçirme, tekrar"
+    ],
+    "dogru": 1,
+    "neden": "Kısa ve sık tekrar bilgiyi kalıcı yapar; seyrek uzun oturumlar yorar ve çabuk unutulur.",
+    "yanilgi": "Çalışmanın etkisini yalnızca süreyle ölçmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "siralama",
+    "zorluk": 2,
+    "soru": "Kısa bir çalışma oturumunun adımlarını sırala.",
+    "secenekler": [
+     "Hatalar listesine bak",
+     "Tek bir konu seç",
+     "O konuyla ilgili birkaç eli gözden geçir",
+     "Kısa bir tekrar ya da alıştırma yap",
+     "Bir sonraki oturum için tek cümlelik not al"
+    ],
+    "neden": "Oturum en sık hatandan başlar, tek konuya odaklanır ve uygulanabilir bir notla biter.",
+    "yanilgi": "Her oturumda farklı ve rastgele bir konu açmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Son on turnuvanın notlarında üç kez pozisyonsuz 3-bet'e call hatası var. Bu hafta neye çalışırsın?",
+    "secenekler": [
+     "Yeni bir konu: river overbet'leri",
+     "Orta stack'te 3-bet'e karşı all-in ya da fold kararları",
+     "Hiçbir şeye; varyans"
+    ],
+    "dogru": 1,
+    "neden": "Tekrar eden hata, en çok kazandıracak çalışma konusudur. Önce onu kapat, sonra yeni konuya geç.",
+    "yanilgi": "İlginç konuları sık hatalara tercih etmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Hedefi uygun ölçütle eşleştir.",
+    "secenekler": [
+     [
+      "BB savunmasını düzeltmek",
+      "Tekrar sorularında BB kararlarındaki doğru oranı"
+     ],
+     [
+      "Pozisyonsuz 3-bet hatasını bırakmak",
+      "El incelemelerinde bu hatanın kaç kez çıktığı"
+     ],
+     [
+      "Tilt'i azaltmak",
+      "Molaya ve sınıra uyduğun oturum sayısı"
+     ],
+     [
+      "Balon kararlarını iyileştirmek",
+      "Balon spotlarında karar gerekçesini doğru yazabilmek"
+     ]
+    ],
+    "neden": "Her hedefin ölçütü karar kalitesine bağlıdır; para sonucu hiçbirinin ölçütü değildir.",
+    "yanilgi": "Bütün hedefleri kazançla ölçmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Bir konuyu ne zaman \"oturdu\" sayıp bir sonrakine geçersin?",
+    "secenekler": [
+     "Bir video izlediğinde",
+     "Tekrar sorularında ve el incelemelerinde o hatayı artık sık yapmadığında",
+     "Bir turnuva kazandığında"
+    ],
+    "dogru": 1,
+    "neden": "Bir konunun oturduğunu, onu uygulamada tutarlı biçimde doğru yapmandan anlarsın; izlemek ya da tek sonuç bunu göstermez.",
+    "yanilgi": "Bir konuyu dinleyince öğrenildi saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Bu haftanın konusu BB savunması. Tekrar: Turnuva, BB ante. CO 2,2 BB açtı, BTN ve SB fold etti. BB'desin, 30 BB. T♠8♠. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 9 BB"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Ts8s",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO r2.2",
+      "BTN f",
+      "SB f"
+     ],
+     "rakipAraligi": "CO orta genişlikte açıyor: çiftler, as'lı eller, broadway'ler ve suited eller."
+    },
+    "neden": "CO'nun aralığı geniştir ve fiyat iyidir; T8s suited ve bağlantılıdır. Call standarttır.",
+    "yanilgi": "Pozisyonsuzum, fold.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Bu haftanın konusu orta stack'te 3-bet'e karşı karar. Tekrar: Turnuva, BB ante. 24 BB efektif. CO'dan 2,2 BB açtın, BTN 5,5 BB'ye 3-bet yaptı, blind'ler fold etti. K♦Q♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 24,
+     "heroPoz": "CO",
+     "heroEl": "KdQc",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO r2.2",
+      "BTN r5.5",
+      "SB f",
+      "BB f"
+     ],
+     "rakipAraligi": "BTN, CO açılışına karşı geniş 3-bet yapıyor: çiftler, as'lı eller, broadway'ler ve blöfler."
+    },
+    "neden": "CO açılışına karşı BTN geniş 3-bet yapar. 24 BB'de KQo bu aralığa karşı all-in için yeterince güçlüdür; call pozisyonsuz ve düşük SPR'li bir pot bırakır.",
+    "yanilgi": "KQ güzel bir el, call edip flop'a bakarım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Aynı anda birçok konuyu çalışmak, tek konuya odaklanmaktan daha hızlı ilerletir.",
+    "dogru": false,
+    "neden": "Çok konu aynı anda çalışılınca hiçbiri oturmaz. Tek konu, kısa ve sık tekrarla daha hızlı kalıcı olur.",
+    "yanilgi": "Her şeyi aynı anda düzeltmeye çalışmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Üç aydır düzenli çalışıyorsun ama sonuçların kötü. Hangisi en doğru değerlendirmedir?",
+    "secenekler": [
+     "Çalışmak işe yaramıyor, bırakırım",
+     "Karar kalitemin değişip değişmediğine bakarım; tekrar sorularım ve el incelemelerim iyileşiyorsa varyans kısa dönemi belirliyordur",
+     "Daha pahalı turnuvalara geçerim"
+    ],
+    "dogru": 1,
+    "neden": "Üç ay turnuvada kısa bir dönemdir. Kontrol ettiğin şey karar kalitesidir; o iyileşiyorsa plan doğrudur.",
+    "yanilgi": "Sonuçlara bakıp çalışmayı bırakmak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t17-d11": {
+  "anlatim": [
+   "Kural: canlı ve online turnuvada aynı çerçeveyi kullan, ayarı masaya göre yap. Gözlem olarak canlıda açılışlar daha büyük, çok oyunculu pot daha sık, 3-bet ve river blöfü daha azdır: value bahislerini büyüt, blöf c-bet'ini azalt, büyük river aksiyonuna daha çok inan. Online'da aralıklar daha geniş ve agresiflik fazladır; sömürü yerine varsayılana yakın oyna.",
+   "Neden: canlıda saatte çok daha az el oynanır; aynı blind seviyesinde daha az karar verirsin ve her seviyede stack'in daha az değişir. Pasif ve call'a eğilimli bir popülasyona karşı en kârlı ayar, daha az blöf ve daha büyük value'dur. Online'da hızlı ve agresif oyuncular çoktur; onlara karşı büyük sömürü sapmaları cezalandırılır.",
+   "Ne zaman bozulur: her canlı masa pasif değildir; masandaki oyuncuları gözle ve tipe göre ayarla. Tell'ler ikincildir: aksiyon ve boyut önce gelir. Canlıda ante bazen geç seviyelerde başlar; ante yokken potta daha az para vardır ve açılış aralıkları daralır. İki ortamda da stack'i BB ile ölç.",
+   "Masada örnek: canlı turnuvada CO'dan açtın, iki call geldi; flop K♦7♣4♠ ve A♣K♠ tutuyorsun: potun üçte ikisi gibi büyük bir value bahis. Aynı masada 8♠7♠6♦ gibi bağlantılı board'da ıskalayan elle c-bet blöfü yapma. “Popülasyon eğilimleri” dersi bu ayarları ayrıntılandırır."
+  ],
+  "terimler": [
+   "Popülasyon eğilimi",
+   "Multiway",
+   "C-bet (continuation bet)",
+   "Value bet",
+   "BB ante",
+   "Exploit (sömürü)"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Canlı ve online turnuvada stack derinliği aynı biçimde, BB cinsinden ölçülür.",
+    "dogru": true,
+    "neden": "Kararlar stack'in kaç BB olduğuna bağlıdır; ortam değişse de bu ölçü değişmez.",
+    "yanilgi": "Canlıda chip sayısına göre karar vermek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Canlı turnuvada masadaki oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. Online'daki \"kuru board'da aralığının çoğuyla küçük c-bet\" alışkanlığını nasıl ayarlarsın?",
+    "secenekler": [
+     "Aynen sürdürürüm",
+     "Blöf c-bet'lerini azaltır, value bahislerini büyütürüm",
+     "Hiç c-bet yapmam"
+    ],
+    "dogru": 1,
+    "neden": "Call'a eğilimli rakiplere karşı blöfler daha az fold alır, value bahisler daha çok call alır. Ayarı buna göre yap.",
+    "yanilgi": "Online alışkanlığını her masaya aynen taşımak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a3",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Ortamı yaygın ayarla eşleştir.",
+    "secenekler": [
+     [
+      "Canlı, pasif ve call'a eğilimli masa",
+      "Daha az blöf, daha büyük value"
+     ],
+     [
+      "Online, agresif ve geniş aralıklı masa",
+      "Varsayılana yakın oyun"
+     ],
+     [
+      "Canlıda ante yok, ilk seviyeler",
+      "Açılış aralığını daralt"
+     ],
+     [
+      "Canlıda pasif oyuncunun büyük river bahsi",
+      "Daha çok inan; bluff catcher'la fold"
+     ]
+    ],
+    "neden": "Çerçeve aynı, ayar masaya göre: popülasyonun neyi çok, neyi az yaptığına bak.",
+    "yanilgi": "Bütün ortamlara aynı ayarı uygulamak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Canlı turnuva, BB ante. CO'dan 2,5 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop K♦7♣4♠, BB check. Canlı turnuvada oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. A♣K♠. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Potun üçte biri",
+     "Potun üçte ikisi"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "CO",
+     "heroEl": "AcKs",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO r2.5",
+      "BTN c",
+      "SB f",
+      "BB c",
+      "F Kd7c4s",
+      "BB x"
+     ],
+     "rakipAraligi": "BTN ve BB call'a eğilimli: zayıf K'lar, orta çiftler, çekişler ve broadway'lerle devam ediyorlar."
+    },
+    "neden": "Call'a eğilimli rakipler zayıf K'larla, 7'lerle ve orta çiftlerle devam eder. Bu popülasyona karşı value'yu büyütmek en kârlı ayardır.",
+    "yanilgi": "Küçük bahis online'da standart, burada da öyle yaparım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Canlı turnuva, BB ante. CO'dan 2,5 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop 8♠7♠6♦, BB check. Canlı turnuvada oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. A♦Q♥. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Potun üçte biri",
+     "Potun üçte ikisi"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "CO",
+     "heroEl": "AdQh",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO r2.5",
+      "BTN c",
+      "SB f",
+      "BB c",
+      "F 8s7s6d",
+      "BB x"
+     ],
+     "rakipAraligi": "BTN ve BB call'a eğilimli: çiftler, suited bağlantılar ve çekişlerle devam ediyorlar."
+    },
+    "neden": "Bağlantılı board iki rakibin aralığına da iyi gelir ve bu popülasyon c-bet'e çok call eder. AQ'nun showdown değeri yok; blöf c-bet'i burada en az işe yarar.",
+    "yanilgi": "Preflop raise yaptım, bahisle potu alırım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Canlı turnuva, ilk seviyeler, ante yok. Herkes fold etti. HJ'desin, 60 BB. K♠9♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,5 BB aç"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 60,
+     "heroPoz": "HJ",
+     "heroEl": "Ks9c",
+     "aksiyonlar": [
+      "UTG f"
+     ],
+     "rakipAraligi": "Arkadaki oyuncular canlı popülasyon: açılışlara sık call ediyorlar."
+    },
+    "neden": "Ante yokken potta daha az para vardır; açılış aralıkları daralır. K9o HJ'den ante'li yapıda sınırdadır, ante yokken fold'dur.",
+    "yanilgi": "Online'da bu eli açıyorum, burada da açarım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Canlı masada rakibin bahis yaparken elinin titrediğini gördün. Bu bilgiyi nasıl kullanırsın?",
+    "secenekler": [
+     "Tek başına karar veririm: titreme güçlü el demek",
+     "İkincil bilgi olarak; önce aksiyon, boyut ve rakip tipine bakarım",
+     "Hiç önemsemem"
+    ],
+    "dogru": 1,
+    "neden": "Tell'ler yanıltıcı olabilir ve kişiden kişiye değişir. Aksiyon ve boyut her zaman daha güvenilir bilgidir; tell yalnızca yakın kararlarda bir ağırlık ekler.",
+    "yanilgi": "Tell'leri aksiyondan önemli saymak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Canlıda saatte çok daha az el oynanır. Bu, turnuva oyununu nasıl etkiler?",
+    "secenekler": [
+     "Aynı blind seviyesinde daha az karar verirsin; her el daha değerlidir ve sabırsızlıkla aralık dışı ellere girmek pahalıdır",
+     "Hiç etkilemez",
+     "Her eli oynamak gerekir"
+    ],
+    "dogru": 0,
+    "neden": "Az el, her seviyede stack'in daha az değişmesi ve sıkılma riskinin artması demektir. Sabır ve dikkat canlıda daha belirleyicidir.",
+    "yanilgi": "Canlıdaki yavaş tempoyu sıkılıp el oynayarak telafi etmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a9",
+    "tip": "spot",
+    "zorluk": 5,
+    "soru": "Online turnuva, BB ante. BTN'deki agresif oyuncu 2,1 BB açtı, SB fold etti. BB'desin, 30 BB. A♥4♠. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 8 BB"
+    ],
+    "dogru": 1,
+    "kabulEdilebilir": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Ah4s",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f",
+      "BTN r2.1",
+      "SB f"
+     ],
+     "rakipAraligi": "BTN online agresif oyuncu: çok geniş açıyor, 3-bet'lere sık 4-bet ile karşılık veriyor."
+    },
+    "neden": "Agresif BTN'nin aralığı geniştir. A4o call ile savunulur; 3-bet de aralığın bir parçasıdır ama sık 4-bet'le karşılık veren agresif oyuncuya karşı call daha az risklidir. Fold bu açılışa karşı fazla sıkıdır.",
+    "yanilgi": "Online'da her agresif oyuncuya 3-bet ile karşılık vermeliyim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Canlı popülasyona karşı yapılan ayarlar (daha az blöf, daha büyük value) her canlı masa için geçerlidir.",
+    "dogru": false,
+    "neden": "Bunlar yaygın başlangıç noktalarıdır. Masadaki oyuncuları gözle; agresif bir canlı oyuncuya karşı ayar tersine dönebilir.",
+    "yanilgi": "Popülasyon eğilimini tek tek oyunculara körü körüne uygulamak.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ },
+ "t17-k": {
+  "anlatim": [
+   "Bu kontrol ünitenin karışık kararlarını sorar: sık hatalar (BB savunması, c-bet ve turn, orta stack'te 3-bet, river value ve hero call, balon rolü, min-cash), el gözden geçirme, sonuç odaklı düşünme ve tilt, çalışma planı, canlı ve online farkları."
+  ],
+  "terimler": [],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Bir all-in'i kaybetmek, kararın yanlış olduğunu gösterir.",
+    "dogru": false,
+    "neden": "Karar o anki aralık, stack ve fiyatla ölçülür; sonuç varyansa bağlıdır.",
+    "yanilgi": "Sonucu kararın kanıtı saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. BTN 2 BB açtı, SB fold etti. BB'desin, 35 BB. J♣8♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 9 BB"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BB",
+     "heroEl": "Jc8c",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f",
+      "BTN r2",
+      "SB f"
+     ],
+     "rakipAraligi": "BTN geç pozisyondan geniş açıyor: çiftler, as'lı eller, broadway'ler, suited bağlantılar ve bir kısım offsuit el."
+    },
+    "neden": "BTN geniş açar ve fiyat çok iyidir. J8s suited ve bağlantıya yakın; call standarttır.",
+    "yanilgi": "Pozisyonsuzum, yalnızca güçlü ellerle oynarım.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Oturumdan önce iki giriş planladın ve ikisinde de elendin. Geç kayıt açık. En doğru adım?",
+    "secenekler": [
+     "Bir giriş daha",
+     "Planına uyup oturumu bitirmek",
+     "Daha pahalı bir turnuvaya girmek"
+    ],
+    "dogru": 1,
+    "neden": "Önceden belirlenen sınır kayıp sonrası duygusal kararlara karşı korur.",
+    "yanilgi": "Kayıp kovalamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop 9♥8♥7♣, BB check. A♣K♣. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Potun üçte biri",
+     "Pot"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BTN",
+     "heroEl": "AcKc",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f",
+      "BTN r2.2",
+      "SB f",
+      "BB c",
+      "F 9h8h7c",
+      "BB x"
+     ],
+     "rakipAraligi": "BB, BTN'ye karşı geniş savunuyor: orta çiftler, suited eller, bağlantılı eller ve broadway'ler."
+    },
+    "neden": "Bu board BB'nin aralığına daha iyi gelir; AK'nın showdown değeri düşük ve bahis check-raise'e açık. Check standarttır.",
+    "yanilgi": "Raise yaptım, c-bet de yapmalıyım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. 25 BB efektif. HJ'den 2,2 BB açtın, CO fold etti, BTN 6 BB'ye 3-bet yaptı, blind'ler fold etti. A♦T♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 0,
+    "kabulEdilebilir": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 25,
+     "heroPoz": "HJ",
+     "heroEl": "AdTc",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ r2.2",
+      "CO f",
+      "BTN r6",
+      "SB f",
+      "BB f"
+     ],
+     "rakipAraligi": "BTN, HJ açılışına karşı geç pozisyondan 3-bet yapıyor: güçlü çiftler, güçlü as'lar, bir kısım suited el."
+    },
+    "neden": "ATo, BTN'nin 3-bet aralığındaki daha iyi as'lara karşı sık domine olur ve all-in'e güçlü ellerle call gelir. Call pozisyonsuz ve düşük SPR'li bir pot bırakır. Fold en temizidir; all-in sınırda bir alternatiftir.",
+    "yanilgi": "6 BB'yi görmek ucuz.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Hatayı düzeltmesiyle eşleştir.",
+    "secenekler": [
+     [
+      "BB'de suited elleri küçük açılışa fold etmek",
+      "Fiyata göre geniş savun"
+     ],
+     [
+      "Her board'a c-bet",
+      "Board'a göre seç"
+     ],
+     [
+      "Pasif rakibin büyük river bahsine umutla call",
+      "Bluff catcher'la fold"
+     ],
+     [
+      "Para uzakken sıkılaşmak",
+      "Çalma ve resteal'e devam"
+     ]
+    ],
+    "neden": "Her sık hatanın karşılığı, kararı aralık, fiyat ve rakibe göre vermektir.",
+    "yanilgi": "Hataları tek tek ezberleyip ortak nedeni görmemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Balon: ödüle 1 kişi kaldı. Herkes fold etti. BTN'desin, 70 BB ile chip lideri. SB 22, BB 25 BB; ikisi de balonda sıkı. J♦5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,1 BB aç",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 22,
+     "heroPoz": "BTN",
+     "heroEl": "Jd5d",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f"
+     ],
+     "stacklar": {
+      "BTN": 70,
+      "BB": 25
+     },
+     "rakipAraligi": "SB ve BB balonda sıkı: liderin açılışına yalnızca güçlü ellerle karşılık veriyorlar."
+    },
+    "neden": "Kapsadığın iki orta stack balonda sana karşı çok dar oynar; küçük açılış potu sık alır. Lider olarak sıkılaşmak bu avantajı bırakır.",
+    "yanilgi": "Lider risk almamalı.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Paraya 16 kişi var. Herkes fold etti. BTN'desin, 17 BB. SB 30, BB 35 BB. K♦J♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2 BB aç",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "KdJc",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f"
+     ],
+     "stacklar": {
+      "BTN": 17,
+      "BB": 35
+     },
+     "rakipAraligi": "SB ve BB, 17 BB'lik all-in'e güçlü çiftler ve güçlü as'larla call ediyor."
+    },
+    "neden": "17 BB'de BTN'den KJo rahat bir all-in'dir. Para hâlâ uzakta; min-cash için fold etmek stack'i eritir. Açılış da oynanabilir.",
+    "yanilgi": "Paraya yakınız, beklerim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop Q♣7♦3♠: BB check, sen 2 BB bahis, BB call. Turn 2♥: check, check. River 9♣, BB check. BB çok call eden bir oyuncu. A♥Q♠. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Potun yarısı",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BTN",
+     "heroEl": "AhQs",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f",
+      "BTN r2.2",
+      "SB f",
+      "BB c",
+      "F Qc7d3s",
+      "BB x",
+      "BTN b2",
+      "BB c",
+      "T 2h",
+      "BB x",
+      "BTN x",
+      "R 9c",
+      "BB x"
+     ],
+     "rakipAraligi": "BB çok call eden bir oyuncu: zayıf Q'lar, 7'ler, küçük çiftler ve as yüksek eller."
+    },
+    "neden": "BB daha kötü Q'larla, 7'lerle ve küçük çiftlerle call eder. Yarım pot ince value'dur; check bu value'yu bırakır.",
+    "yanilgi": "Turn'de check ettim, river'da da showdown'a giderim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Üç saattir oynuyorsun, iki büyük pot kaybettin ve kararlarını aceleyle verdiğini fark ettin. En doğru adım?",
+    "secenekler": [
+     "Devam etmek; kartlar dönecek",
+     "Bir mola vermek; gerekirse oturumu sınırında bitirmek",
+     "Daha çok el oynamak"
+    ],
+    "dogru": 1,
+    "neden": "Aceleyle karar vermek tilt'in erken işaretidir; mola en ucuz düzeltmedir.",
+    "yanilgi": "\"Sırası geldi\" düşüncesi.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a11",
+    "tip": "spot",
+    "zorluk": 5,
+    "soru": "Canlı turnuva, BB ante. CO'dan 2,5 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop A♦8♣3♥, BB check. Canlı turnuvada oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. A♠J♣. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Potun üçte biri",
+     "Potun üçte ikisi"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "CO",
+     "heroEl": "AsJc",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO r2.5",
+      "BTN c",
+      "SB f",
+      "BB c",
+      "F Ad8c3h",
+      "BB x"
+     ],
+     "rakipAraligi": "BTN ve BB call'a eğilimli: zayıf as'lar, orta çiftler ve çekişlerle devam ediyorlar."
+    },
+    "neden": "Call'a eğilimli rakipler zayıf as'larla, 8'lerle ve orta çiftlerle devam eder. Top pair iyi kicker'la value'yu büyütmek bu popülasyona karşı en kârlı ayardır.",
+    "yanilgi": "As'lı kuru board'da her zaman küçük bahis yaparım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a12",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Hangisi ilerlemeyi ölçmenin en sağlıklı yoludur?",
+    "secenekler": [
+     "Son ayın kazancı",
+     "Tekrar sorularındaki doğru oranı ve el incelemelerinde azalan hata sayısı",
+     "Kaç turnuvada paraya girdiğin"
+    ],
+    "dogru": 1,
+    "neden": "Sonuçlar varyansla yanıltır; karar kalitesi doğrudan ölçülebilir.",
+    "yanilgi": "Sonucu ilerleme ölçütü saymak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t17-r": {
+  "anlatim": [
+   "Tekrar: ünitede en çok hata yapılan kararlar. BB savunmasında fiyat, c-bet'te board, orta stack'te 3-bet'e all-in ya da fold, river'da rakibe göre value ve fold, balonda stack rolü, sonuç değil karar."
+  ],
+  "terimler": [],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Kazandığın bir hero call'u, kararın doğru olduğunu gösterir.",
+    "dogru": false,
+    "neden": "Sonuç kararı doğrulamaz; pasif rakibe karşı hero call uzun vadede kaybettirir.",
+    "yanilgi": "Sonucu kararın kanıtı saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Kötü bir haftadan sonra kayıpları çıkarmak için daha pahalı bir turnuvaya girmek istiyorsun. Doğru adım?",
+    "secenekler": [
+     "Girmek",
+     "Önceden belirlediğin bütçeye uymak"
+    ],
+    "dogru": 1,
+    "neden": "Kayıp kovalamak bütçeni ve kararlarını bozar.",
+    "yanilgi": "Kayıpları daha büyük riskle telafi etmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. BTN 2 BB açtı, SB fold etti. BB'desin, 35 BB. 9♦6♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 9 BB"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BB",
+     "heroEl": "9d6d",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f",
+      "BTN r2",
+      "SB f"
+     ],
+     "rakipAraligi": "BTN geç pozisyondan geniş açıyor: çiftler, as'lı eller, broadway'ler, suited bağlantılar ve bir kısım offsuit el."
+    },
+    "neden": "BTN'nin geniş aralığına karşı fiyat çok iyi; 96s suited ve bağlantıya yakın. Call standarttır.",
+    "yanilgi": "Pozisyonsuzum, fold.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. 25 BB efektif. HJ'den 2,2 BB açtın, CO fold etti, BTN 6 BB'ye 3-bet yaptı, blind'ler fold etti. Q♠J♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 25,
+     "heroPoz": "HJ",
+     "heroEl": "QsJd",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ r2.2",
+      "CO f",
+      "BTN r6",
+      "SB f",
+      "BB f"
+     ],
+     "rakipAraligi": "BTN, HJ açılışına karşı geç pozisyondan 3-bet yapıyor: güçlü çiftler, güçlü as'lar, bir kısım suited el."
+    },
+    "neden": "Call pozisyonsuz, düşük SPR'li ve sık domine olan bir pot bırakır; QJo all-in için de bu 3-bet'e karşı yeterince güçlü değildir.",
+    "yanilgi": "Ucuz, flop'a bakarım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Karar ve sonuç birleşimini değerlendirmeyle eşleştir.",
+    "secenekler": [
+     [
+      "İyi karar, kötü sonuç",
+      "Stratejini koru"
+     ],
+     [
+      "Kötü karar, iyi sonuç",
+      "Hatayı yine düzelt"
+     ],
+     [
+      "Rakibin gördüğün kartına göre değerlendirme",
+      "Aralığa göre yeniden düşün"
+     ]
+    ],
+    "neden": "Değerlendirme kararın kalitesine bakar, sonuca değil.",
+    "yanilgi": "Sonucu ölçüt saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop T♠6♦2♣: BB check, sen 2 BB bahis, BB call. Turn 4♥: check, check. River K♦, BB pot kadar bahis yaptı. A♣T♥. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BTN",
+     "heroEl": "AcTh",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG f",
+      "HJ f",
+      "CO f",
+      "BTN r2.2",
+      "SB f",
+      "BB c",
+      "F Ts6d2c",
+      "BB x",
+      "BTN b2",
+      "BB c",
+      "T 4h",
+      "BB x",
+      "BTN x",
+      "R Kd",
+      "BB b10"
+     ],
+     "rakipAraligi": "BB pasif bir oyuncu: nadiren raise eder, çok call eder; büyük bahsi neredeyse her zaman güçlü bir eldir."
+    },
+    "neden": "BB pasif ve river'da ilk kez agresif; pot kadar bahsi çoğu zaman K'lı ya da daha güçlü eller. Top pair overcard'la ikinci çifte düştü; umutla call en pahalı hatalardandır.",
+    "yanilgi": "Belki blöf yapıyor.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Balonda 70 BB ile lidersin ve yalnızca premium ellerle oynuyorsun. Hangi hata?",
+    "secenekler": [
+     "Hata yok",
+     "Kapsadığın orta stack'lerin sıkışmasından yararlanmıyorsun"
+    ],
+    "dogru": 1,
+    "neden": "Orta stack'ler sana karşı dar oynamak zorunda; geniş açılışlar balonda en kârlı oyundur.",
+    "yanilgi": "Liderliği korumayı chip toplamaktan önemli saymak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "siralama",
+    "zorluk": 5,
+    "soru": "El gözden geçirme adımlarını sırala.",
+    "secenekler": [
+     "Preflop aralıklar ve stack'ler",
+     "Flop'ta kendi kovan ve rakibin aralığı",
+     "Boyut ve alternatif hamleler",
+     "Rakip tipi ve ödül yapısı",
+     "Tek cümlelik öğrenme notu"
+    ],
+    "neden": "Sabit sıra sonucun seni yanıltmasını engeller ve uygulanabilir bir notla biter.",
+    "yanilgi": "Eli sonuçtan geriye doğru incelemek.",
+    "dogrulamaGerekli": false
+   }
+  ]
  }
 }
