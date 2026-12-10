@@ -604,7 +604,7 @@
      },
      "rakipAraligi": "SB balonda 22 BB'de orta genişlikte all-in yapıyor."
     },
-    "neden": "SB'yi kapsıyorsun ama çok az farkla: kaybedersen 3 BB ile kalırsın ve balonda elenme adayı olursun. Balonda risk primi büyüktür; bounty bu riski karşılamaz.",
+    "neden": "SB'yi kapsıyorsun ama çok az farkla: kaybedersen çok kısa bir stack'le kalırsın ve balonda elenme adayı olursun. Balonda risk primi büyüktür; bounty bu riski karşılamaz.",
     "yanilgi": "Onu kapsıyorum ve başında ödül var; call.",
     "dogrulamaGerekli": true
    },
@@ -1217,7 +1217,7 @@
      },
      "rakipAraligi": "SB final masasında 22 BB'de orta genişlikte all-in yapıyor."
     },
-    "neden": "SB'yi çok az farkla kapsıyorsun: kaybedersen 3 BB ile kalırsın ve 5 BB'lik oyuncudan önce elenme adayı olursun. Final masasında basamaklar büyük; bounty bu riski karşılamaz.",
+    "neden": "SB'yi çok az farkla kapsıyorsun: kaybedersen çok kısa bir stack'le kalırsın ve 5 BB'lik oyuncudan önce elenme adayı olursun. Final masasında basamaklar büyük; bounty bu riski karşılamaz.",
     "yanilgi": "Başında büyük ödül var ve onu kapsıyorum; call.",
     "dogrulamaGerekli": true
    },
@@ -2272,7 +2272,7 @@
      },
      "rakipAraligi": "BTN satellite balonunda geniş all-in yapıyor."
     },
-    "neden": "Bilet neredeyse garanti; call edip kaybedersen 17 BB'ye düşersin. Kazanmak bileti büyütmez. KK bile fold'dur.",
+    "neden": "Bilet neredeyse garanti; call edip kaybedersen stack'in yarıya iner ve bilet tehlikeye girer. Kazanmak bileti büyütmez. KK bile fold'dur.",
     "yanilgi": "KK ile fold etmek imkânsız.",
     "dogrulamaGerekli": true
    },
