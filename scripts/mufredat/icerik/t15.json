@@ -553,7 +553,7 @@
     "kimlik": "a6",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. Final masası, 3 kişi kaldı. BTN fold etti, SB'deki 50 BB'lik lider all-in yaptı. BB'desin, 30 BB; BTN'nin 6 BB'si var. K♥J♣. Hamlen?",
+    "soru": "Turnuva, BB ante. Final masası, 3 kişi kaldı. BTN fold etti, SB'deki 50 BB'lik lider all-in yaptı. BB'desin, 30 BB; BTN'nin 6 BB'si var. KJo. Hamlen?",
     "secenekler": [
      "Fold",
      "Call (29 BB daha)"
@@ -1340,7 +1340,7 @@
     "kimlik": "a3",
     "tip": "spot",
     "zorluk": 2,
-    "soru": "Heads-up, 8 BB efektif, ante yok. SB'desin (buton), Q♠5♦. Hamlen?",
+    "soru": "Heads-up, 8 BB efektif, ante yok. SB'desin (buton), Q5o. Hamlen?",
     "secenekler": [
      "Fold",
      "Limp",
@@ -1489,7 +1489,7 @@
    "Kural: heads-up'ta c-bet ve pot alma girişimleri sıklaşır, el değerleri yükselir. Top pair çok güçlü bir eldir; ikinci per ve as yüksek çoğu zaman showdown elidir. Kuru board'larda küçük c-bet (potun üçte biri civarı) yaygın başlangıç noktasıdır.",
    "Neden: preflop aralıklar çok geniş olduğu için flop'u iki oyuncu da çoğu zaman ıskalar; ilk bahis eden potu sık alır. BB geniş savunduğu için flop'ta da geniş savunmak zorundadır; aksi hâlde her küçük bahis otomatik kâr eder.",
    "Ne zaman bozulur: ıslak ve orta kartlı board'lar BB'nin geniş aralığına daha çok yarar; orada c-bet sıklığı düşer, check daha sık olur. Rakip küçük c-bet'lere sık check-raise yapıyorsa blöf c-bet'lerini azalt. BB'yken SB flop'ta check ederse (pozisyonda vazgeçti) turn'de probe bahsi güçlü bir araçtır.",
-   "Masada örnek: heads-up, 25 BB. SB'den 2 BB açtın, BB call etti. Flop Q♣7♦3♠, BB check: 9♠5♠ ile potun üçte biri civarı c-bet. Çok oyunculu bir masada bu el çoğu zaman check'tir."
+   "Masada örnek: heads-up, 25 BB. SB'den 2 BB açtın, BB call etti. Flop Q♣-7♦-3♠, BB check: 9♠5♠ ile potun üçte biri civarı c-bet. Çok oyunculu bir masada bu el çoğu zaman check'tir."
   ],
   "terimler": [
    "Heads-up",
@@ -1529,7 +1529,7 @@
     "kimlik": "a3",
     "tip": "spot",
     "zorluk": 2,
-    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB'den 2 BB açtın, BB call etti. Flop Q♣7♦3♠, BB check. 9♠5♠. Hamlen?",
+    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB'den 2 BB açtın, BB call etti. Flop Q♣-7♦-3♠, BB check. 9♠5♠. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -1559,7 +1559,7 @@
     "kimlik": "a4",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB 2 BB açtı, sen BB'den call ettin. Flop K♥8♣4♦; check ettin, SB 1,7 BB bahis yaptı. 8♦6♦. Hamlen?",
+    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB 2 BB açtı, sen BB'den call ettin. Flop K♥-8♣-4♦; check ettin, SB 1,7 BB bahis yaptı. 8♦6♦. Hamlen?",
     "secenekler": [
      "Fold",
      "Call",
@@ -1627,7 +1627,7 @@
     "kimlik": "a7",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. Heads-up, 30 BB efektif. SB'den 2 BB açtın, BB call etti. Flop 9♥8♥6♣, BB check. A♠K♦. Hamlen?",
+    "soru": "Turnuva, BB ante. Heads-up, 30 BB efektif. SB'den 2 BB açtın, BB call etti. Flop 9♥-8♥-6♣, BB check. A♠K♦. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -1660,7 +1660,7 @@
     "kimlik": "a8",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB 2 BB açtı, sen BB'den call ettin. Flop T♠6♦2♣: check ettin, SB de check etti. Turn 4♥. Q♦9♣. Hamlen?",
+    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB 2 BB açtı, sen BB'den call ettin. Flop T♠-6♦-2♣: check ettin, SB de check etti. Turn 4♥. Q♦9♣. Hamlen?",
     "secenekler": [
      "Check",
      "Yarım pot",
@@ -1927,7 +1927,7 @@
     "kimlik": "a10",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. Heads-up, 20 BB efektif. SB'den 2 BB açtın, BB call etti. Flop A♦7♣2♥, BB check. T♠8♠. Hamlen?",
+    "soru": "Turnuva, BB ante. Heads-up, 20 BB efektif. SB'den 2 BB açtın, BB call etti. Flop A♦-7♣-2♥, BB check. T♠8♠. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -2119,7 +2119,7 @@
     "kimlik": "a7",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB 2 BB açtı, sen BB'den call ettin. Flop K♦7♠2♣; check ettin, SB 1,7 BB bahis yaptı. 7♥5♥. Hamlen?",
+    "soru": "Turnuva, BB ante. Heads-up, 25 BB efektif. SB 2 BB açtı, sen BB'den call ettin. Flop K♦-7♠-2♣; check ettin, SB 1,7 BB bahis yaptı. 7♥5♥. Hamlen?",
     "secenekler": [
      "Fold",
      "Call",

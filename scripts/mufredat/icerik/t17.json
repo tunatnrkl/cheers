@@ -217,7 +217,9 @@
      "3-bet 9 BB"
     ],
     "dogru": 1,
-    "kabulEdilebilir": 0,
+    "kabulEdilebilir": [
+     0
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -255,7 +257,7 @@
    "Kural: c-bet kararını board'a göre ver. Senin aralığına iyi gelen kuru, yüksek board'larda (ör. K-7-2 rainbow) aralığının çoğuyla küçük c-bet yap. Rakibin aralığına iyi gelen orta, bağlantılı board'larda (ör. 9-8-7 iki aynı renk) daha sık check et. Turn'de de otomatik vazgeçme: turn kartının kime yaradığına bak.",
    "Neden: BB, BTN'ye karşı call ederken pek çok orta bağlantılı el ve suited el taşır; 9-8-7 gibi board'lar onun aralığını güçlendirir. Burada aralığının tamamıyla bahis yapmak check-raise'e açık kalır. Turn'de ise yeni bir overcard, draw'ını güçlendiren ya da rakibin call aralığına kötü gelen bir kart ikinci bahsi kârlı yapar.",
    "Ne zaman bozulur: rakip çok pasif ve flop'ta çok fold ediyorsa (nit), bağlantılı board'da da küçük c-bet işe yarar. Çok oyunculu potta c-bet aralığını belirgin daralt. Turn'de draw tamamlandıysa ve kartı rakip daha çok taşıyorsa ıskalayan elle vazgeçmek doğrudur.",
-   "Masada örnek: BTN'den açtın, BB call etti. Flop 9♥8♥7♣ ve A♠K♦ tutuyorsun: check. Flop K♦7♣2♥'de J♠T♠ ile küçük c-bet yaptın, call geldi; turn Q♣ sana kent çekişi ve overcard verir: ikinci bahis. Ayrıntılar için “Orta bağlantılı board: daha az bahis, bahiste büyük” ve “İkinci barrel seçimi” derslerine dön."
+   "Masada örnek: BTN'den açtın, BB call etti. Flop 9♥-8♥-7♣ ve A♠K♦ tutuyorsun: check. Flop K♦-7♣-2♥'de J♠T♠ ile küçük c-bet yaptın, call geldi; turn Q♣ sana kent çekişi ve overcard verir: ikinci bahis. Ayrıntılar için “Orta bağlantılı board: daha az bahis, bahiste büyük” ve “İkinci barrel seçimi” derslerine dön."
   ],
   "terimler": [
    "C-bet (continuation bet)",
@@ -280,7 +282,7 @@
     "kimlik": "a2",
     "tip": "spot",
     "zorluk": 2,
-    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop K♣7♦2♠, BB check. A♠K♦. Hamlen?",
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop K♣-7♦-2♠, BB check. A♠K♦. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -314,7 +316,7 @@
     "kimlik": "a3",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop 9♥8♥7♣, BB check. A♠K♦. Hamlen?",
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop 9♥-8♥-7♣, BB check. A♠K♦. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -390,7 +392,7 @@
     "kimlik": "a6",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop K♦7♣2♥: BB check etti, sen 2 BB bahis yaptın, BB call etti. Turn Q♣, BB check. J♠T♠. Hamlen?",
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop K♦-7♣-2♥: BB check etti, sen 2 BB bahis yaptın, BB call etti. Turn Q♣, BB check. J♠T♠. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte ikisi"
@@ -427,7 +429,7 @@
     "kimlik": "a7",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop T♥9♥4♣: BB check etti, sen 2 BB bahis yaptın, BB call etti. Turn 8♥, BB check. A♣Q♣. Hamlen?",
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop T♥-9♥-4♣: BB check etti, sen 2 BB bahis yaptın, BB call etti. Turn 8♥, BB check. A♣Q♣. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte ikisi"
@@ -479,7 +481,7 @@
     "kimlik": "a9",
     "tip": "spot",
     "zorluk": 5,
-    "soru": "Turnuva, BB ante. CO'dan 2,2 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop 8♠7♠6♦, BB check. A♣Q♦. Hamlen?",
+    "soru": "Turnuva, BB ante. CO'dan 2,2 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop 8♠-7♠-6♦, BB check. A♣Q♦. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -743,7 +745,9 @@
      "All-in"
     ],
     "dogru": 1,
-    "kabulEdilebilir": 2,
+    "kabulEdilebilir": [
+     2
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -782,7 +786,7 @@
    "Kural: river'da daha kötü eller call ediyorsa bahis yap (ince value). Pasif bir rakibin river'daki büyük bahsine \"belki blöftür\" diye call etme. İki hata da aynı kaynaktan gelir: kararı rakibin aralığına göre değil, kendi elinin mutlak gücüne ya da umuda göre vermek.",
    "Neden: calling station gibi rakipler zayıf çiftlerle, ikinci çiftle ve hatta as yüksekle call eder; onlara karşı check etmek kazanabileceğin bahsi bırakmaktır. Pasif oyuncu ise nadiren blöf yapar; büyük river bahsi çoğu zaman güçlü bir eldir. \"Kazandım\" ya da \"rakibim blöf yapmıştır\" sonucu kararı doğrulamaz.",
    "Ne zaman bozulur: agresif ve sık blöf yapan oyuncuya (LAG, maniac) karşı bluff catcher ile call daha sık doğrudur. Çok sıkı oyuncuya (nit) karşı ince value daralır; çünkü o daha kötü ellerle call etmez. Hap bilgi: rakip yarım pot bahis yaparsa elinin kabaca 3'te 1 kazanması call'a yeter; pot kadar bahiste yarıya yakın. Pasif oyuncunun pot kadar bahsinde bu şansa nadiren sahipsin.",
-   "Masada örnek: BTN'de K♠Q♦, board K♣8♦4♠2♥7♣, BB flop'ta call etti, sonra check-check. River'da potun yarısı kadar value bet. Aynı board'da A♦J♠ ile pasif rakip river'da pot kadar bahis yaparsa fold. “Kalın ve ince value” ve “Bluff catch: hangi elle, kime karşı” derslerine dön."
+   "Masada örnek: BTN'de K♠Q♦, board K♣-8♦-4♠-2♥-7♣, BB flop'ta call etti, sonra check-check. River'da potun yarısı kadar value bet. Aynı board'da A♦J♠ ile pasif rakip river'da pot kadar bahis yaparsa fold. “Kalın ve ince value” ve “Bluff catch: hangi elle, kime karşı” derslerine dön."
   ],
   "terimler": [
    "İnce value",
@@ -864,7 +868,7 @@
     "kimlik": "a5",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop K♣8♦4♠: BB check, sen 2 BB bahis, BB call. Turn 2♥: check, check. River 7♣, BB check. BB çok call eden bir oyuncu. K♠Q♦. Hamlen?",
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop K♣-8♦-4♠: BB check, sen 2 BB bahis, BB call. Turn 2♥: check, check. River 7♣, BB check. BB çok call eden bir oyuncu. K♠Q♦. Hamlen?",
     "secenekler": [
      "Check",
      "Potun yarısı",
@@ -905,7 +909,7 @@
     "kimlik": "a6",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop J♥8♣5♦: BB check, sen 2 BB bahis, BB call. Turn 3♠: check, check. River K♥, BB pot kadar bahis yaptı. A♦J♠. Hamlen?",
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop J♥-8♣-5♦: BB check, sen 2 BB bahis, BB call. Turn 3♠: check, check. River K♥, BB pot kadar bahis yaptı. A♦J♠. Hamlen?",
     "secenekler": [
      "Fold",
      "Call"
@@ -960,7 +964,7 @@
     "kimlik": "a8",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. BB'desin. BTN 2,2 BB açtı, sen call ettin. Flop Q♠9♦4♣: check, BTN 2 BB bahis, sen call. Turn 2♣: check, check. River 6♥: sen check ettin, BTN potun üçte ikisi kadar bahis yaptı. BTN agresif ve sık blöf yapan bir oyuncu. Q♦T♣. Hamlen?",
+    "soru": "Turnuva, BB ante. BB'desin. BTN 2,2 BB açtı, sen call ettin. Flop Q♠-9♦-4♣: check, BTN 2 BB bahis, sen call. Turn 2♣: check, check. River 6♥: sen check ettin, BTN potun üçte ikisi kadar bahis yaptı. BTN agresif ve sık blöf yapan bir oyuncu. Q♦T♣. Hamlen?",
     "secenekler": [
      "Fold",
      "Call",
@@ -1215,7 +1219,9 @@
      "3-bet 7 BB"
     ],
     "dogru": 2,
-    "kabulEdilebilir": 1,
+    "kabulEdilebilir": [
+     1
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -1317,7 +1323,9 @@
      "All-in"
     ],
     "dogru": 2,
-    "kabulEdilebilir": 1,
+    "kabulEdilebilir": [
+     1
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -1416,7 +1424,9 @@
      "All-in"
     ],
     "dogru": 2,
-    "kabulEdilebilir": 1,
+    "kabulEdilebilir": [
+     1
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -1662,7 +1672,7 @@
     "kimlik": "a8",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "İnceleme: Turnuva, BB ante. BB'deydin. BTN 2,2 BB açtı, call ettin. Flop K♠9♦4♣: check ettin, BTN 2 BB bahis yaptı, call ettin. Turn 2♥: check, BTN potun üçte ikisi kadar bahis yaptı. BTN sıkı ve pasif bir oyuncu. Q♣9♣. Masada call etmiştin. Hangisi doğru karardı?",
+    "soru": "İnceleme: Turnuva, BB ante. BB'deydin. BTN 2,2 BB açtı, call ettin. Flop K♠-9♦-4♣: check ettin, BTN 2 BB bahis yaptı, call ettin. Turn 2♥: check, BTN potun üçte ikisi kadar bahis yaptı. BTN sıkı ve pasif bir oyuncu. Q♣9♣. Masada call etmiştin. Hangisi doğru karardı?",
     "secenekler": [
      "Fold",
      "Call",
@@ -1817,7 +1827,9 @@
      "All-in"
     ],
     "dogru": 2,
-    "kabulEdilebilir": 1,
+    "kabulEdilebilir": [
+     1
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -2250,7 +2262,9 @@
      "All-in"
     ],
     "dogru": 2,
-    "kabulEdilebilir": 0,
+    "kabulEdilebilir": [
+     0
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -2304,7 +2318,7 @@
    "Kural: canlı ve online turnuvada aynı çerçeveyi kullan, ayarı masaya göre yap. Gözlem olarak canlıda açılışlar daha büyük, çok oyunculu pot daha sık, 3-bet ve river blöfü daha azdır: value bahislerini büyüt, blöf c-bet'ini azalt, büyük river aksiyonuna daha çok inan. Online'da aralıklar daha geniş ve agresiflik fazladır; sömürü yerine varsayılana yakın oyna.",
    "Neden: canlıda saatte çok daha az el oynanır; aynı blind seviyesinde daha az karar verirsin ve her seviyede stack'in daha az değişir. Pasif ve call'a eğilimli bir popülasyona karşı en kârlı ayar, daha az blöf ve daha büyük value'dur. Online'da hızlı ve agresif oyuncular çoktur; onlara karşı büyük sömürü sapmaları cezalandırılır.",
    "Ne zaman bozulur: her canlı masa pasif değildir; masandaki oyuncuları gözle ve tipe göre ayarla. Tell'ler ikincildir: aksiyon ve boyut önce gelir. Canlıda ante bazen geç seviyelerde başlar; ante yokken potta daha az para vardır ve açılış aralıkları daralır. İki ortamda da stack'i BB ile ölç.",
-   "Masada örnek: canlı turnuvada CO'dan açtın, iki call geldi; flop K♦7♣4♠ ve A♣K♠ tutuyorsun: potun üçte ikisi gibi büyük bir value bahis. Aynı masada 8♠7♠6♦ gibi bağlantılı board'da ıskalayan elle c-bet blöfü yapma. “Popülasyon eğilimleri” dersi bu ayarları ayrıntılandırır."
+   "Masada örnek: canlı turnuvada CO'dan açtın, iki call geldi; flop K♦-7♣-4♠ ve A♣K♠ tutuyorsun: potun üçte ikisi gibi büyük bir value bahis. Aynı masada 8♠-7♠-6♦ gibi bağlantılı board'da ıskalayan elle c-bet blöfü yapma. “Popülasyon eğilimleri” dersi bu ayarları ayrıntılandırır."
   ],
   "terimler": [
    "Popülasyon eğilimi",
@@ -2371,7 +2385,7 @@
     "kimlik": "a4",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Canlı turnuva, BB ante. CO'dan 2,5 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop K♦7♣4♠, BB check. Canlı turnuvada oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. A♣K♠. Hamlen?",
+    "soru": "Canlı turnuva, BB ante. CO'dan 2,5 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop K♦-7♣-4♠, BB check. Canlı turnuvada oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. A♣K♠. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -2405,7 +2419,7 @@
     "kimlik": "a5",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Canlı turnuva, BB ante. CO'dan 2,5 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop 8♠7♠6♦, BB check. Canlı turnuvada oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. A♦Q♥. Hamlen?",
+    "soru": "Canlı turnuva, BB ante. CO'dan 2,5 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop 8♠-7♠-6♦, BB check. Canlı turnuvada oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. A♦Q♥. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -2501,7 +2515,9 @@
      "3-bet 8 BB"
     ],
     "dogru": 1,
-    "kabulEdilebilir": 2,
+    "kabulEdilebilir": [
+     2
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -2600,7 +2616,7 @@
     "kimlik": "a4",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop 9♥8♥7♣, BB check. A♣K♣. Hamlen?",
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, SB fold etti, BB call etti. Flop 9♥-8♥-7♣, BB check. A♣K♣. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -2641,7 +2657,9 @@
      "All-in"
     ],
     "dogru": 0,
-    "kabulEdilebilir": 2,
+    "kabulEdilebilir": [
+     2
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -2734,7 +2752,9 @@
      "All-in"
     ],
     "dogru": 2,
-    "kabulEdilebilir": 1,
+    "kabulEdilebilir": [
+     1
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -2761,7 +2781,7 @@
     "kimlik": "a9",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop Q♣7♦3♠: BB check, sen 2 BB bahis, BB call. Turn 2♥: check, check. River 9♣, BB check. BB çok call eden bir oyuncu. A♥Q♠. Hamlen?",
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop Q♣-7♦-3♠: BB check, sen 2 BB bahis, BB call. Turn 2♥: check, check. River 9♣, BB check. BB çok call eden bir oyuncu. A♥Q♠. Hamlen?",
     "secenekler": [
      "Check",
      "Potun yarısı",
@@ -2817,14 +2837,16 @@
     "kimlik": "a11",
     "tip": "spot",
     "zorluk": 5,
-    "soru": "Canlı turnuva, BB ante. CO'dan 2,5 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop A♦8♣3♥, BB check. Canlı turnuvada oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. A♠J♣. Hamlen?",
+    "soru": "Canlı turnuva, BB ante. CO'dan 2,5 BB açtın, BTN call etti, SB fold etti, BB call etti. Flop A♦-8♣-3♥, BB check. Canlı turnuvada oyuncular flop'ta sık çok oyunculu gidiyor ve c-bet'e çok call ediyor. A♠J♣. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
      "Potun üçte ikisi"
     ],
     "dogru": 2,
-    "kabulEdilebilir": 1,
+    "kabulEdilebilir": [
+     1
+    ],
     "spot": {
      "oyun": "turnuva",
      "oyuncuSayisi": 6,
@@ -2985,7 +3007,7 @@
     "kimlik": "a6",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop T♠6♦2♣: BB check, sen 2 BB bahis, BB call. Turn 4♥: check, check. River K♦, BB pot kadar bahis yaptı. A♣T♥. Hamlen?",
+    "soru": "Turnuva, BB ante. BTN'den 2,2 BB açtın, BB call etti. Flop T♠-6♦-2♣: BB check, sen 2 BB bahis, BB call. Turn 4♥: check, check. River K♦, BB pot kadar bahis yaptı. A♣T♥. Hamlen?",
     "secenekler": [
      "Fold",
      "Call"

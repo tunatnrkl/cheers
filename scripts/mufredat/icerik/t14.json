@@ -492,7 +492,7 @@
     "kimlik": "a3",
     "tip": "spot",
     "zorluk": 2,
-    "soru": "Turnuva, BB ante. Balon: ödüle 1 kişi kaldı. Sen 60 BB ile chip liderisin, herkes sana kadar fold etti, BTN'desin. Blind'lerdeki iki oyuncunun 15'er BB'si var. K♠5♠. Hamlen?",
+    "soru": "Turnuva, BB ante. Balon: ödüle 1 kişi kaldı. Sen 60 BB ile chip liderisin, herkes sana kadar fold etti, BTN'desin. Blind'lerdeki iki oyuncunun 15'er BB'si var. K5s. Hamlen?",
     "secenekler": [
      "Fold",
      "2 BB'ye aç",
@@ -709,7 +709,7 @@
     "kimlik": "a3",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Turnuva, BB ante. Balon: ödüle 1 kişi kaldı. BB'desin, 22 BB. Chip lideri (60 BB) BTN'den all-in yaptı, SB fold etti. UTG ve HJ'nin 3'er BB'si var. A♣J♦. Hamlen?",
+    "soru": "Turnuva, BB ante. Balon: ödüle 1 kişi kaldı. BB'desin, 22 BB. Chip lideri (60 BB) BTN'den all-in yaptı, SB fold etti. UTG ve HJ'nin 3'er BB'si var. AJo. Hamlen?",
     "secenekler": [
      "Fold",
      "Call (21 BB daha)"
@@ -956,7 +956,7 @@
     "kimlik": "a4",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Turnuva, BB ante. Balon: ödüle 1 kişi kaldı. Başka masada 1 BB'lik bir oyuncu gelecek elde BB'ye girecek. UTG'desin, 5 BB, ilk konuşan sensin. K♦9♣. Hamlen?",
+    "soru": "Turnuva, BB ante. Balon: ödüle 1 kişi kaldı. Başka masada 1 BB'lik bir oyuncu gelecek elde BB'ye girecek. UTG'desin, 5 BB, ilk konuşan sensin. K9o. Hamlen?",
     "secenekler": [
      "Fold",
      "All-in (5 BB)"
@@ -1326,7 +1326,7 @@
    "Kural: ICM baskısındaki rakip (özellikle seni kapsamayan orta stack) c-bet'e daha çok fold eder; ona karşı küçük c-bet yeterlidir ve daha geniş bir aralıkla c-bet yapabilirsin. Sen baskı altındaysan tersini yap: tek per'le büyük pot şişirme, check-raise blöfünü ve seni all-in'e götürecek blöf planlarını azalt.",
    "Neden: postflop'ta da kaybedilen chip kazanılandan değerlidir. Orta stack büyük bir pota girmenin elenme riskini bilir ve marjinal ellerini bırakır; küçük bahis bu fold'u ucuza alır. Senin blöfün ise call ya da re-raise gelince seni elenmeye götürebilir; bunun bedeli ICM'de chip EV'den büyüktür. Seni kapsayan rakibe karşı semi-blöf all-in'in fold equity'si de düşüktür: risk primi düşük olduğu için geniş call eder.",
    "Ne zaman bozulur: rakip seni kapsıyorsa ve agresifse küçük c-bet'lerine check-raise ile karşılık verebilir; ona karşı blöf c-bet'ini azalt. Çok güçlü elle (set, iki per) ICM'de de value için oyna, ama boyutu rakibin call edebileceği şekilde seç. Düşük SPR'de (kalan stack potun yaklaşık iki katından az) zaten stack'ine bağlısın; asıl kararı preflop'ta verirsin.",
-   "Masada örnek: balon, büyük stack olarak BTN'den açtın, 25 BB'lik orta stack BB'den call etti. Flop K♠7♦2♣, BB check: 9♣8♣ ile potun üçte biri civarı c-bet. Tersine, sen 25 BB'lik orta stack olsaydın ve lider bu flop'ta büyük bahis yapsaydı, orta per ile call-call yerine fold daha sık doğru olurdu."
+   "Masada örnek: balon, büyük stack olarak BTN'den açtın, 25 BB'lik orta stack BB'den call etti. Flop K♠-7♦-2♣, BB check: 9♣8♣ ile potun üçte biri civarı c-bet. Tersine, sen 25 BB'lik orta stack olsaydın ve lider bu flop'ta büyük bahis yapsaydı, orta per ile call-call yerine fold daha sık doğru olurdu."
   ],
   "terimler": [
    "ICM",
@@ -1366,7 +1366,7 @@
     "kimlik": "a3",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Turnuva, BB ante. Balon. BTN'den 60 BB'lik büyük stack olarak 2,2 BB açtın, SB fold etti, BB'deki 25 BB'lik orta stack call etti. Flop K♠7♦2♣, BB check. 9♣8♣. Hamlen?",
+    "soru": "Turnuva, BB ante. Balon. BTN'den 60 BB'lik büyük stack olarak 2,2 BB açtın, SB fold etti, BB'deki 25 BB'lik orta stack call etti. Flop K♠-7♦-2♣, BB check. 9♣8♣. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -1401,7 +1401,7 @@
     "kimlik": "a4",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Turnuva, BB ante. Balon. BB'desin, 25 BB. BTN'deki 60 BB'lik chip lideri 2,2 BB açtı, SB fold etti, sen call ettin. Flop Q♥8♠3♦; check ettin, lider 2 BB bahis yaptı. A♦8♦. Hamlen?",
+    "soru": "Turnuva, BB ante. Balon. BB'desin, 25 BB. BTN'deki 60 BB'lik chip lideri 2,2 BB açtı, SB fold etti, sen call ettin. Flop Q♥-8♠-3♦; check ettin, lider 2 BB bahis yaptı. A♦8♦. Hamlen?",
     "secenekler": [
      "Fold",
      "Call",
@@ -1473,7 +1473,7 @@
     "kimlik": "a7",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. Balon. BTN'den 25 BB'lik orta stack olarak 2,2 BB açtın, SB fold etti, BB'deki 60 BB'lik chip lideri call etti. Flop K♦8♣4♠: BB check etti, sen 1,9 BB bahis yaptın, BB call etti. Turn 2♥, BB check. K♥T♠. Hamlen?",
+    "soru": "Turnuva, BB ante. Balon. BTN'den 25 BB'lik orta stack olarak 2,2 BB açtın, SB fold etti, BB'deki 60 BB'lik chip lideri call etti. Flop K♦-8♣-4♠: BB check etti, sen 1,9 BB bahis yaptın, BB call etti. Turn 2♥, BB check. K♥T♠. Hamlen?",
     "secenekler": [
      "Check",
      "Yarım pot",
@@ -1539,7 +1539,7 @@
     "kimlik": "a10",
     "tip": "spot",
     "zorluk": 5,
-    "soru": "Turnuva, BB ante. Balon. BTN'den 60 BB'lik büyük stack olarak 2,2 BB açtın, SB fold etti, BB'deki 25 BB'lik orta stack call etti. Flop T♥7♣3♠: BB check etti, sen 2 BB bahis yaptın, BB call etti. Turn 2♦, BB check. T♣T♦. Hamlen?",
+    "soru": "Turnuva, BB ante. Balon. BTN'den 60 BB'lik büyük stack olarak 2,2 BB açtın, SB fold etti, BB'deki 25 BB'lik orta stack call etti. Flop T♥-7♣-3♠: BB check etti, sen 2 BB bahis yaptın, BB call etti. Turn 2♦, BB check. T♣T♦. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte ikisi",
@@ -1972,7 +1972,7 @@
     "kimlik": "a7",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. Balon. BTN'den 60 BB'lik büyük stack olarak 2,2 BB açtın, SB fold etti, BB'deki 22 BB'lik orta stack call etti. Flop A♥8♣3♦, BB check. 6♠5♠. Hamlen?",
+    "soru": "Turnuva, BB ante. Balon. BTN'den 60 BB'lik büyük stack olarak 2,2 BB açtın, SB fold etti, BB'deki 22 BB'lik orta stack call etti. Flop A♥-8♣-3♦, BB check. 6♠5♠. Hamlen?",
     "secenekler": [
      "Check",
      "Potun üçte biri",
@@ -2209,7 +2209,7 @@
     "kimlik": "a7",
     "tip": "spot",
     "zorluk": 4,
-    "soru": "Turnuva, BB ante. Balon. BB'desin, 25 BB. BTN'deki 60 BB'lik chip lideri 2,2 BB açtı, SB fold etti, sen call ettin. Flop J♠7♥4♣; check ettin, lider 2 BB bahis yaptı. 7♦6♦. Hamlen?",
+    "soru": "Turnuva, BB ante. Balon. BB'desin, 25 BB. BTN'deki 60 BB'lik chip lideri 2,2 BB açtı, SB fold etti, sen call ettin. Flop J♠-7♥-4♣; check ettin, lider 2 BB bahis yaptı. 7♦6♦. Hamlen?",
     "secenekler": [
      "Fold",
      "Call",
