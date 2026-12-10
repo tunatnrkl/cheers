@@ -88,7 +88,7 @@
      "Call (9 BB)"
     ],
     "dogru": 1,
-    "neden": "SB'nin çok geniş aralığına karşı A3s gereken equity'nin (%42,9) belirgin üzerinde kalır.",
+    "neden": "SB'nin çok geniş aralığına karşı herhangi bir as iyi durur; A3s rakibin as'sız ellerinin çoğunu yener ve bu aralığa karşı yarıdan fazla kazanır. Fiyat bunun belirgin altını ister: call.",
     "yanilgi": "Zayıf kicker'lı suited as'ı fold etmek.",
     "dogrulamaGerekli": false,
     "spotKimlik": "s10-SB-A3s",
@@ -383,7 +383,7 @@
     "zorluk": 1,
     "soru": "ICM yokken, elin rakibin aralığına karşı fiyatın istediğinden daha sık kazanıyorsa all-in'e call chip EV'de kârlıdır.",
     "dogru": true,
-    "neden": "Gereken equity başabaş noktasıdır.",
+    "neden": "Fiyat, call'un kârlı olması için elinin ne sıklıkla kazanması gerektiğini söyler; hap bilgi olarak BB'de 10 BB'lik all-in'e kabaca %40–45 yeter. Elin rakibin aralığına karşı bundan daha sık kazanıyorsa call uzun vadede chip kazandırır.",
     "yanilgi": "Kararı yalnızca eline bakarak vermek.",
     "dogrulamaGerekli": false
    },
