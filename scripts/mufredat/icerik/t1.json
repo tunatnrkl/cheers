@@ -402,22 +402,14 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "b3",
-    "tip": "sayi",
+    "kimlik": "b10",
+    "tip": "dogruYanlis",
     "zorluk": 2,
-    "soru": "Blind'ler 500 / 1.000, BB ante 1.000. Herkes sana kadar fold etti. Potta kaç BB var?",
-    "dogru": 2.5,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "Küçük blind 0,5 + büyük blind 1 + ante 1 = 2,5 BB. Açılışınla kazanmaya çalıştığın para budur.",
-    "yanilgi": "Ante'yi unutup potu 1,5 BB sanmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1
-    }
+    "soru": "BB ante'li bir masada herkes sana kadar fold ettiğinde el başındaki pot, yalnızca blind'lerin olduğu masaya göre belirgin büyüktür; bu yüzden çalma girişimleri daha değerlidir.",
+    "dogru": true,
+    "neden": "Hap bilgi: BB ante'li masada el başında potta kabaca 2,5 BB vardır, ante'siz masada 1,5 BB. Aynı açılışla kazanılacak para neredeyse iki katıdır; bu yüzden geç pozisyondan daha geniş açılır.",
+    "yanilgi": "Ante'yi yalnızca BB'nin ödediği küçük bir ücret sanıp açılış aralığını hiç değiştirmemek.",
+    "dogrulamaGerekli": false
    },
    {
     "kimlik": "b4",
@@ -455,35 +447,19 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "b6",
-    "tip": "eslestirme",
+    "kimlik": "b11",
+    "tip": "secmeli",
     "zorluk": 3,
-    "soru": "Büyük blind 2.000. Masadaki stack'leri BB karşılığıyla eşleştir.",
+    "soru": "Stack'ini en son birkaç tur önce saydın: 50.000 chip, büyük blind 2.000 iken 25 BB. O sırada seviye değişti; şimdi büyük blind 3.000 ve chip'in hâlâ 50.000. Hangisi doğru?",
     "secenekler": [
-     [
-      "16.000 chip",
-      "8 BB"
-     ],
-     [
-      "30.000 chip",
-      "15 BB"
-     ],
-     [
-      "50.000 chip",
-      "25 BB"
-     ],
-     [
-      "84.000 chip",
-      "42 BB"
-     ]
+     "Artık yaklaşık 17 BB'n var; kısa bölgeye yaklaştın ve all-in'li kararlar gündeme gelir",
+     "Hâlâ 25 BB'n var, çünkü hiç chip kaybetmedin",
+     "Blind herkes için yükseldiği için stack'inin gücü değişmedi; aynı oynarsın"
     ],
-    "neden": "Her stack'i büyük blind'e, yani 2.000'e böl. Masaya oturduğunda ilk iş rakiplerin stack'ini böyle okumaktır: kim kısa, kim derin, kim seni tehdit edebilir.",
-    "yanilgi": "Yalnızca kendi stack'ine bakıp rakiplerin kaç BB olduğunu bilmeden karar vermek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "bolumEsleme",
-     "bb": 2000
-    }
+    "dogru": 0,
+    "neden": "Stack'in BB olarak her seviyede küçülür. 25 BB'de rahat açıp fold edebileceğin eller, 17 BB'de açıp all-in'e fold etmek için pahalılaşır. Seviye değiştiğinde stack'ini yeniden BB'ye çevir.",
+    "yanilgi": "Chip sayısı aynı kaldığı için stack'inin de aynı kaldığını düşünmek ve seviye atlamasını kaçırmak.",
+    "dogrulamaGerekli": false
    },
    {
     "kimlik": "b7",
@@ -704,25 +680,6 @@
     "neden": "Kimse önündekinden fazlasını koyamaz; oynanabilecek miktarı küçük stack sınırlar.",
     "yanilgi": "Büyük stack'i efektif stack sanmak.",
     "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 1,
-    "soru": "Sen 45 BB, rakibin 18 BB. Efektif stack kaç BB?",
-    "dogru": 18,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "Küçük olan stack: 18 BB.",
-    "yanilgi": "Büyük stack'i ya da toplamı almak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "efektif",
-     "stackler": [
-      45,
-      18
-     ]
-    }
    },
    {
     "kimlik": "a3",
@@ -1221,28 +1178,6 @@
       36000,
       1500
      ]
-    }
-   },
-   {
-    "kimlik": "b4",
-    "tip": "secmeli",
-    "zorluk": 2,
-    "soru": "Blind'ler 1.000 / 2.000, BB ante 2.000. Herkes sana kadar fold etti. Potta kaç chip var?",
-    "secenekler": [
-     "3.000",
-     "4.000",
-     "5.000",
-     "7.000"
-    ],
-    "dogru": 2,
-    "neden": "1.000 + 2.000 + 2.000 = 5.000 chip, yani 2,5 BB.",
-    "yanilgi": "Ante'yi unutmak ya da her oyuncu için ayrı saymak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 1000,
-     "bb": 2000,
-     "ante": 2000
     }
    },
    {

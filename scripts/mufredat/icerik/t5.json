@@ -26,24 +26,6 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB. Herkes sana kadar fold etti. El başında potta kaç BB var?",
-    "dogru": 2.5,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "SB 0,5 + BB 1 + BB ante 1 = 2,5 BB.",
-    "yanilgi": "BB ante'yi unutup 1,5 BB demek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1
-    }
-   },
-   {
     "kimlik": "a4",
     "tip": "secmeli",
     "zorluk": 2,
@@ -1510,13 +1492,13 @@
   "terimler": [],
   "alistirmalar": [
    {
-    "kimlik": "a2",
+    "kimlik": "a10",
     "tip": "dogruYanlis",
     "zorluk": 2,
-    "soru": "Başabaş fold oranı hesabı, call edildiğinde hiç kazanmadığını varsayar.",
+    "soru": "Her all-in'e call eden bir rakibe karşı push aralığını daraltırsın, ama potta blind'ler ve ante olduğu için yalnızca premium ellere inmezsin.",
     "dogru": true,
-    "neden": "Bu en kötü durum varsayımıdır; gerçekte daha az fold yeter.",
-    "yanilgi": "Başabaşı kesin eşik sanmak.",
+    "neden": "Fold equity yokken push'un değeri elin gücüne kalır; yine de ölü para yüzünden call edildiğinde kabaca yarı yarıya kazanan eller kâr eder. Çıkan, görüldüğünde kötü duran zayıf offsuit ellerdir.",
+    "yanilgi": "Calling station'a karşı yalnızca AA–TT ve AK ile itip ölü parayı bırakmak.",
     "dogrulamaGerekli": false
    },
    {

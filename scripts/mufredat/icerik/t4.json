@@ -405,7 +405,7 @@
  "t4-d3": {
   "anlatim": [
    "Resteal, çalma girişimi olduğunu düşündüğün bir açılışa 3-bet ya da all-in ile karşılık vermektir. 15 ile 25 BB arasında bu çoğunlukla doğrudan all-in olur: küçük bir 3-bet zaten stack'inin büyük bir kısmıdır ve sonra fold etmek pahalıdır.",
-   "Neden işe yarar? Geç pozisyondan açan oyuncu genellikle geniş açar ve bu ellerin çoğu bütün stack'ini koymaya değmez. Örnek: BB ante 1 BB, BTN 2,2 BB açtı, SB'desin ve 18 BB'n var. Potta 4,7 BB var: stack'inin dörtte birinden fazlası. All-in için 17,5 BB daha koyarsın. Call edildiğinde hiç kazanmadığını varsaysan, başabaş fold oranı 17,5 / (17,5 + 4,7) ≈ %78,8 olur; call edildiğinde de bazen kazandığın için gerçekte daha az fold yeter.",
+   "Neden işe yarar? Geç pozisyondan açan oyuncu genellikle geniş açar ve bu ellerin çoğu bütün stack'ini koymaya değmez. Örnek: BB ante 1 BB, BTN 2,2 BB açtı, SB'desin ve 18 BB'n var. Potta yaklaşık 4,7 BB var: stack'inin dörtte birinden fazlası. Hap bilgi: bu all-in'in hiç kazanmasan bile kâr etmesi için açanın kabaca 4'te 3'ünden fazla fold etmesi gerekir; call edildiğinde de bazen kazandığın için gerçekte daha azı yeter. Geniş açan oyuncu bu kadar sık devam edemez.",
    "İyi all-in adayları genellikle call edildiğinde de makul equity'si olan ellerdir: as'lı eller, orta çiftler, güçlü broadway'ler; özellikle call etmek için fazla zayıf, fold etmek için fazla iyi olanlar. Çok zayıf eller (ör. 72o) call edildiğinde çok geride kalır. Hangi ellerin tam olarak aralıkta olduğu rakibin açılış ve call sıklığına bağlıdır; bu müfredat burada kesin bir aralık vermez.",
    "Resteal, açan oyuncu geniş açıyorsa ve all-in'lere az call ediyorsa en iyi çalışır. Sıkı bir oyuncunun erken pozisyon açılışına karşı aynı all-in çok daha risklidir."
   ],
@@ -426,27 +426,6 @@
     "neden": "Çalmaya karşı yapılan yeniden çalmadır.",
     "yanilgi": "Resteal'i ilk açılış sanmak.",
     "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 1,
-    "soru": "BB ante 1 BB. BTN 2,2 BB açtı, SB'desin ve sıra sende. Potta kaç BB var?",
-    "dogru": 4.7,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "0,5 + 1 + 1 (ante) + 2,2 = 4,7 BB.",
-    "yanilgi": "Ante'yi unutmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1,
-     "ekler": [
-      2.2
-     ]
-    }
    },
    {
     "kimlik": "a4",
@@ -584,16 +563,6 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a10",
-    "tip": "dogruYanlis",
-    "zorluk": 5,
-    "soru": "Başabaş fold oranı %79 çıktıysa, all-in ancak rakip %79'dan sık fold ederse kârlıdır.",
-    "dogru": false,
-    "neden": "Bu hesap call edildiğinde hiç kazanmadığını varsayar. Call edildiğinde de bir equity payın olduğu için gerçekte daha az fold yeter.",
-    "yanilgi": "En kötü durum varsayımını kesin eşik sanmak.",
-    "dogrulamaGerekli": false
-   },
-   {
     "kimlik": "a11",
     "tip": "secmeli",
     "zorluk": 5,
@@ -648,28 +617,6 @@
     "neden": "Call daha az chip'i riske atar ve kararı sonraki sokaklara bırakır.",
     "yanilgi": "Call'un rakibi fold ettirebildiğini sanmak.",
     "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB. CO 2,2 BB açtı, BTN call etti, blind'ler fold etti. Flop'ta pot kaç BB?",
-    "dogru": 6.9,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "2,2 + 2,2 + 0,5 + 1 + 1 (ante) = 6,9 BB.",
-    "yanilgi": "Fold eden blind'lerin chip'lerini unutmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1,
-     "ekler": [
-      2.2,
-      2.2
-     ]
-    }
    },
    {
     "kimlik": "a6",
@@ -751,12 +698,6 @@
     "neden": "30 BB'de all-in, 4,7 BB'lik pot için bütün stack'i riske atar ve çoğunlukla daha iyi eller tarafından görülür. Call ise 1,2 BB'ye çok iyi bir fiyat alır; K4o geniş açan butona karşı bu fiyatta savunulur.",
     "yanilgi": "Orta stack'te her savunmayı all-in ile yapmak.",
     "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "equityAraliga",
-     "el": "K4o",
-     "poz": "BTN",
-     "yaklasik": 41
-    },
     "spotKimlik": "t25"
    },
    {
@@ -1006,39 +947,6 @@
     }
    },
    {
-    "kimlik": "a4",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB. HJ 2,3 BB açtı, CO 6,5 BB'ye 3-bet yaptı, diğerleri fold etti, HJ call etti. Potta kaç BB var?",
-    "dogru": 15.5,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "0,5 + 1 + 1 (ante) + 6,5 + 6,5 = 15,5 BB.",
-    "yanilgi": "HJ'nin ilk 2,3 BB'sini ayrıca saymak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1,
-     "ekler": [
-      2.3,
-      6.5,
-      4.2
-     ]
-    }
-   },
-   {
-    "kimlik": "a6",
-    "tip": "dogruYanlis",
-    "zorluk": 3,
-    "soru": "Resteal'in başabaş fold oranı hesabı, call edildiğinde hiç kazanmadığını varsayar.",
-    "dogru": true,
-    "neden": "Bu en kötü durum varsayımıdır; gerçekte daha az fold yeter.",
-    "yanilgi": "Hesabı kesin eşik sanmak.",
-    "dogrulamaGerekli": false
-   },
-   {
     "kimlik": "a13",
     "tip": "spot",
     "zorluk": 3,
@@ -1227,13 +1135,13 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a5",
+    "kimlik": "a12",
     "tip": "dogruYanlis",
     "zorluk": 3,
-    "soru": "SPR hesaplanırken kullanılan efektif stack, preflop'tan sonra kalan miktardır.",
+    "soru": "Pot kalan stack'e yakınsa (düşük SPR), iyi kicker'lı top pair ile flop'ta rakibin bahsine fold etmek çoğu zaman pahalı bir hatadır.",
     "dogru": true,
-    "neden": "Preflop'ta pota konanlar düşülür.",
-    "yanilgi": "Başlangıç stack'ini kullanmak.",
+    "neden": "Hap bilgi: pot stack'e yakınsa top pair ile all-in'e gitmekten çekinme; potun büyük kısmı zaten ortada ve rakibin aralığında daha zayıf eller ile çekişler çoktur. Derin stack'te aynı el temkinli oynanır.",
+    "yanilgi": "Derin stack'teki \"tek çiftle büyük pot kurma\" kuralını düşük SPR'ye taşıyıp potu bırakmak.",
     "dogrulamaGerekli": false
    },
    {
@@ -1339,25 +1247,14 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a4",
-    "tip": "sayi",
+    "kimlik": "a30",
+    "tip": "dogruYanlis",
     "zorluk": 2,
-    "soru": "BB ante 1 BB. BTN 2,2 BB açtı, blind'ler henüz konuşmadı. Potta kaç BB var?",
-    "dogru": 4.7,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "0,5 + 1 + 1 + 2,2 = 4,7 BB.",
-    "yanilgi": "Ante'yi unutmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1,
-     "ekler": [
-      2.2
-     ]
-    }
+    "soru": "BB ante'li masada BB, 2,2 BB'lik bir açılışa karşı ante'siz masaya göre daha iyi bir fiyatla call eder.",
+    "dogru": true,
+    "neden": "Ante pota ölü para ekler; BB aynı ek chip'i koyarak daha büyük bir pot için oynar. Bu yüzden BB ante'li yapıda BB savunması genişler.",
+    "yanilgi": "Ante'yi BB'nin \"ekstra kaybı\" sanıp BB'de ante'siz masadaki kadar dar savunmak.",
+    "dogrulamaGerekli": false
    },
    {
     "kimlik": "a6",

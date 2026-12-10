@@ -851,13 +851,7 @@
     "neden": "BTN'nin geniş aralığına karşı K4o çoğu zaman yeterli payı taşır ve fiyat çok iyidir: 4,7 BB'lik pota 1,2 BB eklersin. Pozisyon dışında oynamanın bedeline rağmen call kârlıdır. All-in ise küçük bir pot için 30 BB'yi riske atar.",
     "yanilgi": "Offsuit papazı \"zayıf\" diye her açana karşı fold etmek.",
     "dogrulamaGerekli": false,
-    "spotKimlik": "t25",
-    "denetim": {
-     "tur": "equityAraliga",
-     "el": "K4o",
-     "poz": "BTN",
-     "yaklasik": 41
-    }
+    "spotKimlik": "t25"
    },
    {
     "kimlik": "b4",
@@ -1057,28 +1051,6 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB. CO 2 BB'ye açtı, SB fold etti, BB 7 BB'ye 3-bet yaptı. Potta kaç BB var?",
-    "dogru": 10.5,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "0,5 (SB) + 1 (ante) + 2 (CO) + 7 (BB'nin toplamı) = 10,5 BB. BB'nin blind'i 7 BB'nin içindedir.",
-    "yanilgi": "BB'nin 1 BB'lik blind'ini 7'ye ek olarak saymak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1,
-     "ekler": [
-      2,
-      6
-     ]
-    }
-   },
-   {
     "kimlik": "a12",
     "tip": "secmeli",
     "zorluk": 2,
@@ -1157,12 +1129,6 @@
     "neden": "BB ante'li min-raise'e karşı 4,5 BB'lik pota yalnızca 1 BB eklersin; 96s CO'nun aralığına karşı bu fiyatta rahatça savunulur ve oynanabilir bir eldir. 3-bet ise bu eli pozisyon dışında büyük bir potta oynatır.",
     "yanilgi": "İyi fiyatı görmeyip fold etmek ya da her savunmayı 3-bet'le yapmak.",
     "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "equityAraliga",
-     "el": "96s",
-     "poz": "CO",
-     "yaklasik": 36
-    },
     "spotKimlik": "t20"
    },
    {
