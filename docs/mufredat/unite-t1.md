@@ -1,35 +1,54 @@
-# Ünite t1 · Turnuva nedir: öz denetim
+# Ünite t1 · Turnuva temelleri: öz denetim
 
-Kaynak: `scripts/mufredat/icerik/t1.json` → `python3 scripts/mufredat/iskelet.py` → `src/data/mufredat.json`.
-7 ders (5 normal + kontrol + tekrar), 75 alıştırma; hepsi `dogrulamaGerekli: false`. Spot tipi kullanılmadı (sitedeki turnuva spotları push/fold, ICM ve bubble kararları; t1'in konularına uymuyor).
+Kaynak: `scripts/mufredat/icerik/t1.json`. Grup A revizyonu (tasarım 5.2, 2026-12-10) ve hap bilgi kılavuzu (`docs/poker-uzman/hap-bilgi.md`) uygulandı: H1–H4 hesap soruları (gereken equity, başabaş, outs, equity tahmini, kombinasyon/yüzde) kaldırıldı ya da masa kararına çevrildi; H5 pot/chip aritmetiğinden ders başına en fazla bir pratik soru kaldı (stack kaç BB ya da efektif stack). Sayılar anlatımda yuvarlak hap bilgi olarak geçer. Yeni alıştırmalar kullanılmamış kimlik alır (KORU derslerde a12…, yeniden yazılan derslerde b1…).
 
-| Ders | Tür | Paragraf | Alıştırma | Tipler | Zorluk | Denetimli | dogrulamaGerekli | Sözlük terimleri |
-|---|---|---|---|---|---|---|---|---|
-| `t1-d1` Turnuva ile cash farkı | ders | 4 | 11 | dogruYanlis 4, eslestirme 1, sayi 2, secmeli 4 | 1–5 | 2 | 0 | Cash game, Turnuva, Stack, Blind |
-| `t1-d2` Formatlar | ders | 4 | 11 | dogruYanlis 4, eslestirme 1, sayi 1, secmeli 5 | 1–5 | 1 | 0 | Freezeout, Rebuy / re-entry, Geç kayıt, Sit & go, MTT (çok masalı turnuva), Final masası |
-| `t1-d3` Blind seviyeleri | ders | 4 | 11 | dogruYanlis 2, eslestirme 1, sayi 5, secmeli 3 | 1–5 | 9 | 0 | Blind seviyesi, Stack, BB (Big Blind), Blind |
-| `t1-d4` Ante ve BB ante | ders | 4 | 11 | dogruYanlis 3, eslestirme 1, sayi 5, secmeli 2 | 1–5 | 7 | 0 | Ante, BB ante, Pot, BB (Big Blind) |
-| `t1-d5` Ödül yapısı | ders | 4 | 11 | dogruYanlis 3, sayi 4, secmeli 4 | 1–5 | 7 | 0 | Ödül yapısı, ITM (in the money), Bubble, Ödül sıçraması, Final masası |
-| `t1-k` Kontrol | kontrol | 1 | 12 | dogruYanlis 3, sayi 6, secmeli 3 | 1–5 | 8 | 0 | — |
-| `t1-r` Tekrar | tekrar | 1 | 8 | dogruYanlis 3, sayi 3, secmeli 2 | 2–5 | 5 | 0 | — |
+| Ders | Alıştırma | Tipler | Betikli | dg true | Çıkan | Eklenen |
+|---|---|---|---|---|---|---|
+| `t1-d1` Turnuva ile cash farkı | 11 | seçmeli 6, doğru/yanlış 4, eşleştirme 1 | 0 | 0 | a7, a10 | a12, a13 |
+| `t1-d2` Formatlar | 11 | seçmeli 6, doğru/yanlış 4, eşleştirme 1 | 0 | 1 | a9 | a12 |
+| `t1-d3` Stack'i BB ile oku: blind, ante, seviye | 9 | seçmeli 5, doğru/yanlış 3, sayı 1 | 2 | 0 | tümü (yeniden yazıldı) | 9 yeni |
+| `t1-d5` Ödül yapısı: para üst sıralarda | 9 | seçmeli 5, doğru/yanlış 3, eşleştirme 1 | 0 | 2 | tümü (yeniden yazıldı) | 9 yeni |
+| `t1-d6` Efektif stack ve kapsama | 9 | seçmeli 5, doğru/yanlış 3, sayı 1 | 1 | 1 | a2, a6, a8, a9, a11 | a12, a13, a14 |
+| `t1-d7` Chip'in değeri sabit değil | 11 | seçmeli 6, doğru/yanlış 4, eşleştirme 1 | 0 | 0 | a3, a4, a8 | a12, a13, a14 |
+| `t1-d8` Aşamalar: erken, orta, geç ve balon | 9 | seçmeli 5, doğru/yanlış 3, eşleştirme 1 | 0 | 3 | tümü (yeniden yazıldı) | 9 yeni |
+| `t1-k` Kontrol: Turnuva temelleri | 11 | seçmeli 7, doğru/yanlış 3, sayı 1 | 1 | 2 | tümü (yeniden yazıldı) | 11 yeni |
+| `t1-r` Tekrar: Turnuva temelleri | 8 | seçmeli 5, doğru/yanlış 3 | 1 | 1 | tümü (yeniden yazıldı) | 8 yeni |
 
-**Toplam tip dağılımı:** sayı 26, seçmeli 23, doğru/yanlış 22, eşleştirme 4.
+Toplam: 9 ders, 88 alıştırma; seçmeli 50, doğru/yanlış 30, eşleştirme 5, sayı 3. Betikle denetlenen 5/88; dogrulamaGerekli true 10.
 
-**Betik sonucu:** 75 alıştırmanın 39'u `denetle.mts` ile denetlendi, hata 0. Türler: antePot 8, toplam 8, odul 7, carpim 6, bbErime 5, bolum 4, bolumEsleme 1.
+## Bu revizyonda ne değişti
+
+- t1-d3, d5, d8, k, r yeniden yazıldı; d1, d2, d6, d7 KORU (listedeki hesap ve tanım soruları çıktı, senaryo eklendi).
+- Hap kılavuzu ikinci geçişi: t1-d3'ten `antePot` (potta kaç BB) ve `bolumEsleme` çıktı, yerine "ante'li masada çalma daha değerli" (b10) ve "seviye atlayınca stack'ini yeniden BB'ye çevir" (b11) geldi; t1-d6 a2 (ikinci efektif sorusu) ve t1-k b4 (potta kaç chip) çıktı. Kalan sayı soruları: t1-d3 b1 (kaç BB), t1-d6 a4 (efektif), t1-k b3 (kaç BB).
 
 ## Betik neyi doğruluyor
 
-- **Ante'li pot (`antePot`, 8):** pot = küçük blind + büyük blind + toplam ante (+ sonradan konanlar). Betik ante kuralını kendisi uygular: BB ante tek ante, klasik ante oyuncu × ante (oyuncu sayısı yoksa hata). Blind'ler, ante ve sonradan konan miktarlar senaryodan elle girilir; betik işlemi doğrular, senaryonun sayılara çevrilmesi elle kontrol edildi.
-- **Blind artışı (`bbErime`, 5):** aynı stack için yeni BB sayısı ya da kaybedilen BB. Stack ve iki büyük blind elle girilir.
-- **Ödül payları (`odul`, 7):** betik önce tablonun toplamının %100 olduğunu ve sıra büyüdükçe payın artmadığını denetler, sonra fark / ödül alan sayısı / ödül alan oranını hesaplar. Ödül tabloları örnektir (gerçek bir turnuvanın tablosu değil).
-- **Toplam, çarpım, bölüm (18):** sıra hesabı (ör. 9 − 4 + 1), seviye başlama dakikası, BB'ye çevirme, ödül alan sayısı (180 × 0,15). Terimler elle girilir; betik yalnızca işlemi doğrular.
-- Bir seçmeli soruda (`t1-d5/a8`) diğer seçeneklerin değerleri (`degerler`) elle girilmiştir; betik yalnızca doğru seçeneğin değerini hesaplar.
+`bolum` (kaç BB), `efektif`, `bolge` (Kısa/Orta/Derin seçeneği stack/BB ile denetlenir). Diğer sorular kavram ve senaryo sorusudur; betik denetlemez.
 
-## Betikle denetlenmeyenler
+## Betikle denetlenmeyen strateji iddiaları
 
-36 alıştırma kavram ve kural sorusudur (format tanımları, ante'nin bahse sayılmaması, bubble, ITM, sıralamanın elenme sırasına göre belirlenmesi). `03-kaynak-guven-raporu.md`'deki listeyle elle karşılaştırıldı.
+Hepsi "çoğunlukla / genellikle / yaygın başlangıç noktası" diliyle yazıldı:
 
-## Tasarım
+- Turnuvada başabaşa yakın all-in'lerde cash'ten biraz daha temkinli olma (elenmenin bedeli); açıkça kârlı all-in'den kaçınmamak.
+- Re-entry'nin ilk seviyelerinde bazı oyuncuların daha gevşek oynadığı (popülasyon gözlemi, t1-d2 a12).
+- Balonda kapsayan büyük stack'e karşı daralma, kısa stack'lere karşı baskı; final masasında sıra atlamanın bazen doğru olması (t1-d5, d8).
+- Satellite'te ödül düzleştiği için yazı-tura all-in'lerden kaçınma.
+
+## `dogrulamaGerekli: true` gerekçeleri
+
+Balon ve final masası planları (t1-d5 b6, b9; t1-d8 b6–b8; t1-k b9, b12; t1-r b7) ödül yapısına ve masadaki stack dağılımına bağlı; ICM hesabı yapılmadı, yön verildi. t1-d2 a12 popülasyon gözlemi. t1-d6 a13 kısa stack'lerin arkada olduğu açılış ayarı rakip eğilimine bağlı.
+
+## Öğrenilenler
+
+- `iskelet.py` tip sayısını ve el sızıntısını denetlemez; t1-d7'de çıkarma sonrası tip sayısı 2'ye düştü, yalnızca vitest yakaladı (a14 eşleştirme eklendi). Her çıkarmadan sonra vitest koş.
+- `sayi` sorusunun cevabı büyük olunca (5.000 chip) arayüz zorlanır; seçmeli + `antePot` daha uygun. Hap kılavuzu sonrası bu soru da çıktı.
+- Satellite örneğinde shove yapanın stack'i net yazılmazsa "fold" cevabı tartışmalı olur; senaryoda her ilgili stack'i yaz.
+
+## Önceki sürümden notlar
+
+Aşağıdaki notlar Grup A revizyonundan önceki sürüme aittir; sayılar ve bazı ders adları güncel değildir, tarihçe için tutuldu.
+
+### Tasarım
 
 - **Pist sırası.** Turnuva pistinde t1, o3'ten önce gelir (o1, o2, t1, o3 …). Bu yüzden t1 koltuk adlarını (UTG, HJ, CO) kullanmaz; "stack"i t1-d1'de, BB'ye çevirmeyi t1-d3'te kendisi tanımlar (o2-d1 BB'yi ölçü birimi olarak zaten öğretmişti). "Cash game" de burada tanımlanır.
 - Varsayım: aksi yazılmadıkça BB ante 1 BB (t1-d4'te açıkça yazılır). Klasik ante de anlatılır ve hesaplatılır.
