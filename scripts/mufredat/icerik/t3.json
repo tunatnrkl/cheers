@@ -1,185 +1,199 @@
 {
  "t3-d1": {
   "anlatim": [
-   "Turnuvanın erken aşamasında stack'ler derindir: blind'ler stack'lere göre küçüktür ve çoğu oyuncunun önünde çok sayıda BB vardır. Ödül sıraları uzakta olduğu için chip'in değeri cash game'deki değerine yakındır (“Chip'in değeri sabit değil” dersi). Bu yüzden erken aşamada oyun cash game'e benzer; öncelik, iyi seçilmiş ellerle ve mümkünse pozisyonda oynamaktır.",
-   "Derin stack'te bir el bitmeden çok chip el değiştirebilir. Pozisyon dışında, zayıf ya da domine olmaya yatkın bir elle büyük pota girmek pahalıdır. Erken pozisyonda sıkı, geç pozisyonda daha geniş oynamak (“Pozisyon” ve “Başlangıç elleri” üniteleri) burada da temel ilkedir.",
-   "Derin stack'te küçük çiftler ve suited connector'lar gibi spekülatif eller (çoğu zaman tutmayan ama tuttuğunda güçlü el yapan eller) genellikle değer kazanır. Cep çifti flop'ta yaklaşık %11,8 ihtimalle set yapar (cep çiftinle board'daki bir kartın üçlüsü) ya da daha iyisini; yani yaklaşık 7,5 kez tutmaz, 1 kez tutar. Bu eller, tuttuğunda rakipten çok chip alabileceğin derin stack'te karşılığını bulur. Elin tutarsa sonraki sokaklarda kazanmayı beklediğin bu ek chip'lere implied odds denir.",
-   "Elenmemek için yalnızca en güçlü ellerle oynamak da bir çözüm değildir: blind'ler büyüdükçe stack'in BB cinsinden erir (“Stack'i BB ile oku: blind, ante, seviye” dersi). Dengeli plan: pozisyona saygı, marjinal ellerle pozisyon dışında büyük potlardan kaçınmak ve iyi fiyatlı spekülatif oyunlar."
+   "Kural: derin stack'te (60–100 BB ve üstü) küçük çiftleri ve suited connector'ları, yani çoğu zaman ıskalayıp seyrek ama büyük el yapan spekülatif elleri, pozisyonda ve rakibin de derin olduğu potlarda oyna. Kısa bir rakibe karşı ya da pozisyon dışında bu eller değerini kaybeder.",
+   "Neden: küçük çift flop'ta kabaca sekiz kezde bir set yapar; kalan yedi seferde genellikle bırakırsın. Bu eller kârını, set ya da kent yaptığın seyrek potlarda rakibin stack'inin büyük kısmını almaktan çıkarır (implied odds). Bunun için rakipte alınacak chip olmalıdır: yaygın bir göz kararı, set için call ederken efektif stack'in ödediğin miktarın kabaca 15–20 katı olmasıdır. Pozisyonda olmak hem ıskaladığında ucuza bırakmanı hem tuttuğunda daha çok almanı sağlar. Erken aşamada ödül uzak olduğu için chip'in değeri cash game'e yakındır; bu oyunları oynamanın en iyi zamanı budur.",
+   "Ne zaman bozulur: açan ya da elde kalabilecek oyuncu kısaysa (20–25 BB ve altı) set yapsan da alacağın para küçüktür; 55 ile 18 BB'lik açılışa call etmek bu yüzden kârsızdır. Pozisyon dışında (SB'den call) ve arkada sık squeeze yapan agresif bir oyuncu varken de değer kaybeder. Ters yönde bir tuzak da var: derin stack'te tek çift (top pair, hatta overpair) çoğu zaman orta güçte bir eldir; 100 BB'lik bir potu tek çiftle şişirmek erken aşamanın en pahalı hatalarındandır.",
+   "Masada örnek: herkes 100 BB, HJ 2,2 BB açtı, BTN'desin, 5♣5♦: call iyi bir seçenektir; pozisyondasın ve set yaparsan derin bir rakipten çok kazanabilirsin. Aynı el, açan 18 BB'lik bir oyuncuysa call etme: alabileceğin en fazla 18 BB'dir ve kararın fold ile all-in arasındadır."
   ],
   "terimler": [
    "Derin stack",
    "Set",
    "Implied odds",
    "Cep çifti",
-   "Pozisyon"
+   "Connector",
+   "Pozisyon",
+   "Squeeze"
   ],
   "alistirmalar": [
    {
-    "kimlik": "a1",
+    "kimlik": "b1",
     "tip": "dogruYanlis",
     "zorluk": 1,
-    "soru": "Turnuvanın erken aşamasında stack'ler genellikle derindir; blind'ler stack'lere göre küçüktür.",
+    "soru": "Derin stack'te küçük çiftlerin kârı çoğunlukla set yaptığın seyrek potlardan gelir; bu yüzden rakibin stack'i de derin olmalıdır.",
     "dogru": true,
-    "neden": "İlk seviyelerde blind'ler küçüktür; stack'ler BB cinsinden derindir.",
-    "yanilgi": "Turnuvanın her aşamasını kısa stack oyunu sanmak.",
+    "neden": "Set nadir gelir; tuttuğunda rakipten çok chip almazsan ıskaladığın potların bedelini karşılayamazsın. Rakipte alınacak chip yoksa bu hesap çöker.",
+    "yanilgi": "Yalnızca kendi stack'ine bakıp küçük çifti her rakibe karşı oynamak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
+    "kimlik": "b2",
     "tip": "secmeli",
-    "zorluk": 1,
-    "soru": "Erken aşamada chip'in değeri için hangisi doğrudur?",
+    "zorluk": 2,
+    "soru": "Spekülatif ellerin (küçük çift, suited connector) en değerli olduğu koşullar hangileridir?",
     "secenekler": [
-     "Ödül sıraları uzakta olduğu için cash game'deki değerine yakındır",
-     "Bubble'daki kadar korunması gerekir",
-     "Hiçbir değeri yoktur"
+     "Pozisyondayım ve açanın stack'i de derin",
+     "Pozisyon dışındayım ve rakip kısa",
+     "Açan kısa, ama ben derinim",
+     "Herkes 15 BB civarında"
     ],
     "dogru": 0,
-    "neden": "Kaybedilen chip'in daha değerli olması etkisi ödül sıralarına yaklaştıkça büyür; başta genellikle küçüktür.",
-    "yanilgi": "Bubble'daki dikkati turnuvanın başına taşımak.",
+    "neden": "Bu eller büyük potu kazanmak için oynanır: hem rakipte alınacak chip hem de elin kontrolü (pozisyon) gerekir.",
+    "yanilgi": "Elin suited ya da çift olmasını tek başına yeterli saymak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "Cep çiftiyle flop'ta set ya da daha iyisini yapma ihtimali yaklaşık yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 11.8,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "Kalan 50 karttan açılabilecek 19.600 flop'un 2.304'ünde elindeki değerden en az bir kart gelir: yaklaşık %11,8.",
-    "yanilgi": "Kabaca tahminle %25 ya da %33 demek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "flopTutma",
-     "cep": "77"
-    }
-   },
-   {
-    "kimlik": "a4",
-    "tip": "dogruYanlis",
-    "zorluk": 2,
-    "soru": "Derin stack'te spekülatif eller (küçük çiftler, suited connector'lar) genellikle sığ stack'tekinden daha değerlidir.",
-    "dogru": true,
-    "neden": "Tuttuklarında rakipten çok chip alabilirler; bu ancak arkada çok chip varken mümkündür.",
-    "yanilgi": "Bir elin değerinin stack derinliğinden bağımsız olduğunu sanmak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a5",
-    "tip": "sayi",
+    "kimlik": "b3",
+    "tip": "spot",
     "zorluk": 3,
-    "soru": "Aynı hesapla, cep çifti flop'ta kaç kez tutmamaya karşı bir kez tutar? (bir ondalık basamak)",
-    "dogru": 7.5,
-    "tolerans": 0.1,
-    "birim": "",
-    "neden": "Tutmayan flop'lar 17.296, tutanlar 2.304: 17.296 / 2.304 ≈ 7,5.",
-    "yanilgi": "Yüzdeyi orana çevirirken 1'e 8,5 ya da 1'e 12 demek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "flopTutma",
-     "cep": "77",
-     "sonuc": "oran"
+    "soru": "Turnuva, BB ante, herkes 100 BB. HJ 2,2 BB açtı, CO fold etti. BTN'desin, arkanda yalnızca blind'ler var. Elin 5♣5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 7 BB"
+    ],
+    "dogru": 1,
+    "kabulEdilebilir": [
+     0
+    ],
+    "neden": "Derin, pozisyonda ve açan da derin: set yaparsan büyük pot kazanma şansın var, ıskalarsan ucuza bırakırsın. 3-bet, HJ'nin güçlü aralığına karşı bu eli blöfe çevirir. Arkada iki blind olduğu için fold da makul bir seçenektir.",
+    "yanilgi": "\"Küçük çift ya 3-bet ya fold\" diye derin stack'te pozisyonlu call'u hiç düşünmemek.",
+    "dogrulamaGerekli": true,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 100,
+     "heroPoz": "BTN",
+     "heroEl": "5c5d",
+     "aksiyonlar": [
+      "HJ r2.2",
+      "CO f"
+     ],
+     "ante": 1,
+     "rakipAraligi": "HJ'nin açılış aralığı: orta ve üst çiftler, güçlü as'lar, suited broadway'ler; derin stack."
     }
    },
    {
-    "kimlik": "a6",
+    "kimlik": "b4",
     "tip": "secmeli",
     "zorluk": 3,
-    "soru": "Sen 100 BB, rakibin 100 BB. Rakip açtı, sen 66 ile call etmeyi düşünüyorsun. Set yaparsan bu elde rakipten en fazla kaç BB kazanabilirsin?",
+    "soru": "Turnuva, BB ante. HJ'deki 18 BB'lik oyuncu 2,2 BB açtı. BTN'desin, 100 BB'n var, elin 5♣5♦. Call etmeyi düşünüyorsun. Hangisi doğru?",
     "secenekler": [
-     "2,5 BB",
-     "40 BB",
-     "100 BB",
-     "200 BB"
+     "Call etmem: set yapsam da bu rakipten alabileceğim en fazla 18 BB; kararım fold ile all-in arasında",
+     "Call ederim: set yaparsam büyük kazanırım",
+     "Call ederim: ben derinim, rakibin kısa olması önemli değil",
+     "Limp ederim"
     ],
-    "dogru": 2,
-    "neden": "Rakipten en fazla onun stack'i kadar, yani efektif stack kadar kazanabilirsin: 100 BB.",
-    "yanilgi": "İki stack'i toplamak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "efektif",
-     "stackler": [
-      100,
-      100
-     ]
-    }
+    "dogru": 0,
+    "neden": "Set için call, rakibin derin olmasına dayanır. 18 BB, 2,2 BB'lik call'un ancak 8 katı kadardır; yaygın göz kararı olan 15–20 katın çok altında. Kısa açana karşı küçük çift ya all-in ile fold equity kullanır ya da fold edilir.",
+    "yanilgi": "Kendi derin stack'ine bakıp kısa açana karşı set kovalamak.",
+    "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a7",
+    "kimlik": "b5",
     "tip": "eslestirme",
     "zorluk": 3,
-    "soru": "Terimi tanımıyla eşleştir.",
+    "soru": "Durumu, BTN'deki 5♣5♦ ile 2,2 BB'lik açılışa karşı en uygun yaklaşımla eşleştir.",
     "secenekler": [
      [
-      "Set",
-      "Cep çiftinle board'daki bir kartın üçlüsü"
+      "Açan 100 BB, blind'ler pasif",
+      "Call: set için iyi koşullar"
      ],
      [
-      "Implied odds",
-      "Elin tutarsa sonraki sokaklarda kazanmayı beklediğin ek chip'ler"
+      "Açan 18 BB",
+      "Call yok: fold ya da all-in"
      ],
      [
-      "Spekülatif el",
-      "Çoğu zaman tutmayan ama tuttuğunda güçlü el yapan el"
+      "BB sık squeeze yapan agresif bir oyuncu",
+      "Call değer kaybeder; fold ya da daha seçici ol"
      ],
      [
-      "Derin stack",
-      "Turnuvada kabaca 40 BB ve üstü"
+      "Açan CO, sen SB'desin",
+      "Pozisyon dışı call zayıf; fold ya da 3-bet"
      ]
     ],
-    "neden": "Set ve spekülatif el el türleridir; implied odds ise tuttuğunda kazanılacak ek chip'tir.",
-    "yanilgi": "Implied odds'u şu anki pot ile karıştırmak.",
-    "dogrulamaGerekli": false
+    "neden": "Aynı el dört durumda dört farklı karar ister; kararı el değil, stack derinliği, pozisyon ve arkadaki oyuncular verir.",
+    "yanilgi": "Bir elin her durumda aynı oynandığını sanmak.",
+    "dogrulamaGerekli": true
    },
    {
-    "kimlik": "a8",
-    "tip": "secmeli",
-    "zorluk": 4,
-    "soru": "Erken aşamada hangisi çoğunlukla pahalı bir hatadır?",
-    "secenekler": [
-     "Pozisyon dışında, domine olmaya yatkın bir elle büyük pota girmek",
-     "Geç pozisyonda oynanabilir bir elle açmak",
-     "Güçlü bir elle açılış yapmak"
-    ],
-    "dogru": 0,
-    "neden": "Derin stack'te büyük potlar çok chip'e mal olur; zayıf elle pozisyon dışında bunları oynamak zordur.",
-    "yanilgi": "Derin stack'te her elin oynanabileceğini sanmak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a9",
+    "kimlik": "b6",
     "tip": "dogruYanlis",
     "zorluk": 4,
-    "soru": "Erken aşamada elenmemek için yalnızca en güçlü ellerle oynamak, blind'ler büyüdükçe bir maliyet doğurur.",
-    "dogru": true,
-    "neden": "Hiç oynamasan da blind ve ante ödersin; blind'ler büyüdükçe stack'in BB cinsinden erir.",
-    "yanilgi": "Fold etmenin bedava olduğunu sanmak.",
+    "soru": "Erken aşamada, 100 BB derinlikte top pair iyi kicker, rakibin bütün stack'ini koymaya hazır olduğu bir pota değecek kadar güçlü bir eldir.",
+    "dogru": false,
+    "neden": "Derin stack'te bütün stack'in girdiği potlarda rakip çoğunlukla iki per, set ya da daha iyisini gösterir. Top pair değerlidir ama çoğu zaman orta büyüklükte bir pot elidir; rakip büyük raise yaptığında yavaşlamak gerekir.",
+    "yanilgi": "\"Top pair iyi kicker'la fold edilmez\" deyip erken aşamada 100 BB'yi tek çiftle kaybetmek.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a10",
-    "tip": "secmeli",
-    "zorluk": 5,
-    "soru": "Diğer her şey aynıyken, hangi durumda 55 ile bir açılışa call etmek daha cazip olur?",
+    "kimlik": "b7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante, herkes 100 BB. CO 2,2 BB açtı, BTN fold etti. SB'desin, arkanda BB var. Elin 7♥6♥. Hamlen?",
     "secenekler": [
-     "Sen ve rakibin 100'er BB'yken",
-     "Sen ve rakibin 15'er BB'yken"
+     "Fold",
+     "Call",
+     "3-bet 10 BB"
     ],
     "dogru": 0,
-    "neden": "55 çoğu zaman set yapmaya güvenir; set yaptığında kazanabileceği miktar arkadaki chip'lerle sınırlıdır. 100 BB'de implied odds çok daha büyüktür.",
-    "yanilgi": "Elin değerinin stack derinliğiyle değişmediğini sanmak.",
+    "kabulEdilebilir": [
+     2
+    ],
+    "neden": "SB'den call, eli pozisyon dışında oynatır ve arkadaki BB'ye ucuz bir squeeze fırsatı verir. Suited connector'ın değeri pozisyonda ve kontrollü potlarda ortaya çıkar. Bu el SB'den ya fold edilir ya da ara sıra 3-bet blöfü olarak kullanılır.",
+    "yanilgi": "\"Suited connector, derin stack: her yerden call\" diye düşünmek.",
+    "dogrulamaGerekli": true,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 100,
+     "heroPoz": "SB",
+     "heroEl": "7h6h",
+     "aksiyonlar": [
+      "CO r2.2",
+      "BTN f"
+     ],
+     "ante": 1,
+     "rakipAraligi": "CO'nun açılış aralığı: orta genişlikte; çiftler, as'lı eller, broadway'ler ve suited eller."
+    }
+   },
+   {
+    "kimlik": "b8",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Erken aşamada elenmemek için yalnızca en güçlü ellerle oynamak doğru bir plandır.",
+    "dogru": false,
+    "neden": "Hiç oynamasan da blind ve ante ödersin; stack'in BB olarak erir. Erken aşama, derin stack'in en çok kazandırdığı ve chip'in değerinin cash game'e en yakın olduğu dönemdir.",
+    "yanilgi": "Erken aşamayı \"hayatta kal\" aşaması sanıp derin stack'in fırsatlarını kaçırmak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a11",
-    "tip": "dogruYanlis",
+    "kimlik": "b9",
+    "tip": "spot",
     "zorluk": 5,
-    "soru": "Rakibin 20 BB'si varken 3 BB'lik bir açılışa yalnızca set yapma umuduyla call etmek, 100 BB'lik bir rakibe karşı aynı call kadar cazip değildir.",
-    "dogru": true,
-    "neden": "Set tutunca kazanabileceğin en fazla yaklaşık 22,5 BB (rakibin 20 BB'si ile blind'ler ve ante, 2,5 BB), call'unun 7,5 katı; bu ancak başabaş. Set her zaman kazanmaz, rakip her zaman stack'ini vermez; bu yüzden pratikte kârsızdır. 100 BB'de pay çok daha büyüktür.",
-    "yanilgi": "Kazanılabilecek miktarın rakibin stack'iyle sınırlı olduğunu unutmak.",
-    "dogrulamaGerekli": false
+    "soru": "Turnuva, BB ante, herkes 100 BB. HJ 2,2 BB açtı, CO call etti. BTN'desin, elin 4♠4♣. Blind'ler pasif oyuncular. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 10 BB"
+    ],
+    "dogru": 1,
+    "neden": "Çok oyunculu potta fiyatın iyileşir ve set yaptığında birden fazla rakipten para alma şansın vardır; pozisyon da sende. 3-bet, açan ve call eden iki oyuncuya karşı küçük çifti blöfe çevirir.",
+    "yanilgi": "Çok oyunculu potu küçük çift için kötü sanmak; küçük çift en çok derin ve çok oyunculu potta değer kazanır.",
+    "dogrulamaGerekli": true,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 100,
+     "heroPoz": "BTN",
+     "heroEl": "4s4c",
+     "aksiyonlar": [
+      "HJ r2.2",
+      "CO c"
+     ],
+     "ante": 1,
+     "rakipAraligi": "HJ'nin açılış aralığı: güçlü. CO'nun call aralığı: orta çiftler, suited as'lar ve broadway'ler; çok güçlü elleri çoğunlukla 3-bet eder."
+    }
    }
   ]
  },
@@ -210,20 +224,14 @@
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
-    "tip": "sayi",
+    "kimlik": "a12",
+    "tip": "dogruYanlis",
     "zorluk": 1,
-    "soru": "Bu müfredatın çalışma aralıklarında UTG ellerin yaklaşık yüzde kaçıyla açar? (bir ondalık basamak)",
-    "dogru": 15.2,
-    "tolerans": 0.5,
-    "birim": "%",
-    "neden": "UTG aralığı 202 kombinasyondur: 202 / 1.326 ≈ %15,2.",
-    "yanilgi": "BTN'nin yüzdesiyle karıştırmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "aralikYuzde",
-     "poz": "UTG"
-    }
+    "soru": "Turnuva masaları çoğunlukla 8–9 kişiliktir; bu masalarda en erken koltuklar, 6 kişilik masadaki UTG'den de daha sıkı açar.",
+    "dogru": true,
+    "neden": "Arkanda konuşacak oyuncu sayısı arttıkça birinin güçlü bir el taşıma ihtimali artar. 9 kişilik masanın ilk koltuğunda arkanda sekiz oyuncu vardır.",
+    "yanilgi": "6 kişilik masanın UTG aralığını 9 kişilik masanın ilk koltuğunda aynen kullanmak.",
+    "dogrulamaGerekli": false
    },
    {
     "kimlik": "a3",
@@ -422,103 +430,33 @@
  },
  "t3-d3": {
   "anlatim": [
-   "Turnuvada açılışlar cash game'deki 2,5–3 BB'den genellikle daha küçüktür: 2 ile 2,3 BB arası yaygındır. Kimse pota girmemişken en küçük açılış (min-raise) büyük blind'in iki katı, yani 2 BB'dir.",
-   "Neden küçük? Ante'li potta el başında 2,5 BB vardır ve çalma girişiminin amacı bu potu almaktır. Kimse call etmezse 2,2 BB'lik açılışla da 3 BB'lik açılışla da aynı potu alırsın, ama 2,2 BB ile daha az chip riske atarsın. Stack'ler sığlaştıkça her açılış stack'in daha büyük bir payıdır: 25 BB ile 2,2 BB'lik açılış stack'in %8,8'i, 3 BB'lik açılış %12'sidir.",
-   "Küçük açılışın bir bedeli de vardır: blind'lere daha iyi fiyat verir, onlar daha sık call eder ve flop'u daha sık görürsün. Bu yüzden boyut bir denge seçimidir; çoğu oyuncu turnuvada küçük açılışı tercih eder.",
-   "Bu müfredat aksi yazılmadıkça turnuvada 2,2 BB açılış varsayar. Hangi elle açarsan aç boyutu aynı tutmak elini saklar."
+   "Kural: aynı koltuktan her elle aynı boyutta aç. Ante'li turnuvada 2–2,3 BB yaygın bir başlangıç noktasıdır; cash game'deki 2,5–3 BB'den küçüktür. Boyutu el gücü değil stack, koltuk ve masa değiştirir.",
+   "Neden: el başında potta 2,5 BB ölü para var ve açılışların çoğunun amacı onu almaktır. Kimse call etmezse 2,2 BB ile de 3 BB ile de aynı potu alırsın; ama küçük açılışla 3-bet ya da all-in geldiğinde fold ederken daha az kaybedersin. Stack kısaldıkça bu fark büyür: 20 BB civarı ve altında min-raise (2 BB) yaygındır; bu derinlikte bazı elleri doğrudan all-in ile açmak da bir araçtır (güçlü eller çoğunlukla min-raise, orta güçte eller all-in). Aynı boyutu korumak elini saklar: güçlü ellerde büyüyen boyut, dikkatli rakiplere elini söyler.",
+   "Ne zaman bozulur: boyutu masa değiştirir, el değil. Blind'ler neredeyse her açılışı call ediyor ve postflop pasif oynuyorsa (canlı turnuvalarda sık görülür) bütün aralık için boyutu biraz büyütmek, örneğin 2,5–3 BB, yaygın bir ayardır. Önünde limp eden varsa açılış büyür; her limper için yaklaşık 1 BB eklemek yaygın bir göz kararıdır (“Limp'e karşı izolasyon” dersi). SB'den açılış ayrı bir konudur (“Blind'e karşı blind” ünitesi).",
+   "Masada örnek: masada herkes 2,2 BB açıyor; CO'da A♠A♦ ile de 2,2 BB açarsın. 15 BB'n varken BTN'den açılış boyutun min-raise'e iner. Rakiplerden biri güçlü ellerinde 3,5 BB, diğerlerinde 2,2 BB açıyorsa bu bir bilgidir: onun 3,5 BB'lik açılışına karşı daha dar oyna."
   ],
   "terimler": [
-   "Min-raise",
    "Open (açılış)",
+   "Min-raise",
    "Ante",
-   "Stack"
+   "Stack",
+   "Limp"
   ],
   "alistirmalar": [
    {
-    "kimlik": "a1",
+    "kimlik": "b1",
     "tip": "dogruYanlis",
     "zorluk": 1,
-    "soru": "Turnuvada açılışlar genellikle cash game'dekinden küçüktür.",
+    "soru": "Turnuvada açılışlar genellikle cash game'dekinden küçüktür; ante'li masada 2–2,3 BB yaygın bir başlangıç noktasıdır.",
     "dogru": true,
-    "neden": "2 ile 2,3 BB arası yaygındır; cash game'de 2,5–3 BB daha yaygındır.",
-    "yanilgi": "Cash game boyutunu turnuvaya taşımak.",
+    "neden": "Stack'ler daha sığdır ve amaç çoğu zaman ante'li potu almaktır; küçük açılış aynı işi daha az riskle yapar.",
+    "yanilgi": "Cash game'deki 3 BB alışkanlığını turnuvaya taşımak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 1,
-    "soru": "Kimse pota girmemişken en küçük açılış (min-raise) kaç BB'dir?",
-    "dogru": 2,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "En küçük raise, büyük blind'in iki katına yapılır: 2 BB.",
-    "yanilgi": "1 BB'yi de açılış sanmak; o limp'tir.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "25 BB'lik stack'le 2,2 BB'lik açılış stack'in yüzde kaçıdır? (bir ondalık basamak)",
-    "dogru": 8.8,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "2,2 / 25 × 100 = %8,8.",
-    "yanilgi": "Açılışı BB değil chip sanıp oranı yanlış kurmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "oranYuzde",
-     "terimler": [
-      2.2,
-      25
-     ]
-    }
-   },
-   {
-    "kimlik": "a4",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "25 BB'lik stack'le 3 BB'lik açılış stack'in yüzde kaçıdır?",
-    "dogru": 12,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "3 / 25 × 100 = %12.",
-    "yanilgi": "Farkı küçümsemek; sığ stack'te her BB önemlidir.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "oranYuzde",
-     "terimler": [
-      3,
-      25
-     ]
-    }
-   },
-   {
-    "kimlik": "a5",
-    "tip": "sayi",
-    "zorluk": 3,
-    "soru": "BB ante 1 BB. BTN 2,2 BB'ye açtı, blind'ler henüz konuşmadı. Potta kaç BB var?",
-    "dogru": 4.7,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "0,5 + 1 + 1 (ante) + 2,2 = 4,7 BB.",
-    "yanilgi": "Ante'yi unutup 3,7 BB bulmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1,
-     "ekler": [
-      2.2
-     ]
-    }
-   },
-   {
-    "kimlik": "a6",
+    "kimlik": "b2",
     "tip": "secmeli",
-    "zorluk": 3,
+    "zorluk": 2,
     "soru": "BB ante 1 BB. Açılışın 2,2 BB ya da 3 BB olması, herkes fold ettiğinde kazandığın potu nasıl değiştirir?",
     "secenekler": [
      "Değiştirmez; ikisinde de el başındaki 2,5 BB'yi alırsın",
@@ -526,479 +464,555 @@
      "2,2 BB ile daha çok kazanırsın"
     ],
     "dogru": 0,
-    "neden": "Herkes fold edince kendi açılışın sana geri döner; kazandığın blind'ler ve ante'dir.",
-    "yanilgi": "Kendi açılışını kazanç sanmak.",
+    "neden": "Herkes fold edince kendi açılışın sana geri döner; kazandığın blind'ler ve ante'dir. Büyük açılışın tek farkı, işler kötü gittiğinde daha çok kaybetmektir.",
+    "yanilgi": "Büyük açılışın daha büyük pot kazandırdığını sanmak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a7",
-    "tip": "dogruYanlis",
+    "kimlik": "b3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante, 25 BB. Butondasın, herkes sana kadar fold etti. Hangi boyutu seçersin?",
+    "secenekler": [
+     "2,2 BB'ye aç",
+     "3,5 BB'ye aç",
+     "All-in (25 BB)"
+    ],
+    "dogru": 0,
+    "neden": "Küçük açılış aynı çalma işini daha az chip'le yapar ve 3-bet gelirse ucuza bırakmanı sağlar. All-in, 2,5 BB'lik pot için 25 BB'yi riske atar ve çoğunlukla yalnızca seni yenen eller görür.",
+    "yanilgi": "Stack sığlaştı diye her açılışı all-in yapmak ya da iyi elle büyük açmak.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "t12",
+    "denetim": {
+     "tur": "acilis",
+     "poz": "BTN",
+     "el": "KTs"
+    }
+   },
+   {
+    "kimlik": "b4",
+    "tip": "secmeli",
     "zorluk": 3,
-    "soru": "Küçük açılışın bir bedeli vardır: blind'lere daha iyi fiyat verir.",
-    "dogru": true,
-    "neden": "Daha küçük açılışa karşı call etmek daha ucuzdur; blind'ler daha sık devam eder.",
-    "yanilgi": "Küçük açılışın hiçbir sakıncası olmadığını sanmak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a8",
-    "tip": "secmeli",
-    "zorluk": 4,
-    "soru": "Hangi elle açtığına göre açılış boyutunu değiştirmenin sakıncası nedir?",
+    "soru": "Masada herkes 2,2 BB açıyor. CO'dasın, 50 BB, herkes sana kadar fold etti. Elin A♠A♦. Açılışın?",
     "secenekler": [
-     "Boyut elini ele verir; dikkatli rakipler bunu okuyabilir",
-     "Sakıncası yoktur",
-     "Kurallara aykırıdır"
+     "2,2 BB",
+     "4 BB, çünkü elim güçlü",
+     "Limp, tuzak kurmak için"
     ],
     "dogru": 0,
-    "neden": "Aynı boyut bütün açılış aralığını saklar.",
-    "yanilgi": "Güçlü elde büyük, zayıf elde küçük açmanın fark edilmeyeceğini sanmak.",
+    "neden": "Her elle aynı boyut aralığını saklar. AA ile büyük açmak dikkatli rakiplere elini söyler; limp ise blind'lere bedava bakış verir ve potu küçük tutar.",
+    "yanilgi": "Güçlü elle büyük açmak; rakipler bunu kısa sürede okur.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a9",
-    "tip": "sayi",
-    "zorluk": 4,
-    "soru": "3 BB yerine 2,2 BB ile açarsan, her açılışta kaç BB daha az riske atarsın? (bir ondalık basamak)",
-    "dogru": 0.8,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "3 − 2,2 = 0,8 BB.",
-    "yanilgi": "Blind'leri de farka katmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "toplam",
-     "terimler": [
-      3,
-      -2.2
-     ]
-    }
+    "kimlik": "b5",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Masadaki bir oyuncu çoğu elinde 2,2 BB, bazı ellerinde 3,5 BB açıyor. Son bir saatte 3,5 BB açtığı iki elde de showdown'da AA ve KK gösterdi. Şimdi 3,5 BB açtı; sen BB'desin. Ne çıkarırsın?",
+    "secenekler": [
+     "Bu boyut büyük ihtimalle güçlü bir el demek; savunmamı belirgin biçimde daraltırım",
+     "Büyük açılış her zaman blöftür; geniş savunurum",
+     "Boyut bir şey söylemez; her zamanki gibi savunurum"
+    ],
+    "dogru": 0,
+    "neden": "Boyutu elle değiştiren oyuncu aralığını açık eder. Bu bir sömürü fırsatıdır: güçlü boyuta karşı dar savun, küçük boyutuna karşı daha geniş savun ya da 3-bet yap.",
+    "yanilgi": "Rakibin boyut alışkanlığını görmezden gelmek.",
+    "dogrulamaGerekli": true
    },
    {
-    "kimlik": "a10",
-    "tip": "dogruYanlis",
-    "zorluk": 5,
-    "soru": "Stack sığlaştıkça aynı BB'lik açılış, stack'in daha büyük bir payı olur.",
-    "dogru": true,
-    "neden": "100 BB'de 2,2 BB stack'in %2,2'si, 25 BB'de %8,8'idir.",
-    "yanilgi": "Açılışın maliyetini stack'ten bağımsız düşünmek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "oranYuzde",
-     "terimler": [
-      2.2,
-      25
+    "kimlik": "b6",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante, 15 BB. BTN'desin, herkes sana kadar fold etti. Elin A♠A♦. Hamlen?",
+    "secenekler": [
+     "Min-raise (2 BB)",
+     "3 BB'ye aç",
+     "All-in"
+    ],
+    "dogru": 0,
+    "kabulEdilebilir": [
+     2
+    ],
+    "neden": "15 BB'de açılış boyutu min-raise'e iner. Çok güçlü ellerle min-raise, rakiplere 3-bet ya da all-in yapma alanı bırakır. All-in de kârlıdır ama çoğunlukla yalnızca blind'leri alır.",
+    "yanilgi": "Kısa stack'te 3 BB açıp stack'in beşte birini tek açılışa koymak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "b7",
+    "tip": "eslestirme",
+    "zorluk": 4,
+    "soru": "Durumu yaygın açılış boyutuyla eşleştir.",
+    "secenekler": [
+     [
+      "Ante'li masa, 40 BB, herkes fold etti",
+      "2–2,3 BB"
      ],
-     "iddia": 8.8
-    }
+     [
+      "15 BB, açılış yapacaksın",
+      "Min-raise (2 BB)"
+     ],
+     [
+      "Blind'lerin hemen her açılışı call ettiği pasif bir masa",
+      "Bütün aralık için biraz büyük, 2,5–3 BB"
+     ],
+     [
+      "Önünde iki oyuncu limp etti",
+      "Normal açılışa her limper için yaklaşık 1 BB ekle"
+     ]
+    ],
+    "neden": "Boyutu el değil durum değiştirir: stack, masa eğilimi ve pottaki para. Bunlar başlangıç noktasıdır, kesin değerler değildir.",
+    "yanilgi": "Boyutu elin gücüne göre seçmek.",
+    "dogrulamaGerekli": true
    },
    {
-    "kimlik": "a11",
+    "kimlik": "b8",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Elin güçlüyse daha büyük, zayıfsa daha küçük açmak daha çok kazandırır; çoğu rakip bunu fark etmez.",
+    "dogru": false,
+    "neden": "Boyut bilgi taşır. Düzenli oyuncular bunu çabuk okur; güçlü elinde büyük açılışına fold ederler, küçük açılışına 3-bet yaparlar. Aynı boyut bu bilgiyi saklar.",
+    "yanilgi": "\"Kimse boyutuma bakmıyor\" diye düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "b9",
     "tip": "secmeli",
     "zorluk": 5,
-    "soru": "Hangisi turnuvada 2–2,3 BB'lik açılışın yaygın olmasının bir nedeni DEĞİLDİR?",
+    "soru": "Canlı bir turnuvada blind'lerdeki oyuncular 2,2 BB'lik açılışların neredeyse hepsine call ediyor ve flop'tan sonra pasif oynuyor. Açılış boyutunu nasıl ayarlarsın?",
     "secenekler": [
-     "Kuralların turnuvada daha büyük açılışa izin vermemesi",
-     "Ante'li potu daha az riskle almaya çalışmak",
-     "Stack'lerin cash game'e göre sığ olması"
+     "Bütün açılış aralığım için boyutu biraz büyütürüm, örneğin 2,5–3 BB",
+     "Yalnızca güçlü ellerimde büyütürüm",
+     "Boyutu daha da küçültürüm",
+     "Hiç açmam, yalnızca limp ederim"
     ],
     "dogru": 0,
-    "neden": "Daha büyük açılış kurallara uygundur; küçük boyut bir strateji tercihidir.",
-    "yanilgi": "Bir strateji tercihini kural sanmak.",
-    "dogrulamaGerekli": false
+    "neden": "Call eden ve postflop zayıf oynayan rakiplere karşı potu preflop'ta büyütmek, değerli ellerinden daha çok kazandırır; aralığın tamamında büyütürsen elini de saklarsın. Ayrıntısı “Açılış boyutu ileri” dersinde.",
+    "yanilgi": "Boyutu yalnızca güçlü ellerde büyütüp elini ele vermek.",
+    "dogrulamaGerekli": true
    }
   ]
  },
  "t3-d4": {
   "anlatim": [
-   "Steal (blind çalma), geç pozisyondan, asıl amacı blind'leri fold ettirmek olan açılıştır. Kimse call etmezse el başında potta ne varsa alırsın: ante'siz masada 1,5 BB, BB ante 1 BB ile 2,5 BB.",
-   "Çalmanın kâra geçmesi için rakiplerin ne sıklıkla fold etmesi gerektiğini hesaplayabilirsin. En kötü durumu varsay: call edildiğinde hiç kazanmıyorsun. O zaman başabaş fold oranı = risk / (risk + pot). 2,2 BB ile açarken ante'siz potta 2,2 / (2,2 + 1,5) ≈ %59,5, ante'li potta 2,2 / (2,2 + 2,5) ≈ %46,8 gerekir. Ante, aynı çalma için gereken fold oranını belirgin biçimde düşürür.",
-   "Gerçekte call edildiğinde de bazen kazanırsın; bu yüzden gereken fold oranı genellikle bundan da düşüktür. Bu hesap, çalmanın neden ante'li potta daha cazip olduğunu gösterir; hangi ellerle çalınacağını göstermez.",
-   "Blind'ler sıkı oynuyorsa çalma girişimleri daha sık işe yarar; blind'ler sık savunuyorsa daha az. Bu, aralığın kenarındaki elleri etkiler."
+   "Kural: ante'li potta geç pozisyondan (CO, BTN) geniş aç; ne kadar geniş açacağını blind'lerde oturan oyuncular belirler. Asıl amacı blind'leri fold ettirmek olan bu açılışa steal (blind çalma) denir.",
+   "Neden: 2,2 BB riske atarak potta duran 2,5 BB'yi hedeflersin; blind'ler yarıdan biraz az fold etse bile tek başına çalma kâra geçer (2,2 / (2,2 + 2,5) ≈ %47). Call edildiğinde de kartlarınla kazanma şansın vardır ve çoğunlukla pozisyondasındır. Ante'siz masada aynı açılış yalnızca 1,5 BB'yi hedefler; ante bu yüzden aralıkları genişletir.",
+   "Ne zaman bozulur, yani blind'lere göre ayar: blind'ler sıkıysa ve çok fold ediyorsa daha geniş aç. Sık 3-bet yapan agresif bir blind varsa biraz daralt ve 3-bet'e devam edebileceğin elleri tercih et. Blind'lerde 10–15 BB'lik kısa bir stack varsa, onun all-in'ine call edebileceğin ellerle aç; aç-fold edeceğin zayıf eller pahalıya gelir. Her eli call eden ama postflop pasif bir blind'e karşı saf çalma ellerini azalt, top pair yapan yüksek kartlı elleri çoğalt. Arkanda (CO'dayken BTN'de) agresif bir oyuncu varsa CO'dan açılışın da daralır.",
+   "Masada örnek: BTN'desin, 35 BB, blind'ler sıkı: J♠8♠ gibi oynanabilir bir eli rahatça açarsın. Aynı durumda BB'de 11 BB'lik ve son ellerde iki kez all-in yapmış bir oyuncu varsa, Q♣5♦ gibi açıp all-in gelince fold edeceğin bir eli bırakırsın."
   ],
   "terimler": [
    "Steal (blind çalma)",
-   "Başabaş noktası",
    "Ante",
-   "Geç pozisyon"
+   "Geç pozisyon",
+   "Resteal",
+   "3-bet"
   ],
   "alistirmalar": [
    {
-    "kimlik": "a1",
+    "kimlik": "b1",
     "tip": "dogruYanlis",
     "zorluk": 1,
-    "soru": "Steal, geç pozisyondan asıl amacı blind'leri fold ettirmek olan açılıştır.",
+    "soru": "Steal, geç pozisyondan, asıl amacı blind'leri fold ettirmek olan açılıştır.",
     "dogru": true,
-    "neden": "Çalma girişimi el başındaki potu hemen almayı hedefler.",
-    "yanilgi": "Her açılışı çalma sanmak.",
+    "neden": "Çalma açılışı el başındaki ölü parayı hemen almayı hedefler; call edilirse el pozisyonda oynanır.",
+    "yanilgi": "Her açılışı value açılışı sanmak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 1,
-    "soru": "BB ante 1 BB. Herkes fold ederse çalan oyuncu kaç BB'lik pot kazanır?",
-    "dogru": 2.5,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "0,5 + 1 + 1 = 2,5 BB.",
-    "yanilgi": "Ante'yi unutmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1
-    }
-   },
-   {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "Ante'siz masada herkes fold ederse çalan oyuncu kaç BB'lik pot kazanır?",
-    "dogru": 1.5,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "0,5 + 1 = 1,5 BB.",
-    "yanilgi": "Kendi açılışını kazanca katmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "toplam",
-     "terimler": [
-      0.5,
-      1
-     ]
-    }
-   },
-   {
-    "kimlik": "a4",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "BB ante 1 BB. 2,2 BB'lik çalma için başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 46.8,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "2,2 / (2,2 + 2,5) = 2,2 / 4,7 ≈ %46,8.",
-    "yanilgi": "Paydaya yalnızca potu koyup %88 bulmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 2.2,
-     "pot": 2.5
-    }
-   },
-   {
-    "kimlik": "a5",
-    "tip": "sayi",
-    "zorluk": 3,
-    "soru": "Ante'siz masada aynı 2,2 BB'lik çalma için başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 59.5,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "2,2 / (2,2 + 1,5) = 2,2 / 3,7 ≈ %59,5.",
-    "yanilgi": "Ante'li potla hesaplamak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 2.2,
-     "pot": 1.5
-    }
-   },
-   {
-    "kimlik": "a6",
+    "kimlik": "b2",
     "tip": "secmeli",
-    "zorluk": 3,
-    "soru": "Ante çalmayı nasıl etkiler?",
+    "zorluk": 2,
+    "soru": "Ante'li potta geç pozisyondan çalmak neden ante'siz potta çalmaktan daha kârlıdır?",
     "secenekler": [
-     "Pot büyüdüğü için aynı çalma daha az fold'la kâra geçer",
-     "Etkilemez",
-     "Ante bahse sayıldığı için çalmayı zorlaştırır"
+     "Aynı riskle daha büyük bir ölü paraya oynarsın; daha az fold yeterli olur",
+     "Ante blind'leri daha agresif yapar",
+     "Ante açılışın bahsine sayılır",
+     "Fark yoktur"
     ],
     "dogru": 0,
-    "neden": "Kazanılacak pot büyür, risk aynı kalır; başabaş fold oranı düşer.",
-    "yanilgi": "Ante'yi bahse saymak.",
+    "neden": "2,2 BB'lik açılış ante'siz masada 1,5 BB'yi, ante'li masada 2,5 BB'yi hedefler. Risk aynı, ödül daha büyük.",
+    "yanilgi": "Ante'yi küçük bir ayrıntı sayıp çalma aralığını değiştirmemek.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a7",
+    "kimlik": "b3",
     "tip": "spot",
     "zorluk": 3,
-    "soru": "Butondasın, 35 BB, herkes sana kadar fold etti. Blind'lerdeki oyuncular sıkı oynuyor (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack: 3-bet/fold ve resteal” ünitesinde). Hamlen?",
+    "soru": "Turnuva, BB ante, 35 BB. Butondasın, herkes sana kadar fold etti. Blind'lerdeki oyuncular sıkı oynuyor. Hamlen?",
     "secenekler": [
      "Fold",
      "2,1 BB'ye aç",
      "All-in"
     ],
     "dogru": 1,
-    "neden": "J8s butonun çalışma aralığında; ante'li pot ve sıkı blind'ler çalmayı cazip yapar. All-in, 2,5 BB'lik pot için 35 BB'yi gereksiz yere riske atar.",
+    "neden": "J8s butonun açılış aralığında; ante'li pot ve sıkı blind'ler çalmayı cazip yapar. All-in, 2,5 BB'lik pot için 35 BB'yi gereksiz yere riske atar.",
     "yanilgi": "Ante'li potu küçümseyip fold etmek ya da çalmayı all-in ile yapmak.",
     "dogrulamaGerekli": false,
+    "spotKimlik": "t24",
     "denetim": {
      "tur": "acilis",
      "poz": "BTN",
      "el": "J8s"
-    },
-    "spotKimlik": "t24"
-   },
-   {
-    "kimlik": "a8",
-    "tip": "sayi",
-    "zorluk": 4,
-    "soru": "BB ante 1 BB. 2,1 BB'lik çalma için başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 45.7,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "2,1 / (2,1 + 2,5) = 2,1 / 4,6 ≈ %45,7.",
-    "yanilgi": "Risk ile potu yer değiştirmek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 2.1,
-     "pot": 2.5
     }
    },
    {
-    "kimlik": "a9",
-    "tip": "dogruYanlis",
-    "zorluk": 4,
-    "soru": "Başabaş fold oranı hesabı, call edildiğinde hiç kazanmadığını varsayar; bu yüzden gerçekte gereken fold oranı genellikle daha düşüktür.",
-    "dogru": true,
-    "neden": "Call edildiğinde de bazen en iyi eli yaparsın; bu kazanç fold'a olan ihtiyacı azaltır.",
-    "yanilgi": "Hesabı her durumda kesin eşik sanmak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a10",
-    "tip": "sayi",
-    "zorluk": 5,
-    "soru": "BB ante 1 BB. 3 BB'lik çalma için başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 54.5,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "3 / (3 + 2,5) = 3 / 5,5 ≈ %54,5. 2,2 BB'lik çalmadan (≈ %46,8) yüksektir.",
-    "yanilgi": "Büyük açılışın daha az fold gerektirdiğini sanmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 3,
-     "pot": 2.5
-    }
-   },
-   {
-    "kimlik": "a11",
-    "tip": "secmeli",
-    "zorluk": 5,
-    "soru": "Blind'lerdeki oyuncular çok sık call ediyor. Butondan çalma girişimleri için hangisi doğrudur?",
+    "kimlik": "b4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante, 30 BB. Butondasın, herkes sana kadar fold etti. SB ve BB son bir saattir açılışlara neredeyse hiç savunma yapmadı. Elin T♣4♦; normalde butondan açmadığın bir el. Hamlen?",
     "secenekler": [
-     "Çalma girişimleri daha az işe yarar; aralığın kenarındaki zayıf eller daha az cazip olur",
-     "Daha çok elle çalmalısın",
-     "Rakiplerin savunma sıklığı çalmayı etkilemez"
+     "Fold",
+     "2,2 BB'ye aç",
+     "All-in"
+    ],
+    "dogru": 1,
+    "kabulEdilebilir": [
+     0
+    ],
+    "neden": "Çok sıkı blind'lere karşı açılışın çoğu zaman hemen kazanır; kartın neredeyse önemsizleşir. Aralığını bu oyunculara karşı normal çalışma aralığının dışına genişletmek kârlı bir sömürüdür. Savunma gelirse eli ucuza bırakırsın.",
+    "yanilgi": "Yalnızca \"aralık tablosunda var mı\" diye bakıp rakiplerin eğilimini görmezden gelmek.",
+    "dogrulamaGerekli": true,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "Tc4d",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "Blind'ler çok sıkı: açılışlara yalnızca güçlü ellerle devam ediyorlar."
+    }
+   },
+   {
+    "kimlik": "b5",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "BTN'desin, 35 BB. BB her açılışa sık 3-bet yapan agresif bir oyuncu. Açılış aralığını nasıl ayarlarsın?",
+    "secenekler": [
+     "Biraz daraltırım ve 3-bet'e devam edebileceğim elleri tercih ederim",
+     "Genişletirim; nasılsa ante var",
+     "Hiç açmam"
     ],
     "dogru": 0,
-    "neden": "Başabaş hesabı fold'a dayanır; fold azaldıkça zayıf ellerle çalmanın değeri azalır.",
-    "yanilgi": "Rakibe bakmadan hep aynı aralıkla çalmak.",
+    "neden": "Sık 3-bet'e karşı en zayıf çalmalar sık sık 2,2 BB kaybettirir. Aralığını, 3-bet'e call ya da 4-bet ile devam edebileceğin ellere kaydırırsın; hiç açmamak ise ante'li potu ona bırakır.",
+    "yanilgi": "Agresif bir blind'e karşı aynı geniş aralıkla açmaya devam etmek.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "b6",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Butondasın, 30 BB; herkes sana kadar fold etti. SB 40 BB, BB ise 11 BB ve son ellerde iki kez all-in yaptı. Elin Q♣5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,2 BB'ye aç",
+     "All-in"
+    ],
+    "dogru": 0,
+    "kabulEdilebilir": [
+     1
+    ],
+    "neden": "11 BB'lik BB açılışlarına sık all-in ile cevap veriyor ve Q5o ile bu all-in'e call edemezsin. Açıp fold etmek her seferinde 2,2 BB kaybettirir. Bu oyuncuya karşı all-in'ine call edebileceğin ellerle aç.",
+    "yanilgi": "Arkadaki kısa stack'in resteal gücünü hesaba katmadan aç-fold etmek.",
+    "dogrulamaGerekli": true,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "Qc5d",
+     "aksiyonlar": [],
+     "ante": 1,
+     "stacklar": {
+      "SB": 40,
+      "BB": 11
+     },
+     "rakipAraligi": "BB 11 BB ve açılışlara sık all-in yapıyor; geniş bir aralıkla resteal ediyor. SB sıkı."
+    }
+   },
+   {
+    "kimlik": "b7",
+    "tip": "eslestirme",
+    "zorluk": 4,
+    "soru": "Blind'lerdeki oyuncuyu, ona karşı çalma aralığındaki ayarla eşleştir.",
+    "secenekler": [
+     [
+      "Sıkı, çok fold eden",
+      "Daha geniş çal"
+     ],
+     [
+      "Sık 3-bet yapan agresif",
+      "Biraz daralt; 3-bet'e devam edebileceğin ellerle aç"
+     ],
+     [
+      "10–15 BB'lik kısa stack",
+      "All-in'ine call edebileceğin ellerle aç"
+     ],
+     [
+      "Her açılışı call eden ama postflop pasif",
+      "Saf çalma ellerini azalt, yüksek kartlı elleri çoğalt"
+     ]
+    ],
+    "neden": "Çalma aralığının genişliğini blind'lerin tepkisi belirler: ne kadar çok fold ediyorlarsa o kadar geniş, ne kadar çok savaşıyorlarsa o kadar değerli ellerle.",
+    "yanilgi": "Çalma aralığını yalnızca kendi koltuğuna göre seçmek.",
     "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "b8",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Blind'ler sık savunduğunda, zayıf ellerle yaptığın çalma açılışlarını artırmak daha kârlı olur.",
+    "dogru": false,
+    "neden": "Çalmanın kârı büyük ölçüde fold'dan gelir. Sık savunan blind'lere karşı zayıf eller pozisyonda bile zor bir el oynatır; değerli ellerle açıp postflop'ta kazanmak daha iyidir.",
+    "yanilgi": "\"Savunuyorlar, demek ki daha çok çalmalıyım\" diye düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "b9",
+    "tip": "spot",
+    "zorluk": 5,
+    "soru": "Turnuva, BB ante, 35 BB. CO'dasın, herkes sana kadar fold etti. BTN'deki oyuncu çok agresif ve CO açılışlarına sık 3-bet yapıyor; blind'ler sıkı. Elin K♥7♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,2 BB'ye aç",
+     "All-in"
+    ],
+    "dogru": 0,
+    "kabulEdilebilir": [
+     1
+    ],
+    "neden": "CO'dan çalarken yalnızca blind'leri değil BTN'yi de geçmen gerekir. Sık 3-bet yapan bir BTN, K7o gibi 3-bet'e devam edemeyeceğin elleri kârsız yapar. Blind'ler sıkı olsa da arkadaki agresif oyuncu aralığını daraltır.",
+    "yanilgi": "Yalnızca blind'lere bakıp arkadaki agresif BTN'yi unutmak.",
+    "dogrulamaGerekli": true,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "CO",
+     "heroEl": "Kh7d",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "BTN agresif: CO açılışlarına geniş bir aralıkla 3-bet yapıyor. Blind'ler sıkı."
+    }
    }
   ]
  },
  "t3-d5": {
   "anlatim": [
-   "Equity, elinin potu kazanma payıdır: kartlar sonuna kadar açılsaydı potun ne kadarını alacağını yüzdeyle söyler. %40 equity, aynı durum çok kez tekrarlansa potun ortalama %40'ını alacağın anlamına gelir; bölünen potlar yarım sayılır.",
-   "Bir bahsi call ederken gereken equity = ödeyeceğin miktar / (call öncesi pot + ödeyeceğin miktar). Bu orana pot odds da denir. Koyduğun blind ve ante artık potun parçasıdır; karar yalnızca ödeyeceğin ek miktara göre verilir. Bu eşik, sonrasında bahis olmayacağını varsayar.",
-   "Örnek: BB ante 1 BB. BTN 2,2 BB açtı, SB fold etti, BB'desin. Pot 2,2 + 0,5 + 1 + 1 = 4,7 BB; call için 1,2 BB ödersin: 1,2 / 5,9 ≈ %20,3. Ante'siz bir masada 2,5 BB'lik açılışa karşı aynı hesap %27,3'tür. Küçük açılış ve ante BB'ye çok iyi fiyat verir; bu yüzden turnuvada BB genellikle geniş savunur. Blind'deyken bir açılışa karşı elde kalmaya blind savunması denir.",
-   "Fiyat tek başına yetmez: BB postflop'ta çoğunlukla pozisyon dışındadır (OOP) ve equity'sinin bir kısmını kullanamaz. Ama eşik düşükken bu kayıp çoğu zaman tolere edilir: K4o, butonun çalışma aralığına karşı yaklaşık %41 equity taşır. Bu equity'ler projenin el değerlendiricisiyle çok sayıda rastgele dağıtım yapılarak (Monte Carlo yöntemi) hesaplandı; yaklaşıktır."
+   "Kural: BB ante'li potta geç pozisyonun küçük açılışına karşı BB'de çok geniş savun; erken pozisyonun açılışına karşı belirgin biçimde daralt. Geç pozisyona karşı fold ettiğin eller kopuk, düşük offsuit ellerdir; erken pozisyona karşı ayrıca zayıf offsuit as'ları ve papazları (domine olanları) bırakırsın.",
+   "Neden: fiyat çok iyidir. BTN 2,2 BB açtığında potta 4,7 BB vardır (2,2 + 0,5 + 1 + 1) ve sen yalnızca 1,2 BB eklersin; call'dan sonra 5,9 BB'lik pota yaklaşık beşte bir pay ödemiş olursun. Bu fiyat, pozisyon dışında oynamanın bedeline rağmen çok sayıda eli savunmaya değer yapar. Ama elin yeterliliği açanın aralığına bağlıdır: BTN'nin geniş aralığına karşı K4o çoğu zaman iyi durumdadır, UTG'nin dar aralığına karşı ise çoğu zaman domine olur (papazı yapsan da daha iyi bir papaza kaybedersin).",
+   "Ne zaman bozulur: açılış büyüdükçe (3 BB ve üstü) fiyat kötüleşir ve savunma daralır. SB de call ettiyse pot çok oyunculu olur; offsuit zayıf eller daha çok daralır, suited ve bağlantılı eller daha az. Stack kısaldıkça (15–20 BB ve altı) savunma call'dan all-in'e kayar; ayrıntısı “BB'de kısa stack: call, rejam ya da fold” dersinde. Suited ve bağlantılı eller, aynı yükseklikteki kopuk offsuit ellerden her zaman daha rahat savunulur.",
+   "Masada örnek: BTN 2,2 BB açtı, SB fold etti, 30 BB ile BB'desin, K♦4♣: call. Aynı el, UTG 2,2 BB açtıysa: fold."
   ],
   "terimler": [
-   "Equity",
-   "Pot odds",
    "Blind savunması",
    "OOP (pozisyon dışı)",
-   "Monte Carlo"
+   "Dominasyon",
+   "Equity",
+   "Pot odds"
   ],
   "alistirmalar": [
    {
-    "kimlik": "a1",
+    "kimlik": "b1",
     "tip": "dogruYanlis",
     "zorluk": 1,
-    "soru": "Equity, elinin kartlar sonuna kadar açılsaydı potu kazanma payıdır.",
-    "dogru": true,
-    "neden": "Equity yüzdeyle söylenir: uzun vadede potun ne kadarını alacağını gösterir.",
-    "yanilgi": "Equity'yi tek bir eli kesin kazanma ihtimali sanmak.",
+    "soru": "BB'de bir açılışa call etmeyi düşünürken, daha önce koyduğun blind'i ve ante'yi de ödediğin bedele katmalısın.",
+    "dogru": false,
+    "neden": "Blind ve ante artık potun parçasıdır; karar yalnızca ödeyeceğin ek miktara (2,2 BB'lik açılışa karşı 1,2 BB) göre verilir.",
+    "yanilgi": "\"Zaten 2 BB koydum\" diyerek ya her eli savunmak ya da koyduğunu kayıp sayıp fiyatı yanlış okumak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
-    "tip": "sayi",
-    "zorluk": 1,
-    "soru": "BB ante 1 BB. BTN 2,2 BB açtı, SB fold etti. BB'desin. Potta kaç BB var?",
-    "dogru": 4.7,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "2,2 + 0,5 + 1 + 1 (ante) = 4,7 BB.",
-    "yanilgi": "Ante'yi ya da fold eden SB'nin 0,5 BB'sini unutmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1,
-     "ekler": [
-      2.2
-     ]
-    }
-   },
-   {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "Aynı durumda call etmek için kaç BB daha koyarsın?",
-    "dogru": 1.2,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "2,2 − 1 = 1,2 BB. Ante bahse sayılmaz.",
-    "yanilgi": "Ante'yi de düşüp 0,2 BB demek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "toplam",
-     "terimler": [
-      2.2,
-      -1
-     ]
-    }
-   },
-   {
-    "kimlik": "a4",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "Aynı durumda call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 20.3,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "1,2 / (4,7 + 1,2) = 1,2 / 5,9 ≈ %20,3.",
-    "yanilgi": "1,2'yi 4,7'ye bölüp %25,5 bulmak; paydaya ödeyeceğin miktar da girer.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "gerekenEquity",
-     "call": 1.2,
-     "pot": 4.7
-    }
-   },
-   {
-    "kimlik": "a5",
+    "kimlik": "b2",
     "tip": "secmeli",
-    "zorluk": 3,
-    "soru": "Call için gereken equity'nin formülü hangisidir?",
+    "zorluk": 2,
+    "soru": "Turnuvada BB, aynı açılışa karşı cash game'e göre neden genellikle daha geniş savunur?",
     "secenekler": [
-     "ödenecek / (call öncesi pot + ödenecek)",
-     "ödenecek / call öncesi pot",
-     "call öncesi pot / ödenecek",
-     "(call öncesi pot + ödenecek) / ödenecek"
+     "Ante ve küçük açılış boyutu fiyatı çok iyi yapar",
+     "Turnuvada pozisyon önemsizdir",
+     "BB'nin kartları daha iyidir",
+     "Turnuvada açanlar hep blöf yapar"
     ],
     "dogru": 0,
-    "neden": "Ödediğin miktarın, call sonrası oluşacak pota oranıdır.",
-    "yanilgi": "Paydaya yalnızca call öncesi potu koymak.",
+    "neden": "Ante potu büyütür, küçük açılış call'u ucuzlatır; ödenen pay küçüldükçe daha çok el savunmaya değer.",
+    "yanilgi": "Cash game'deki BB savunma aralığını turnuvaya aynen taşımak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a6",
-    "tip": "sayi",
-    "zorluk": 3,
-    "soru": "BB ante 1 BB. CO 2 BB'ye açtı (min-raise), diğerleri fold etti. BB'de call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 18.2,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "Pot 2 + 0,5 + 1 + 1 = 4,5 BB; 1 BB ödersin: 1 / 5,5 ≈ %18,2.",
-    "yanilgi": "Ante'yi pota katmamak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "gerekenEquity",
-     "call": 1,
-     "pot": 4.5
-    }
-   },
-   {
-    "kimlik": "a7",
-    "tip": "dogruYanlis",
-    "zorluk": 3,
-    "soru": "BB'de call ederken koyduğun blind'i ve ante'yi de ödediğin bedele katmalısın.",
-    "dogru": false,
-    "neden": "Blind ve ante artık potun parçasıdır; karar yalnızca ödeyeceğin ek miktara göre verilir.",
-    "yanilgi": "\"Zaten koydum\" diye fiyatı yanlış hesaplamak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a8",
-    "tip": "secmeli",
-    "zorluk": 4,
-    "soru": "K4o'nun butonun çalışma aralığına karşı ham equity'si yaklaşık kaçtır?",
-    "secenekler": [
-     "%21",
-     "%31",
-     "%41",
-     "%51"
-    ],
-    "dogru": 2,
-    "neden": "Monte Carlo hesabıyla yaklaşık %41.",
-    "yanilgi": "Zayıf kicker'lı elin geniş aralığa karşı çok geride olduğunu sanmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "equityAraliga",
-     "el": "K4o",
-     "poz": "BTN",
-     "yaklasik": 41
-    }
-   },
-   {
-    "kimlik": "a9",
+    "kimlik": "b3",
     "tip": "spot",
-    "zorluk": 4,
-    "soru": "BB ante 1 BB. Buton 2,2 BB açtı (geniş açan bir oyuncu), SB fold etti. BB'desin, 30 BB (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack: 3-bet/fold ve resteal” ünitesinde). Hamlen?",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante, 30 BB. BTN 2,2 BB açtı; geniş açan bir oyuncu. SB fold etti. BB'desin. Hamlen?",
     "secenekler": [
      "Fold",
      "Call (1,2 BB daha)",
      "All-in (30 BB)"
     ],
     "dogru": 1,
-    "neden": "Gereken equity %20,3; K4o butonun geniş aralığına karşı yaklaşık %41. Pozisyon dışında equity'nin bir kısmını kaybetsen de eşik rahatça geçilir. All-in ise 4,7 BB'lik pot için 30 BB'yi riske atar.",
-    "yanilgi": "Offsuit ve zayıf kicker'lı diye iyi fiyatta fold etmek.",
+    "neden": "BTN'nin geniş aralığına karşı K4o çoğu zaman yeterli payı taşır ve fiyat çok iyidir: 4,7 BB'lik pota 1,2 BB eklersin. Pozisyon dışında oynamanın bedeline rağmen call kârlıdır. All-in ise küçük bir pot için 30 BB'yi riske atar.",
+    "yanilgi": "Offsuit papazı \"zayıf\" diye her açana karşı fold etmek.",
     "dogrulamaGerekli": false,
+    "spotKimlik": "t25",
     "denetim": {
      "tur": "equityAraliga",
      "el": "K4o",
      "poz": "BTN",
      "yaklasik": 41
-    },
-    "spotKimlik": "t25"
+    }
    },
    {
-    "kimlik": "a10",
-    "tip": "secmeli",
-    "zorluk": 5,
-    "soru": "Ante'siz masada 2,5 BB'lik açılışa karşı BB'nin gereken equity'si %27,3; ante'li turnuvada 2,2 BB'lik açılışa karşı %20,3. Bu farkın BB savunmasına etkisi nedir?",
+    "kimlik": "b4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante, 40 BB. UTG 2,2 BB açtı, herkes fold etti. BB'desin, elin K♦4♣. Hamlen?",
     "secenekler": [
-     "Turnuvada BB, aynı açana karşı genellikle daha geniş savunabilir",
-     "Turnuvada BB daha dar savunmalıdır",
-     "Fiyatın savunmaya etkisi yoktur"
+     "Fold",
+     "Call (1,2 BB daha)",
+     "3-bet 9 BB"
     ],
     "dogru": 0,
-    "neden": "Eşik düştükçe daha çok el eşiği geçer.",
-    "yanilgi": "Fiyatın savunma aralığını etkilemediğini sanmak.",
+    "neden": "Fiyat aynı, ama UTG'nin dar aralığında papazlar çoğunlukla daha iyi kicker'lıdır: papaz yaptığında da sık sık kaybedersin, papaz yapmadığında elin hiçbir şey değildir. Butona karşı call ettiğin el, UTG'ye karşı fold'dur.",
+    "yanilgi": "Fiyat iyi diye açanın koltuğuna bakmadan savunmak.",
+    "dogrulamaGerekli": false,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BB",
+     "heroEl": "Kd4c",
+     "aksiyonlar": [
+      "UTG r2.2",
+      "HJ f",
+      "CO f",
+      "BTN f",
+      "SB f"
+     ],
+     "ante": 1,
+     "rakipAraligi": "UTG'nin açılış aralığı dar: orta ve üst çiftler, güçlü as'lar ve papazlar, suited broadway'ler."
+    }
+   },
+   {
+    "kimlik": "b5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante, 35 BB. CO 2 BB'ye açtı (min-raise), BTN ve SB fold etti. BB'desin, elin Q♠6♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (1 BB daha)",
+     "3-bet 8 BB"
+    ],
+    "dogru": 1,
+    "neden": "Min-raise'e karşı 4,5 BB'lik pota yalnızca 1 BB eklersin. CO'nun orta genişlikteki aralığına karşı Q6o bu fiyatta savunulur; ıskaladığında ucuza bırakırsın.",
+    "yanilgi": "\"Offsuit, pozisyon dışı\" deyip çok iyi fiyatı geri çevirmek.",
+    "dogrulamaGerekli": false,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BB",
+     "heroEl": "Qs6d",
+     "aksiyonlar": [
+      "CO r2",
+      "BTN f",
+      "SB f"
+     ],
+     "ante": 1,
+     "rakipAraligi": "CO'nun açılış aralığı: orta genişlikte; çiftler, as'lı eller, broadway'ler ve suited eller."
+    }
+   },
+   {
+    "kimlik": "b6",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "BTN'nin 2,2 BB'lik açılışına karşı (SB fold etti, 30 BB) BB'deki eli kararla eşleştir.",
+    "secenekler": [
+     [
+      "8♥7♥",
+      "Call"
+     ],
+     [
+      "K♦4♣",
+      "Call"
+     ],
+     [
+      "7♣2♦",
+      "Fold"
+     ],
+     [
+      "A♠Q♠",
+      "3-bet"
+     ]
+    ],
+    "neden": "Suited bağlantılı eller ve geniş aralığa karşı iyi duran yüksek kartlar savunulur; kopuk düşük offsuit eller fold edilir; çok güçlü eller pozisyon dışında potu büyütmek için 3-bet yapılır.",
+    "yanilgi": "BB'de yalnızca \"çift ya da as\" savunmak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "b7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante, 30 BB. BTN 3,5 BB açtı (bu oyuncu genellikle 2,2 BB açıyor), SB fold etti. BB'desin, elin J♣5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (2,5 BB daha)",
+     "All-in"
+    ],
+    "dogru": 0,
+    "neden": "Büyük açılış fiyatı kötüleştirir: 2,5 BB ödeyerek savunmak, 1,2 BB ödemek kadar ucuz değildir. Üstelik boyutunu değiştiren bu oyuncunun aralığı muhtemelen güçlüdür. J5o bu fiyata savunulmaz.",
+    "yanilgi": "Her açılışa karşı aynı genişlikte savunmak.",
+    "dogrulamaGerekli": false,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Jc5d",
+     "aksiyonlar": [
+      "BTN r3.5",
+      "SB f"
+     ],
+     "ante": 1,
+     "rakipAraligi": "BTN genellikle 2,2 BB açıyor; bu elde 3,5 BB açtı. Büyük açılışı güçlü bir aralığa işaret ediyor olabilir."
+    }
+   },
+   {
+    "kimlik": "b8",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "BTN açtı ve SB call etti. BB'de savunma aralığın, yalnızca BTN'nin açtığı duruma göre offsuit zayıf ellerde daha çok, suited ve bağlantılı ellerde daha az daralır.",
+    "dogru": true,
+    "neden": "Çok oyunculu potta tek çift daha az kazanır; floş ve kent yapabilen eller değer korur. Fiyat daha da iyileşse de offsuit kopuk ellerin oynanabilirliği düşer.",
+    "yanilgi": "Çok oyunculu potta fiyat iyileşti diye her eli savunmak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a11",
-    "tip": "dogruYanlis",
+    "kimlik": "b9",
+    "tip": "spot",
     "zorluk": 5,
-    "soru": "96s'in CO'nun çalışma aralığına karşı yaklaşık %36 equity'si, CO'nun 2 BB'lik açılışına karşı ante'li fiyatın gerektirdiği %18,2'yi rahatça geçer.",
-    "dogru": true,
-    "neden": "Monte Carlo hesabıyla 96s CO aralığına karşı yaklaşık %36 equity taşır; eşik %18,2.",
-    "yanilgi": "Pozisyon dışında equity kaybını eşiği aşan farktan büyük sanmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "equityAraliga",
-     "el": "96s",
-     "poz": "CO",
-     "yaklasik": 36
+    "soru": "Turnuva, BB ante. BTN 2,2 BB açtı, SB fold etti. BB'desin, 14 BB'n var. Elin A♦6♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (1,2 BB daha)",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": [
+     1
+    ],
+    "neden": "14 BB'de call, pozisyon dışında zor bir flop ve az kalan stack bırakır. All-in, BTN'nin geniş açılışlarının çoğunu fold ettirir ve call edildiğinde A6o hâlâ makul durumdadır. Kısa stack'te savunma all-in'e kayar.",
+    "yanilgi": "Kısa stack'te de derin stack'teki gibi call ile savunmak.",
+    "dogrulamaGerekli": true,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 14,
+     "heroPoz": "BB",
+     "heroEl": "Ad6c",
+     "aksiyonlar": [
+      "BTN r2.2",
+      "SB f"
+     ],
+     "ante": 1,
+     "rakipAraligi": "BTN geniş açıyor; aynı derinlikte. Açılışlarının büyük kısmı all-in'e devam edemez."
     }
    }
   ]
@@ -1065,23 +1079,20 @@
     }
    },
    {
-    "kimlik": "a4",
-    "tip": "sayi",
+    "kimlik": "a12",
+    "tip": "secmeli",
     "zorluk": 2,
-    "soru": "Aynı elde CO, 3-bet'i call etmek için kaç BB ekler?",
-    "dogru": 5,
-    "tolerans": 0,
-    "birim": "BB",
-    "neden": "7 − 2 = 5 BB.",
-    "yanilgi": "7 BB'nin tamamını eklemek.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "toplam",
-     "terimler": [
-      7,
-      -2
-     ]
-    }
+    "soru": "Derin stack (60 BB). BTN açtı, SB'desin ve elin A♠5♠. 3-bet yapmayı düşünüyorsun. Bu 3-bet hangi türdür ve neden bu el iyi bir seçimdir?",
+    "secenekler": [
+     "Blöf 3-bet: call edilirse oynanabilir ve elindeki as rakibin AA ve AK gibi en güçlü ellerini azaltır",
+     "Value 3-bet: A5s rakibin devam edeceği ellerin çoğundan güçlüdür",
+     "Hiçbiri: A5s ile 3-bet yapılmaz",
+     "Value 3-bet: suited olduğu için"
+    ],
+    "dogru": 0,
+    "neden": "A5s, rakibin 3-bet'e devam edeceği ellerin çoğuna karşı geridedir; bu yüzden value değildir. Ama call edildiğinde floş ve kent yapabilir, elindeki as da rakibin as'lı güçlü ellerini bloklar. İyi blöf 3-bet adayının iki özelliği budur.",
+    "yanilgi": "Suited olduğu için A5s'yi value eli sanmak ya da blöf 3-bet için en zayıf elleri seçmek.",
+    "dogrulamaGerekli": false
    },
    {
     "kimlik": "a5",
@@ -1143,7 +1154,7 @@
      "3-bet 7 BB"
     ],
     "dogru": 1,
-    "neden": "Gereken equity yaklaşık %18,2; 96s CO aralığına karşı yaklaşık %36 equity taşır ve oynanabilir bir eldir: call. 3-bet bu eli pozisyon dışında büyük bir potta oynatır.",
+    "neden": "BB ante'li min-raise'e karşı 4,5 BB'lik pota yalnızca 1 BB eklersin; 96s CO'nun aralığına karşı bu fiyatta rahatça savunulur ve oynanabilir bir eldir. 3-bet ise bu eli pozisyon dışında büyük bir potta oynatır.",
     "yanilgi": "İyi fiyatı görmeyip fold etmek ya da her savunmayı 3-bet'le yapmak.",
     "dogrulamaGerekli": false,
     "denetim": {
@@ -1198,78 +1209,56 @@
  },
  "t3-k": {
   "anlatim": [
-   "Bu kontrol, ünitenin altı dersinden karışık sorular içerir. Aksi yazılmadıkça BB ante 1 BB, açılış 2,2 BB ve masa 6 kişiliktir. Açılış aralıkları Cheers'ın yaklaşık çalışma aralıklarıdır; solver çıktısı değildir. Equity değerleri Monte Carlo ile hesaplandı ve yaklaşıktır."
+   "Bu kontrol, ünitenin altı dersinden karışık sorular içerir: erken aşama planı, açılış aralığı ve boyutu, ante'li potta çalma, BB savunması ve 3-bet. Aksi yazılmadıkça BB ante 1 BB'dir."
   ],
   "terimler": [],
   "alistirmalar": [
    {
-    "kimlik": "a1",
+    "kimlik": "b1",
     "tip": "dogruYanlis",
     "zorluk": 1,
-    "soru": "Turnuvada 2 ile 2,3 BB arası açılış yaygındır.",
+    "soru": "Derin stack'te spekülatif elleri en iyi pozisyonda ve rakibin de derin olduğu potlarda oynarsın.",
     "dogru": true,
-    "neden": "Ante'li potu daha az riskle almak için küçük açılış tercih edilir.",
-    "yanilgi": "Cash game boyutunu turnuvaya taşımak.",
+    "neden": "Bu eller seyrek ama büyük potlardan kazanır; bunun için hem kontrol (pozisyon) hem de rakipte alınacak chip gerekir.",
+    "yanilgi": "Spekülatif eli her koşulda oynamak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
-    "tip": "sayi",
+    "kimlik": "b2",
+    "tip": "spot",
     "zorluk": 2,
-    "soru": "BTN 2,3 BB'ye açtı, blind'ler henüz konuşmadı. Potta kaç BB var?",
-    "dogru": 4.8,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "0,5 + 1 + 1 + 2,3 = 4,8 BB.",
-    "yanilgi": "Ante'yi unutmak.",
+    "soru": "Turnuvanın ilk seviyesi, stack'ler 150 BB, ante yok. UTG 2,5 BB açtı, sana kadar herkes fold etti. Butondasın. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 8 BB"
+    ],
+    "dogru": 1,
+    "neden": "Stack'ler çok derin; pozisyonda call, set yaptığında büyük pot kazanma şansı verir. 3-bet ise UTG'nin güçlü aralığına karşı elini blöfe çevirir.",
+    "yanilgi": "Küçük çifti derin stack'te fold etmek ya da 3-bet'le büyük pota sokmak.",
     "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
-     "ante": 1,
-     "ekler": [
-      2.3
-     ]
-    }
+    "spotKimlik": "t14"
    },
    {
-    "kimlik": "a3",
-    "tip": "sayi",
-    "zorluk": 2,
-    "soru": "2,3 BB'lik çalma için başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 47.9,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "2,3 / (2,3 + 2,5) = 2,3 / 4,8 ≈ %47,9.",
-    "yanilgi": "Paydaya yalnızca potu koymak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 2.3,
-     "pot": 2.5
-    }
-   },
-   {
-    "kimlik": "a4",
+    "kimlik": "b3",
     "tip": "secmeli",
     "zorluk": 2,
-    "soru": "Hangisi BTN'de açılır ama UTG'de fold edilir?",
+    "soru": "Hangisi CO'da açılır ama UTG'de fold edilir?",
     "secenekler": [
-     "KK",
-     "K9o",
+     "AA",
+     "A9o",
      "72o",
      "AKs"
     ],
     "dogru": 1,
-    "neden": "K9o yalnızca BTN aralığında; KK ve AKs iki koltukta da açılır, 72o ikisinde de fold.",
+    "neden": "AA ve AKs her koltukta açılır, 72o hiçbirinde. A9o UTG için fazla zayıftır ama CO'da arkada üç oyuncu kaldığında açılır.",
     "yanilgi": "Bir elin her koltukta aynı kararı gerektirdiğini sanmak.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "kosulluSec",
      "kosul": [
       [
-       "BTN",
+       "CO",
        "ac"
       ],
       [
@@ -1280,266 +1269,302 @@
     }
    },
    {
-    "kimlik": "a5",
-    "tip": "sayi",
+    "kimlik": "b4",
+    "tip": "secmeli",
     "zorluk": 3,
-    "soru": "BTN 2,3 BB açtı, SB fold etti. BB'de call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 21.3,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "Pot 4,8 BB; 1,3 BB ödersin: 1,3 / 6,1 ≈ %21,3.",
-    "yanilgi": "Blind'i düşmeyip 2,3 BB ödediğini sanmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "gerekenEquity",
-     "call": 1.3,
-     "pot": 4.8
-    }
-   },
-   {
-    "kimlik": "a6",
-    "tip": "spot",
-    "zorluk": 3,
-    "soru": "Butondasın, 25 BB, herkes sana kadar fold etti. Elin KTs (orta stack derinliği; açılış boyutu / çalma / fiyat ilkesi burada da geçerli, orta stack “Orta stack: 3-bet/fold ve resteal” ünitesinde). Hangi boyutu seçersin?",
+    "soru": "Masada herkes 2,2 BB açıyor. HJ'desin, 45 BB, elin K♠K♥. Açılışın?",
     "secenekler": [
-     "2,2 BB'ye aç",
-     "3,5 BB'ye aç",
-     "All-in (25 BB)"
+     "2,2 BB",
+     "5 BB, potu büyütmek için",
+     "Limp"
     ],
     "dogru": 0,
-    "neden": "Küçük açılış aynı çalma işini daha az chip'le yapar. All-in, 2,5 BB'lik pot için 25 BB'yi riske atar ve çoğunlukla yalnızca seni yenen eller görür.",
-    "yanilgi": "Stack sığ diye her açılışı all-in yapmak.",
+    "neden": "Aynı boyut aralığını saklar; büyük açılış güçlü elini ele verir, limp ise potu küçük bırakır.",
+    "yanilgi": "Güçlü elde boyutu büyütmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "b5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante, 40 BB. Butondasın, herkes sana kadar fold etti. Blind'ler sıkı oyuncular. Elin Q♥9♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,2 BB'ye aç",
+     "All-in"
+    ],
+    "dogru": 1,
+    "neden": "Q9o butonun açılış aralığındadır; ante'li pot ve sıkı blind'ler çalmayı daha da cazip yapar. All-in, küçük bir pot için 40 BB'yi riske atar.",
+    "yanilgi": "Offsuit eli butondan da fold etmek.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "acilis",
      "poz": "BTN",
-     "el": "KTs"
+     "el": "Q9o"
     },
-    "spotKimlik": "t12"
-   },
-   {
-    "kimlik": "a7",
-    "tip": "dogruYanlis",
-    "zorluk": 3,
-    "soru": "BB'de call ederken blind'ini ve ante'yi ödediğin bedele katmazsın.",
-    "dogru": true,
-    "neden": "Koyduğun chip'ler potun parçasıdır; yalnızca ek miktara bakılır.",
-    "yanilgi": "Koyduğun blind'i fiyata katmak.",
-    "dogrulamaGerekli": false
-   },
-   {
-    "kimlik": "a8",
-    "tip": "secmeli",
-    "zorluk": 3,
-    "soru": "Cep çifti flop'ta set ya da daha iyisini yaklaşık ne sıklıkla yapar?",
-    "secenekler": [
-     "%5,9",
-     "%11,8",
-     "%23,5",
-     "%33,3"
-    ],
-    "dogru": 1,
-    "neden": "19.600 flop'un 2.304'ü: yaklaşık %11,8.",
-    "yanilgi": "Set ihtimalini olduğundan büyük sanmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "flopTutma",
-     "cep": "66"
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BTN",
+     "heroEl": "Qh9d",
+     "aksiyonlar": [],
+     "ante": 1,
+     "rakipAraligi": "Blind'ler sıkı: açılışlara yalnızca güçlü ellerle devam ediyorlar."
     }
    },
    {
-    "kimlik": "a9",
+    "kimlik": "b6",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "BTN'desin, 30 BB. BB'de 12 BB'lik ve sık all-in yapan bir oyuncu var. Hangi eller açılış için daha uygun?",
+    "secenekler": [
+     "All-in'ine call edebileceğim eller",
+     "All-in'ine fold edeceğim en zayıf eller",
+     "Hiçbiri; bu oyuncuya karşı hiç açmam"
+    ],
+    "dogru": 0,
+    "neden": "Kısa ve agresif bir blind'e karşı aç-fold pahalıdır; açtığın eller all-in'e devam edebilmelidir.",
+    "yanilgi": "Arkadaki kısa stack'in resteal'ini hesaba katmamak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "b7",
     "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante, 30 BB. BTN 2,2 BB açtı, SB fold etti. BB'desin, elin 8♦5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (1,2 BB daha)",
+     "3-bet 9 BB"
+    ],
+    "dogru": 1,
+    "neden": "Geniş açan butona karşı suited bağlantılı bir el, 4,7 BB'lik pota 1,2 BB ekleyerek rahatça savunulur.",
+    "yanilgi": "Düşük kartları her açılışa karşı fold etmek.",
+    "dogrulamaGerekli": false,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "8d5d",
+     "aksiyonlar": [
+      "BTN r2.2",
+      "SB f"
+     ],
+     "ante": 1,
+     "rakipAraligi": "BTN'nin açılış aralığı geniş; çiftler, as'lı eller, broadway'ler ve birçok suited el."
+    }
+   },
+   {
+    "kimlik": "b8",
+    "tip": "secmeli",
     "zorluk": 4,
-    "soru": "Turnuvanın ilk seviyesi, stack'ler 150 BB, ante yok. UTG 2,5 BB açtı, sana kadar herkes fold etti. Butondasın, elin 66. Hamlen?",
+    "soru": "BB'desin, 40 BB. UTG 2,2 BB açtı, herkes fold etti. Elin Q♣7♦. Hamlen?",
     "secenekler": [
      "Fold",
      "Call",
-     "3-bet 8 BB"
+     "3-bet"
     ],
-    "dogru": 1,
-    "neden": "Stack'ler çok derin; pozisyonda call, set yaptığında büyük pot kazanma şansı verir (implied odds). 3-bet ise UTG'nin güçlü aralığına karşı elini blöfe çevirir.",
-    "yanilgi": "Küçük çifti derin stack'te fold etmek ya da 3-bet'le büyük pota sokmak.",
-    "dogrulamaGerekli": false,
-    "spotKimlik": "t14"
+    "dogru": 0,
+    "neden": "UTG'nin dar aralığına karşı Q7o çoğu zaman domine olur; fiyat iyi olsa da bu el UTG'ye karşı savunulmaz.",
+    "yanilgi": "Fiyata bakıp açanın koltuğunu unutmak.",
+    "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a10",
-    "tip": "sayi",
+    "kimlik": "b9",
+    "tip": "dogruYanlis",
     "zorluk": 4,
-    "soru": "BB ante 1 BB. CO 2,2 BB açtı, SB fold etti, BB 8 BB'ye 3-bet yaptı. Potta kaç BB var?",
-    "dogru": 11.7,
-    "tolerans": 0.1,
-    "birim": "BB",
-    "neden": "0,5 + 1 (ante) + 2,2 + 8 = 11,7 BB.",
-    "yanilgi": "BB'nin blind'ini 8'e ek olarak saymak.",
+    "soru": "Blöf 3-bet için en iyi adaylar, call edildiğinde hiç oynanamayan en zayıf ellerdir.",
+    "dogru": false,
+    "neden": "İyi blöf 3-bet adayı call edildiğinde oynanabilir (ör. suited bir as) ve çoğu zaman rakibin güçlü ellerini bloklar.",
+    "yanilgi": "Blöf 3-bet'i en çöp ellerle yapmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "b10",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "HJ'deki 16 BB'lik oyuncu 2,2 BB açtı. BTN'desin, 90 BB, elin 6♥6♠. Call etmeyi düşünüyorsun. Doğru düşünce?",
+    "secenekler": [
+     "Set yapsam da alabileceğim en fazla 16 BB; call için yeterli değil, fold ya da all-in arasında seçerim",
+     "Derin olduğum için set için call ederim",
+     "Limp ederim"
+    ],
+    "dogru": 0,
+    "neden": "Set için call, rakipte çok chip olmasını gerektirir. 16 BB'lik açana karşı bu koşul yoktur.",
+    "yanilgi": "Kendi stack'ine bakıp kısa açana karşı set kovalamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "b11",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante, 40 BB. UTG 2,2 BB açtı, HJ call etti, diğerleri fold etti. BB'desin, elin 6♠5♠. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call (1,2 BB daha)",
+     "3-bet 11 BB"
+    ],
+    "dogru": 1,
+    "neden": "Potta 6,9 BB var ve 1,2 BB ekliyorsun. Çok oyunculu potta suited connector, floş ve kent yaptığında iki rakipten de kazanabilir; bu fiyatta savunulur.",
+    "yanilgi": "Çok oyunculu potu düşük suited eller için kötü sanmak.",
     "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "antePot",
-     "sb": 0.5,
-     "bb": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BB",
+     "heroEl": "6s5s",
+     "aksiyonlar": [
+      "UTG r2.2",
+      "HJ c",
+      "CO f",
+      "BTN f",
+      "SB f"
+     ],
      "ante": 1,
-     "ekler": [
-      2.2,
-      7
-     ]
+     "rakipAraligi": "UTG'nin açılış aralığı dar ve güçlü. HJ'nin call aralığı: orta çiftler, suited as'lar ve broadway'ler."
     }
    },
    {
-    "kimlik": "a11",
+    "kimlik": "b12",
     "tip": "secmeli",
     "zorluk": 5,
-    "soru": "UTG 2,2 BB açtı, herkes fold etti. BB'de K4o var; fiyat butona karşıyla aynı (%20,3). K4o'nun UTG aralığına karşı equity'si yaklaşık kaçtır?",
+    "soru": "Derin stack (60 BB). CO açtı, BTN'desin. Hangi el blöf 3-bet için en uygun adaydır?",
     "secenekler": [
-     "%22",
-     "%32",
-     "%41",
-     "%51"
+     "A♠4♠",
+     "7♣2♦",
+     "Q♦Q♣",
+     "J♥T♦"
     ],
-    "dogru": 1,
-    "neden": "Monte Carlo hesabıyla yaklaşık %32: aynı el, güçlü UTG aralığına karşı butona karşı olduğundan (≈ %41) belirgin biçimde zayıftır.",
-    "yanilgi": "Equity'nin açanın pozisyonundan bağımsız olduğunu sanmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "equityAraliga",
-     "el": "K4o",
-     "poz": "UTG",
-     "yaklasik": 32
-    }
-   },
-   {
-    "kimlik": "a12",
-    "tip": "dogruYanlis",
-    "zorluk": 5,
-    "soru": "Value 3-bet ile blöf 3-bet'i ayıran, elin rakibin devam edeceği ellere karşı gücüdür.",
-    "dogru": true,
-    "neden": "Value'da elin bu ellerin çoğundan güçlüdür; blöfte zayıftır ve fold beklersin.",
-    "yanilgi": "Ayrımı yalnızca boyuta göre yapmak.",
-    "dogrulamaGerekli": false
+    "dogru": 0,
+    "neden": "A4s call edildiğinde oynanabilir ve as'ıyla rakibin AA, AK gibi ellerini bloklar. QQ value 3-bet'tir; 72o oynanamaz; JTo pozisyonda call için daha uygundur.",
+    "yanilgi": "Blöf 3-bet ile value 3-bet'i karıştırmak.",
+    "dogrulamaGerekli": true
    }
   ]
  },
  "t3-r": {
   "anlatim": [
-   "Bu tekrar, ünitede en sık yapılan hataların üzerinden geçer."
+   "Bu tekrar, ünitede en sık yapılan hataların üzerinden geçer: güçlü elde büyük açmak, kısa açana karşı set kovalamak, açanın koltuğuna bakmadan savunmak ve arkadaki oyuncuları unutmak."
   ],
   "terimler": [],
   "alistirmalar": [
    {
-    "kimlik": "a1",
+    "kimlik": "b1",
     "tip": "dogruYanlis",
     "zorluk": 2,
-    "soru": "Ante'li potta çalmanın başabaş fold oranı, ante'siz pottakinden yüksektir.",
-    "dogru": false,
-    "neden": "Ante potu büyütür; aynı risk için gereken fold oranı düşer.",
-    "yanilgi": "Ante'yi çalanın ek maliyeti sanmak.",
+    "soru": "BB ante'li masada BTN 2,2 BB açtığında BB call etmek için 1,2 BB ekler.",
+    "dogru": true,
+    "neden": "Ante bahse sayılmaz; BB'nin bahsi 1 BB'dir.",
+    "yanilgi": "Ante'yi BB'nin bahsine katmak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a2",
-    "tip": "sayi",
+    "kimlik": "b2",
+    "tip": "secmeli",
     "zorluk": 2,
-    "soru": "BB ante 1 BB. 2 BB'lik çalma için başabaş fold oranı yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 44.4,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "2 / (2 + 2,5) = 2 / 4,5 ≈ %44,4.",
-    "yanilgi": "Ante'siz potla hesaplamak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "basabasFold",
-     "risk": 2,
-     "pot": 2.5
-    }
+    "soru": "Ante'li potta geç pozisyondan çalma aralığı, ante'siz masaya göre nasıl olur?",
+    "secenekler": [
+     "Daha geniş",
+     "Daha dar",
+     "Aynı"
+    ],
+    "dogru": 0,
+    "neden": "Aynı riskle daha büyük bir ölü paraya oynarsın.",
+    "yanilgi": "Ante'yi açılış kararına katmamak.",
+    "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a3",
+    "kimlik": "b3",
     "tip": "secmeli",
     "zorluk": 3,
-    "soru": "UTG'desin, 50 BB, herkes fold etti. Elin Q8o. Hamlen?",
+    "soru": "BTN'desin, 40 BB, herkes sana kadar fold etti. Elin Q9o. Hamlen?",
     "secenekler": [
      "Fold",
      "Limp (1 BB)",
      "2,2 BB aç"
     ],
-    "dogru": 0,
-    "neden": "Q8o UTG aralığının dışındadır; arkanda beş oyuncu var.",
-    "yanilgi": "Turnuvada her elin açılabildiğini sanmak.",
+    "dogru": 2,
+    "neden": "Q9o butonun açılış aralığındadır.",
+    "yanilgi": "Offsuit eli butondan fold etmek ya da limp etmek.",
     "dogrulamaGerekli": false,
     "denetim": {
      "tur": "acilis",
-     "poz": "UTG",
-     "el": "Q8o"
+     "poz": "BTN",
+     "el": "Q9o"
     }
    },
    {
-    "kimlik": "a4",
-    "tip": "sayi",
-    "zorluk": 3,
-    "soru": "BB ante 1 BB. BTN 2,5 BB açtı, SB fold etti. BB'de call için gereken equity yüzde kaçtır? (bir ondalık basamak)",
-    "dogru": 23.1,
-    "tolerans": 0.1,
-    "birim": "%",
-    "neden": "Pot 2,5 + 0,5 + 1 + 1 = 5 BB; 1,5 BB ödersin: 1,5 / 6,5 ≈ %23,1.",
-    "yanilgi": "Ante'yi pota katmamak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "gerekenEquity",
-     "call": 1.5,
-     "pot": 5
-    }
-   },
-   {
-    "kimlik": "a5",
+    "kimlik": "b4",
     "tip": "dogruYanlis",
     "zorluk": 3,
-    "soru": "Blöf 3-bet'in amacı, daha kötü ellerin call etmesidir.",
+    "soru": "Güçlü elle daha büyük açmak, rakipler fark etmediği için her zaman daha kârlıdır.",
     "dogru": false,
-    "neden": "Daha kötü ellerin call etmesini istediğin 3-bet value 3-bet'tir; blöfte fold istersin.",
-    "yanilgi": "Value ile blöfü karıştırmak.",
+    "neden": "Boyut bilgi taşır; dikkatli rakipler bunu okur.",
+    "yanilgi": "Boyutu elin gücüne göre seçmek.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a6",
-    "tip": "sayi",
-    "zorluk": 4,
-    "soru": "Cep çifti flop'ta kaç kez tutmamaya karşı bir kez set ya da daha iyisini yapar? (bir ondalık basamak)",
-    "dogru": 7.5,
-    "tolerans": 0.1,
-    "birim": "",
-    "neden": "17.296 / 2.304 ≈ 7,5.",
-    "yanilgi": "Yüzdeyle oranı karıştırmak.",
-    "dogrulamaGerekli": false,
-    "denetim": {
-     "tur": "flopTutma",
-     "cep": "88",
-     "sonuc": "oran"
-    }
-   },
-   {
-    "kimlik": "a7",
+    "kimlik": "b5",
     "tip": "secmeli",
-    "zorluk": 4,
-    "soru": "Hangisi blind savunmasıdır?",
+    "zorluk": 3,
+    "soru": "CO'daki 17 BB'lik oyuncu 2,2 BB açtı. BTN'desin, 80 BB, elin 3♣3♦. Hamlen?",
     "secenekler": [
-     "BB'de bir açılışa call etmek",
-     "BTN'den açmak",
-     "UTG'den limp etmek"
+     "Fold",
+     "Call: set yaparsam büyük kazanırım",
+     "Limp"
     ],
     "dogru": 0,
-    "neden": "Blind savunması, blind'deyken bir açılışa karşı elde kalmaktır.",
-    "yanilgi": "Çalma ile savunmayı karıştırmak.",
+    "neden": "Set yapsan da kısa açandan alabileceğin para azdır; call bu yüzden kârsızdır. Bu el için kararın fold ya da çok seçici bir all-in'dir.",
+    "yanilgi": "Kısa açana karşı set kovalamak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "b6",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "BB'desin, 40 BB. UTG 2,2 BB açtı, herkes fold etti. Elin A♣5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet"
+    ],
+    "dogru": 0,
+    "neden": "UTG'nin dar aralığına karşı zayıf offsuit as çoğu zaman domine olur: as yaptığında da daha iyi kicker'a kaybedersin.",
+    "yanilgi": "\"As var\" diye her açılışa savunmak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "b7",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "BTN 3,5 BB açtı (genellikle 2,2 BB açar). BB'desin, 30 BB, elin T♠4♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 0,
+    "neden": "Büyük açılış fiyatı kötüleştirir ve aralığın güçlü olduğuna işaret eder.",
+    "yanilgi": "Her açılışa aynı genişlikte savunmak.",
     "dogrulamaGerekli": false
    },
    {
-    "kimlik": "a8",
-    "tip": "dogruYanlis",
+    "kimlik": "b8",
+    "tip": "secmeli",
     "zorluk": 5,
-    "soru": "Turnuvada BB'nin geniş savunmasının bir nedeni, ante ve küçük açılışın fiyatı iyileştirmesidir.",
-    "dogru": true,
-    "neden": "Ante'li ve 2,2 BB'lik açılışa karşı gereken equity yaklaşık %20; ante'siz 2,5 BB'ye karşı %27,3.",
-    "yanilgi": "Fiyatı hesaba katmadan savunma aralığını belirlemek.",
-    "dogrulamaGerekli": false
+    "soru": "CO'dasın, 35 BB. BTN çok agresif ve CO açılışlarına sık 3-bet yapıyor. Elin Q♦8♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "2,2 BB aç",
+     "All-in"
+    ],
+    "dogru": 0,
+    "neden": "CO'dan çalarken BTN'yi de geçmen gerekir. 3-bet'e devam edemeyeceğin zayıf açılışları arkadaki agresif oyuncu kârsız yapar.",
+    "yanilgi": "Yalnızca blind'lere bakıp arkadaki agresif oyuncuyu unutmak.",
+    "dogrulamaGerekli": true
    }
   ]
  }
