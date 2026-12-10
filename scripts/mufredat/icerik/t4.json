@@ -384,7 +384,7 @@
     "kabulEdilebilir": [
      0
     ],
-    "neden": "24 BB'de 66 ile call, pozisyon dışında çoğu flop'ta overcard'larla karşılaşan bir el oynatır. 7 BB'ye 3-bet yapıp all-in'e fold etmek de çok pahalıdır, call etmek ise elini zaten all-in'e bağlar. Doğrudan all-in hem fold equity'yi hem 66'nın call edildiğindeki payını kullanır.",
+    "neden": "24 BB'de 66 ile call, pozisyon dışında çoğu flop'ta overcard'larla karşılaşan ve set tutmazsa bırakmak zorunda kalacağın bir el oynatır; arkadaki BB de squeeze yapabilir. 7 BB'ye 3-bet yapıp all-in'e fold etmek ise stack'in neredeyse üçte birini yakar. Doğrudan all-in hem fold equity'yi hem 66'nın görüldüğündeki payını kullanır.",
     "yanilgi": "Küçük 3-bet yapıp all-in gelince ne yapacağını bilmemek.",
     "dogrulamaGerekli": true,
     "spot": {
