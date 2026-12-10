@@ -1,0 +1,2354 @@
+{
+ "t16-d1": {
+  "anlatim": [
+   "Kural: bounty (eleme ödülü), bir oyuncuyu elediğinde aldığın ödüldür. Bu yüzden bounty yalnızca rakibi kapsıyorsan (ya da stack'iniz eşitse) senin kararına değer ekler: all-in'de kazanırsan onu elersin. Seni kapsayan bir rakibe karşı kazansan bile onu eleyemezsin; onun bounty'si senin kararına hiçbir şey eklemez, ama senin başındaki bounty onun call kararına ekler.",
+   "Türler: düz bounty turnuvasında her oyuncunun başındaki ödül sabittir. PKO'da (progressive knockout) bir oyuncuyu elediğinde onun ödülünün bir kısmı (yaygın yapıda yarısı) sana geçer, kalan kısmı kendi başındaki ödüle eklenir; çok eleyen oyuncunun başındaki ödül büyür. Oranlar ve paylaşım kuralları turnuvaya göre değişir; oynadığın turnuvanın kurallarını oku.",
+   "Ne zaman bozulur: bounty, kazanma ihtimalin kadar değer taşır; çok zayıf bir elle bounty için call yine kayıp olabilir. Çok oyunculu potta bounty'yi o oyuncuyu eleyen (ana potu kazanan) alır; bölünen potlarda kural turnuvaya göre değişebilir. Final masasına doğru ödül basamakları büyüdükçe bounty'nin göreli ağırlığı azalabilir (\"PKO'da geç aşama ve final masası\" dersi).",
+   "Masada örnek: PKO, BB'desin, 40 BB. BTN 12 BB ile all-in yaptı ve başında büyük bir ödül var; onu kapsıyorsun: call kararına bounty de girer, aralığın genişler. Aynı durumda SB 60 BB'lik olsaydı ve seni kapsasaydı, onun bounty'si senin için ulaşılmazdı; tersine senin bounty'n onun call kararını genişletirdi."
+  ],
+  "terimler": [
+   "Bounty",
+   "PKO (progressive knockout)",
+   "Kapsamak (cover)",
+   "Call aralığı",
+   "Multiway"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Seni kapsayan bir oyuncunun all-in'ine call edip kazanırsan, onun bounty'sini alırsın.",
+    "dogru": false,
+    "neden": "Onu kapsamadığın için kazansan da elenmez; bounty yalnızca eleyene gider. Onun bounty'si senin kararına değer katmaz.",
+    "yanilgi": "Rakibin başındaki ödülü her all-in'de kazanılabilir saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "PKO'da bir oyuncuyu elediğinde, yaygın yapıda onun bounty'sine ne olur?",
+    "secenekler": [
+     "Bir kısmı sana geçer, kalanı senin başındaki ödüle eklenir",
+     "Tamamı ödül havuzuna gider",
+     "Tamamı bir sonraki elde pota eklenir"
+    ],
+    "dogru": 0,
+    "neden": "PKO'yu \"progressive\" yapan budur: eleyen oyuncunun başındaki ödül büyür. Paylaşım oranı turnuvaya göre değişir; yaygın yapıda yarı yarıyadır.",
+    "yanilgi": "PKO ile düz bounty'yi aynı saymak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a3",
+    "tip": "dogruYanlis",
+    "zorluk": 2,
+    "soru": "Bounty, ancak rakibi kapsıyorsan ya da stack'iniz eşitse senin call ya da all-in kararına değer ekler.",
+    "dogru": true,
+    "neden": "Bounty eleme ödülüdür; kazandığında rakibi eleyebiliyorsan senin içindir.",
+    "yanilgi": "Rakibin stack'ine bakmadan bounty'yi pota eklemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Durumu, bounty'nin kimin kararını etkilediğiyle eşleştir.",
+    "secenekler": [
+     [
+      "Sen 40 BB, rakip 10 BB; rakibin başında büyük ödül",
+      "Senin call ve all-in kararını"
+     ],
+     [
+      "Sen 10 BB, rakip 40 BB; senin başında büyük ödül",
+      "Rakibin call kararını"
+     ],
+     [
+      "Sen 10 BB, rakip 40 BB; rakibin başında büyük ödül",
+      "Kimsenin kararını değiştirmez"
+     ],
+     [
+      "İkiniz de 25 BB; ikinizin de başında ödül",
+      "İki tarafın kararını da"
+     ]
+    ],
+    "neden": "Bounty'yi yalnızca rakibi eleyebilen kazanabilir: kapsayan taraf için değerlidir. Kapsanan tarafın başındaki ödül ise kapsayanın kararına eklenir.",
+    "yanilgi": "Bounty'nin her durumda iki tarafa da değer kattığını düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. BTN 12 BB ile all-in yaptı; başında büyük bir ödül var. SB fold etti. BB'desin, 40 BB. J♦9♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BB",
+     "heroEl": "Jd9c",
+     "ante": 1,
+     "aksiyonlar": [
+      "BTN a",
+      "SB f"
+     ],
+     "stacklar": {
+      "BTN": 12
+     },
+     "rakipAraligi": "BTN 12 BB'de geniş all-in yapıyor: as'lı ve papazlı ellerin çoğu, çiftler, suited broadway'ler."
+    },
+    "neden": "BTN'yi kapsıyorsun: kazanırsan onu eler ve bounty'sini alırsın. J9o bu all-in'e karşı chip hesabında sınırdadır; bounty dengeyi call'a çevirir.",
+    "yanilgi": "J9 offsuit ile 12 BB'lik all-in'e call edilmez.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. Herkes fold etti, SB'deki 60 BB'lik oyuncu all-in yaptı; başında büyük bir ödül var. BB'desin, 20 BB. J♦9♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 20,
+     "heroPoz": "BB",
+     "heroEl": "Jd9c",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 60
+     },
+     "rakipAraligi": "SB derin stack'le BB'ye karşı geniş all-in yapıyor."
+    },
+    "neden": "SB seni kapsıyor: kazansan da onu eleyemezsin, bounty'si senin için değersizdir. Karar chip hesabına kalır ve 20 BB'de J9o bu all-in'e karşı yetersizdir.",
+    "yanilgi": "Başında büyük ödül var, call ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Bounty büyükse, rakibi kapsayıp kapsamaman fark etmeksizin call aralığın genişler.",
+    "dogru": false,
+    "neden": "Rakip seni kapsıyorsa onu eleyemezsin; bounty senin kararına girmez. Genişleme yalnızca kapsadığın rakiplere karşıdır.",
+    "yanilgi": "Büyük ödül görünce stack'lere bakmamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "PKO'da başında büyük bir ödül var ve 15 BB'sin. Seni kapsayan rakipler all-in'lerine nasıl karşılık verir?",
+    "secenekler": [
+     "Daha geniş call eder",
+     "Daha sık fold eder",
+     "Değişmez"
+    ],
+    "dogru": 0,
+    "neden": "Senin bounty'n onların pottaki payını büyütür; call onlar için daha kârlıdır. Fold equity'n azalır.",
+    "yanilgi": "Başımdaki ödülün beni daha korkutucu yaptığını düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Kısa stack all-in yaptı, iki büyük stack call etti; kısa stack elendi. Bounty'yi yaygın kurala göre kim alır?",
+    "secenekler": [
+     "Kısa stack'i eleyen, yani ana potu kazanan oyuncu",
+     "İki oyuncu eşit paylaşır",
+     "Kimse"
+    ],
+    "dogru": 0,
+    "neden": "Bounty eleme ödülüdür; ana potu kazanıp kısa stack'i eleyen alır. Ana pot bölünürse paylaşım turnuvanın kuralına bağlıdır.",
+    "yanilgi": "Çok oyunculu potta bounty'nin bölüştürüldüğünü varsaymak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Bounty için call, elin rakibin aralığına karşı çok zayıfsa yine kayıp olabilir; bounty yalnızca kazanma ihtimalin kadar değer taşır.",
+    "dogru": true,
+    "neden": "Bounty'yi ancak eli kazanırsan alırsın. Çok geride olan elle call, bounty'yi nadiren getirir ve stack kaybettirir.",
+    "yanilgi": "Büyük ödül varken her elle call etmek.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t16-d2": {
+  "anlatim": [
+   "Kural: bounty'yi masada hesaplama; büyüklüğüne bak. Kapsadığın rakibin bounty'si potu sanki daha fazla chip varmış gibi büyütür ve ona karşı call ve all-in aralığını genişletir. Sonuç bir eşik değil, bir yöndür.",
+   "Hap bilgi: başında yalnızca başlangıç ödülü olan rakip potu \"birkaç BB\" büyütür; call aralığın biraz genişler. Başındaki ödül birkaç katına çıkmış rakip potu \"onlarca BB\" büyütür; zayıf eller bile call'a döner. Masada tek sorman gereken: \"Bu bounty küçük mü, büyük mü?\"",
+   "Ne zaman bozulur: bounty ile chip'in göreli değeri turnuva boyunca değişir. Erken aşamada başlangıç bounty'si başlangıç stack'inin önemli bir kısmı değerindedir; etkisi belirgindir. Geç aşamada basamaklar büyür ve chip'lerin ICM değeri öne çıkar; büyümüş bounty'ler yine önemlidir ama ICM'yle birlikte tartılır. Rakibin başındaki ödül büyüdükçe (çok eleme yapmış oyuncu) etkisi artar.",
+   "Masada örnek: CO 10 BB ile all-in yaptı, sen BB'de 40 BB'sin ve K♠6♥ tutuyorsun. Başında yalnızca başlangıç ödülü olan bir oyuncuya karşı bu el fold'a yakındır; başında çok büyümüş bir ödül olan oyuncuya karşı call'a döner."
+  ],
+  "terimler": [
+   "Bounty",
+   "PKO (progressive knockout)",
+   "Chip EV (cEV)",
+   "ICM",
+   "Kapsamak (cover)"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Bounty'nin call kararına etkisi bir yöndür; kesin bir eşik vermez.",
+    "dogru": true,
+    "neden": "Ödül yapısı, aşama ve kalan oyuncu sayısı chip'in değerini değiştirir; sonuç yalnızca \"ne kadar genişler\" sorusuna kaba bir cevaptır.",
+    "yanilgi": "Bounty'yi kesin bir eşik gibi kullanmak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "PKO'da kapsadığın bir rakibin başındaki ödül büyüdükçe, onun all-in'ine call aralığın ne olur?",
+    "secenekler": [
+     "Daralır",
+     "Genişler",
+     "Değişmez"
+    ],
+    "dogru": 1,
+    "neden": "Kazandığında pota ek olarak bounty'yi de alırsın; ödül büyüdükçe bu ek değer artar.",
+    "yanilgi": "Bounty'nin büyüklüğünü kararın dışında tutmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Kapsadığın rakibin başındaki bounty, call kararını hangi yolla etkiler?",
+    "secenekler": [
+     "Potu sanki daha büyükmüş gibi büyütür; call aralığını genişletir",
+     "Rakibin aralığını daraltır",
+     "Hiç etkilemez"
+    ],
+    "dogru": 0,
+    "neden": "Bounty, kazandığında alacağın ek değerdir; pota eklenmiş ölü para gibi çalışır.",
+    "yanilgi": "Bounty'yi yalnızca eleme sonrası bir bonus olarak görmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Durumu bounty'nin etkisiyle eşleştir.",
+    "secenekler": [
+     [
+      "Kapsadığın rakibin başında çok büyük ödül var",
+      "Call aralığı belirgin genişler"
+     ],
+     [
+      "Kapsadığın rakibin başında yalnızca başlangıç ödülü var",
+      "Call aralığı biraz genişler"
+     ],
+     [
+      "Rakip seni kapsıyor",
+      "Onun bounty'si kararını değiştirmez"
+     ],
+     [
+      "Final masası, basamaklar çok büyük",
+      "Bounty'yi ICM'yle birlikte tart"
+     ]
+    ],
+    "neden": "Bounty'nin etkisi büyüklüğüne, kapsamaya ve aşamaya bağlıdır.",
+    "yanilgi": "Bütün bounty'leri aynı değerde saymak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. CO 10 BB ile all-in yaptı; başında yalnızca başlangıç ödülü var. BTN ve SB fold etti. BB'desin, 40 BB. K♠6♥. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BB",
+     "heroEl": "Ks6h",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO a",
+      "BTN f",
+      "SB f"
+     ],
+     "stacklar": {
+      "CO": 10
+     },
+     "rakipAraligi": "CO 10 BB'de orta genişlikte all-in yapıyor: çiftler, as'lı eller, iyi broadway'ler."
+    },
+    "neden": "CO 10 BB'de orta genişlikte bir aralıkla itiyor; K6o bu aralığa karşı chip hesabında yetersizdir. Küçük bir bounty bu farkı kapatmaz.",
+    "yanilgi": "PKO'dayım, her kısa stack'e call ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Turnuvanın başında bounty, stack'lere göre küçük olduğu için kararları neredeyse hiç etkilemez.",
+    "dogru": false,
+    "neden": "Erken aşamada başlangıç bounty'si başlangıç stack'inin önemli bir kısmı değerindedir; kısa stack'lere karşı call ve izolasyon kararlarını belirgin etkiler.",
+    "yanilgi": "Bounty'nin yalnızca büyüdükten sonra önemli olduğunu düşünmek.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (PKO), BB ante. CO 10 BB ile all-in yaptı; çok eleme yapmış, başında masadaki en büyük ödül var. BTN ve SB fold etti. BB'desin, 40 BB. K♠6♥. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BB",
+     "heroEl": "Ks6h",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO a",
+      "BTN f",
+      "SB f"
+     ],
+     "stacklar": {
+      "CO": 10
+     },
+     "rakipAraligi": "CO 10 BB'de orta genişlikte all-in yapıyor: çiftler, as'lı eller, iyi broadway'ler."
+    },
+    "neden": "Aynı el ve aynı aralık; değişen bounty. CO'yu kapsıyorsun ve başındaki büyük ödül potu belirgin büyütür. Chip hesabında az farkla fold olan K6o call'a döner.",
+    "yanilgi": "Az önce fold ettiğim eli şimdi neden call edeyim?",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (PKO), BB ante. Herkes fold etti, SB 6 BB ile all-in yaptı; başında çok büyük bir ödül var. BB'desin, 45 BB. 7♠3♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 45,
+     "heroPoz": "BB",
+     "heroEl": "7s3d",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 6
+     },
+     "rakipAraligi": "SB 6 BB'de herkes fold edince ellerin büyük çoğunluğuyla all-in yapıyor."
+    },
+    "neden": "SB'nin 6 BB'lik aralığı çok geniştir ve fiyatın çok iyi; 73o bounty olmadan da sınıra yakındır. Çok büyük bounty, kısa stack'e karşı en zayıf elleri bile call'a çevirebilir.",
+    "yanilgi": "73 offsuit ile asla call edilmez.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Bounty'nin kararlardaki göreli ağırlığı en çok ne zaman azalır?",
+    "secenekler": [
+     "Final masasında, ödül basamakları büyüdüğünde",
+     "Geç kayıt döneminde",
+     "Hiçbir zaman"
+    ],
+    "dogru": 0,
+    "neden": "Basamaklar büyüdükçe elenmenin bedeli artar ve ICM öne çıkar; bounty yine değer taşır ama tek başına belirleyici olmaz.",
+    "yanilgi": "PKO'da her aşamada bounty'nin aynı ağırlıkta olduğunu düşünmek.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "PKO'da yakın bir kararda bounty yüzünden call'a eğilimlisin. Bu yargıyı nasıl kullanırsın?",
+    "secenekler": [
+     "Kesin bir eşik olarak",
+     "Kaba bir yön olarak; yakın kararlarda rakibin aralığı ve aşamayla birlikte",
+     "Hiç kullanmam"
+    ],
+    "dogru": 1,
+    "neden": "Bounty yalnızca yön verir; rakibin aralığını ve aşamayı (ICM) bilmeden onu kesin kural gibi kullanmak yanıltır.",
+    "yanilgi": "Kaba bir yargıyı kesin bilgi gibi kullanmak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a11",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Seni kapsayan rakibin bounty'si ne kadar büyük olursa olsun, onun all-in'ine call kararında bounty sana değer katmaz.",
+    "dogru": true,
+    "neden": "Onu eleyemezsin; bounty senin için ulaşılmazdır. Karar chip ve ICM hesabına kalır.",
+    "yanilgi": "Büyük ödülü görünce kimin kimi kapsadığını unutmak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t16-d3": {
+  "anlatim": [
+   "Kural: kısa stack'in all-in'ine karşı onu kapsıyorsan ve başında büyük bir ödül varsa, call aralığın chip EV'ye göre belirgin genişler. Kısa stack ve büyük bounty birlikte, çok geniş call demektir.",
+   "Neden: kazandığında hem potu hem bounty'yi alırsın; bounty pota eklenmiş ölü para gibidir. Stack kısaldıkça pot küçülür ve bounty potun içinde daha büyük bir pay olur; etkisi o kadar artar.",
+   "Ne zaman bozulur: arkanda konuşacak oyuncular varken daha dar call et; onlar da bounty için girebilir, çok oyunculu potta kazanma ihtimalin düşer ve bounty'yi yalnızca kazanan alır. ICM baskısı varsa (balon, final masası) ve stack'iniz birbirine yakınsa genişleme azalır: kaybedersen sen de kısa stack olursun. Rakibin aralığı çok darsa (sıkı oyuncu, erken koltuk) bounty zayıf eli kurtarmaz.",
+   "Masada örnek: PKO. SB 8 BB ile all-in yaptı, başında büyük bir ödül var. BB'desin, 40 BB, Q♣6♦: call. Normal bir turnuvada bu el sınırdadır."
+  ],
+  "terimler": [
+   "Bounty",
+   "PKO (progressive knockout)",
+   "Kapsamak (cover)",
+   "Call aralığı",
+   "Multiway"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Kapsadığın kısa stack'in başındaki ödül büyükse, onun all-in'ine call aralığın genişler.",
+    "dogru": true,
+    "neden": "Kazandığında bounty'yi de alırsın; bu ek değer, chip hesabında sınırda olan elleri call'a çevirir.",
+    "yanilgi": "PKO'da da normal turnuvadaki call aralığını kullanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Kısa stack ve büyük bounty birlikte olunca call aralığı neden çok genişler?",
+    "secenekler": [
+     "Pot küçüktür; bounty potun büyük bir payı olur",
+     "Kısa stack her zaman blöf yapar",
+     "ICM ortadan kalkar"
+    ],
+    "dogru": 0,
+    "neden": "Bounty sabit bir ek değerdir; pot küçükken onun göreli etkisi en büyüktür.",
+    "yanilgi": "Genişlemenin rakibin blöf yapmasından geldiğini düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva (PKO), BB ante. Herkes fold etti, SB 8 BB ile all-in yaptı; başında büyük bir ödül var. BB'desin, 40 BB. Q♣6♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BB",
+     "heroEl": "Qc6d",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 8
+     },
+     "rakipAraligi": "SB 8 BB'de herkes fold edince çok geniş all-in yapıyor."
+    },
+    "neden": "SB'nin 8 BB'lik aralığı geniştir; fiyatın iyi ve Q6o chip hesabında sınırdadır. Onu kapsıyorsun; büyük bounty kararı call'a çevirir.",
+    "yanilgi": "Q6 offsuit zayıf; ödül için call etmem.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. CO 8 BB ile all-in yaptı; başında büyük bir ödül var. BTN'desin, 40 BB; arkanda SB 30, BB 35 BB. Q♣6♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BTN",
+     "heroEl": "Qc6d",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO a"
+     ],
+     "stacklar": {
+      "CO": 8,
+      "SB": 30,
+      "BB": 35
+     },
+     "rakipAraligi": "CO 8 BB'de orta genişlikte all-in yapıyor; blind'ler bounty için hafif call edebilir."
+    },
+    "neden": "Aynı el, farklı koltuk. CO'nun aralığı SB'ninkinden dardır ve arkanda iki oyuncu var: onlar da bounty için girebilir, sen domine olabilirsin ve çok oyunculu potta kazanma ihtimalin düşer.",
+    "yanilgi": "Az önce aynı eli call ettim, burada da ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Durumu call aralığıyla eşleştir.",
+    "secenekler": [
+     [
+      "Kapsadığın SB 6 BB, başında büyük ödül; sen BB'desin",
+      "Çok geniş"
+     ],
+     [
+      "Kapsadığın CO 8 BB, büyük ödül; arkanda iki oyuncu var",
+      "Daha dar"
+     ],
+     [
+      "Balon, stack'iniz birbirine yakın, büyük ödül",
+      "Genişleme azalır"
+     ],
+     [
+      "Sıkı oyuncunun UTG'den all-in'i, büyük ödül",
+      "Bounty zayıf eli kurtarmaz"
+     ]
+    ],
+    "neden": "Genişlemenin ölçüsü: rakibin aralığı, arkadaki oyuncular ve ICM baskısı.",
+    "yanilgi": "Büyük ödül varken her koşulda aynı genişlikte call etmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Çok oyunculu potta bounty'yi, kısa stack'i eleyen ana potun kazananı alır; ikinci call eden bounty'den pay almaz.",
+    "dogru": true,
+    "neden": "Bounty eleme ödülüdür. Bu yüzden arkada başka oyuncu varken call etmek, bounty'yi kazanma ihtimalini düşürür.",
+    "yanilgi": "Çok oyunculu potta bounty'nin paylaşıldığını varsaymak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (PKO), BB ante. BTN 10 BB ile all-in yaptı; başında büyük bir ödül var. SB fold etti. BB'desin, 35 BB. T♦7♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BB",
+     "heroEl": "Td7c",
+     "ante": 1,
+     "aksiyonlar": [
+      "BTN a",
+      "SB f"
+     ],
+     "stacklar": {
+      "BTN": 10
+     },
+     "rakipAraligi": "BTN 10 BB'de geniş all-in yapıyor: as'lı ve papazlı ellerin çoğu, çiftler, suited bağlantılar."
+    },
+    "neden": "BTN 10 BB'de geniş itiyor; fiyatın iyi. T7o chip hesabında az farkla fold'dur; onu kapsıyorsun ve büyük bounty dengeyi call'a çevirir.",
+    "yanilgi": "Büyük ödül var ama T7 ile call edilmez.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (PKO), BB ante. Balon: ödüle 1 kişi kaldı. Herkes fold etti, SB'deki 22 BB'lik oyuncu all-in yaptı; başında büyük bir ödül var. BB'desin, 25 BB. A♠8♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 25,
+     "heroPoz": "BB",
+     "heroEl": "As8d",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 22
+     },
+     "rakipAraligi": "SB balonda 22 BB'de orta genişlikte all-in yapıyor."
+    },
+    "neden": "SB'yi kapsıyorsun ama çok az farkla: kaybedersen 3 BB ile kalırsın ve balonda elenme adayı olursun. Balonda risk primi büyüktür; bounty bu riski karşılamaz.",
+    "yanilgi": "Onu kapsıyorum ve başında ödül var; call.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "PKO. UTG'deki sıkı oyuncu 10 BB ile all-in yaptı; başında büyük bir ödül var. Diğerleri fold etti, BB'desin, 50 BB, J♦7♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "neden": "Sıkı oyuncunun UTG'den all-in aralığı dardır: çiftler ve güçlü as'lar. J7o bu aralığa karşı çok geridedir; bounty'yi kazanma ihtimalin düşük olduğu için değeri de küçüktür.",
+    "yanilgi": "Büyük ödül var; her elle call ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Kapsadığın kısa stack'in bounty'si büyükse, arkanda oyuncular varken de BB'deki kadar geniş call edersin.",
+    "dogru": false,
+    "neden": "Arkadaki oyuncular bounty için girebilir ve pot çok oyunculu olabilir; kazanma ihtimalin ve bounty'nin sana kalma ihtimali düşer. BB, potu kapatan koltuk olduğu için en geniş call ondadır.",
+    "yanilgi": "Koltuğu ve arkadaki oyuncuları hesaba katmamak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t16-d4": {
+  "anlatim": [
+   "Kural: başındaki ödül büyükse ve seni kapsayan oyuncular varsa, onlar sana karşı daha geniş call eder. Blöf all-in'lerini (fold equity'ye dayanan zayıf ellerle all-in) azalt, value all-in'lerini (call edildiğinde de iyi durumda olan eller) koru.",
+   "Neden: senin bounty'n, seni kapsayan rakibin pottaki payını büyütür; onun için call daha kârlıdır. Fold equity'n azalır, ama call aldığında rakibin aralığı daha zayıftır: orta-güçlü ellerin değer kazanır.",
+   "Ne zaman bozulur: seni kapsamayan (senden kısa) rakipler için senin bounty'n ulaşılmazdır; onlara karşı normal oyna. Açılışlarında ve izolasyon girişimlerinde de dikkat: daha sık call ve izolasyonla karşılaşırsın. Düşük ve orta limitli PKO'larda büyük ödüllü oyunculara karşı aşırı geniş call etmek yaygın bir gözlemdir; bu, value ellerini daha da değerli yapar.",
+   "Masada örnek: PKO. 15 BB'sin ve başında büyük bir ödül var; BTN'desin, blind'lerdeki iki oyuncu da seni kapsıyor. 9♣6♣ gibi normalde all-in olan zayıf bir el fold'a döner; A♠9♦ ise call edildiğinde de iyi durumda olduğu için all-in kalır."
+  ],
+  "terimler": [
+   "Bounty",
+   "PKO (progressive knockout)",
+   "Kapsamak (cover)",
+   "Fold equity",
+   "Value bet",
+   "Popülasyon eğilimi"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Başında büyük bir ödül varsa, seni kapsayan rakipler all-in'ine daha geniş call eder.",
+    "dogru": true,
+    "neden": "Senin bounty'n onların kazanacağı potu büyütür; call aralıkları genişler.",
+    "yanilgi": "Başımdaki ödülün rakipleri korkutacağını düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "PKO. 15 BB'sin ve başında büyük bir ödül var. BTN'desin; blind'lerdeki iki oyuncu da seni kapsıyor. All-in aralığın normal turnuvaya göre ne olur?",
+    "secenekler": [
+     "Daralır",
+     "Genişler",
+     "Değişmez"
+    ],
+    "dogru": 0,
+    "neden": "Rakipler daha geniş call edeceği için fold equity'n azalır; fold equity'ye dayanan zayıf eller all-in'den çıkar.",
+    "yanilgi": "Kısa stack'im, her zamankinden geniş iterim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a3",
+    "tip": "eslestirme",
+    "zorluk": 2,
+    "soru": "Başında büyük ödül varken durumu doğru kararla eşleştir.",
+    "secenekler": [
+     [
+      "Fold equity'ye dayanan zayıf el, seni kapsayan rakipler arkada",
+      "All-in'den çıkar"
+     ],
+     [
+      "Call edildiğinde de iyi durumda olan güçlü el",
+      "All-in'de tut"
+     ],
+     [
+      "Arkadakiler senden kısa",
+      "Normal oyna"
+     ],
+     [
+      "Seni kapsayan rakip açılışlarına çok call ediyor",
+      "Value için oynadığın elleri genişlet"
+     ]
+    ],
+    "neden": "Kapsandığında başındaki ödül rakiplerin call'unu genişletir: blöf değer kaybeder, value değer kazanır.",
+    "yanilgi": "Başımdaki ödülü kararlarımda hiç düşünmemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. Herkes sana kadar fold etti. BTN'desin, 15 BB; başında büyük bir ödül var. SB 40, BB 45 BB; ikisi de seni kapsıyor. 9♣6♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 15,
+     "heroPoz": "BTN",
+     "heroEl": "9c6c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "SB": 40,
+      "BB": 45
+     },
+     "rakipAraligi": "Blind'lerdeki iki büyük stack, başındaki ödül yüzünden all-in'ine geniş call ediyor."
+    },
+    "neden": "96s normalde 15 BB'de butondan fold equity'ye dayanarak itilebilir. Ama blind'ler başındaki ödül yüzünden geniş call edecek; fold equity azalır ve 96s call edildiğinde çoğu zaman geridedir.",
+    "yanilgi": "Kısa stack'im, butondan her suited bağlantıyı iterim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. Herkes sana kadar fold etti. BTN'desin, 15 BB; başında büyük bir ödül var. SB 40, BB 45 BB; ikisi de seni kapsıyor. A♠9♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 15,
+     "heroPoz": "BTN",
+     "heroEl": "As9d",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "SB": 40,
+      "BB": 45
+     },
+     "rakipAraligi": "Blind'lerdeki iki büyük stack, başındaki ödül yüzünden all-in'ine geniş call ediyor."
+    },
+    "neden": "A9o call edildiğinde de genişlemiş call aralıklarına karşı iyi durumdadır; bu bir value all-in'idir. Rakiplerin daha geniş call etmesi bu eli daha da değerli yapar.",
+    "yanilgi": "Başımda ödül var, her eli fold edip beklerim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Başındaki ödül büyükken, senden kısa bir rakibe karşı da all-in aralığın aynı ölçüde daralmalıdır.",
+    "dogru": false,
+    "neden": "Senden kısa rakip seni eleyemez; senin bounty'n onun kararına girmez. Ona karşı normal oyna.",
+    "yanilgi": "Başımdaki ödülü her rakibe karşı aynı hesaba katmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Başında büyük bir ödül var; seni kapsayan bir oyuncu açılışlarına çok sık call ediyor. Hangi ellerin değer kazanır?",
+    "secenekler": [
+     "Call edildiğinde önde olan orta-güçlü eller",
+     "Saf blöfler",
+     "Hiçbiri"
+    ],
+    "dogru": 0,
+    "neden": "Geniş call eden rakibe karşı value bahsi ve value all-in'i daha zayıf ellerden ödeme alır; blöfler ise fold almaz.",
+    "yanilgi": "Rakip çok call ediyor, onu blöfle cezalandırırım.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (PKO), BB ante. BTN'deki 50 BB'lik oyuncu 2,2 BB açtı, SB fold etti. BB'desin, 18 BB; başında büyük bir ödül var. K♠T♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 18,
+     "heroPoz": "BB",
+     "heroEl": "KsTd",
+     "ante": 1,
+     "aksiyonlar": [
+      "BTN r2.2",
+      "SB f"
+     ],
+     "stacklar": {
+      "BTN": 50
+     },
+     "rakipAraligi": "BTN geniş açıyor ve başındaki ödül yüzünden all-in'ine geniş call ediyor."
+    },
+    "neden": "KTo, 18 BB'de butonun geniş açılışına karşı güçlü bir resteal elidir. Başındaki ödül yüzünden BTN daha geniş call edecek; ama KTo onun genişleyen call aralığına karşı da iyi durumdadır: value all-in'i korunur. Call da savunulabilir.",
+    "yanilgi": "Başımda ödül var, all-in yaparsam call gelir; fold ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "PKO. Başında masadaki en büyük ödül var, 12 BB'sin ve herkes seni kapsıyor. UTG'desin, normalde sınırda bir all-in olan K♣T♦ tutuyorsun. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 0,
+    "neden": "Arkanda beş oyuncu var ve hepsi başındaki ödül için daha geniş call edecek. Sınırda bir all-in, fold equity kaybedince ve çok oyunculu call ihtimali artınca fold'a döner.",
+    "yanilgi": "12 BB'de KT her zaman itilir.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Düşük ve orta limitli PKO'larda büyük ödüllü oyunculara karşı aşırı geniş call etmek yaygın bir gözlemdir.",
+    "dogru": true,
+    "neden": "Bu bir popülasyon gözlemidir; oyuncuya göre değişir. Doğruysa, başında büyük ödül olan oyuncu value aralığını genişletir, blöfü azaltır.",
+    "yanilgi": "Herkesin bounty'yi doğru hesapladığını varsaymak.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ },
+ "t16-d5": {
+  "anlatim": [
+   "Kural: büyük ödüllü bir kısa stack limp ettiğinde ya da açtığında, onu kapsıyorsan onu tek başına yakalamak için daha geniş raise (izolasyon) yap. Arkada seni ya da onu kapsayan, bounty için agresif oynayan oyuncular varsa dikkatli ol.",
+   "Neden: bounty'yi kazanmanın en iyi yolu, kısa stack'le tek başına all-in'e gitmektir. Çok oyunculu potta kazanma ihtimalin düşer ve bounty'yi yalnızca eleyen alır. İzolasyon raise'i diğerlerini dışarıda tutar ve kısa stack'in all-in'ine karşı bounty'li bir pot yaratır.",
+   "Ne zaman bozulur: izolasyon boyutu, kısa stack'in all-in'ine call edebileceğin kadar küçük, diğerlerini fold ettirecek kadar büyük olmalıdır (limp'e karşı 4 BB civarı yaygın başlangıç noktasıdır). Arkada agresif bounty avcısı varsa zayıf izolasyonlar 3-bet'e çarpar; izolasyonu güçlü ellere sınırla. Limp eden seni kapsıyorsa bounty ulaşılmazdır; normal oyna. Erken aşamada bounty'nin görece büyük olduğunu, geç aşamada ICM'yi unutma.",
+   "Masada örnek: PKO, 40 BB. HJ'deki 10 BB'lik oyuncu (başında büyük ödül) limp etti, CO fold etti; BTN'desin, K♠9♣: 4 BB civarı raise. All-in de kabul edilebilir."
+  ],
+  "terimler": [
+   "Bounty",
+   "İzolasyon",
+   "Limp",
+   "PKO (progressive knockout)",
+   "Kapsamak (cover)",
+   "Multiway"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "PKO'da bounty'yi kazanmanın en iyi yolu, kısa stack'le tek başına all-in'e gitmektir.",
+    "dogru": true,
+    "neden": "Tek rakibe karşı kazanma ihtimalin en yüksektir ve bounty'yi paylaşma riski yoktur.",
+    "yanilgi": "Çok oyunculu potun bounty için daha iyi olduğunu düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Büyük ödüllü kısa stack limp etti ve onu kapsıyorsun. Neden izolasyon raise'i, arkasından limp etmekten daha iyidir?",
+    "secenekler": [
+     "Diğerlerini dışarıda tutar; bounty için tek rakip kalır",
+     "Kısa stack her zaman fold eder",
+     "Potu küçük tutar"
+    ],
+    "dogru": 0,
+    "neden": "Limp, blind'lere ucuz giriş verir ve pot çok oyunculu olur. Raise, kısa stack'i tek başına karar vermeye zorlar.",
+    "yanilgi": "Ucuza flop görüp bounty'yi postflop almayı ummak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva (PKO), BB ante, 40 BB efektif. HJ'deki 10 BB'lik oyuncu limp etti; başında büyük bir ödül var. CO fold etti. BTN'desin, K♠9♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Raise 4 BB",
+     "All-in"
+    ],
+    "dogru": 1,
+    "kabulEdilebilir": [
+     2
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BTN",
+     "heroEl": "Ks9c",
+     "ante": 1,
+     "aksiyonlar": [
+      "HJ l",
+      "CO f"
+     ],
+     "stacklar": {
+      "HJ": 10
+     },
+     "rakipAraligi": "HJ 10 BB'de limp ediyor; raise gelince güçlü ellerle all-in yapıyor, zayıflarla fold."
+    },
+    "neden": "HJ'yi kapsıyorsun ve başında büyük ödül var: onu tek başına yakalamak istersin. 4 BB civarı raise blind'leri dışarıda tutar ve HJ'nin all-in'ine call edebilirsin. All-in de kabul edilebilir.",
+    "yanilgi": "Arkasından limp edip ucuza flop görürüm.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a4",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Durumu izolasyon planıyla eşleştir.",
+    "secenekler": [
+     [
+      "Büyük ödüllü kısa stack limp etti, arkada sıkı oyuncular var",
+      "Geniş izolasyon raise'i"
+     ],
+     [
+      "Büyük ödüllü kısa stack limp etti, arkada agresif bounty avcısı var",
+      "İzolasyonu güçlü ellere sınırla"
+     ],
+     [
+      "Limp eden kısa stack'in başında yalnızca başlangıç ödülü var",
+      "Normal izolasyon aralığı"
+     ],
+     [
+      "Limp eden seni kapsıyor",
+      "Onun bounty'si kararını değiştirmez"
+     ]
+    ],
+    "neden": "İzolasyonun değeri bounty'nin büyüklüğüne, kapsamaya ve arkadaki oyunculara bağlıdır.",
+    "yanilgi": "Her limp'e aynı izolasyon aralığıyla karşılık vermek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Büyük ödüllü kısa stack limp ettiğinde, sen de limp edip çok oyunculu bir pot yaratmak bounty kazanma ihtimalini artırır.",
+    "dogru": false,
+    "neden": "Çok oyunculu potta kazanma ihtimalin düşer; bounty'yi başkası da alabilir. İzolasyon, tek rakibe karşı bounty şansını artırır.",
+    "yanilgi": "Ne kadar çok kişi girerse kısa stack'in o kadar çabuk eleneceğini düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. UTG'deki 9 BB'lik oyuncu 2 BB açtı; başında büyük bir ödül var. HJ fold etti. CO'dasın, 40 BB; arkanda BTN ve blind'ler 30–45 BB. A♣T♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "CO",
+     "heroEl": "AcTd",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG r2",
+      "HJ f"
+     ],
+     "stacklar": {
+      "UTG": 9,
+      "BTN": 30,
+      "SB": 35,
+      "BB": 45
+     },
+     "rakipAraligi": "UTG 9 BB'de açtığında orta güçte ve güçlü ellerle açıyor; all-in'e çoğunlukla call ediyor."
+    },
+    "neden": "UTG'yi kapsıyorsun ve efektif stack 9 BB. All-in onu tek başına karar vermeye zorlar ve arkadakileri dışarıda tutar; call, blind'lere ucuz giriş verir ve potu çok oyunculu yapar.",
+    "yanilgi": "Call edip arkadakileri de pota davet ederim; bounty'yi postflop alırım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (PKO), BB ante. HJ'deki 8 BB'lik oyuncu limp etti; başında büyük bir ödül var. CO'dasın, 40 BB. Arkanda BTN'de 60 BB'lik, bounty için çok agresif oynayan ve sık 3-bet yapan bir oyuncu var; blind'ler 30 ve 35 BB. K♦7♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp",
+     "Raise 4 BB"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "CO",
+     "heroEl": "Kd7c",
+     "ante": 1,
+     "aksiyonlar": [
+      "HJ l"
+     ],
+     "stacklar": {
+      "HJ": 8,
+      "BTN": 60,
+      "SB": 30,
+      "BB": 35
+     },
+     "rakipAraligi": "HJ 8 BB'de limp ediyor. BTN'deki oyuncu kısa stack'lerin limp'lerine yapılan izolasyonlara sık 3-bet yapıyor."
+    },
+    "neden": "K7o zayıf bir izolasyon elidir. Arkandaki agresif oyuncu seni kapsıyor ve izolasyonlarına sık 3-bet yapıyor; raise'in ona çarpar. Limp ise potu çok oyunculu yapar ve offsuit, domine olabilen bir elle zor kararlar bırakır.",
+    "yanilgi": "Büyük ödül var, her elle izole ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Limp eden kısa stack'e karşı izolasyon raise'inin boyutu için yaygın başlangıç noktası hangisi?",
+    "secenekler": [
+     "4 BB civarı: kısa stack'in all-in'ine call edebileceğin, diğerlerini fold ettirecek kadar",
+     "Min-raise",
+     "10 BB"
+    ],
+    "dogru": 0,
+    "neden": "Min-raise diğerlerini dışarıda tutmaz; çok büyük boyut ise kısa stack'in fold ettiği zayıf ellere karşı gereksiz chip koyar.",
+    "yanilgi": "İzolasyonun her zaman büyük olması gerektiğini düşünmek.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Erken aşamada bounty stack'lere göre büyük olduğundan, kapsadığın kısa stack'lerle tek başına all-in'e gitmenin değeri geç aşamaya göre daha yüksektir.",
+    "dogru": true,
+    "neden": "Erken aşamada bounty, başlangıç stack'inin önemli bir kısmı değerindedir ve ICM baskısı yoktur. Geç aşamada basamaklar ve ICM bounty'nin ağırlığını azaltır.",
+    "yanilgi": "Bounty'nin her aşamada aynı ağırlıkta olduğunu düşünmek.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "spot",
+    "zorluk": 5,
+    "soru": "Turnuva (PKO), BB ante. Herkes fold etti, SB'deki 9 BB'lik oyuncu limp etti; başında büyük bir ödül var. BB'desin, 45 BB. K♥5♣. Hamlen?",
+    "secenekler": [
+     "Check",
+     "Raise 4 BB",
+     "All-in"
+    ],
+    "dogru": 1,
+    "kabulEdilebilir": [
+     2
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 45,
+     "heroPoz": "BB",
+     "heroEl": "Kh5c",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB l"
+     ],
+     "stacklar": {
+      "SB": 9
+     },
+     "rakipAraligi": "SB 9 BB'de limp ediyor; raise gelince güçlü ve orta ellerle all-in yapıyor."
+    },
+    "neden": "SB'yi kapsıyorsun ve arkada kimse yok. Raise, onu fold ya da all-in kararına zorlar; all-in gelirse potta büyüyen pot ve bounty ile K5o call'a yeter. Check, onun ucuza flop görmesine izin verir. All-in de kabul edilebilir.",
+    "yanilgi": "BB'deyim, check edip bedava flop görürüm.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ },
+ "t16-d6": {
+  "anlatim": [
+   "Kural: final masasına yaklaştıkça ödül basamakları büyür; bounty'ler ne kadar büyümüş olursa olsun ICM yeniden ağır basar ve marjinal bounty call'ları azalır. İki etkiyi birlikte tart: kazanırsan bounty ve chip, kaybedersen elenme ve basamak kaybı.",
+   "Neden: bounty kazandığında aldığın sabit bir ödüldür; basamak ise elendiğinde kaybettiğin paradır. Erken aşamada basamak uzak ve bounty büyük görünür; final masasında bir basamak, birkaç bounty'den değerli olabilir. Bu yüzden kapsanan ya da stack'i rakibe yakın orta stack, bounty'li kısa stack'e karşı bile risk primi öder.",
+   "Ne zaman bozulur: kapsayan büyük stack için risk primi düşüktür; ona göre bounty'li kısa stack'lere karşı call aralığı yine geniştir (hem bounty hem de kısa stack'i eleyip basamak kazanmak). Bazı PKO'larda final masasında kalan bounty'ler çok büyüktür ve basamak farklarına yaklaşır; orada bounty ağırlığı yine yüksektir. Hangisinin ağır bastığını turnuvanın ödül tablosundaki basamak farklarıyla masadaki bounty'leri karşılaştırarak anlarsın.",
+   "Masada örnek: PKO final masası, 6 kişi; ödül basamakları büyük, bounty'ler görece küçük. Kısa stack'in all-in'ine call kararın normal bir final masasına göre biraz daha geniştir ama belirleyici olan yine ICM'dir."
+  ],
+  "terimler": [
+   "PKO (progressive knockout)",
+   "Final masası",
+   "ICM",
+   "Bounty",
+   "Ödül sıçraması",
+   "Risk primi"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "PKO'da final masasında ICM'nin etkisi kaybolur, çünkü bounty'ler önemlidir.",
+    "dogru": false,
+    "neden": "Final masasında basamaklar büyüktür ve ICM ağır basar; bounty'ler kararı yalnızca bir miktar genişletir.",
+    "yanilgi": "PKO'yu her aşamada \"bounty turnuvası\" olarak oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "PKO final masası, 6 kişi; ödül basamakları büyük, bounty'ler görece küçük. Kısa stack'in all-in'ine call kararın normal bir final masasına göre ne olur?",
+    "secenekler": [
+     "Bounty yüzünden çok daha geniş",
+     "Biraz daha geniş ama ICM yine belirleyici",
+     "Daha dar"
+    ],
+    "dogru": 1,
+    "neden": "Bounty kararı bir miktar genişletir; büyük basamaklar elenmenin bedelini yüksek tutar.",
+    "yanilgi": "Bounty'yi final masasında da erken aşamadaki ağırlıkla saymak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a3",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Aşamayı, bounty ile ICM'nin göreli ağırlığıyla eşleştir.",
+    "secenekler": [
+     [
+      "Turnuvanın başı, para uzak",
+      "Bounty ağırlıklı"
+     ],
+     [
+      "Paraya yakın, balon",
+      "Balon kuralları devreye girer"
+     ],
+     [
+      "Final masası, basamaklar büyük, bounty'ler küçük",
+      "ICM ağırlıklı"
+     ],
+     [
+      "Final masası, kalan bounty'ler basamak farklarına yakın",
+      "İkisi de ağır; ödül tablosuna bak"
+     ]
+    ],
+    "neden": "Bounty ve ICM'nin ağırlığı aşamaya ve ödül tablosuna göre değişir.",
+    "yanilgi": "Bütün aşamalarda aynı dengeyi kullanmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. Final masası. Herkes fold etti, SB 7 BB ile all-in yaptı; başında orta büyüklükte bir ödül var. BB'desin, 60 BB ile lidersin. T♣5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Tc5d",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 7,
+      "BB": 60
+     },
+     "rakipAraligi": "SB 7 BB'de herkes fold edince çok geniş all-in yapıyor."
+    },
+    "neden": "Lider olarak SB'yi kapsıyorsun; risk primin düşük. SB'nin 7 BB'lik aralığı çok geniştir; fiyatın çok iyi. Bounty ve kısa stack'i eleyip basamak kazanma şansı kararı call'a çevirir.",
+    "yanilgi": "Final masasında çöp elle call etmem.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Final masasında kapsayan büyük stack için, bounty'li kısa stack'in all-in'ine geniş call yine doğrudur.",
+    "dogru": true,
+    "neden": "Kapsayan büyük stack'in risk primi düşüktür; bounty ve kısa stack'in elenmesiyle gelen basamak kazancı geniş call'u destekler.",
+    "yanilgi": "Final masasında herkesin aynı derecede sıkılaşması gerektiğini düşünmek.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (PKO), BB ante. Final masası; masada 5 BB'lik bir stack var. Herkes fold etti, SB'deki 22 BB'lik oyuncu all-in yaptı; başında büyük bir ödül var. BB'desin, 25 BB. A♦9♠. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "Ad9s",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 22,
+      "BB": 25,
+      "UTG": 5
+     },
+     "rakipAraligi": "SB final masasında 22 BB'de orta genişlikte all-in yapıyor."
+    },
+    "neden": "SB'yi çok az farkla kapsıyorsun: kaybedersen 3 BB ile kalırsın ve 5 BB'lik oyuncudan önce elenme adayı olursun. Final masasında basamaklar büyük; bounty bu riski karşılamaz.",
+    "yanilgi": "Başında büyük ödül var ve onu kapsıyorum; call.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "PKO final masasında basamak mı bounty mi daha ağır, nasıl anlarsın?",
+    "secenekler": [
+     "Turnuvanın ödül tablosundaki basamak farklarını masadaki bounty'lerle karşılaştırarak",
+     "Bounty her zaman daha ağırdır",
+     "Basamak her zaman daha ağırdır"
+    ],
+    "dogru": 0,
+    "neden": "İkisinin de büyüklüğü turnuvaya göre değişir; karşılaştırma yapmadan genel bir kural yanıltır.",
+    "yanilgi": "Tek bir genel kuralı her PKO final masasına uygulamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (PKO), BB ante. Final masası, 6 kişi. CO 12 BB ile all-in yaptı; başında küçük bir ödül var. BTN'desin, 30 BB; arkanda SB 50, BB 15 BB. K♥T♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BTN",
+     "heroEl": "KhTc",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO a"
+     ],
+     "stacklar": {
+      "CO": 12,
+      "SB": 50,
+      "BB": 15
+     },
+     "rakipAraligi": "CO 12 BB'de orta genişlikte all-in yapıyor: çiftler, as'lı eller, iyi broadway'ler."
+    },
+    "neden": "KTo CO'nun 12 BB'lik aralığına karşı chip hesabında sınırdadır. Final masasında basamaklar büyük, arkanda iki oyuncu var ve bounty küçük: bu sınır kararı fold'a çevirir.",
+    "yanilgi": "PKO'dayım, kısa stack'e call ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "PKO final masası. Bir oyuncunun başındaki ödül, iki basamak arasındaki farktan büyük. Bu oyuncu 10 BB ile all-in yaptı; onu kapsıyorsun (40 BB). Call aralığın normal bir final masasına göre ne olur?",
+    "secenekler": [
+     "Belirgin genişler",
+     "Aynı kalır",
+     "Daralır"
+    ],
+    "dogru": 0,
+    "neden": "Bounty basamak farkından büyükse, ICM'nin sıkılaştırıcı etkisini aşabilir. Onu kapsıyorsun; kaybetsen de oyundasın.",
+    "yanilgi": "Final masasında bounty'nin hiç önemi olmadığını düşünmek.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "PKO'nun geç aşamasında da bounty, yalnızca kapsadığın oyunculara karşı kararını değiştirir.",
+    "dogru": true,
+    "neden": "Kapsama kuralı aşamadan bağımsızdır: eleyemediğin oyuncunun bounty'si senin kararına girmez.",
+    "yanilgi": "Final masasında herkesin bounty'sini kararına katmak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t16-d7": {
+  "anlatim": [
+   "Kural: satellite'ta bütün ödüller eşittir (bir üst turnuvaya bilet). Bileti neredeyse garantilediğinde en güçlü elleri bile fold et: fazladan chip değersizdir; yalnızca kaybetmek bir şey değiştirir.",
+   "Neden: birinci olmakla son bileti almak aynı ödülü verir. Kazanmak bileti büyütmez, kaybetmek bileti elinden alabilir. Bu, ICM'nin en uç biçimidir: risk primi çok güçlü elleri bile fold ettirir. Normal turnuvadaki \"lider baskı kurar\" planı da burada değişir: bileti garanti olan liderin kazanacak bir şeyi yoktur.",
+   "Ne zaman bozulur: bilet garantisi uzaksa (çok oyuncu, az bilet ya da balon uzakta) chip toplamak büyük ölçüde normal turnuvadaki gibi değerlidir. Bilete ulaşamayacak kadar kısa stack'sen all-in aralığın genişler; satellite balonunda orta stack'ler çok dar call ettiği için fold equity'n de yüksektir. Masada çok kısa stack'ler varken orta stack'ler çoğu zaman yalnızca bekler.",
+   "Masada örnek: satellite, 10 bilet, 11 oyuncu kaldı. Sen 40 BB ile 2. sıradasın; masada 2 BB'lik iki kısa stack var. UTG'deki 20 BB'lik oyuncu all-in yaptı, BTN'desin, A♣A♦: fold. Fold edersen bilet neredeyse garanti; call edip kaybedersen tehlikeye girersin; kazanmak bileti büyütmez."
+  ],
+  "terimler": [
+   "Satellite",
+   "ICM",
+   "Bubble",
+   "Risk primi",
+   "Kısa stack"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Satellite'ta birinci bitirmek, son bileti almakla aynı ödülü verir.",
+    "dogru": true,
+    "neden": "Bütün ödüller aynı bilettir; chip miktarı bileti büyütmez.",
+    "yanilgi": "Satellite'ı normal bir ödül tablosu gibi düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Satellite balonunda bileti neredeyse garantilemiş büyük stack için fazladan chip'in değeri nedir?",
+    "secenekler": [
+     "Neredeyse sıfır",
+     "Normal turnuvadaki kadar",
+     "Daha yüksek"
+    ],
+    "dogru": 0,
+    "neden": "Bileti zaten alacaksın; fazladan chip bileti değiştirmez. Kaybedilen chip ise bileti tehlikeye atabilir.",
+    "yanilgi": "Chip'in her zaman değerli olduğunu düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "Satellite: 10 bilet, 11 oyuncu kaldı. Sen 40 BB ile 2. sıradasın; masada 2 BB'lik iki kısa stack var. UTG'deki 20 BB'lik oyuncu all-in yaptı. BTN'desin, A♣A♦. Hamlen?",
+    "secenekler": [
+     "Call",
+     "Fold"
+    ],
+    "dogru": 1,
+    "neden": "Fold edersen bilet neredeyse garanti: iki kısa stack'ten biri yakında elenecek. Call edip kaybedersen 20 BB'ye düşer ve tehlikeye girersin; kazanırsan bilet büyümez. AA bile burada fold'dur.",
+    "yanilgi": "AA asla fold edilmez.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Satellite: 5 bilet var, 6 oyuncu kaldı. UTG ve HJ'nin 2'şer BB'si var. BB'desin, 40 BB. BTN'deki 80 BB'lik oyuncu all-in yaptı, SB fold etti. Q♠Q♥. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "neden": "Fold edersen bileti neredeyse garanti alırsın; iki kısa stack'ten biri elenince bitti. Call edip kaybedersen her şeyi yitirirsin, kazanırsan ek bir şey kazanmazsın. Çok güçlü bir el bile fold'dur.",
+    "yanilgi": "QQ ile fold etmek korkaklıktır.",
+    "dogrulamaGerekli": false,
+    "spotKimlik": "t17"
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Satellite durumunu planla eşleştir.",
+    "secenekler": [
+     [
+      "Bilet neredeyse garanti, büyük stack",
+      "Neredeyse her eli fold et"
+     ],
+     [
+      "Bilete ulaşmak için chip lazım, kısa stack",
+      "Geniş all-in"
+     ],
+     [
+      "Orta stack, masada çok kısa stack'ler var",
+      "Bekle, çok dar oyna"
+     ],
+     [
+      "Balon çok uzak, turnuvanın başı",
+      "Normal chip toplama"
+     ]
+    ],
+    "neden": "Satellite'ta plan bilete uzaklığa göre değişir: garanti olan bekler, uzak olan chip toplar, ulaşamayan risk alır.",
+    "yanilgi": "Satellite'ın her aşamasında aynı planı uygulamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Satellite balonunda da, normal turnuvada olduğu gibi, chip lideri orta stack'lere sürekli baskı kurmalıdır.",
+    "dogru": false,
+    "neden": "Bileti garanti olan liderin fazladan chip'ten kazancı yoktur; baskı ona bir şey kazandırmaz, yalnızca onu kayba açar. Satellite'ta lider çoğu zaman sessiz kalır.",
+    "yanilgi": "Normal turnuvanın balon planını satellite'a taşımak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (satellite), BB ante. 10 bilet, 13 oyuncu kaldı; senden kısa stack yok. Herkes sana kadar fold etti. BTN'desin, 5 BB; blind'ler 25 ve 30 BB. Q♦7♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 5,
+     "heroPoz": "BTN",
+     "heroEl": "Qd7c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "SB": 25,
+      "BB": 30
+     },
+     "rakipAraligi": "Blind'lerdeki orta stack'ler satellite balonunda çok dar call ediyor."
+    },
+    "neden": "Bilete ulaşmak için chip'e ihtiyacın var ve senden kısa kimse yok; beklemek yalnızca erimek. Satellite balonunda orta stack'ler çok dar call ettiği için fold equity'n yüksek.",
+    "yanilgi": "Satellite'tayım, iyi el beklerim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (satellite), BB ante. 10 bilet, 12 oyuncu kaldı; başka masada 2 BB'lik iki oyuncu var. Herkes fold etti, SB'deki 25 BB'lik oyuncu all-in yaptı. BB'desin, 20 BB. A♠K♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 20,
+     "heroPoz": "BB",
+     "heroEl": "AsKd",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 25
+     },
+     "rakipAraligi": "SB satellite balonunda geniş all-in yapıyor."
+    },
+    "neden": "Seni kapsayan bir oyuncuya kaybedersen elenirsin; fold edersen 2 BB'lik iki oyuncudan biri elenince bileti almaya çok yakınsın. Kazanmak bileti büyütmez. AK bile burada fold'dur.",
+    "yanilgi": "AK ile 20 BB'lik bir all-in'e fold edilmez.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Satellite: 10 bilet, 11 kişi kaldı. Sen 3 BB ile en kısa stack'sin. UTG'desin, 7♠2♦. Hamlen?",
+    "secenekler": [
+     "All-in",
+     "Fold"
+    ],
+    "dogru": 0,
+    "neden": "En kısa stack sensin; beklersen blind'ler seni eritir. Bileti garantileyen büyük stack'ler ve orta stack'ler satellite balonunda çok dar call eder; fold equity'n beklenenden yüksek. Elin zayıflığı burada ikincildir.",
+    "yanilgi": "Satellite'ta da yalnızca iyi elle all-in yapılır.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Satellite'ta bilet garantisi uzaktayken (ör. 100 kişi, 10 bilet) chip toplamak büyük ölçüde normal turnuvadaki gibi değerlidir.",
+    "dogru": true,
+    "neden": "Bilete ulaşmak için chip gerekir; balon uzaktayken risk primi küçüktür.",
+    "yanilgi": "Satellite'ın başından itibaren aşırı sıkı oynamak.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t16-d8": {
+  "anlatim": [
+   "Kural: blind'lerin hızlı arttığı yapıda (turbo, hyper) erken chip toplamak daha değerlidir; push/fold bölgesine erken girilir ve spekülatif eller (set için küçük çiftler, suited bağlantılar) değer kaybeder. Yüksek kartlı ellerle daha erken all-in ve resteal yap.",
+   "Neden: spekülatif eller derin stack ve çok sayıda el ister; hyper'da stack'ler birkaç seviyede 25 BB'den 10 BB'ye iner. Stack derinliğine göre kararlar değişmez, yalnızca daha çabuk gelir: \"Stack derinliği haritası\" dersindeki her bölge aynen geçerlidir, sen o bölgeler arasında daha hızlı geçersin.",
+   "Ne zaman bozulur: turbo'da bile ilk seviyelerde stack'ler derinse (100 BB gibi) normal derin stack oyunu geçerlidir; hızlanma seviye arttıkça hissedilir. Rakipler hızlı yapıda çok gevşek oynuyorsa sabır da kazandırır: güçlü ve orta-güçlü ellerle value için oyna, blöfü azalt. Hyper yapıların çoğu baştan kısa stack'le başlar; ilk elden itibaren push/fold ve reshove bilgisi belirleyicidir.",
+   "Masada örnek: hyper turbo, 25 BB'n var. CO 2 BB açtı, BTN'desin, A♦T♣: all-in, normal yapıya göre daha cazip. Buna karşın UTG'nin açılışına 5♠5♦ ile call edip set aramak, 22 BB'de değer kaybeder."
+  ],
+  "terimler": [
+   "Turbo / hyper",
+   "Push/fold",
+   "Resteal",
+   "Blind seviyesi",
+   "Implied odds"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Hyper turbo yapıda spekülatif eller (küçük çiftler, suited bağlantılar) normal yapıya göre değer kaybeder.",
+    "dogru": true,
+    "neden": "Spekülatif eller kazancını derin stack'te büyük pottan alır; hızlı yapıda stack'ler çabuk kısalır ve implied odds kaybolur.",
+    "yanilgi": "Her yapıda aynı elleri aynı şekilde oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Hyper turbo, ilk seviyelerde 25 BB'n var. Normal yapıya göre hangisi doğru?",
+    "secenekler": [
+     "Spekülatif ellerle ucuz flop görmek daha değerli",
+     "Yüksek kartlı ellerle daha erken all-in ve resteal",
+     "Paraya kadar beklemek"
+    ],
+    "dogru": 1,
+    "neden": "Blind'ler hızla yükseldiği için stack'in kısa stack bölgesine çabuk girer; fold equity ve yüksek kartın gücü öne çıkar.",
+    "yanilgi": "Hızlı yapıda sabırla iyi el beklemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "eslestirme",
+    "zorluk": 2,
+    "soru": "Yapıyı doğru ayarla eşleştir.",
+    "secenekler": [
+     [
+      "Hyper, 20 BB ile başlıyorsun",
+      "İlk elden push/fold ve reshove"
+     ],
+     [
+      "Turbo, ilk seviyeler, 100 BB",
+      "Normal derin stack oyunu"
+     ],
+     [
+      "Turbo, orta aşama, 25 BB",
+      "Spekülatif call yerine 3-bet ya da all-in"
+     ],
+     [
+      "Rakipler hızlı yapıda çok gevşek",
+      "Güçlü ellerle value, blöfü azalt"
+     ]
+    ],
+    "neden": "Hızlı yapı stack derinliğini hızla değiştirir; karar yine o anki derinliğe ve rakiplere göre verilir.",
+    "yanilgi": "Turbo'yu her aşamada \"her eli it\" diye oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (hyper turbo), BB ante. CO'daki 25 BB'lik oyuncu 2 BB açtı. BTN'desin, 25 BB; blind'ler 25 ve 30 BB. A♦T♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 25,
+     "heroPoz": "BTN",
+     "heroEl": "AdTc",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2"
+     ],
+     "stacklar": {
+      "BB": 30
+     },
+     "rakipAraligi": "CO hyper'da geniş açıyor; all-in'e güçlü ellerle call ediyor."
+    },
+    "neden": "25 BB'de ATo, CO açılışına karşı güçlü bir resteal elidir; all-in açılışın büyük kısmını fold ettirir, call gelince çoğu zaman makul equity'n vardır. Hızlı yapıda bu chip'ler daha da değerlidir. Call da savunulabilir.",
+    "yanilgi": "Call edip flop'a bakarım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (hyper turbo), BB ante. UTG'deki 30 BB'lik oyuncu 2 BB açtı, diğerleri sana kadar fold etti. BTN'desin, 22 BB. 5♠5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 22,
+     "heroPoz": "BTN",
+     "heroEl": "5s5d",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG r2"
+     ],
+     "stacklar": {
+      "UTG": 30
+     },
+     "rakipAraligi": "UTG güçlü açıyor: çiftler, güçlü as'lar, broadway'ler."
+    },
+    "neden": "22 BB'de set için call, set tuttuğunda alabileceğin chip'i sınırlar; UTG'nin aralığı güçlü olduğu için all-in de çoğu zaman yalnızca daha iyi ellerden call alır. Hızlı yapıda küçük çiftin değeri düşer.",
+    "yanilgi": "Küçük çiftle her zaman set aramaya call ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Turbo yapıda stack derinliği haritası değişir: normal yapıda 20 BB'de doğru olan karar, turbo'da başka olur.",
+    "dogru": false,
+    "neden": "Harita aynıdır; 20 BB her yapıda 20 BB'dir. Değişen, o bölgeye ne kadar çabuk geldiğin ve erken chip'in değeridir.",
+    "yanilgi": "Turbo için ayrı bir strateji ezberlemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (hyper turbo), BB ante. Herkes sana kadar fold etti. SB'desin, 15 BB; BB'deki oyuncu sıkı. Q♠8♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Limp",
+     "All-in"
+    ],
+    "dogru": 2,
+    "kabulEdilebilir": [
+     1
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 15,
+     "heroPoz": "SB",
+     "heroEl": "Qs8c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "rakipAraligi": "BB sıkı; all-in'e yalnızca güçlü ellerle call ediyor."
+    },
+    "neden": "15 BB'de SB'den Q8o sıkı bir BB'ye karşı iyi bir all-in'dir; fold equity yüksek ve call gelince de oynanabilir equity'n var. Hızlı yapıda blind'leri bedava bırakmak pahalıdır. Limp de bir araçtır ama sıkı rakibe karşı all-in fold'u hemen alır.",
+    "yanilgi": "Q8 zayıf, fold ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (turbo), ilk seviye, ante yok. Stack'ler 100 BB. UTG 2,5 BB açtı, diğerleri sana kadar fold etti. BTN'desin, 6♣6♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "3-bet 8 BB"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 100,
+     "heroPoz": "BTN",
+     "heroEl": "6c6d",
+     "aksiyonlar": [
+      "UTG r2.5"
+     ],
+     "rakipAraligi": "UTG güçlü açıyor: çiftler, güçlü as'lar, broadway'ler."
+    },
+    "neden": "Turbo'nun ilk seviyesinde stack'ler derin: set tuttuğunda büyük pot kazanma şansın var ve pozisyondasın. Hızlanma daha sonra gelir; şimdi derin stack oyunu geçerlidir.",
+    "yanilgi": "Turbo'dayım, küçük çiftle hiç oynamam.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Hyper turbo masasında rakipler ilk seviyelerde çok gevşek, neredeyse her ele giriyor. 25 BB'n var. Hangisi doğru?",
+    "secenekler": [
+     "Onlar gibi neredeyse her ele girmek",
+     "Güçlü ve orta-güçlü ellerle value için oynamak, blöfü azaltmak",
+     "Paraya kadar her şeyi fold etmek"
+    ],
+    "dogru": 1,
+    "neden": "Gevşek rakipler zayıf ellerle call eder; value ellerin ödeme alır, blöflerin çalışmaz. Hızlı yapı, her ele girmeyi haklı kılmaz.",
+    "yanilgi": "Hızlı yapıyı, ne olursa olsun her ele girme izni gibi görmek.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Hızlı yapılarda erken chip toplamanın değeri, blind'ler hızla yükseldiği için normal yapıya göre daha yüksektir.",
+    "dogru": true,
+    "neden": "Erken toplanan chip, kısa stack bölgesine girmeyi geciktirir ve fold equity'yi korur.",
+    "yanilgi": "Hızlı yapıda da ilk seviyeleri pasif geçmek.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t16-d9": {
+  "anlatim": [
+   "Kural: geç kayıtla masaya 15–25 BB ile oturuyorsan kısa stack'sin. İlk turlardan itibaren push/fold, reshove ve squeeze araçlarıyla oyna; derin stack oyunu (geniş flat, küçük çiftle set aramak, limp) oynamaya çalışma. Stack'ini BB cinsinden ilk elde oku.",
+   "Neden: geç kayıtta başlangıç stack'i aynı kalır ama blind'ler yükselmiştir; başlangıçta 100 BB olan stack geç kayıtta 20 BB'ye dönüşebilir. Masadakileri tanımıyorsun: ilk turlarda yaygın popülasyon eğilimleriyle (\"Popülasyon eğilimleri\" dersi) başla, rakipleri gözledikçe ayarla.",
+   "Yeniden giriş yeni bir karardır ve yalnızca oturumdan önce belirlediğin bütçenin ve giriş sayısının içindeyse düşünülür. Kaybı telafi etmek için yeniden giriş yapılmaz; \"bu kez olacak\" duygusu bir karar gerekçesi değildir. Elendikten sonra kısa bir mola ver; yorgunsan ya da sinirliysen oturumu bitirmek de iyi bir karardır. Sorumlu oyun bölümündeki öneriler (bütçe, süre, mola) bunun içindir.",
+   "Masada örnek: geç kayıtla 18 BB ile oturdun. CO 2,2 BB açtı (40 BB), herkes sana kadar fold etti; BTN'desin, A♠J♦: all-in. Derin stack'te call olacak bu el, 18 BB'de reshove elidir."
+  ],
+  "terimler": [
+   "Geç kayıt",
+   "Rebuy / re-entry",
+   "Bankroll",
+   "Kısa stack",
+   "Resteal",
+   "Squeeze"
+  ],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Geç kayıtla 18 BB ile oturan oyuncu, masadaki 60 BB'lik oyuncularla aynı derin stack planını uygulamalıdır.",
+    "dogru": false,
+    "neden": "Kararları senin stack'in belirler; 18 BB'de derin stack araçları (geniş flat, set aramak) çalışmaz. Push/fold ve reshove araçlarıyla oyna.",
+    "yanilgi": "Başlangıç stack'i aynı diye oyunun da aynı olduğunu düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Turnuvadan elendin; geç kayıt hâlâ açık ve oturumdan önce belirlediğin giriş sayısına ulaştın. En doğru adım hangisi?",
+    "secenekler": [
+     "\"Bu kez olacak\" deyip yeniden girmek",
+     "Planına uyup oturumu bitirmek",
+     "Kaybı çıkarmak için daha pahalı bir turnuvaya girmek"
+    ],
+    "dogru": 1,
+    "neden": "Bütçe ve giriş sayısı oturumdan önce, sakin kafayla belirlenir; elendikten sonraki duygu bu kararı değiştirmemelidir. Kaybı kovalamak bütçeyi aşmanın en yaygın yoludur.",
+    "yanilgi": "Bir sonraki girişin bir öncekinin kaybını telafi edeceğini düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva, BB ante. Geç kayıtla 18 BB ile oturdun. CO'daki 40 BB'lik oyuncu 2,2 BB açtı, herkes sana kadar fold etti. BTN'desin; blind'ler 35 ve 30 BB. A♠J♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 18,
+     "heroPoz": "BTN",
+     "heroEl": "AsJd",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2.2"
+     ],
+     "stacklar": {
+      "CO": 40,
+      "SB": 35,
+      "BB": 30
+     },
+     "rakipAraligi": "CO geç pozisyondan geniş açıyor; all-in'e güçlü ellerle call ediyor."
+    },
+    "neden": "18 BB'de AJo, CO açılışına karşı güçlü bir resteal elidir. Call, pozisyonda bile düşük SPR'li zor bir pot bırakır; all-in fold equity'yi ve elin gücünü birlikte kullanır.",
+    "yanilgi": "Derin stack'teki gibi call edip flop'a bakarım.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a4",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Durumu doğru adımla eşleştir.",
+    "secenekler": [
+     [
+      "Geç kayıtla 15 BB ile oturdun",
+      "Push/fold ve reshove araçlarıyla oyna"
+     ],
+     [
+      "Masadakileri tanımıyorsun",
+      "Popülasyon varsayımıyla başla, gözledikçe ayarla"
+     ],
+     [
+      "Elendin; bütçende yeniden giriş payı var, dinç ve sakinsin",
+      "Yeniden girişi yeni bir karar olarak düşün"
+     ],
+     [
+      "Elendin; belirlediğin bütçeye ulaştın",
+      "Oturumu bitir"
+     ]
+    ],
+    "neden": "Geç kayıtta strateji stack'e göre, yeniden giriş kararı ise önceden belirlenmiş bütçeye ve o anki duruma göre verilir.",
+    "yanilgi": "Yeniden girişi elendikten hemen sonraki duyguyla vermek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a5",
+    "tip": "dogruYanlis",
+    "zorluk": 3,
+    "soru": "Bir turnuvada kaybettiğin parayı geri kazanmak için yeniden giriş yapmak, sağlıklı bir karar gerekçesidir.",
+    "dogru": false,
+    "neden": "Kaybı kovalamak, bütçeyi aşmanın ve kötü kararların en yaygın yoludur. Her giriş kendi başına bir karardır ve yalnızca önceden belirlenmiş bütçe içinde düşünülür.",
+    "yanilgi": "\"Bir giriş daha yaparsam kaybımı çıkarırım.\"",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva, BB ante. Geç kayıtla 20 BB ile oturdun. UTG'deki 50 BB'lik oyuncu 2,2 BB açtı, HJ'deki 45 BB'lik oyuncu call etti, CO fold etti. BTN'desin; blind'ler 30 ve 35 BB. A♥Q♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 20,
+     "heroPoz": "BTN",
+     "heroEl": "AhQd",
+     "ante": 1,
+     "aksiyonlar": [
+      "UTG r2.2",
+      "HJ c",
+      "CO f"
+     ],
+     "stacklar": {
+      "UTG": 50,
+      "HJ": 45,
+      "SB": 30,
+      "BB": 35
+     },
+     "rakipAraligi": "UTG normal açıyor; HJ'nin call aralığı orta çiftler, suited as'lar ve broadway'ler, çok güçlü elleri çoğunlukla 3-bet ediyor."
+    },
+    "neden": "İki açılışla pot büyümüştür; 20 BB'lik squeeze all-in'i potu sık alır ve AQo call edildiğinde de çoğu zaman iyi durumdadır. Call, iki rakip ve arkada iki blind'le düşük SPR'li çok oyunculu bir pot bırakır.",
+    "yanilgi": "AQ güçlü, call edip flop'ta karar veririm.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Geç kayıtla 22 BB ile oturdun. CO'daki 35 BB'lik oyuncu 2,2 BB açtı. BTN'desin; blind'ler 40 ve 30 BB. 6♣6♥. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 22,
+     "heroPoz": "BTN",
+     "heroEl": "6c6h",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2.2"
+     ],
+     "stacklar": {
+      "CO": 35,
+      "SB": 40,
+      "BB": 30
+     },
+     "rakipAraligi": "CO geç pozisyondan geniş açıyor; all-in'e güçlü ellerle call ediyor."
+    },
+    "neden": "22 BB'de 66 ile set aramak için call, set tuttuğunda alabileceğin chip'i sınırlar ve ıskaladığında elin zor oynanır. Reshove, CO'nun geniş açılışına karşı fold equity ve çift equity'sini birlikte kullanır.",
+    "yanilgi": "Küçük çift; call edip set ararım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "Geç kayıtla 20 BB ile oturdun; ilk turda kimin nasıl oynadığını bilmiyorsun. Hangisi makul bir başlangıç varsayımı?",
+    "secenekler": [
+     "Düşük ve orta limitte yaygın eğilimler: açılışlar 3-bet'e fazla fold eder, river'da blöf azdır",
+     "Herkes çok agresif blöfçüdür",
+     "Herkes kusursuz oynar"
+    ],
+    "dogru": 0,
+    "neden": "Bilgi yokken popülasyon gözlemi en iyi başlangıçtır; rakipleri gözledikçe her biri için ayarlarsın. Bu gözlemler oyuncuya göre değişir.",
+    "yanilgi": "Tanımadığın rakibe karşı en uç varsayımla oynamak.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a9",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "İkinci girişinde de erken elendin. Sinirlisin ve \"şimdi daha pahalı bir turnuvaya girip telafi ederim\" diye düşünüyorsun. En doğru adım hangisi?",
+    "secenekler": [
+     "Daha pahalı turnuvaya girmek",
+     "Mola vermek, bütçe planına bakmak ve gerekirse oturumu bitirmek",
+     "Aynı turnuvaya hemen yeniden girmek"
+    ],
+    "dogru": 1,
+    "neden": "Sinirliyken ve kaybın etkisindeyken verilen kararlar planın dışına çıkar. Mola, kararı yeniden sakin kafayla vermeni sağlar; bütçe dolduysa oturum biter.",
+    "yanilgi": "Kaybı daha büyük bir girişle kovalamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Geç kayıtla oturunca stack'inin kaç BB olduğunu ilk elde okumak, kullanacağın araçları belirler.",
+    "dogru": true,
+    "neden": "15–25 BB'de araçlar push/fold, reshove ve squeeze'dir; 40 BB üstünde flat ve küçük 3-bet de girer. Stack'i chip olarak değil BB olarak okumak bu ayrımı yapar.",
+    "yanilgi": "Chip sayısına bakıp \"başlangıç stack'im var, rahatım\" demek.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t16-k": {
+  "anlatim": [
+   "Bu kontrol, ünitenin dokuz dersinden karışık sorular içerir: bounty ve kapsama, PKO'da call ve izolasyon, geç aşama, satellite, hızlı yapılar ve geç kayıt. Aksi yazılmadıkça BB ante 1 BB'dir."
+  ],
+  "terimler": [],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 1,
+    "soru": "Seni kapsayan oyuncunun bounty'si, onun all-in'ine call kararına değer eklemez.",
+    "dogru": true,
+    "neden": "Onu eleyemezsin; bounty senin için ulaşılmazdır.",
+    "yanilgi": "Büyük ödülü görünce kimin kimi kapsadığını unutmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Satellite'ta bileti neredeyse garantiledin. Fazladan chip'in değeri ne?",
+    "secenekler": [
+     "Neredeyse sıfır",
+     "Normal turnuvadaki kadar",
+     "Daha yüksek"
+    ],
+    "dogru": 0,
+    "neden": "Bütün ödüller aynı bilettir; fazladan chip bileti büyütmez.",
+    "yanilgi": "Satellite'ta da chip toplamaya devam etmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 2,
+    "soru": "Turnuva (PKO), BB ante. Herkes fold etti, SB 7 BB ile all-in yaptı; başında büyük bir ödül var. BB'desin, 35 BB. T♣4♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "BB",
+     "heroEl": "Tc4d",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 7
+     },
+     "rakipAraligi": "SB 7 BB'de herkes fold edince çok geniş all-in yapıyor."
+    },
+    "neden": "SB'nin 7 BB'lik aralığı çok geniştir; T4o chip hesabında sınıra yakındır. Onu kapsıyorsun ve büyük bounty kararı call'a çevirir.",
+    "yanilgi": "T4 offsuit ile call edilmez.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. Herkes sana kadar fold etti. BTN'desin, 14 BB; başında büyük bir ödül var. SB 40, BB 50 BB; ikisi de seni kapsıyor. 8♣5♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "All-in"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 14,
+     "heroPoz": "BTN",
+     "heroEl": "8c5c",
+     "ante": 1,
+     "aksiyonlar": [],
+     "stacklar": {
+      "SB": 40,
+      "BB": 50
+     },
+     "rakipAraligi": "Blind'ler, başındaki ödül yüzünden all-in'ine geniş call ediyor."
+    },
+    "neden": "Blind'ler başındaki ödül yüzünden geniş call edecek; fold equity'ye dayanan 85s call edildiğinde çoğu zaman geridedir.",
+    "yanilgi": "Kısa stack'im, suited ellerle iterim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "eslestirme",
+    "zorluk": 3,
+    "soru": "Formatı ana ayarla eşleştir.",
+    "secenekler": [
+     [
+      "PKO, kapsadığın kısa stack all-in yaptı",
+      "Call aralığını genişlet"
+     ],
+     [
+      "Satellite, bilet neredeyse garanti",
+      "Güçlü elleri bile fold et"
+     ],
+     [
+      "Hyper turbo, 20 BB",
+      "Erken push/fold ve reshove"
+     ],
+     [
+      "PKO, başında büyük ödül var, seni kapsayanlar arkada",
+      "Blöf all-in'lerini azalt"
+     ]
+    ],
+    "neden": "Her format, ödülün nasıl dağıldığına ve stack'lerin ne kadar hızlı kısaldığına göre farklı bir ayar ister.",
+    "yanilgi": "Bütün formatları aynı stratejiyle oynamak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (satellite), BB ante. 10 bilet, 12 oyuncu kaldı; masada 2 BB'lik bir oyuncu var. Herkes fold etti, CO'daki 15 BB'lik oyuncu all-in yaptı, BTN ve SB fold etti. BB'desin, 30 BB ile 2. sıradasın. J♠J♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 30,
+     "heroPoz": "BB",
+     "heroEl": "JsJd",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO a",
+      "BTN f",
+      "SB f"
+     ],
+     "stacklar": {
+      "CO": 15,
+      "UTG": 2
+     },
+     "rakipAraligi": "CO satellite balonunda geniş all-in yapıyor."
+    },
+    "neden": "Bilet neredeyse garanti: 2 BB'lik oyuncu yakında elenecek. Call edip kaybedersen 15 BB'ye düşer ve tehlikeye girersin; kazanmak bileti büyütmez.",
+    "yanilgi": "JJ ile 15 BB'lik all-in'e fold edilmez.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva (PKO), BB ante, 40 BB efektif. CO'daki 9 BB'lik oyuncu limp etti; başında büyük bir ödül var. BTN'desin, A♦8♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Raise 4 BB",
+     "All-in"
+    ],
+    "dogru": 1,
+    "kabulEdilebilir": [
+     2
+    ],
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BTN",
+     "heroEl": "Ad8c",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO l"
+     ],
+     "stacklar": {
+      "CO": 9
+     },
+     "rakipAraligi": "CO 9 BB'de limp ediyor; raise gelince güçlü ellerle all-in, zayıflarla fold."
+    },
+    "neden": "CO'yu kapsıyorsun; izolasyon raise'i onu tek başına yakalar ve blind'leri dışarıda tutar. All-in gelirse A8o ile call edersin. All-in de kabul edilebilir.",
+    "yanilgi": "Arkasından limp ederim.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Turbo yapıda stack derinliği haritası değişmez; yalnızca bölgeler arasında daha hızlı geçersin.",
+    "dogru": true,
+    "neden": "20 BB her yapıda 20 BB'dir; değişen, oraya ne kadar çabuk geldiğindir.",
+    "yanilgi": "Turbo için ayrı bir strateji ezberlemek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a9",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Geç kayıtla 16 BB ile oturdun. CO'daki 40 BB'lik oyuncu 2,2 BB açtı, herkes sana kadar fold etti. BTN'desin; blind'ler 30 ve 35 BB. K♠Q♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 16,
+     "heroPoz": "BTN",
+     "heroEl": "KsQd",
+     "ante": 1,
+     "aksiyonlar": [
+      "CO r2.2"
+     ],
+     "stacklar": {
+      "CO": 40,
+      "SB": 30,
+      "BB": 35
+     },
+     "rakipAraligi": "CO geç pozisyondan geniş açıyor."
+    },
+    "neden": "16 BB'de KQo, CO açılışına karşı güçlü bir resteal elidir; call düşük SPR'li zor bir pot bırakır.",
+    "yanilgi": "Call edip flop'a bakarım.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a10",
+    "tip": "secmeli",
+    "zorluk": 4,
+    "soru": "PKO final masası; basamaklar büyük, bounty'ler küçük. Sen 25 BB'sin; SB'deki 22 BB'lik oyuncu all-in yaptı, onu çok az farkla kapsıyorsun. BB'desin, A♠9♣. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "neden": "Kaybedersen 3 BB'ye düşersin; final masasında basamaklar büyük ve bounty küçük. Bounty bu riski karşılamaz.",
+    "yanilgi": "Onu kapsıyorum, bounty için call.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a11",
+    "tip": "dogruYanlis",
+    "zorluk": 5,
+    "soru": "Satellite'ta bileti garantilediysen, kısa stack'in all-in'ine bile çoğu zaman call etmemelisin.",
+    "dogru": true,
+    "neden": "Kazanmak bileti büyütmez; kaybetmek, ne kadar küçük olsa da gereksiz bir risktir. Fold bileti korur.",
+    "yanilgi": "Kısa stack'i elemenin herkese yardım ettiğini düşünüp call etmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a12",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "Elendin; bütçende bir yeniden giriş payı kaldı ama yorgunsun ve son eli düşünüp duruyorsun. En iyi adım hangisi?",
+    "secenekler": [
+     "Hemen yeniden girmek",
+     "Mola vermek; odak ve dinçlik yerinde değilse oturumu bitirmek",
+     "Daha pahalı bir turnuvaya girmek"
+    ],
+    "dogru": 1,
+    "neden": "Yeniden giriş yalnızca bütçeye değil, o anki duruma da bağlı bir karardır. Yorgun ve takılmış bir kafa planın dışına çıkar.",
+    "yanilgi": "Bütçede yer varsa her durumda yeniden girmek.",
+    "dogrulamaGerekli": false
+   }
+  ]
+ },
+ "t16-r": {
+  "anlatim": [
+   "Bu tekrar, ünitede en sık yapılan hataların üzerinden geçer: kapsayan rakibin bounty'sini hesaba katmak, satellite'ta güçlü eli fold edememek, hızlı yapıda spekülatif ellerle oynamak, kaybı yeniden girişle kovalamak."
+  ],
+  "terimler": [],
+  "alistirmalar": [
+   {
+    "kimlik": "a1",
+    "tip": "dogruYanlis",
+    "zorluk": 2,
+    "soru": "PKO'da bounty yalnızca rakibi kapsıyorsan senin kararına eklenir.",
+    "dogru": true,
+    "neden": "Eleyemediğin oyuncunun bounty'sini kazanamazsın.",
+    "yanilgi": "Her büyük ödülü kararına katmak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a2",
+    "tip": "secmeli",
+    "zorluk": 2,
+    "soru": "Hyper turbo yapıda spekülatif ellerin değeri ne olur?",
+    "secenekler": [
+     "Azalır",
+     "Artar",
+     "Değişmez"
+    ],
+    "dogru": 0,
+    "neden": "Stack'ler hızla kısalır; set ve floş için gereken derin stack kaybolur.",
+    "yanilgi": "Her yapıda küçük çiftlerle set aramak.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a3",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (PKO), BB ante. Herkes fold etti, SB 9 BB ile all-in yaptı; başında büyük bir ödül var. BB'desin, 40 BB. 9♥5♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 1,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 40,
+     "heroPoz": "BB",
+     "heroEl": "9h5d",
+     "ante": 1,
+     "aksiyonlar": [
+      "SB a"
+     ],
+     "stacklar": {
+      "SB": 9
+     },
+     "rakipAraligi": "SB 9 BB'de herkes fold edince çok geniş all-in yapıyor."
+    },
+    "neden": "SB'nin 9 BB'lik aralığı geniştir ve 95o chip hesabında sınıra yakındır. Onu kapsıyorsun; büyük bounty kararı call'a çevirir.",
+    "yanilgi": "Zayıf elle bounty kovalanmaz.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a4",
+    "tip": "spot",
+    "zorluk": 3,
+    "soru": "Turnuva (satellite), BB ante. 9 bilet, 10 oyuncu kaldı; masada 2 BB'lik bir oyuncu var. Herkes fold etti, BTN'deki 18 BB'lik oyuncu all-in yaptı. SB'desin, 35 BB ile 2. sıradasın. K♠K♦. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call"
+    ],
+    "dogru": 0,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 35,
+     "heroPoz": "SB",
+     "heroEl": "KsKd",
+     "ante": 1,
+     "aksiyonlar": [
+      "BTN a"
+     ],
+     "stacklar": {
+      "BTN": 18,
+      "UTG": 2
+     },
+     "rakipAraligi": "BTN satellite balonunda geniş all-in yapıyor."
+    },
+    "neden": "Bilet neredeyse garanti; call edip kaybedersen 17 BB'ye düşersin. Kazanmak bileti büyütmez. KK bile fold'dur.",
+    "yanilgi": "KK ile fold etmek imkânsız.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a5",
+    "tip": "secmeli",
+    "zorluk": 3,
+    "soru": "PKO'da başında büyük bir ödül var ve seni kapsayan oyuncular arkada. Hangi all-in'leri azaltırsın?",
+    "secenekler": [
+     "Fold equity'ye dayanan blöf all-in'lerini",
+     "Value all-in'lerini",
+     "Hiçbirini"
+    ],
+    "dogru": 0,
+    "neden": "Rakipler daha geniş call edeceği için blöf all-in'leri değer kaybeder; value all-in'leri değer kazanır.",
+    "yanilgi": "Başımdaki ödülün rakipleri korkutacağını düşünmek.",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a6",
+    "tip": "dogruYanlis",
+    "zorluk": 4,
+    "soru": "Kaybı telafi etmek için yeniden giriş yapmak sağlıklı bir gerekçedir.",
+    "dogru": false,
+    "neden": "Kaybı kovalamak bütçeyi aşmanın en yaygın yoludur. Yeniden giriş yalnızca önceden belirlenmiş bütçe içinde, sakin kafayla verilen yeni bir karardır.",
+    "yanilgi": "\"Bir giriş daha, sonra bırakırım.\"",
+    "dogrulamaGerekli": false
+   },
+   {
+    "kimlik": "a7",
+    "tip": "spot",
+    "zorluk": 4,
+    "soru": "Turnuva, BB ante. Geç kayıtla 20 BB ile oturdun. HJ'deki 45 BB'lik oyuncu 2,2 BB açtı. CO'dasın; arkanda BTN ve blind'ler 30–40 BB. A♠T♠. Hamlen?",
+    "secenekler": [
+     "Fold",
+     "Call",
+     "All-in"
+    ],
+    "dogru": 2,
+    "spot": {
+     "oyun": "turnuva",
+     "oyuncuSayisi": 6,
+     "stackBB": 20,
+     "heroPoz": "CO",
+     "heroEl": "AsTs",
+     "ante": 1,
+     "aksiyonlar": [
+      "HJ r2.2"
+     ],
+     "stacklar": {
+      "HJ": 45,
+      "BTN": 30,
+      "SB": 40,
+      "BB": 35
+     },
+     "rakipAraligi": "HJ normal açıyor; all-in'e güçlü ellerle call ediyor."
+    },
+    "neden": "20 BB'de ATs, HJ açılışına karşı güçlü bir resteal elidir. Call, arkanda üç oyuncu varken düşük SPR'li bir pot bırakır ve squeeze'e açık kalır.",
+    "yanilgi": "Call edip pozisyonda oynarım.",
+    "dogrulamaGerekli": true
+   },
+   {
+    "kimlik": "a8",
+    "tip": "secmeli",
+    "zorluk": 5,
+    "soru": "PKO final masasında basamaklar büyük, bounty'ler küçük. Kapsanan orta stack olarak bounty'li kısa stack'in all-in'ine karşı call aralığın normal bir final masasına göre ne olur?",
+    "secenekler": [
+     "Biraz daha geniş ama ICM yine belirleyici",
+     "Bounty yüzünden çok daha geniş",
+     "Daha dar"
+    ],
+    "dogru": 0,
+    "neden": "Bounty kararı bir miktar genişletir; büyük basamaklar elenmenin bedelini yüksek tutar.",
+    "yanilgi": "Final masasında bounty'yi erken aşamadaki ağırlıkla saymak.",
+    "dogrulamaGerekli": true
+   }
+  ]
+ }
+}

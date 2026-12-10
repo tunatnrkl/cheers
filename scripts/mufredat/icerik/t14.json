@@ -587,7 +587,7 @@
      },
      "rakipAraligi": "UTG 4 BB'de elenmeye yakın; çok geniş all-in yapıyor: as'lı ve papazlı ellerin çoğu, çiftler, iki yüksek kartlı eller."
     },
-    "neden": "Potta 6,5 BB var, 3 BB ödüyorsun: fiyat çok iyi. 4 BB'lik oyuncunun aralığı geniştir. Kaybetsen de stack'in az etkilenir; kazanırsan bir oyuncuyu eler ve balonu patlatırsın.",
+    "neden": "Fiyat çok iyi. 4 BB'lik oyuncunun aralığı geniştir. Kaybetsen de stack'in az etkilenir; kazanırsan bir oyuncuyu eler ve balonu patlatırsın.",
     "yanilgi": "Balonda gereksiz risk almam; çöp elle call etmem.",
     "dogrulamaGerekli": false
    },
@@ -1188,7 +1188,7 @@
      },
      "rakipAraligi": "SB 7 BB'de herkes fold edince ellerin büyük kısmıyla all-in yapıyor."
     },
-    "neden": "SB'nin 7 BB'lik all-in aralığı çok geniştir; potta 9 BB varken 6 BB ödersin. K8o bu aralığa karşı rahat call'dur ve ICM baskısı düşüktür.",
+    "neden": "SB'nin 7 BB'lik all-in aralığı çok geniştir; fiyatın iyi. K8o bu aralığa karşı rahat call'dur ve ICM baskısı düşüktür.",
     "yanilgi": "Ortada büyük bir el yok, fold ederim.",
     "dogrulamaGerekli": false
    },
@@ -1300,7 +1300,7 @@
      },
      "rakipAraligi": "SB 10 BB'de buton açılışlarına geniş resteal yapıyor: as'lı eller, çiftler, broadway'ler."
     },
-    "neden": "SB'nin resteal aralığı balon sonrası geniştir. Potta 14,2 BB varken 7,8 BB ödersin; KTo bu aralığa karşı rahat call'dur. Açılışını, reshove'a call edebileceğin ellerden seçmenin karşılığı budur.",
+    "neden": "SB'nin resteal aralığı balon sonrası geniştir. Fiyatın iyi; KTo bu aralığa karşı rahat call'dur. Açılışını, reshove'a call edebileceğin ellerden seçmenin karşılığı budur.",
     "yanilgi": "Açtım ama all-in geldi; güçlü bir eli olmalı.",
     "dogrulamaGerekli": true
    },
@@ -1570,7 +1570,7 @@
      },
      "rakipAraligi": "BB balonda büyük stack'e karşı orta çiftler ve broadway'lerle savunuyor; flop'ta call etti, turn'de check etti."
     },
-    "neden": "Potta 9,9 BB var ve BB'nin arkasında kalan stack potun yaklaşık iki katı. Turn ve river'da potun yaklaşık üçte ikisi civarı iki bahis stack'i bitirir (geometrik boyut). All-in, baskı altındaki orta stack'in tek per'lerini fold ettirir; check, value kaybettirir.",
+    "neden": "BB'nin arkasında kalan stack potun yaklaşık iki katı. Turn ve river'da potun yaklaşık üçte ikisi civarı iki bahis stack'i bitirir (geometrik boyut). All-in, baskı altındaki orta stack'in tek per'lerini fold ettirir; check, value kaybettirir.",
     "yanilgi": "Rakip zaten baskı altında, all-in yapıp potu hemen alırım.",
     "dogrulamaGerekli": true
    }
@@ -1964,7 +1964,7 @@
      },
      "rakipAraligi": "BTN paraya girdikten sonra 8 BB'de geniş all-in yapıyor."
     },
-    "neden": "Balon sonrası kısa stack'lerin all-in aralığı geniştir; potta 10,5 BB varken 7 BB ödersin. Q9o bu aralığa karşı yeterince iyidir ve ICM baskısı düşük.",
+    "neden": "Balon sonrası kısa stack'lerin all-in aralığı geniştir; fiyatın iyi. Q9o bu aralığa karşı yeterince iyidir ve ICM baskısı düşük.",
     "yanilgi": "Paraya girdim, artık marjinal ellerle oynamam.",
     "dogrulamaGerekli": true
    },
@@ -2176,7 +2176,7 @@
      },
      "rakipAraligi": "CO 5 BB'de elenmeye yakın; geniş all-in yapıyor."
     },
-    "neden": "Potta 7,5 BB varken 4 BB ödersin; 5 BB'lik oyuncunun aralığı geniştir. Kaybetsen de stack'in az etkilenir; kazanırsan bir oyuncuyu eler ve balonu patlatırsın.",
+    "neden": "Fiyatın iyi; 5 BB'lik oyuncunun aralığı geniştir. Kaybetsen de stack'in az etkilenir; kazanırsan bir oyuncuyu eler ve balonu patlatırsın.",
     "yanilgi": "Balonda çöp elle call etmem.",
     "dogrulamaGerekli": true
    },

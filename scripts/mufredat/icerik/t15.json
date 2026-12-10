@@ -110,7 +110,7 @@
      },
      "rakipAraligi": "CO geç pozisyondan normal açıyor: çiftler, as'lı eller, broadway'ler, suited bağlantılar."
     },
-    "neden": "Küçük basamaklarda ICM baskısı düşüktür; normal BB savunmasını sürdür. Potta 4,7 BB varken 1,2 BB ödersin ve K9o CO'nun açılışına karşı savunulur. All-in, bu elle ve bu derinlikte gereksiz risk.",
+    "neden": "Küçük basamaklarda ICM baskısı düşüktür; normal BB savunmasını sürdür. Fiyat çok iyi ve K9o CO'nun açılışına karşı savunulur. All-in, bu elle ve bu derinlikte gereksiz risk.",
     "yanilgi": "Paradayım; ödülü korumak için marjinal elleri fold ederim.",
     "dogrulamaGerekli": false
    },
@@ -732,7 +732,7 @@
      },
      "rakipAraligi": "SB 8 BB'de herkes fold edince çok geniş all-in yapıyor."
     },
-    "neden": "SB'nin 8 BB'lik all-in aralığı çok geniştir; potta 10 BB varken 7 BB ödersin. K4o ona karşı yeterlidir. Lider olarak risk primin düşük ve kısa stack'i elemek herkesi bir basamak taşır, en çok seni.",
+    "neden": "SB'nin 8 BB'lik all-in aralığı çok geniştir; fiyatın iyi. K4o ona karşı yeterlidir. Lider olarak risk primin düşük ve kısa stack'i elemek herkesi bir basamak taşır, en çok seni.",
     "yanilgi": "Zayıf elle call edip kısa stack'i ikiye katlatmak istemem.",
     "dogrulamaGerekli": true
    },
@@ -1028,7 +1028,7 @@
      ],
      "rakipAraligi": "CO 4 kişilik masada ilk konuşan olarak geniş açıyor."
     },
-    "neden": "Potta 4,5 BB varken 1 BB ödersin: fiyat çok iyi. 4 kişilik masada ilk konuşanın aralığı geniştir; T7o bu fiyata savunulur.",
+    "neden": "Fiyat çok iyi. 4 kişilik masada ilk konuşanın aralığı geniştir; T7o bu fiyata savunulur.",
     "yanilgi": "İlk konuşan açtı; güçlü bir eli vardır, fold ederim.",
     "dogrulamaGerekli": false
    },
@@ -1085,7 +1085,7 @@
      },
      "rakipAraligi": "BTN 3 kişilik masada çok geniş açıyor; 3-bet'lere sık all-in'le karşılık veriyor."
     },
-    "neden": "BTN 3 kişide çok geniş açıyor ve fiyat iyi: 4,5 BB'lik pota 1 BB. 96s oynanabilir bir eldir. 3-bet blöfü ise seni kapsayan oyuncuya karşı, masada 8 BB'lik bir stack varken pahalıdır: all-in gelirse fold etmek zorunda kalırsın.",
+    "neden": "BTN 3 kişide çok geniş açıyor ve fiyat çok iyi. 96s oynanabilir bir eldir. 3-bet blöfü ise seni kapsayan oyuncuya karşı, masada 8 BB'lik bir stack varken pahalıdır: all-in gelirse fold etmek zorunda kalırsın.",
     "yanilgi": "3 kişide herkes agresif olmalı; 3-bet yaparım.",
     "dogrulamaGerekli": true
    }
@@ -1216,7 +1216,7 @@
      ],
      "rakipAraligi": "SB heads-up'ta ellerin büyük çoğunluğuyla oynuyor."
     },
-    "neden": "Potta 4 BB varken 1 BB ödersin. SB heads-up'ta çok geniş açar; J4o bu fiyata savunulur. 3-bet bu elle gereksiz büyük pot.",
+    "neden": "Fiyatın iyi. SB heads-up'ta çok geniş açar; J4o bu fiyata savunulur. 3-bet bu elle gereksiz büyük pot.",
     "yanilgi": "J4 offsuit ile savunulmaz.",
     "dogrulamaGerekli": false
    },
@@ -1377,7 +1377,7 @@
      ],
      "rakipAraligi": "SB heads-up'ta 10 BB'de ellerin büyük çoğunluğuyla all-in yapıyor."
     },
-    "neden": "Potta 12 BB varken 9 BB ödersin. SB heads-up'ta 10 BB'de çok geniş itiyor; K7o bu aralığa karşı önde ya da yakındır. Call.",
+    "neden": "Fiyatın iyi. SB heads-up'ta 10 BB'de çok geniş itiyor; K7o bu aralığa karşı önde ya da yakındır. Call.",
     "yanilgi": "Yalnızca as'lı ellerle call ederim.",
     "dogrulamaGerekli": false
    },
@@ -1440,7 +1440,7 @@
      ],
      "rakipAraligi": "SB heads-up'ta 12 BB'de çok geniş all-in yapıyor."
     },
-    "neden": "Heads-up'ta en zayıf as bile SB'nin geniş aralığına karşı çoğu zaman öndedir. Potta 14 BB varken 11 BB ödersin; call.",
+    "neden": "Heads-up'ta en zayıf as bile SB'nin geniş aralığına karşı çoğu zaman öndedir. Fiyatın iyi; call.",
     "yanilgi": "Kicker'ım en zayıfı; domine olurum.",
     "dogrulamaGerekli": false
    },
@@ -1874,7 +1874,7 @@
      ],
      "rakipAraligi": "SB heads-up'ta 10 BB'de ellerin büyük çoğunluğuyla all-in yapıyor."
     },
-    "neden": "Potta 12 BB varken 9 BB ödersin; SB heads-up'ta çok geniş itiyor ve Q8o bu aralığa karşı yeterlidir.",
+    "neden": "Fiyatın iyi; SB heads-up'ta çok geniş itiyor ve Q8o bu aralığa karşı yeterlidir.",
     "yanilgi": "Yalnızca as'larla call ederim.",
     "dogrulamaGerekli": false
    },
@@ -1919,7 +1919,7 @@
      },
      "rakipAraligi": "BTN 6 BB'de geniş all-in yapıyor."
     },
-    "neden": "Potta 8,5 BB varken 5 BB ödersin; BTN'nin 6 BB'lik aralığı geniştir. Lider olarak risk primin düşük ve kısa stack'i elemek seni de bir basamak taşır.",
+    "neden": "Fiyatın iyi; BTN'nin 6 BB'lik aralığı geniştir. Lider olarak risk primin düşük ve kısa stack'i elemek seni de bir basamak taşır.",
     "yanilgi": "Zayıf elle kısa stack'i ikiye katlatmak istemem.",
     "dogrulamaGerekli": true
    },
