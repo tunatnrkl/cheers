@@ -51,3 +51,7 @@ Tasarımın denetiminde bulunan strateji hataları ve doğruları. Sonraki çal�
 - **Bir ders kaldırılınca rastgele seçimler de değişir.** `spotSec.mts` "masada karar" setini derslerde kullanılmayan spotlardan sabit tohumla seçer; t6-d1 kalkınca iki spot serbest kaldı ve t6-m değişecekti. Ders silerken ya da spot bağlarken bu türev seçimleri (spotSec, testteki sayılar) kontrol et; yazar grupları drills.json spotlarına `spotKimlik` ile bağlanmamalı, satır içi `spot` yazmalı (5.2 yazar notu).
 - **Ekrana giren metni ölçerek yaz.** Tasarımdaki placeholder ("ör. “6”, “2 yıldır oynuyorum” ya da “orta seviyedeyim”") 390 px'te alanı aşıyordu (374 > 328 px). Görünen her yeni metni dar ekranda ölç; taşıyorsa anlamı koruyarak kısalt.
 - **Paylaşılan testi içerikten bağımsız kur.** Gerçek içeriğe bağlı turnuva yerleştirme testleri, yazar grupları ileri üniteleri doldurunca kırılacaktı; testler ileri bölümü boş bir kopyada çalışacak biçimde yazıldı. Paralel çalışmayı hazırlarken "bu test, başka grup içerik ekleyince de yeşil kalır mı?" diye sor.
+
+## 2026-12-10 · Ürün sahibi: hesap soruları hâlâ var
+
+- Ürün sahibi canlı sitede hâlâ equity/outs hesap sorularıyla karşılaştı. Bu tür bütün sorular (H1–H5, `docs/poker-uzman/hap-bilgi.md`) bulunup silinecek ya da masa kararına çevrilecek. Sayı yalnızca yuvarlak hap bilgi olarak anlatımda geçer ("yarım pot bahse 3'te 1 yeter"), öğrenciden hesap istenmez. Bu kural turnuva ve cash/ortak bütün üniteler için geçerli.
