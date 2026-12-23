@@ -73,14 +73,27 @@ const KAIDE = [
   [`<path d="M5 96V40Q5-6 50-6T95 40V96Z" fill="#ffe08a" opacity=".45"/><path d="M50 56 24 2 40-5ZM50 56 60-5 76 2ZM50 56 94 28 95 46ZM50 56 6 28 5 46Z" fill="#fff6cf" opacity=".55"/>`,
     `<path d="M5 96V40Q5-6 50-6T95 40V96Z" fill="#d6f6ff" opacity=".08"/><path d="M5 96V40Q5-6 50-6T95 40V96" fill="none" stroke="#fff" stroke-width="2.500" opacity=".95"/>` + P("M11 84V42Q12 14 32 4 18 20 17 44V84Z", .5) + D(50, -8, 4.500, "#f4b82e") + Y("M2 95H98V103H2Z", "#f4c84a") + Y("M7 103H93V110H7Z", "#8c1f3f") + Y("M0 110H100V117H0Z", "#e0a81f") + G("M78 95H98V103H93V110H100V117H80Z", .2) + pirilti(82, 18, 1.200) + pirilti(20, 66, .9) + D(50, 106.500, 2.800, "#ffe9a0")],
 ];
+// Hammaddeler: yığın hâlinde, kaidesiz
+const kulce = (a, b, c) => [[4, 66], [50, 66], [27, 40]].map(([x, y]) => Y(`M${x + 8} ${y}H${x + 38}L${x + 46} ${y + 26}H${x}Z`, a) + Y(`M${x + 8} ${y}H${x + 38}L${x + 40} ${y + 7}H${x + 6}Z`, c) + Y(`M${x + 38} ${y}L${x + 46} ${y + 26}H${x + 36}L${x + 30} ${y}Z`, b)).join("");
+const carkD = (x, y, r, f, i) => cizgiler(x, y, r * 0.8, r * 1.18, 9, f, r * 0.36) + D(x, y, r, f) + D(x, y, r * 0.42, i);
+const HAM = {
+  kil: Y("M8 92Q4 66 26 58 30 36 52 36 74 38 76 58 98 66 92 92Z", "#c4693c") + G("M60 37Q74 40 76 58 98 66 92 92H66Q80 64 60 37Z", .2) + P("M34 50Q38 42 48 41L48 45Q40 47 38 53Z", .5) + C("M24 74Q36 68 46 74M54 82Q66 76 76 82", "#8f4526", 3),
+  odun: [[24, 74], [74, 74], [49, 44]].map(([x, y]) => D(x, y, 23, "#7a4423") + D(x, y, 18, "#e2ae6d") + `<g fill="none" stroke="#b97a40" stroke-width="2.500"><circle cx="${x}" cy="${y}" r="12"/><circle cx="${x}" cy="${y}" r="6"/></g>`).join(""),
+  cam: Y("M14 34 58 18V80L14 92Z", "#8fdfe6") + Y("M42 40 88 28V84L42 94Z", "#5fc4d2") + P("M20 40 32 36V84L20 88ZM52 44 60 42V88L52 90Z", .6),
+  kumas: Y("M10 74H90V92H10Z", "#e8566d") + Y("M14 56H86V74H14Z", "#f4b82e") + Y("M10 38H90V56H10Z", "#7d3fa8") + G("M74 38H90V56H86V74H90V92H74Z", .25) + C("M10 47H72M14 65H72M10 83H72", "#fff", 1.600) + E(16, 47, 5, 9, "#a874d6"),
+  bakir: kulce("#d5703a", "#8c3f1b", "#f4a878"),
+  disli: carkD(36, 58, 24, "#8b93a8", "#4a2850") + carkD(74, 34, 15, "#b5bccd", "#4a2850") + carkD(76, 78, 13, "#6d758c", "#4a2850"),
+  gumus: kulce("#cfd6e2", "#8f9bb0", "#fff"), altin: kulce("#f4c03a", "#b97d10", "#fff0ad"),
+  mucevher: [[32, 60, "#e8566d", "#b8344f"], [70, 64, "#2fb57e", "#14744c"], [50, 30, "#46a7e0", "#1d6a9e"]].map(([x, y, a, b]) => Y(`M${x - 13} ${y - 16}H${x + 13}L${x + 23} ${y - 3} ${x} ${y + 27} ${x - 23} ${y - 3}Z`, a) + Y(`M${x + 13} ${y - 16}L${x + 23} ${y - 3} ${x} ${y + 27} ${x + 9} ${y - 3}Z`, b) + P(`M${x - 13} ${y - 16}H${x + 13}L${x + 9} ${y - 3}H${x - 9}Z`, .45)).join(""),
+};
 const onbellek = {};
-/** "cezve.2" gibi bir kalemin çizimi */
-export function esya(id) {
-  if (onbellek[id]) return onbellek[id];
-  const [p, c] = id.split("."), [ark, on] = KAIDE[c - 1];
-  const [x, y, o] = c === "5" ? [12, 23, 0.76] : [4, 6, 0.94];
-  return (onbellek[id] = `<svg class="es h${c}" viewBox="-6 -14 112 134" aria-hidden="true">${ark}${E(50, c === "1" ? 108 : 115, 50, 4, "#1a0a20", 'opacity=".22"')}<g transform="translate(${x} ${y}) scale(${o})">${ESYA[p]}</g>${on}</svg>`);
+/** Malın çizimi. Ürünler ahşap kaidede, antikalar cam fanusta, hammadde yığın hâlinde. */
+export function esya(id, tip = HAM[id] ? "ham" : "urun") {
+  const c = { ham: 0, urun: 2, antika: 5 }[tip], [ark, on] = c ? KAIDE[c - 1] : ["", ""], [x, y, o] = c === 5 ? [12, 23, 0.76] : c ? [4, 6, 0.94] : [0, 16, 1];
+  return (onbellek[id + tip] ??= `<svg class="es" viewBox="-6 -14 112 134" aria-hidden="true">${ark}${E(50, c ? 115 : 110, 50, 4, "#1a0a20", 'opacity=".22"')}<g transform="translate(${x} ${y}) scale(${o})">${ESYA[id] ?? HAM[id]}</g>${on}</svg>`);
 }
+/** Fabrika: seviyesi arttıkça bacası çoğalır. calisir: duman tüter */
+export const fabrika = (sv, calisir) => `<svg class="fb ${calisir ? "calis" : ""}" viewBox="0 0 130 110" aria-hidden="true">${E(65, 104, 60, 5, "#1a0a20", 'opacity=".2"')}${[...Array(Math.min(3, Math.ceil(sv / 2)))].map((_, i) => Y(`M${84 + i * 14 - 8} 24H${84 + i * 14}V60H${84 + i * 14 - 8}Z`, "#b8344f") + Y(`M${84 + i * 14 - 10} 20H${84 + i * 14 + 2}V27H${84 + i * 14 - 10}Z`, "#7a2038") + `<circle class="duman" style="animation-delay:-${i * 0.7}s" cx="${84 + i * 14 - 4}" cy="14" r="6" fill="#fff"/>`).join("")}${Y("M8 60 32 42V60L56 42V60L80 42V56H122V104H8Z", "#e8566d") + G("M106 56H122V104H106Z", .25) + Y("M8 60 32 42V48L8 66ZM32 60 56 42V48L32 66ZM56 60 80 42V48L56 66Z", "#ffb3bd") + Y("M16 72H34V84H16ZM42 72H60V84H42ZM88 66H114V76H88Z", "#ffe9a0") + Y("M72 76H100V104H72Z", "#4a2850") + C("M72 83H100M72 90H100M72 97H100", "#7a4d83", 2)}</svg>`;
 
 // ---- Sandıklar ----
 const civi = (r, ...n) => n.map(([x, y]) => D(x, y, 2.300, r)).join("");
@@ -191,6 +204,8 @@ ${gozluk ? `<g fill="#fff" fill-opacity=".25" stroke="#22283a" stroke-width="2.5
 const sim = (d) => `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const SIMGE = {
   dukkan: sim(`<path d="M4 11 6 4H22L24 11A3.300 3.300 0 0 1 17.300 11 3.300 3.300 0 0 1 10.700 11 3.300 3.300 0 0 1 4 11ZM6 14V24H22V14M11.500 24V18H16.500V24"/>`),
+  fabrika: sim(`<path d="M3 24V13L10 8V13L17 8V13H25V24ZM20 13V4H23V13M8 18H11M14 18H17"/>`),
+  kupa: sim(`<path d="M8 4H20V12A6 6 0 0 1 8 12ZM8 6H4Q4 12 9 13M20 6H24Q24 12 19 13M14 18V22M9 24H19"/>`),
   depo: sim(`<path d="M4 4V25M24 4V25M4 13H24M4 23H24"/><path d="M8 13V8H13V13M16 13V6H20V13M9 23V17H14V23"/><circle cx="19" cy="20" r="2.800"/>`),
   pazar: sim(`<path d="M13 4H23A1.500 1.500 0 0 1 24.500 5.500V15L14 25 3.500 14.500Z"/><circle cx="19.500" cy="9" r="1.800"/><path d="M10 14 14.500 18.500"/>`),
   sandik: sim(`<path d="M4 13V10A5 5 0 0 1 9 5H19A5 5 0 0 1 24 10V13ZM4 13V23H24V13M11.500 13V17H16.500V13"/>`),

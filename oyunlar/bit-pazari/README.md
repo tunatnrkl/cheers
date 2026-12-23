@@ -1,22 +1,25 @@
 # Bit Pazarı
 
-Telefonda oynanan, Türkçe bir antikacı dükkânı oyunu. Cheers sitesinden bağımsızdır: bağımlılığı, derleme adımı ve siteyle ortak kodu yoktur, sitenin yayınına da girmez.
+Telefonda oynanan, Türkçe bir ticaret ve fabrika oyunu. Cheers sitesinden bağımsızdır: bağımlılığı, derleme adımı ve siteyle ortak kodu yoktur, sitenin yayınına da girmez.
 
 ## Mantık
 
-- **Serbest pazar:** hiçbir parçanın yazılı fiyatı yoktur. Herkes malını istediği fiyata ilana koyar; "fiyat" o an duran en ucuz ilandır. 5 ₺'den 4 ilan, gerisi 6 ₺ ise ve biri dört ilanı alırsa fiyat 6 ₺ olur. Satıştan %5 pazar payı kesilir.
-- **Sandıklar:** kapağı açılır, çıkanların tozu parmakla silinir. Değerli parçanın ışığı tozun kenarından sızar. Oranlar ekranda yazar; en geç 8 sandıkta bir nadir parça çıkar.
-- **Birleştirme:** aynı 3 parça bir üst hâle çıkar: eski, onarılmış, parlak, antika, müzelik. Hâli altındaki kaide gösterir; parçalarda puan yoktur.
-- **Müşteriler:** belli parçaları ister, karşılığında para ve sandık verir. Parçalar gittiği için pazarda hep talep vardır.
-- **Vitrin:** 8 takım, 40 parça. Takım tamamlanınca rafın geliri katlanır. Oyuncu yokken çeyrek hızla, en çok 8 saat kazandırır.
-- **Moda:** 7 dakikada bir başka takım aranır olur, fiyatı oynar; sıradaki önceden bellidir.
-- **Takas:** fazla parçalar tartılıp sandığa çevrilir.
+Ucuza al, pahalıya sat, malı söküp öğren, fabrikasını kur, ürettiğini insanlara sat.
 
-Gerçek para yoktur. Günlük sandığın sırası ara verince sıfırlanmaz.
+- **Serbest pazar:** hiçbir malın yazılı fiyatı yoktur; "fiyat" o an duran en ucuz ilandır. 5 ₺'den 4 ilan alınınca sıradaki 6 ₺ ise fiyat 6 ₺ olur. Çok mal konursa fiyat düşer. Satıştan %5 pay kesilir.
+- **Para yalnızca satıştan gelir.** Hiçbir şey durduğu yerde para üretmez.
+- **Öğrenme ve fabrika:** 3 tane sökülen malın tarifi öğrenilir. Fabrika malzeme ister; 2. seviyede malzemesini kendi alır, 3. seviyede malını kendi satar, sonra hızlanır.
+- **Siparişler:** müşteriler pazarın üstünde fiyata toplu mal ister.
+- **Rütbe:** toplam kârla gelir, her rütbe üç yeni mal açar (8 rütbe, 24 mal, 9 malzeme).
+- **Sandık:** ortalamada zarar ettirir, antika çıkarabilir. Vitrine konan her antika fabrikaları %2 hızlandırır.
+- **İlk ders:** 7 adım; ekranlar adım adım açılır, dokunulacak yer parlar.
+- **Sen yokken:** işler en çok 8 saat, beşte bir hızla sürer.
 
-## Öteki oyuncular
+## Sıralama ve öteki oyuncular
 
-Sunucu yok; öteki alıcı ve satıcılar bot. Botlar oyuncuyla aynı ilan defterini kullanır, fiyatı doğrudan değiştiremez. Gerçek oyunculara geçerken `pazar.js` içindeki **Defter** bölümü sunucuya taşınır, **Botlar** bölümü kalkar.
+Pazardaki alıcı ve satıcılar bottur. Sıralamada botlar "bot" diye yazar. Oyun claude.ai artifact'i olarak açıldığında gerçek oyuncuların adı ve serveti `skor/<kimlik>` belgelerinden okunur; herkes yalnızca kendi satırını yazabilir. Servet oyuncunun cihazında hesaplanır, yani hileye karşı korunmaz; bunun için sunucu gerekir.
+
+Gerçek ortak pazara geçerken `pazar.js` içindeki **Defter** bölümü sunucuya taşınır, **Botlar** bölümü kalkar.
 
 ## Çalıştırma
 
@@ -24,19 +27,9 @@ Sunucu yok; öteki alıcı ve satıcılar bot. Botlar oyuncuyla aynı ilan defte
 cd oyunlar/bit-pazari
 npm run baslat   # http://localhost:8123 ; dosyaya çift tıklamak yetmez (ES modülleri)
 npm test         # kural testleri
-npm run denge    # fiyatlar nereye oturuyor, farklı oyun tarzları ne hızda ilerliyor
+npm run denge    # farklı oyun tarzları ne hızda ilerliyor
 ```
 
-## Dosyalar
+`veri.js` içerik, `pazar.js` ilanlar ve botlar, `motor.js` kurallar ve kayıt, `cizim.js` SVG çizimler, `oyun.js` ekranlar, `stil.css` görünüm.
 
-| Dosya | İçerik |
-|---|---|
-| `veri.js` | Parçalar, takımlar, sandık oranları, müşteriler, görevler |
-| `pazar.js` | İlan defteri ve botlar |
-| `motor.js` | Oyuncunun kuralları: depo, birleştirme, vitrin, müşteri, sandık, seviye, kayıt |
-| `cizim.js` | SVG çizimler: antikalar, kaideler, sandıklar, müşteriler |
-| `oyun.js` | Ekranlar, girdi, ses, parçacıklar, kayıt |
-| `stil.css`, `index.html` | Görünüm ve iskelet |
-| `motor.test.js`, `denge.mjs` | Testler ve denge ölçümü |
-
-Kayıt `localStorage`'da `bit-pazari:v3` anahtarındadır. Oyun claude.ai artifact'i olarak açıldığında kullanıcının özel alanına da (`kayit3`) yazılır. Önceki sürümlerin kaydı okunmaz ve silinmez.
+Kayıt `localStorage`'da `bit-pazari:v4`, artifact'te kullanıcının özel `kayit4` belgesindedir. Önceki sürümlerin kaydı okunmaz ve silinmez.

@@ -1,46 +1,59 @@
-// Sabit içerik: antika parçalar, takımlar, sandıklar, müşteriler, görevler. Hiçbir parçanın fiyatı yazmaz.
+// Sabit içerik: hammaddeler, üretilen mallar, antikalar, rütbeler, sandıklar, ilk ders. Hiçbir malın fiyatı yazmaz.
 
-export const NADIRLIK = ["Yaygın", "Seyrek", "Nadir", "Efsane"];
-/** Parçanın hâli. Aynı hâlde 3 tanesi birleşince bir üst hâle çıkar. */
-export const HAL = ["", "Eski", "Onarılmış", "Parlak", "Antika", "Müzelik"];
-export const HAL_SON = 5;
+export const RUTBE = ["Çırak", "Kalfa", "Usta", "Tüccar", "Toptancı", "Fabrikatör", "Sanayici", "Çarşı Kralı"];
+/** Rütbe için gereken toplam ticaret kârı */
+export const RUTBE_KAR = [0, 120, 1200, 7000, 40000, 250000, 1.5e6, 8e6];
 
-// sv: takımın açıldığı dükkân seviyesi. Parçalar: [id, ad, nadirlik]
-export const TAKIMLAR = [
-  { ad: "Kahve köşesi", sv: 1, parca: [["cay", "Çay bardağı", 0], ["fincan", "Fincan", 0], ["cezve", "Cezve", 1], ["degirmen", "Kahve değirmeni", 2], ["semaver", "Semaver", 3]] },
-  { ad: "Saatler", sv: 1, parca: [["calar", "Çalar saat", 0], ["kum", "Kum saati", 0], ["kol", "Kol saati", 1], ["kostek", "Köstekli saat", 2], ["guguk", "Guguklu saat", 3]] },
-  { ad: "Oyuncaklar", sv: 3, parca: [["topac", "Topaç", 0], ["misket", "Misket", 0], ["bebek", "Bez bebek", 1], ["araba", "Teneke araba", 2], ["robot", "Kurmalı robot", 3]] },
-  { ad: "Plakçı", sv: 5, parca: [["kaset", "Kaset", 0], ["plak", "Plak", 0], ["radyo", "Radyo", 1], ["ud", "Ud", 2], ["gramofon", "Gramofon", 3]] },
-  { ad: "Yazıhane", sv: 8, parca: [["gozluk", "Gözlük", 0], ["kalem", "Divit ve hokka", 0], ["telefon", "Çevirmeli telefon", 1], ["daktilo", "Daktilo", 2], ["kure", "Yerküre", 3]] },
-  { ad: "Işıklar", sv: 11, parca: [["samdan", "Şamdan", 0], ["fener", "Fener", 0], ["gaz", "Gaz lambası", 1], ["avize", "Avize", 2], ["vitray", "Vitray lamba", 3]] },
-  { ad: "Yazlık sinema", sv: 15, parca: [["film", "Film makarası", 0], ["durbun", "Dürbün", 0], ["makine", "Fotoğraf makinesi", 1], ["tv", "Tüplü televizyon", 2], ["projektor", "Sinema makinesi", 3]] },
-  { ad: "Saray", sv: 20, parca: [["sikke", "Altın sikke", 0], ["anahtar", "Saray anahtarı", 0], ["kolye", "İnci kolye", 1], ["hancer", "Hançer", 2], ["tac", "Taç", 3]] },
+// [id, ad, işe yararlık]
+const HAM = [["kil", "Kil", 2], ["odun", "Odun", 3], ["cam", "Cam", 4], ["kumas", "Kumaş", 6], ["bakir", "Bakır", 12], ["disli", "Dişli", 50], ["gumus", "Gümüş", 250], ["altin", "Altın", 1200], ["mucevher", "Mücevher", 6000]];
+// Her rütbede üç yeni mal: [id, ad, tarif]
+const URUN = [
+  ["cay", "Çay bardağı", { cam: 2 }], ["fincan", "Kahve fincanı", { kil: 5 }], ["topac", "Topaç", { odun: 5 }],
+  ["kum", "Kum saati", { cam: 6, odun: 5 }], ["bebek", "Bez bebek", { kumas: 8 }], ["cezve", "Cezve", { bakir: 6 }],
+  ["gozluk", "Gözlük", { cam: 8, bakir: 8 }], ["fener", "Fener", { cam: 10, bakir: 10 }], ["degirmen", "Kahve değirmeni", { odun: 8, disli: 4 }],
+  ["calar", "Çalar saat", { bakir: 10, disli: 6 }], ["araba", "Teneke araba", { bakir: 8, disli: 10 }], ["telefon", "Çevirmeli telefon", { disli: 8, gumus: 2 }],
+  ["kol", "Kol saati", { disli: 5, gumus: 5 }], ["makine", "Fotoğraf makinesi", { cam: 10, gumus: 8 }], ["daktilo", "Daktilo", { disli: 10, gumus: 10 }],
+  ["tv", "Tüplü televizyon", { cam: 10, altin: 3 }], ["kostek", "Köstekli saat", { gumus: 5, altin: 4 }], ["avize", "Avize", { cam: 10, altin: 8 }],
+  ["semaver", "Semaver", { bakir: 10, altin: 10 }], ["gramofon", "Gramofon", { gumus: 10, altin: 10 }], ["kolye", "İnci kolye", { altin: 5, mucevher: 5 }],
+  ["kure", "Yerküre", { altin: 6, mucevher: 8 }], ["hancer", "Hançer", { altin: 10, mucevher: 10 }], ["tac", "Taç", { altin: 10, mucevher: 20 }],
 ];
-export const PARCALAR = TAKIMLAR.flatMap((t, ti) => t.parca.map(([id, ad, nadir]) => ({ id, ad, nadir, takim: ti, baz: 4 * 1.9 ** ti * [1, 2.2, 7, 30][nadir] })));
-export const PARCA = Object.fromEntries(PARCALAR.map((p) => [p.id, p]));
+// Üretilemez, yalnızca sandıktan çıkar ya da pazarda satılır; dörder dörder dört sandığa dağılır
+const ANTIKA = [["misket", "Misket", 400], ["kaset", "Kaset", 650], ["samdan", "Şamdan", 1000], ["plak", "Plak", 1500], ["kalem", "Divit ve hokka", 5e3], ["gaz", "Gaz lambası", 8e3], ["radyo", "Radyo", 12e3], ["robot", "Kurmalı robot", 18e3],
+  ["film", "Film makarası", 4e4], ["ud", "Ud", 6e4], ["durbun", "Dürbün", 9e4], ["guguk", "Guguklu saat", 14e4], ["vitray", "Vitray lamba", 5e5], ["projektor", "Sinema makinesi", 8e5], ["anahtar", "Saray anahtarı", 12e5], ["sikke", "Altın sikke", 2e6]];
 
-// Pazarda alınıp satılan her şey: parça + hâl. Kimliği "cezve.2" gibidir.
-export const KALEMLER = PARCALAR.flatMap((p) => [1, 2, 3, 4, 5].map((c) => ({
-  id: `${p.id}.${c}`, p: p.id, c, takim: p.takim, nadir: p.nadir,
-  /** İşe yararlık: botların bütçesi, vitrin geliri ve müşteri ödülü buna bakar. Fiyat değildir. */
-  deger: p.baz * 3.4 ** (c - 1),
-  /** Dakikada kaç bot bu kalemi satmaya gelir */
-  hiz: Math.max(0.3, 6 * [1, 0.55, 0.25, 0.1][p.nadir] * [0, 1, 0.45, 0.2, 0.08, 0.03][c]),
-})));
-export const KALEM = Object.fromEntries(KALEMLER.map((k) => [k.id, k]));
-export const kalemAdi = (id) => `${HAL[KALEM[id].c]} ${PARCA[KALEM[id].p].ad.toLocaleLowerCase("tr")}`;
-/** Hurdacı pazarı beklemeden bu kadarını verir. */
-export const hurda = (k) => Math.max(1, Math.round(k.deger * 0.25));
+const HIZ = [14, 10, 8, 6, 4.5, 3.4, 2.4, 1.8];
+const hamDeger = Object.fromEntries(HAM.map(([id, , d]) => [id, d]));
+/** tip: ham | urun | antika. deger: botların bütçesi buna bakar, fiyat değildir. hiz: dakikada kaç bot satmaya gelir. */
+export const MALLAR = [
+  ...HAM.map(([id, ad, deger], i) => ({ id, ad, tip: "ham", deger, hiz: 70, bolum: URUN.findIndex((u) => u[2][id]) / 3 | 0 })),
+  ...URUN.map(([id, ad, tarif], i) => ({ id, ad, tip: "urun", tarif, bolum: (i / 3) | 0, hiz: HIZ[(i / 3) | 0], deger: 1.9 * Object.entries(tarif).reduce((t, [h, n]) => t + hamDeger[h] * n, 0) })),
+  ...ANTIKA.map(([id, ad, deger], i) => ({ id, ad, tip: "antika", deger, hiz: 0.35, bolum: 1 + 2 * ((i / 4) | 0) })),
+];
+export const MAL = Object.fromEntries(MALLAR.map((m) => [m.id, m]));
+export const URUNLER = MALLAR.filter((m) => m.tip === "urun");
+export const ANTIKALAR = MALLAR.filter((m) => m.tip === "antika");
+/** Fabrikayı kurmak: malın değerinin katı. İlk ikisi ders sırasında kurulabilsin diye ucuz. */
+const KUR = [14, 18, 24, 32, 42, 55, 70, 90];
+export const kurFiyat = (m) => (m.id === "cay" ? 30 : Math.round((m.deger * KUR[m.bolum]) / 10) * 10);
+/** Fabrika seviyeleri: maliyet kurulumun katı, hız ilk hızın katı */
+export const FAB = [null, { x: 1, hiz: 1, ne: "Malzeme verirsen üretir" }, { x: 0.8, hiz: 1, ne: "Malzemesini pazardan kendi alır" }, { x: 1.2, hiz: 1, ne: "Ürettiğini kendi satışa koyar" }, { x: 2.5, hiz: 1.5, ne: "Yarı yarıya daha hızlı üretir" }, { x: 4, hiz: 2.2, ne: "İki kattan hızlı üretir" }, { x: 7, hiz: 3, ne: "Üç kat hızlı üretir" }];
 
 export const SANDIKLAR = {
-  karton: { ad: "Karton kutu", adet: 3, sv: 1, nadir: [0.72, 0.23, 0.047, 0.003], hal: [0.85, 0.14, 0.01, 0] },
-  ahsap: { ad: "Ahşap sandık", adet: 4, sv: 2, nadir: [0.5, 0.36, 0.125, 0.015], hal: [0.6, 0.3, 0.09, 0.01] },
-  demir: { ad: "Demir sandık", adet: 5, sv: 5, nadir: [0.25, 0.42, 0.28, 0.05], hal: [0.35, 0.4, 0.2, 0.05] },
-  hazine: { ad: "Hazine sandığı", adet: 5, sv: 9, nadir: [0, 0.35, 0.47, 0.18], hal: [0.1, 0.4, 0.35, 0.15] },
+  karton: { ad: "Karton kutu", bolum: 1, antika: 0.06 }, ahsap: { ad: "Ahşap sandık", bolum: 3, antika: 0.08 },
+  demir: { ad: "Demir sandık", bolum: 5, antika: 0.1 }, hazine: { ad: "Hazine sandığı", bolum: 7, antika: 0.12 },
 };
 export const SANDIK_SIRA = ["karton", "ahsap", "demir", "hazine"];
-/** Bu kadar sandıktır nadir çıkmadıysa sıradakinde kesin çıkar. */
-export const TORPIL = 8;
+
+/** İlk ders: her an tek iş. say: motor.js'teki sayaç */
+export const DERS = [
+  { ad: "Ucuza al", metin: "Biri çay bardağını ucuza bırakmış. Dördünü de al.", say: "alis", hedef: 4 },
+  { ad: "Pahalıya sat", metin: "Bardaklarına fiyat koy, satışa çıkar. Aradaki fark senin kârın.", say: "ilan", hedef: 3 },
+  { ad: "Müşteriyi bekle", metin: "En ucuz satıcı önce satar. Alan çıkmazsa malını geri al, fiyatını düşür.", say: "satis", hedef: 3 },
+  { ad: "Nasıl yapıldığını öğren", metin: "3 çay bardağını sök, içini gör. Sonra kendin üretebilirsin.", say: "ogren", hedef: 1 },
+  { ad: "Fabrikanı kur", metin: "Artık bardağı satın almak yerine üreteceksin.", say: "fabrika", hedef: 1 },
+  { ad: "Malzeme al, üret", metin: "Fabrikan cam ister. Pazardan al, gerisini o yapar.", say: "uretim", hedef: 2 },
+  { ad: "Ürettiğini sat", metin: "Camı ucuza aldın, bardağı pahalıya sat. İşin özü bu.", say: "satis", hedef: 5 },
+];
 
 export const MUSTERILER = [
   ["Hayri", "hayri"], ["Nuriye", "nuriye"], ["Dilek", "dilek"], ["Tekin", "tekin"], ["Ece", "ece"], ["Nazmi", "nazmi"], ["Musa", "musa"], ["Şükrü", "sukru"],
@@ -48,31 +61,5 @@ export const MUSTERILER = [
   ["Fikret", "fikret"], ["Asiye", "asiye"], ["Sabri", "sabri"], ["Meryem", "meryem"], ["Halil", "halil"], ["Zeliha", "zeliha"], ["Rıfat", "rifat"], ["Sultan", "sultan"],
   ["Rıza", "riza"], ["Kenan", "kenan"], ["Cemile", "cemile"], ["Selim", "selim"], ["Bekir", "bekir"], ["Zehra", "zehra"], ["Osman", "osman"],
 ];
-// Takıma göre müşterinin sözü
-export const SOZLER = [
-  ["Misafir gelecek, eksik kalmasın.", "Anneannemin mutfağı gibi olsun."], ["Dedemin saatine benziyor.", "Duvarda tik tak duymak istiyorum."],
-  ["Çocukluğum geldi aklıma.", "Toruna sürpriz yapacağım."], ["Eski şarkıların tadı başka.", "Akşama plak dinleyeceğiz."],
-  ["Yazıhanemi eski usul döşüyorum.", "Romanımı bununla bitireceğim."], ["Elektrik kesilince lazım oluyor.", "Salona sıcak bir ışık arıyorum."],
-  ["Mahalleye yazlık sinema kuruyorum.", "Eski filmler böyle izlenir."], ["Bunu müzeye anlatamam, sana anlatayım.", "Padişahın olduğuna yemin ederler."],
-];
 
 export const SATICILAR = ["NejlaAbla", "KaptanMert", "limoncu07", "Hurdacı_Ali", "SelinVintage", "Karadenizli61", "antikaKralı", "Bora.K", "ZeynepNostalji", "ucuzcuDede", "Efe_35", "PazarKurdu", "MelisB", "eskici_can", "Yörük42", "DenizinOğlu", "Arda1903", "GeceAvcısı", "TeyzeninYeri", "oguz_t", "SarıDolmuş", "İpekYolu", "Mavişim", "kasapHasan", "AlSatçı", "BuseNur", "Tunç_", "EskiciBaba", "Pınar.34", "çaycı_hüseyin"];
-
-export const GOREVLER = [
-  { metin: "İlk kutunu aç, tozunu sil", hedef: 1, say: "sandik", odul: "karton" },
-  { metin: "Vitrine 3 parça çıkar", hedef: 3, say: "vitrin", odul: "karton" },
-  { metin: "Bir müşterinin istediğini ver", hedef: 1, say: "musteri", odul: "karton" },
-  { metin: "Pazardan bir parça al", hedef: 1, say: "alis", odul: "karton" },
-  { metin: "Aynı 3 parçayı birleştir", hedef: 1, say: "birlesim", odul: "karton" },
-  { metin: "Bir parçayı pazarda sat", hedef: 1, say: "satis", odul: "karton" },
-  { metin: "En ucuz ilanların hepsini topla, fiyatı yükselt", hedef: 1, say: "topla", odul: "karton" },
-  { metin: "Aldığın bir parçayı kârla sat", hedef: 1, say: "karli", odul: "ahsap" },
-  { metin: "Takasla bir sandık kap", hedef: 1, say: "takas", odul: "ahsap" },
-  { metin: "Bir takımı tamamla", hedef: 1, say: "takim", odul: "ahsap" },
-  { metin: "25 müşteriyi sevindir", hedef: 25, say: "musteri", odul: "demir" },
-  { metin: "Vitrine 20 parça çıkar", hedef: 20, say: "vitrin", odul: "demir" },
-  { metin: "50 birleştirme yap", hedef: 50, say: "birlesim", odul: "demir" },
-  { metin: "4 takımı tamamla", hedef: 4, say: "takim", odul: "hazine" },
-  { metin: "Müzelik bir parça yap ya da bul", hedef: 1, say: "muzelik", odul: "hazine" },
-  { metin: "Bütün takımları tamamla", hedef: 8, say: "takim", odul: "hazine" },
-];

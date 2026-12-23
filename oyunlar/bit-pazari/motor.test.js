@@ -2,154 +2,102 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as M from "./motor.js";
 import * as P from "./pazar.js";
-import { KALEMLER, KALEM, PARCALAR, TAKIMLAR, SANDIKLAR, SANDIK_SIRA, MUSTERILER, GOREVLER, TORPIL } from "./veri.js";
-import { esya, sandik, portre } from "./cizim.js";
-
+import { MALLAR, MAL, URUNLER, ANTIKALAR, RUTBE_KAR, FAB, SANDIKLAR, SANDIK_SIRA, MUSTERILER, DERS } from "./veri.js";
+import { esya, sandik, portre, fabrika } from "./cizim.js";
 const zar = (t = 1) => () => ((t = (t * 1664525 + 1013904223) >>> 0) / 2 ** 32);
-const yeni = (t) => M.yeniOyun(0, zar(t));
-/** Bir kalemin ilanlarını elle dizer */
+const yeni = (t) => { const s = M.yeniOyun(0, zar(t)); s.ders = 9; return s; };
 const diz = (s, id, ...f) => { s.pazar.ilan[id] = []; for (const x of f) P.ilanEkle(s.pazar, id, x, 0, 1e9); };
 
 test("4 tane 5 ₺, gerisi 6 ₺: dördü alınınca fiyat 6 ₺ olur", () => {
-  const s = yeni(); s.para = 100;
-  diz(s, "fincan.1", 6, 5, 5, 6, 5, 5, 6);
-  assert.equal(M.enUcuz(s, "fincan.1"), 5);
-  for (let i = 0; i < 3; i++) { M.satinAl(s, "fincan.1"); assert.equal(M.enUcuz(s, "fincan.1"), 5); }
-  M.satinAl(s, "fincan.1");
-  assert.equal(M.enUcuz(s, "fincan.1"), 6);
-  assert.equal(s.para, 80);
-  assert.equal(M.adet(s, "fincan.1"), 4);
+  const s = yeni(); diz(s, "fincan", 6, 5, 5, 6, 5, 5);
+  assert.deepEqual(M.basamakTopla(s, "fincan"), { adet: 4, tutar: 20, f: 5 });
+  assert.equal(M.enUcuz(s, "fincan"), 6); assert.equal(s.para, 80); assert.equal(M.maliyeti(s, "fincan"), 5);
 });
-test("basamağı toplamak aynı işi tek dokunuşta yapar, pahalısına geçmez", () => {
-  const s = yeni(); s.para = 100;
-  diz(s, "fincan.1", 5, 5, 5, 5, 6, 6);
-  assert.deepEqual(M.basamakTopla(s, "fincan.1"), { adet: 4, tutar: 20, f: 5 });
-  assert.equal(M.enUcuz(s, "fincan.1"), 6);
-  assert.equal(s.sayac.topla, 1);
+test("para yalnız satıştan gelir: hiçbir şey yapmayan oyuncunun parası artmaz", () => {
+  const s = yeni(), r = zar(2);
+  for (let i = 0; i < 400; i++) M.adim(s, 10, r);
+  assert.equal(s.para, 100); assert.equal(s.kar, 0);
 });
-test("oyuncu istediği fiyata koyar; en ucuzu o olunca fiyat onun fiyatıdır; kendi ilanını satın alamaz", () => {
-  const s = yeni(); s.para = 1000; s.depo["cezve.1"] = 2;
-  diz(s, "cezve.1", 20);
-  M.ilanKoy(s, "cezve.1", 12); M.ilanKoy(s, "cezve.1", 5000);
-  assert.equal(M.enUcuz(s, "cezve.1"), 12);
-  assert.equal(M.satinAl(s, "cezve.1"), 20);
-  assert.equal(M.satinAl(s, "cezve.1"), 0);
-  assert.equal(M.ilanlarim(s).length, 2);
+test("satış kârı alış fiyatına göre yazılır, kendi ilanını satın alamaz, sınır aşılmaz", () => {
+  const s = yeni(), r = zar(4); diz(s, "fincan", 4); M.satinAl(s, "fincan");
+  assert.equal(M.ilanKoy(s, "fincan", 6, 5), 1); assert.equal(M.satinAl(s, "fincan"), 0);
+  for (let i = 0; i < 300 && !s.sayac.satis; i++) { for (const x of s.pazar.ilan.fincan.filter((x) => x.s !== P.BEN)) P.ilanSil(s.pazar, "fincan", x.n); M.adim(s, 1, r); }
+  assert.equal(s.defter[0].kar, P.eleGecen(6) - 4); assert.equal(s.kar, P.eleGecen(6) - 4);
+  s.depo.cay = 50; assert.equal(M.ilanKoy(s, "cay", 9e3, 50), M.ILAN_SINIR);
+  assert.equal(M.ilanCek(s, "cay"), M.ILAN_SINIR); assert.equal(M.adet(s, "cay"), 50);
 });
-test("satılan ilanın parası pazar payı düşülerek gelir, kâr alış fiyatına göre yazılır", () => {
-  const s = yeni(), r = zar(4); s.para = 100;
-  diz(s, "fincan.1", 4);
-  M.satinAl(s, "fincan.1"); M.ilanKoy(s, "fincan.1", 1); s.pazar.ilan["fincan.1"][0].f = 6;
-  s.pazar.ort["fincan.1"] = 6;
-  for (let i = 0; i < 400 && !s.sayac.satis; i++) M.adim(s, 5, r);
-  assert.equal(s.sayac.satis, 1);
-  assert.equal(s.defter[0].kar, P.eleGecen(6) - 4);
-  assert.equal(s.sayac.karli, 1);
+test("öğren, kur, üret: malzeme gider, mal malzemenin maliyetiyle gelir", () => {
+  const s = yeni(), r = zar(3); s.para = 1000;
+  assert.equal(M.ogren(s, "cay"), false); assert.equal(M.fabrikaYap(s, "cay"), false);
+  s.depo.cay = 3; assert.ok(M.ogren(s, "cay")); assert.equal(M.adet(s, "cay"), 0);
+  const p = s.para, f = M.fabrikaFiyat(s, "cay"); assert.ok(M.fabrikaYap(s, "cay")); assert.equal(s.para, p - f);
+  M.adim(s, 60, r); assert.equal(s.fab.cay.dur, "malzeme"); assert.equal(s.sayac.uretim, 0);
+  s.depo.cam = 4; s.maliyet.cam = 16;
+  for (let i = 0; i < 30; i++) M.adim(s, 5, r);
+  assert.equal(M.adet(s, "cay"), 2); assert.equal(M.adet(s, "cam"), 0); assert.equal(Math.round(M.maliyeti(s, "cay")), 8);
 });
-test("üç aynı parça bir üst hâle dönüşür, verilen para yeni parçaya taşınır", () => {
-  const s = yeni(); s.para = 100;
-  diz(s, "cay.1", 4, 5, 6);
-  for (let i = 0; i < 3; i++) M.satinAl(s, "cay.1");
-  assert.equal(M.birlestir(s, "cay.1"), "cay.2");
-  assert.equal(M.adet(s, "cay.1"), 0);
-  assert.equal(M.adet(s, "cay.2"), 1);
-  assert.equal(Math.round(s.maliyet["cay.2"].t), 15);
-  assert.equal(M.birlestir(s, "cay.2"), null);
-  s.depo["cay.5"] = 3;
-  assert.equal(M.birlestir(s, "cay.5"), null);
+test("2. seviye malzemeyi, 3. seviye satışı üstlenir; zararına satmaz", () => {
+  const s = yeni(), r = zar(5); s.para = 5000; s.bilgi.fincan = 1; s.fab.fincan = { sv: 3, i: 0, m: null };
+  let kar = 0, n = 0;
+  for (let i = 0; i < 360; i++) for (const o of M.adim(s, 5, r)) { n++; kar += o.kar; assert.ok(o.kar >= 0, String(o.kar)); }
+  assert.ok(n > 20 && kar > 0, `${n} ${kar}`); assert.ok(s.kar > 0);
 });
-test("takım tamamlanınca gelir katlanır ve ödül bir kez verilir", () => {
-  const s = yeni(), t = TAKIMLAR[0].parca.map(([p]) => p);
-  for (const p of t) s.depo[`${p}.1`] = 2;
-  for (const p of t.slice(0, 4)) assert.deepEqual(M.vitrineKoy(s, `${p}.1`), {});
-  const once = M.gelir(s) + M.parcaGeliri(t[4], 1), r = M.vitrineKoy(s, `${t[4]}.1`);
-  assert.equal(r.hal, 1);
-  assert.ok(Math.abs(M.gelir(s) - 2 * once) < 1e-9);
-  M.vitrindenIndir(s, t[0]);
-  assert.deepEqual(M.vitrineKoy(s, `${t[0]}.1`), {});
+test("aynı maldan çok satmak fiyatı düşürür", () => {
+  const f = (cok) => { const s = yeni(6), r = zar(6); let t = 0; for (let i = 0; i < 240; i++) { if (cok) for (let j = 0; j < 3; j++) P.ilanEkle(s.pazar, "fincan", P.altKademe(M.tahmini(s, "fincan")), 1, s.pazar.t + 300); P.pazarAdim(s.pazar, 5, r); t += M.tahmini(s, "fincan"); } return t / 240; };
+  const a = f(false), b = f(true); assert.ok(b < a * 0.8, `${a} ${b}`);
 });
-test("vitrindeki parça iyisiyle değişince eskisi depoya döner", () => {
-  const s = yeni(); s.depo = { "cay.1": 1, "cay.3": 1 };
-  M.vitrineKoy(s, "cay.1"); assert.deepEqual(M.vitrinOneri(s), ["cay.3"]);
-  M.vitrineKoy(s, "cay.3");
-  assert.deepEqual(s.depo, { "cay.1": 1 });
+test("sipariş: açık bir malı ister, teslimde öder, süresi geçince gider", () => {
+  const s = yeni(), r = zar(8); s.rutbe = 3;
+  for (let i = 0; i < 3; i++) M.adim(s, 5, r);
+  assert.equal(s.siparis.length, 2);
+  const x = s.siparis[0]; assert.ok(MAL[x.id].bolum <= 3); assert.equal(M.siparisVer(s, 0), null);
+  s.depo[x.id] = x.n; const p = s.para; M.siparisVer(s, 0); assert.equal(s.para, p + x.f * x.n);
+  s.siparis[1].kalan = 1; M.adim(s, 5, r); assert.ok(!s.siparis[1].id);
 });
-test("sandık: adet doğru, kapalı takım çıkmaz, torpil en geç sekizincide nadir verir", () => {
-  const s = yeni(), r = zar(9); let kuru = 0;
-  s.sandik.karton = 400;
-  for (let i = 0; i < 400; i++) {
-    const L = M.sandikAc(s, "karton", r);
-    assert.equal(L.length, SANDIKLAR.karton.adet);
-    assert.ok(L.every(({ id }) => KALEM[id].takim < 2));
-    kuru = L.some(({ id }) => KALEM[id].nadir >= 2) ? 0 : kuru + 1;
-    assert.ok(kuru < TORPIL);
-  }
-  assert.equal(M.sandikAc(s, "karton", r), null);
+test("rütbe kârla gelir ve mal açar", () => {
+  const s = yeni(); assert.equal(M.rutbeBak(s), null); s.kar = RUTBE_KAR[1];
+  const x = M.rutbeBak(s); assert.equal(x.rutbe, 1); assert.equal(x.mallar.length, 3); assert.equal(s.sandik[x.sandik], 1);
 });
-test("sandık oranları 1'e tamamlanır; çıkan değer hesaplanan ortalamaya yakındır", () => {
-  for (const t of SANDIK_SIRA) for (const o of [SANDIKLAR[t].nadir, SANDIKLAR[t].hal]) assert.ok(Math.abs(o.reduce((a, b) => a + b) - 1) < 1e-9);
-  const s = yeni(), r = zar(3), n = 6000; s.sandik.demir = n; let top = 0;
-  for (let i = 0; i < n; i++) for (const { id } of M.sandikAc(s, "demir", r)) top += KALEM[id].deger;
-  assert.ok(Math.abs(top / n / M.sandikDegeri(s, "demir") - 1) < 0.12, String(top / n / M.sandikDegeri(s, "demir")));
+test("sandık ortalamada zarar ettirir, antika verir; sergi üretimi hızlandırır", () => {
+  const s = yeni(), r = zar(9); let top = 0, an = 0; s.sandik.karton = 5000;
+  for (let i = 0; i < 5000; i++) for (const { id } of M.sandikAc(s, "karton", r)) { top += MAL[id].deger; an += MAL[id].tip === "antika"; }
+  assert.ok(top / 5000 < M.sandikFiyati("karton")); assert.ok(Math.abs(an / 15000 - SANDIKLAR.karton.antika) < 0.01);
+  const h = M.uretimHizi(s, "cay"), id = ANTIKALAR.find((m) => s.depo[m.id]).id;
+  assert.ok(M.sergile(s, id)); assert.equal(M.sergile(s, id), false); assert.ok(M.uretimHizi(s, "cay") > h);
 });
-test("müşteri: her seviyede yapılabilir şey ister, ikisi aynı şeyi istemez, ödülünü verir", () => {
-  for (const sv of [1, 3, 9, 20]) {
-    const s = yeni(sv), r = zar(sv); s.sv = sv; s.sayac.sandik = 1; s.musteri = [...Array(M.musteriYeri(sv))].map(() => ({ bekle: 0 }));
-    for (let i = 0; i < 60; i++) {
-      M.adim(s, 6, r);
-      const ist = s.musteri.flatMap((m) => (m.ist ?? []).map((x) => x[0]));
-      assert.equal(new Set(ist).size, ist.length);
-      const j = s.musteri.findIndex((m) => m.ist);
-      if (j < 0) continue;
-      const m = s.musteri[j], para = s.para, sn = s.sandik[m.odul];
-      assert.ok(m.ist.every(([id, n]) => KALEM[id].takim < M.acikTakim(sv) && n >= 1 && n <= 3));
-      s.depo = {}; assert.equal(M.musteriyeVer(s, j), null);
-      for (const [id, n] of m.ist) s.depo[id] = n;
-      M.musteriyeVer(s, j);
-      assert.deepEqual(s.depo, {}); assert.equal(s.para, para + m.para); assert.equal(s.sandik[m.odul], sn + 1);
-    }
+test("ilk ders 12 ayrı pazarda, önerilen fiyatlarla, takılmadan ve borçsuz biter", () => {
+  for (let z = 1; z <= 12; z++) {
+    const s = M.yeniOyun(0, zar(z * 77)), r = zar(z); let sn = 0;
+    const don = (ders, is = () => {}) => { for (let i = 0; i < 240 && s.ders < ders; i++) { is(); M.adim(s, 1, r); sn++; while (M.dersBak(s)); } assert.ok(s.ders >= ders, `pazar ${z}, adım ${s.ders}, ${s.para} ₺`); };
+    M.basamakTopla(s, "cay"); don(1);
+    M.ilanKoy(s, "cay", M.onerilen(s, "cay"), 9); don(3);
+    while (M.adet(s, "cay") < 3) assert.ok(M.satinAl(s, "cay"), `pazar ${z}, ${s.para} ₺`);
+    M.ogren(s, "cay"); don(4); assert.ok(M.fabrikaYap(s, "cay"), `pazar ${z}, ${s.para} ₺`); don(5);
+    M.malzemeAl(s, "cay", 5); don(6); don(DERS.length, () => M.ilanKoy(s, "cay", M.onerilen(s, "cay"), 9));
+    assert.equal(s.sayac.borc, 0); assert.ok(sn < 300, `${sn} sn`);
   }
 });
-test("takas: yeterli değere sandık verir, olmayan parçayla yapılmaz", () => {
-  const s = yeni(); s.depo = { "cezve.2": 3 };
-  assert.equal(M.takasYap(s, ["cezve.2"]), null);
-  assert.equal(M.takasYap(s, Array(9).fill("cezve.2")), null);
-  assert.equal(M.takasYap(s, Array(3).fill("cezve.2")), "karton");
-  assert.deepEqual(s.depo, {});
+test("batan esnaf borçla döner; yokluk 8 saatte durur; saat geri alınırsa bir şey olmaz", () => {
+  const s = yeni(), r = zar(2); s.para = 3; M.adim(s, 1, r); assert.equal(s.para, 63);
+  const a = yeni(3), b = yeni(3); for (const s of [a, b]) { s.para = 5000; s.bilgi.cay = 1; s.fab.cay = { sv: 3, i: 0, m: null }; }
+  assert.equal(M.yetis(a, 8 * 3600e3, zar(1)).kar, M.yetis(b, 50 * 3600e3, zar(1)).kar); assert.equal(M.yetis(a, 0).uretim, 0);
 });
-test("seviye atlayınca ödül ve açılanlar gelir", () => {
-  const s = yeni(); s.sv = 2; s.xp = M.xpGerek(2);
-  const [o] = M.seviyeBak(s);
-  assert.equal(o.sv, 3); assert.ok(o.yeni.includes("Yeni takım: Oyuncaklar")); assert.equal(s.musteri.length, 3);
-});
-test("oyun kapalıyken kasa en çok 8 saat dolar; saat geri alınırsa bir şey olmaz", () => {
-  const s = yeni(), r = zar(2); s.vitrin = { cay: 3, fincan: 2 };
-  const g = M.gelir(s), d = M.yetis(s, 30 * 3600e3, r);
-  assert.ok(Math.abs(d.vitrin - g * 480 * M.YOKKEN) < 1);
-  assert.equal(M.yetis(s, 0, r).sure, 0);
-});
-test("kayıt gidip gelir; bozuk ya da yabancı kayıt oyunu bozmaz", () => {
-  const s = yeni(), r = zar(6); s.para = 500; s.sayac.sandik = 1;
-  M.satinAl(s, "cay.1"); M.satinAl(s, "cay.1"); M.ilanKoy(s, "cay.1", 9000); M.adim(s, 30, r);
+test("kayıt gidip gelir; bozuk kayıt oyunu bozmaz", () => {
+  const s = yeni(), r = zar(6); s.rutbe = 1; s.bilgi.cay = 1; s.fab.cay = { sv: 2, i: 0, m: null }; s.ad = "Köşe";
+  for (let i = 0; i < 9; i++) M.adim(s, 5, r);
   const o = M.kayitOku(M.kayitYaz(s));
-  for (const k of ["para", "sv", "depo", "vitrin", "sandik", "sayac", "musteri", "moda"]) assert.deepEqual(o[k], s[k], k);
-  assert.equal(M.ilanlarim(o)[0].f, 9000);
-  for (const x of ["{bozuk", null, "{}", '{"v":2,"pazar":{"ilan":{}}}']) assert.equal(M.kayitOku(x), null);
-  const c = M.kayitOku('{"v":3,"para":-5,"depo":{"yok.1":3,"cay.1":2},"vitrin":{"cay":9},"musteri":[{"kim":99}],"pazar":{"ilan":{}}}');
-  assert.deepEqual([c.para, c.depo, c.vitrin], [60, { "cay.1": 2 }, {}]);
-  M.adim(c, 600, r);
+  for (const k of ["para", "kar", "rutbe", "depo", "bilgi", "sandik", "sayac", "siparis", "ad", "ders"]) assert.deepEqual(o[k], s[k], k);
+  assert.equal(o.fab.cay.sv, 2); assert.ok(Math.abs(M.servet(o) - M.servet(s)) < 5);
+  for (const x of ["{bozuk", null, "{}", '{"v":3,"pazar":{"ilan":{}}}']) assert.equal(M.kayitOku(x), null);
+  const c = M.kayitOku('{"v":4,"para":-5,"depo":{"yok":3},"fab":{"cay":{"sv":2}},"siparis":[{"id":"x"}],"pazar":{"ilan":{}}}');
+  assert.deepEqual([c.para, c.depo, c.fab], [100, {}, {}]); M.adim(c, 60, r);
 });
-test("botlar üç saat alışveriş yapınca pazar kurumaz ve fiyatlar akıllı aralıkta kalır", () => {
-  const s = yeni(), r = zar(8);
-  for (let i = 0; i < 1080; i++) P.pazarAdim(s.pazar, 10, i % 8, r);
-  assert.ok(KALEMLER.filter((k) => s.pazar.ilan[k.id].length).length > KALEMLER.length * 0.85);
-  for (const k of KALEMLER) { const o = s.pazar.ort[k.id] / k.deger; assert.ok(o > 0.2 && o < 8, `${k.id} ${o}`); assert.ok(s.pazar.ilan[k.id].every((x, i, L) => !i || L[i - 1].f <= x.f)); }
+test("pazar kurumaz, fiyat değerin çevresinde kalır", () => {
+  const s = yeni(), r = zar(8); for (let i = 0; i < 1080; i++) P.pazarAdim(s.pazar, 10, r);
+  for (const k of MALLAR) { const o = s.pazar.ort[k.id] / k.deger; assert.ok(o > 0.5 && o < 2.5, `${k.id} ${o}`); }
 });
-test("her parçanın, sandığın ve müşterinin çizimi vardır; görev sayaçları bilinir", () => {
-  for (const k of KALEMLER) assert.ok(!/undefined|NaN/.test(esya(k.id)), k.id);
-  for (const t of SANDIK_SIRA) assert.ok(sandik(t).startsWith("<svg"));
-  MUSTERILER.forEach(([, y], i) => assert.ok(!/undefined/.test(portre(y, i)), y));
-  const s = yeni();
-  for (let i = 0; i < GOREVLER.length; i++) { s.gorev = i; assert.ok(Number.isFinite(M.gorevDurum(s).simdi)); }
-  assert.equal(PARCALAR.length, 40);
+test("her şeyin çizimi var; her ürün malzemesinden pahalı", () => {
+  for (const k of MALLAR) assert.ok(!/undefined|NaN/.test(esya(k.id, k.tip)), k.id);
+  for (const t of SANDIK_SIRA) sandik(t); MUSTERILER.forEach(([, y], i) => portre(y, i)); for (let i = 1; i < FAB.length; i++) assert.ok(!/undefined/.test(fabrika(i, true)));
+  assert.equal(URUNLER.length, 24); assert.equal(new Set(MALLAR.map((m) => m.id)).size, 49);
 });
