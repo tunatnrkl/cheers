@@ -1,135 +1,160 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as M from "./motor.js";
+import * as P from "./pazar.js";
+import { KARTLAR, KART, PAKETLER, SABIT_KKG, sureliKkg } from "./veri.js";
 
 const tohumlu = (t = 1) => () => ((t = (t * 1664525 + 1013904223) >>> 0) / 2 ** 32);
-const zengin = () => { const s = M.yeniOyun(0); s.para = 1e6; s.urun[0].sv = 20; s.urun[0].stok = 50; return s; };
+const ID = "asiye-0";
+/** Defteri boşaltıp verilen fiyatlardan bot ilanları koyar */
+const defter = (...f) => { const s = M.yeniOyun(0, tohumlu(3)); s.para = 1000; s.pazar.ilan[ID] = []; f.forEach((x, i) => P.ilanEkle(s.pazar, ID, x, i, 1e9)); return s; };
 
-test("satınca fiyat düşer, zamanla toparlar", () => {
-  const s = zengin(), once = M.fiyat(s, 0);
-  M.sat(s, 0, 50);
-  assert.ok(M.fiyat(s, 0) < once);
-  const b = s.urun[0].baski;
-  for (let i = 0; i < 180; i++) M.adim(s, 1, tohumlu(i));
-  assert.ok(s.urun[0].baski > b * 0.1);
+test("4 tane 5 ₺'lik, gerisi 6 ₺: 5'likler alınınca fiyat 6 olur", () => {
+  const s = defter(6, 5, 5, 6, 5, 6, 5);
+  assert.equal(P.enUcuz(s.pazar, ID), 5);
+  for (let i = 0; i < 3; i++) { assert.equal(M.enUcuzuAl(s, ID), 5); assert.equal(P.enUcuz(s.pazar, ID), 5); }
+  assert.equal(M.enUcuzuAl(s, ID), 5);
+  assert.equal(P.enUcuz(s.pazar, ID), 6);
+  assert.equal(s.para, 980);
+  assert.equal(M.adet(s, ID), 4);
 });
 
-test("al sat döngüsünden bedava para çıkmaz (makas en düşükken de)", () => {
-  const s = zengin();
-  s.kart.toptanci = { sv: 10, kopya: 0 };
-  s.kart["domates-2"] = { sv: 10, kopya: 0 };
-  s.urun[0].stok = 0;
-  const once = s.para;
-  for (let i = 0; i < 50; i++) { M.al(s, 0, 40); M.sat(s, 0, s.urun[0].stok); }
-  assert.ok(s.para < once);
+test("basamak toplama tek hamlede aynı sonucu verir", () => {
+  const s = defter(5, 5, 5, 5, 6, 6);
+  assert.deepEqual(M.basamakTopla(s, ID), { adet: 4, tutar: 20, f: 5 });
+  assert.equal(P.enUcuz(s.pazar, ID), 6);
+  assert.equal(s.sayac.topla, 1);
+  s.para = 6;
+  assert.equal(M.basamakTopla(s, ID).adet, 1); // para yettiği kadar
+  assert.equal(s.sayac.topla, 1);
 });
 
-test("getiri tahmini gerçek satışla aynı; stok aşılmaz", () => {
-  const s = zengin(), t = M.satisGetirisi(s, 0, 50), p = s.para;
-  assert.equal(M.sat(s, 0, 999), t);
-  assert.equal(s.para, p + t);
-  assert.equal(s.urun[0].stok, 0);
+test("herkes istediği fiyata koyar; ucuz koyan öne geçer, aynı fiyatta önce koyan önde", () => {
+  const s = defter(5, 5, 6);
+  s.kulup[ID] = 3;
+  M.ilanKoy(s, ID, 5); M.ilanKoy(s, ID, 4); M.ilanKoy(s, ID, 5000);
+  assert.deepEqual(P.ilanlar(s.pazar, ID).map((x) => [x.f, x.s === P.BEN]), [[4, true], [5, false], [5, false], [5, true], [6, false], [5000, true]]);
+  assert.equal(M.adet(s, ID), 0);
+  assert.equal(M.enUcuzuAl(s, ID), 5); // kendi 4'lük ilanını almaz
+  const n = M.ilanlarim(s).find((x) => x.f === 5000).n;
+  assert.ok(M.ilanCek(s, ID, n));
+  assert.equal(M.ilanCek(s, ID, n), false);
+  assert.equal(M.adet(s, ID), 2);
 });
 
-test("alım parayı eksiye düşürmez, depoyu aşmaz", () => {
-  const s = zengin();
-  s.para = 30;
-  M.al(s, 0, 1e9);
-  assert.ok(s.para >= 0);
-  s.para = 1e12;
-  M.al(s, 0, 1e9);
-  assert.ok(s.urun[0].stok <= M.depoSiniri(s, 0) + 1e-6);
+test("başkası kaptıysa daha pahalısı habersiz alınmaz", () => {
+  const s = defter(6);
+  assert.equal(M.enUcuzuAl(s, ID, 5), 0);
+  assert.equal(s.para, 1000);
 });
 
-test("toplu yükseltme tek tek yükseltmeyle aynı tutar; azamiSeviye paraya sığar", () => {
-  const a = zengin(), b = zengin();
-  M.yukselt(a, 0, 10);
-  for (let i = 0; i < 10; i++) M.yukselt(b, 0, 1);
-  assert.ok(Math.abs(a.para - b.para) < 1e-3);
-  assert.ok(M.seviyeBedeli(a, 0, M.azamiSeviye(a, 0)) <= a.para);
+test("botlar oyuncunun uygun fiyatlı ilanını alır, uçuk fiyatlıyı almaz; %5 pay kesilir", () => {
+  const s = M.yeniOyun(0, tohumlu(9)), rnd = tohumlu(4), id = "gulsum-1";
+  s.kulup[id] = 2;
+  const low = P.enUcuz(s.pazar, id), once = s.para;
+  M.ilanKoy(s, id, P.altKademe(low)); M.ilanKoy(s, id, low * 50);
+  for (let i = 0; i < 60; i++) M.adim(s, 10, rnd);
+  assert.deepEqual(M.ilanlarim(s).map((x) => x.f), [P.yuvarla(low * 50)]);
+  assert.equal(s.para - once, P.eleGecen(P.altKademe(low)));
+  assert.equal(s.defter.length, 1);
 });
 
-test("tezgâhlar sırayla açılır", () => {
-  const s = zengin();
-  s.para = 1e15;
-  assert.equal(M.yukselt(s, 2), false);
-  assert.ok(M.yukselt(s, 1) && M.yukselt(s, 2));
+test("pazar kendi başına dengede kalır: defter boşalmaz, fiyat uçmaz ya da çökmez", () => {
+  const s = M.yeniOyun(0, tohumlu(2)), rnd = tohumlu(8), bas = {};
+  for (const k of KARTLAR) bas[k.id] = s.pazar.ort[k.id];
+  for (let i = 0; i < 720; i++) M.adim(s, 10, rnd);
+  for (const k of KARTLAR) {
+    const f = s.pazar.ort[k.id];
+    assert.ok(s.pazar.ilan[k.id].length < 60 && f > bas[k.id] * 0.3 && f < bas[k.id] * 4, `${k.id} ${bas[k.id]} → ${f}`);
+    assert.ok(s.pazar.ilan[k.id].every((x, i, L) => !i || L[i - 1].f <= x.f));
+  }
 });
 
-test("paket oranları 1'e tamamlanır, ölçülen oran yazılanla uyuşur, garanti tutar", () => {
-  const rnd = tohumlu(5);
-  for (const t of M.PAKET_SIRA) {
-    const P = M.PAKETLER[t], s = M.yeniOyun(0), say = [0, 0, 0, 0], N = 8000;
-    assert.ok(Math.abs(P.oran.reduce((a, b) => a + b) - 1) < 1e-9);
-    s.enUrun = 7;
-    s.paket[t] = N;
-    for (let i = 0; i < N; i++) {
-      const c = M.paketAc(s, t, rnd).map((k) => M.KART[k.id].nadir);
-      assert.equal(c.length, P.kart);
-      assert.ok(Math.max(...c) >= P.garanti);
-      c.slice(0, -1).forEach((n) => say[n]++);
-      say[c.at(-1)]++;
-    }
-    // Garanti yalnızca en iyi kartı yükseltebilir: efsane oranı yazılanla aynı kalmalı.
-    assert.ok(Math.abs(say[3] / (N * P.kart) - P.oran[3]) < 0.01, t);
-    assert.equal(s.paket[t], 0);
+test("süreli KKG istediği kartların fiyatını yükseltir", () => {
+  let kat = 0;
+  for (let t = 1; t <= 6; t++) {
+    const s = M.yeniOyun(0, tohumlu(t)), rnd = tohumlu(t + 50), ids = ["fikret-1", "asiye-1", "temel-1"];
+    s.kkg = { simdi: [2, 0, 0], sonra: [2, 0, 0], kalan: 1e9, hak: 3 };
+    const olc = () => { let v = 0; for (let i = 0; i < 40; i++) { M.adim(s, 10, rnd); for (const id of ids) v += M.tahmini(s, id); } return v; };
+    const once = olc();
+    s.kkg.simdi = [0, 5, 1];
+    olc();
+    kat += olc() / once / 6;
+  }
+  assert.ok(kat > 1.1, `kat ${kat}`);
+});
+
+test("KKG: kurallar, otomatik doldurma, teslim", () => {
+  const s = M.yeniOyun(0, tohumlu());
+  for (const k of KARTLAR) s.kulup[k.id] = 6;
+  const hepsi = [...SABIT_KKG];
+  for (const kd of [0, 1, 2]) { for (let m = 0; m < 9; m++) hepsi.push(sureliKkg([0, m, kd])); for (let m = 0; m < 5; m++) hepsi.push(sureliKkg([1, m, kd])); hepsi.push(sureliKkg([2, 0, kd])); }
+  for (const k of hepsi) { const x = M.kkgDoldur(s, k, tohumlu(3)); assert.ok(x && M.kkgTamam(k, x), k.ad + JSON.stringify(k.kural)); }
+  const x = M.kkgDoldur(s, SABIT_KKG[0], tohumlu(3)), once = Object.values(s.kulup).reduce((a, b) => a + b);
+  assert.equal(M.kkgVer(s, "kalfalik", x), "kalfa");
+  assert.equal(Object.values(s.kulup).reduce((a, b) => a + b), once - 6);
+  assert.equal(M.kkgVer(s, "kalfalik", x.slice(1)), null);
+  s.kulup = { [ID]: 1 };
+  assert.equal(M.kkgVer(s, "kalfalik", Array(6).fill(ID)), null); // elde olmayan kart verilemez
+});
+
+test("süreli KKG üç kez yapılır, sonra yenisi gelir", () => {
+  const s = M.yeniOyun(0, tohumlu());
+  for (const k of KARTLAR) s.kulup[k.id] = 20;
+  for (let i = 0; i < 3; i++) assert.ok(M.kkgVer(s, "sureli", M.kkgDoldur(s, M.sureli(s), tohumlu(i))));
+  assert.equal(M.kkgVer(s, "sureli", M.kkgDoldur(s, M.sureli(s), tohumlu(1))), null);
+  const sonra = s.kkg.sonra;
+  s.kkg.kalan = 1;
+  assert.ok(M.adim(s, 2, tohumlu()).some((o) => o.tip === "kkg"));
+  assert.deepEqual([s.kkg.simdi, s.kkg.hak], [sonra, 3]);
+});
+
+test("tezgâh: meslek kuralı, kimya, en iyi dizilim kart kaybetmez", () => {
+  const s = M.yeniOyun(0, tohumlu());
+  s.kulup = { "temel-1": 1, "hayri-0": 2, "riza-1": 1, "fadime-1": 1 };
+  assert.equal(M.yerlestir(s, 0, "temel-1"), false);
+  assert.ok(M.enIyiDizilim(s));
+  assert.equal(s.kadro[5], "temel-1");
+  assert.equal(s.kadro.filter(Boolean).length, 4);
+  assert.ok(M.kimya(s.kadro, 5) > 0.15); // Karadenizliler
+  assert.deepEqual(s.kulup, { "hayri-0": 1 });
+  assert.equal(M.enIyiDizilim(s), false);
+});
+
+test("paket oranları tam, ölçülen oran yazılanla uyuşur", () => {
+  for (const t in PAKETLER) {
+    const Q = PAKETLER[t], s = { paket: { [t]: 6000 }, sayac: { paket: 0 }, kulup: {}, bulunan: [] }, say = [0, 0, 0, 0], rnd = tohumlu(5);
+    assert.ok(Math.abs(Q.oran.reduce((a, b) => a + b) - 1) < 1e-9);
+    for (let i = 0; i < 6000; i++) for (const k of M.paketAc(s, t, rnd)) say[KART[k.id].rutbe]++;
+    Q.oran.forEach((o, i) => assert.ok(Math.abs(say[i] / (6000 * Q.kart) - o) < 0.012, t));
     assert.equal(M.paketAc(s, t, rnd), null);
   }
 });
 
-test("kapalı tezgâhların kartı erken çıkmaz", () => {
-  const s = M.yeniOyun(0);
-  s.paket.sandik = 500;
-  for (let i = 0; i < 500; i++) for (const k of M.paketAc(s, "sandik", tohumlu(i))) assert.ok((M.KART[k.id].urun ?? 0) <= 1);
+test("yokken: 8 saat sınırı, ilanlar satılır, saat geri alınırsa kazanç yok", () => {
+  const s = M.yeniOyun(0, tohumlu(6));
+  s.kulup["emin-0"] = 1;
+  M.ilanKoy(s, "emin-0", 1);
+  s.kadro[0] = "dilek-2";
+  const g = M.gelir(s), r = M.yetis(s, 30 * 3600e3, tohumlu(7));
+  assert.equal(r.sure, 8 * 3600);
+  assert.equal(r.satis.length, 1);
+  assert.ok(Math.abs(r.tezgah - g * 480) < 1);
+  assert.equal(M.yetis(s, 0).sure, 0);
 });
 
-test("çırak eşiğin altında satmaz, üstünde satar", () => {
-  const s = zengin();
-  s.urun[0].cirak = true;
-  s.haberKalan = 1e9;
-  s.urun[0].esik = 5;
-  for (let i = 0; i < 60; i++) M.adim(s, 1, tohumlu(i));
-  assert.equal(s.para, 1e6);
-  s.urun[0].esik = 0.1;
-  M.adim(s, 1, tohumlu(1));
-  assert.ok(s.para > 1e6);
-});
-
-test("yokken: süre 8 saatle sınırlı, çırakla kazanç makul, çıraksız sıfır", () => {
-  const a = zengin(), saat = 3600e3;
-  assert.equal(M.yetis(a, 30 * saat, tohumlu()).sure, 8 * 3600);
-  assert.equal(a.para, 1e6);
-  const b = zengin();
-  b.urun[0].cirak = true;
-  const r = M.yetis(b, 8 * saat, tohumlu());
-  const tavan = M.gelirTahmini(b) * 8 * 3600;
-  assert.ok(r.kazanc > tavan * 0.4 && r.kazanc < tavan * 1.6, `${r.kazanc / tavan}`);
-  assert.equal(M.yetis(b, 0).sure, 0); // saat geri alınırsa kazanç yok
-});
-
-test("taşınma: kartlar kalır, tezgâhlar sıfırlanır, eşik büyür", () => {
-  const s = zengin();
-  assert.equal(M.tasin(s), 0);
-  s.donem = 5e9;
-  s.kart.kedi = { sv: 2, kopya: 1 };
-  const e = M.tasinmaEsigi(s), k = M.tasin(s);
-  assert.ok(k >= 10);
-  assert.equal(s.itibar, k);
-  assert.equal(s.para, 0);
-  assert.equal(s.urun[0].sv, 1);
-  assert.deepEqual(s.kart.kedi, { sv: 2, kopya: 1 });
-  assert.ok(M.tasinmaEsigi(s) > e);
-});
-
-test("kayıt gidip gelince aynı kalır; bozuk kayıt reddedilir", () => {
-  const s = zengin();
-  M.yetis(s, 600e3, tohumlu());
-  assert.deepEqual(M.kayitOku(JSON.parse(JSON.stringify(s))), s);
-  assert.equal(M.kayitOku(null), null);
-  assert.equal(M.kayitOku({ v: 9 }), null);
-  assert.equal(M.kayitOku({ v: 1, urun: [], para: "çok" }).para, 0);
+test("kayıt gidip gelir; eski sürüm ve bozuk kayıt reddedilir", () => {
+  const s = M.yeniOyun(0, tohumlu(6));
+  s.kulup[ID] = 2; M.ilanKoy(s, ID, 7); s.kadro[5] = "temel-0";
+  const o = M.kayitOku(M.kayitYaz(s));
+  for (const k of ["para", "kulup", "kadro", "kkg", "paket"]) assert.deepEqual(o[k], s[k], k);
+  assert.deepEqual(M.ilanlarim(o), M.ilanlarim(s));
+  assert.equal(P.enUcuz(o.pazar, "asiye-2"), P.enUcuz(s.pazar, "asiye-2"));
+  assert.equal(M.kayitOku("{bozuk"), null);
+  assert.equal(M.kayitOku('{"v":1,"urun":[]}'), null);
+  assert.equal(M.kayitOku({ v: 2, pazar: { ilan: {} }, para: "çok", kadro: ["temel-0"] }).kadro[0], null);
 });
 
 test("sayı yazımı", () => {
-  for (const [n, y] of [[0, "0"], [4.256, "4,25"], [99, "99"], [1234, "1,23 bin"], [56789, "56,7 bin"], [2.5e6, "2,5 mn"], [7e9, "7 mr"]]) assert.equal(M.yaz(n), y);
+  for (const [n, y] of [[0, "0"], [999.9, "999"], [1250, "1.250"], [999999, "999.999"], [1.25e6, "1,25 mn"], [3e9, "3 mr"]]) assert.equal(M.yaz(n), y);
 });

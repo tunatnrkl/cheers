@@ -1,225 +1,237 @@
-// Serbest Pazar — oyun kuralları. Ekrandan bağımsız, saf fonksiyonlar; Node testleri de bunu kullanır.
-//
-// Fiyat = normal fiyat × e^(egilim + baski)
-//   egilim: piyasanın kendi hareketi; rastgele hedeflere ve haberlere doğru kayar.
-//   baski : oyuncunun etkisi; satınca düşer, alınca çıkar, zamanla sıfıra döner.
+// Oyuncunun kuralları: kulüp, ilanlar, tezgâh geliri, KKG, paketler, kayıt. Ekrandan bağımsız.
+import { KARTLAR, KART, CARSI, MESLEKLER, MEMLEKETLER, RUTBELER, PAKETLER, SABIT_KKG, KKG_SURE, KKG_HAK, sureliKkg, GOREVLER, deger, bozdur } from "./veri.js";
+import * as P from "./pazar.js";
 
-export const URUNLER = [
-  { id: "domates", ad: "Domates", birim: "kg", fiyat: 4, hiz: 0.25, maliyet: 8, acilis: 0 },
-  { id: "limon", ad: "Limon", birim: "kg", fiyat: 14, hiz: 0.5, maliyet: 60, acilis: 300 },
-  { id: "karpuz", ad: "Karpuz", birim: "adet", fiyat: 110, hiz: 0.4, maliyet: 1.5e3, acilis: 9e3 },
-  { id: "zeytin", ad: "Zeytin", birim: "kg", fiyat: 460, hiz: 0.6, maliyet: 4e4, acilis: 2.4e5 },
-  { id: "peynir", ad: "Peynir", birim: "teker", fiyat: 3400, hiz: 0.5, maliyet: 1e6, acilis: 7e6 },
-  { id: "balik", ad: "Balık", birim: "kasa", fiyat: 24e3, hiz: 0.45, maliyet: 1.6e7, acilis: 1.2e8 },
-  { id: "baharat", ad: "Baharat", birim: "çuval", fiyat: 19e4, hiz: 0.4, maliyet: 7e8, acilis: 6e9 },
-  { id: "hali", ad: "Halı", birim: "top", fiyat: 18e5, hiz: 0.3, maliyet: 2e10, acilis: 2e11 },
-];
+export const BEDAVA_SN = 600, BEDAVA_TAVAN = 4, GECE_SN = 8 * 3600;
+export const ILAN_YERI = 20;
 
-export const NADIRLIK = [
-  { id: 0, ad: "Sıradan" },
-  { id: 1, ad: "Az bulunur" },
-  { id: 2, ad: "Nadir" },
-  { id: 3, ad: "Efsane" },
-];
-
-// tur: uretim | fiyat | depo | bedava | zabita | gece | toptan | derinlik ; urun yoksa bütün tezgâhlar
-const uretici = (urun, ad) => ({ id: `${URUNLER[urun].id}-1`, urun, ad, nadir: 0, tur: "uretim", x: 0.15 });
-const satici = (urun, ad) => ({ id: `${URUNLER[urun].id}-2`, urun, ad, nadir: 1, tur: "fiyat", x: 0.12 });
-const usta = (urun, ad) => ({ id: `${URUNLER[urun].id}-3`, urun, ad, nadir: 2, tur: "uretim", x: 0.5 });
-export const KARTLAR = [
-  uretici(0, "Çapacı Hayri"), satici(0, "Salçacı Nuriye"), usta(0, "Seracı Dilek"),
-  uretici(1, "Sulamacı Tekin"), satici(1, "Limonatacı Ece"), usta(1, "Aşıcı Nazmi"),
-  uretici(2, "Bostancı Musa"), satici(2, "Tıklatan Şükrü"), usta(2, "Kantarcı Gülsüm"),
-  uretici(3, "Sırıkçı Emin"), satici(3, "Kırmacı Hatice"), usta(3, "Değirmenci Yakup"),
-  uretici(4, "Sütçü Fadime"), satici(4, "Tadımcı Orhan"), usta(4, "Mayacı Perihan"),
-  uretici(5, "Ağcı Temel"), satici(5, "Mezatçı Fikret"), usta(5, "Reis Asiye"),
-  uretici(6, "Havancı Sabri"), satici(6, "Aktar Meryem"), usta(6, "Harmancı Halil"),
-  uretici(7, "Eğirici Zeliha"), satici(7, "Pazarlıkçı Rıfat"), usta(7, "Dokumacı Sultan"),
-  { id: "hamal", ad: "Hamal Rıza", nadir: 1, tur: "depo", x: 0.15 },
-  { id: "zabita", ad: "Zabıta Kenan", nadir: 1, tur: "zabita", x: 0.07 },
-  { id: "tellal", ad: "Tellal Cemile", nadir: 2, tur: "bedava", x: 0.05 },
-  { id: "bekci", ad: "Gece bekçisi Selim", nadir: 2, tur: "gece", x: 1 },
-  { id: "toptanci", ad: "Toptancı Bekir", nadir: 2, tur: "toptan", x: 0.08 },
-  { id: "muhtar", ad: "Muhtar Zehra", nadir: 3, tur: "fiyat", x: 0.2 },
-  { id: "kabzimal", ad: "Kabzımal Osman", nadir: 3, tur: "uretim", x: 0.25 },
-  { id: "kedi", ad: "Pazar kedisi Duman", nadir: 3, tur: "derinlik", x: 0.2 },
-];
-export const KART = Object.fromEntries(KARTLAR.map((k) => [k.id, k]));
-export const KART_TAVAN = 10;
-/** sv seviyesinden bir sonrakine geçmek için gereken kopya */
-export const kopyaGerek = (sv) => sv + 1;
-
-export const PAKETLER = {
-  kese: { ad: "Kese", kart: 3, oran: [0.74, 0.21, 0.045, 0.005], garanti: 0, fiyat: 1500, artis: 1.5 },
-  koli: { ad: "Koli", kart: 4, oran: [0.48, 0.37, 0.13, 0.02], garanti: 1, fiyat: 2.5e5, artis: 1.6 },
-  sandik: { ad: "Sandık", kart: 5, oran: [0.2, 0.45, 0.28, 0.07], garanti: 2, fiyat: 4e7, artis: 1.8 },
-};
-export const PAKET_SIRA = ["kese", "koli", "sandik"];
-
-export const SEMTLER = ["Köy pazarı", "Kasaba pazarı", "Semt pazarı", "Sosyete pazarı", "Toptancı hali", "Kapalıçarşı", "Liman çarşısı", "Dünya fuarı"];
-export const semtAdi = (n) => (n < SEMTLER.length ? SEMTLER[n] : `${SEMTLER.at(-1)} ${n - SEMTLER.length + 2}`);
-
-export const ESIKLER = [10, 25, 50, 75, 100, 150, 200, 250, 300, 400, 500];
-const SEVIYE_ARTIS = 1.14;
-const EGILIM_TAU = 22;
-const BASKI_TAU = 60;
-const BEDAVA_SN = 480;
-export const BEDAVA_TAVAN = 4;
-const TASINMA_TABAN = 1e9;
-
-const HABER = {
-  domates: [["Sera don yedi, domates kıt", 1], ["Salça fabrikası toptan domates topluyor", 1], ["Kamyonlar dolusu domates geldi", -1]],
-  limon: [["Grip salgını: herkes limon arıyor", 1], ["Dolu vurdu, limon dalda kaldı", 1], ["Limon ihracatı durdu, mal içeride", -1]],
-  karpuz: [["Hava 40 derece, karpuz kapışılıyor", 1], ["Yağmur başladı, kimse karpuz almıyor", -1], ["Diyarbakır yolu kapalı, karpuz yolda", 1]],
-  zeytin: [["Zeytinde yok yılı", 1], ["Kahvaltıcılar zeytin stokluyor", 1], ["Rekor hasat, zeytin bol", -1]],
-  peynir: [["Yem pahalandı, peynir azaldı", 1], ["Ünlü şef bu peyniri övdü", 1], ["Mandıralar indirim yarışında", -1]],
-  balik: [["Fırtına var, tekneler limanda", 1], ["Av yasağı başladı", 1], ["Hamsi akını: ağlar dolu", -1]],
-  baharat: [["Baharat gemisi gecikti", 1], ["Turşu mevsimi: baharata hücum", 1], ["Üç gemi baharat birden yanaştı", -1]],
-  hali: [["Turist kafilesi halı bakıyor", 1], ["Müze eski halıları topluyor", 1], ["Makine halısı furyası başladı", -1]],
+const kkgUret = (rnd, zengin = 0) => {
+  const tur = Math.floor(rnd() * 2.5), kademe = Math.min(2, Math.floor(rnd() * (1.4 + Math.min(1.6, zengin))));
+  return [tur, tur === 0 ? Math.floor(rnd() * 9) : tur === 1 ? Math.floor(rnd() * 5) : 0, kademe];
 };
 
-const yeniUrun = (acik) => ({ sv: acik ? 1 : 0, stok: 0, egilim: 0, hedef: 0, kalan: 30, baski: 0, cirak: false, esik: 1, depo: 0, haber: 0 });
-
-export function yeniOyun(simdi = Date.now()) {
-  return {
-    v: 1, nesil: 0, t: simdi, para: 0, donem: 0, omur: 0, itibar: 0, tasinma: 0,
-    urun: URUNLER.map((_, i) => ({ ...yeniUrun(i === 0), stok: i === 0 ? 8 : 0 })),
-    gecmis: URUNLER.map(() => []),
-    kart: {}, paket: { kese: 0, koli: 0, sandik: 0 }, alim: { kese: 0, koli: 0, sandik: 0 },
-    bedava: 1, bedavaKalan: BEDAVA_SN, gorev: 0, enUrun: 0,
-    sayac: { satis: 0, paket: 0, haberSatis: 0, alis: 0 },
-    haberKalan: 70, haber: null, ses: true,
+export function yeniOyun(simdi = Date.now(), rnd = Math.random) {
+  const s = {
+    v: 2, nesil: 0, hamle: 0, t: simdi, para: 100, kazanc: 0,
+    kulup: {}, bulunan: [], kadro: Array(8).fill(null),
+    paket: { kese: 2, koli: 0, sandik: 0, kalfa: 0, usta: 0, efsane: 0 },
+    bedava: 0, bedavaKalan: BEDAVA_SN,
+    kkg: { simdi: kkgUret(rnd), sonra: kkgUret(rnd), kalan: KKG_SURE, hak: KKG_HAK },
+    gorev: 0, sayac: { paket: 0, ilan: 0, alis: 0, satis: 0, kkg: 0, sureli: 0, topla: 0 },
+    defter: [], ses: true, pazar: P.yeniPazar(rnd),
   };
-}
-
-/** Kayıttan gelen nesneyi güvenle tamamlar; tanınmıyorsa null döner. */
-export function kayitOku(o) {
-  if (!o || o.v !== 1 || !Array.isArray(o.urun)) return null;
-  const s = yeniOyun(+o.t || Date.now());
-  for (const k of ["nesil", "para", "donem", "omur", "itibar", "tasinma", "bedava", "bedavaKalan", "gorev", "enUrun", "haberKalan"])
-    if (Number.isFinite(o[k]) && o[k] >= 0) s[k] = o[k];
-  s.urun = s.urun.map((u, i) => {
-    const e = o.urun[i] ?? {};
-    for (const k in u) if (typeof e[k] === typeof u[k] && (typeof e[k] !== "number" || Number.isFinite(e[k]))) u[k] = e[k];
-    return u;
-  });
-  s.gecmis = s.gecmis.map((_, i) => (o.gecmis?.[i] ?? []).filter(Number.isFinite).slice(-GECMIS));
-  for (const id in o.kart ?? {}) {
-    const k = o.kart[id];
-    if (KART[id] && k?.sv >= 1) s.kart[id] = { sv: Math.min(KART_TAVAN, k.sv | 0), kopya: Math.max(0, k.kopya | 0) };
-  }
-  for (const g of ["paket", "alim", "sayac"]) for (const k in s[g]) if (o[g]?.[k] >= 0) s[g][k] = +o[g][k];
-  s.ses = o.ses !== false;
-  if (o.haber && URUNLER[o.haber.urun] && typeof o.haber.metin === "string") s.haber = o.haber;
+  for (let i = 0; i < 120; i++) P.pazarAdim(s.pazar, 10, istek(s), rnd); // pazar oyuncudan önce de vardı
   return s;
 }
 
-/** Kartlardan gelen toplam etki; urun verilirse yalnızca ona ve genele ait kartlar. */
-export function etki(s, tur, urun) {
-  let t = 0;
-  for (const id in s.kart) {
-    const k = KART[id];
-    if (k.tur === tur && (k.urun === undefined || k.urun === urun)) t += k.x * s.kart[id].sv;
-  }
-  return t;
+// ---------- Kulüp ----------
+export const adet = (s, id) => s.kulup[id] ?? 0;
+function ver(s, id) {
+  s.kulup[id] = adet(s, id) + 1;
+  if (s.bulunan.includes(id)) return false;
+  s.bulunan.push(id);
+  return true;
+}
+function eksilt(s, id) {
+  if (!adet(s, id)) return false;
+  if (!--s.kulup[id]) delete s.kulup[id];
+  return true;
+}
+/** Oyuncunun alabileceği en ucuz ilan (kendi ilanları hariç) */
+export const alinacak = (s, id) => P.ilanlar(s.pazar, id).find((i) => i.s !== P.BEN)?.f ?? null;
+export const tahmini = (s, id) => P.enUcuz(s.pazar, id) ?? P.yuvarla(s.pazar.ort[id]);
+export function bozdurKart(s, id) {
+  if (!eksilt(s, id)) return 0;
+  s.para += bozdur(KART[id]);
+  return bozdur(KART[id]);
 }
 
-export const esikCarpani = (sv) => 2 ** ESIKLER.filter((e) => sv >= e).length;
-export const sonrakiEsik = (sv) => ESIKLER.find((e) => e > sv) ?? null;
-export const itibarCarpani = (s) => 1 + 0.05 * s.itibar;
-export const uretimHizi = (s, i) => URUNLER[i].hiz * s.urun[i].sv * esikCarpani(s.urun[i].sv) * (1 + etki(s, "uretim", i));
-export const depoSiniri = (s, i) => Math.max(20, uretimHizi(s, i) * 120) * 1.5 ** s.urun[i].depo * (1 + etki(s, "depo", i));
-export const normalFiyat = (s, i) => URUNLER[i].fiyat * (1 + etki(s, "fiyat", i)) * itibarCarpani(s);
-export const oranFiyat = (s, i) => Math.exp(s.urun[i].egilim + s.urun[i].baski);
-export const fiyat = (s, i) => normalFiyat(s, i) * oranFiyat(s, i);
-/** Alışta ödenen makas (%5'ten başlar) */
-export const makas = (s) => 1 + 0.05 * Math.max(0.1, 1 - etki(s, "toptan"));
-const derinlik = (s, i) => Math.max(60, uretimHizi(s, i) * 400) * (1 + etki(s, "derinlik"));
-export const gelirTahmini = (s) => URUNLER.reduce((t, _, i) => t + uretimHizi(s, i) * normalFiyat(s, i), 0);
-
-const kazan = (s, p) => { s.para += p; s.donem += p; s.omur += p; };
-
-/** q birimin şu anki getirisi: sattıkça fiyat düştüğü için q × fiyat'tan azdır. */
-export function satisGetirisi(s, i, q) {
-  const D = derinlik(s, i);
-  return fiyat(s, i) * D * (1 - Math.exp(-q / D));
-}
-export function alisBedeli(s, i, q) {
-  const D = derinlik(s, i);
-  return fiyat(s, i) * makas(s) * D * (Math.exp(q / D) - 1);
-}
-export function sat(s, i, q) {
-  const u = s.urun[i];
-  q = Math.min(q, u.stok);
-  if (!(q > 0)) return 0;
-  const g = satisGetirisi(s, i, q);
-  if (u.haber > 0) s.sayac.haberSatis++;
-  u.baski -= q / derinlik(s, i);
-  u.stok -= q;
-  kazan(s, g);
-  s.sayac.satis++;
-  return g;
-}
-/** Paranın ve deponun izin verdiği en çok alım */
-export function alinabilir(s, i) {
-  const D = derinlik(s, i);
-  const bos = Math.max(0, depoSiniri(s, i) - s.urun[i].stok);
-  return Math.min(bos, D * Math.log(1 + s.para / (fiyat(s, i) * makas(s) * D)));
-}
-export function al(s, i, q) {
-  if (!s.urun[i].sv) return 0;
-  q = Math.min(q, alinabilir(s, i));
-  if (!(q > 0)) return 0;
-  const b = Math.min(s.para, alisBedeli(s, i, q));
-  s.urun[i].baski += q / derinlik(s, i);
-  s.urun[i].stok += q;
-  s.para -= b;
+// ---------- Pazarda oyuncu ----------
+/** En ucuz ilanı alır; tavan verilirse ondan pahalısına dokunmaz. Dönen: ödenen fiyat ya da 0 */
+export function enUcuzuAl(s, id, tavan = Infinity) {
+  const x = P.ilanlar(s.pazar, id).find((i) => i.s !== P.BEN);
+  if (!x || x.f > tavan || s.para < x.f) return 0;
+  P.ilanAl(s.pazar, id, x.n);
+  s.para -= x.f;
   s.sayac.alis++;
-  return b;
+  ver(s, id);
+  return x.f;
 }
-
-export function seviyeBedeli(s, i, n = 1) {
-  const u = s.urun[i];
-  if (!u.sv) return URUNLER[i].acilis;
-  return (URUNLER[i].maliyet * SEVIYE_ARTIS ** (u.sv - 1) * (SEVIYE_ARTIS ** n - 1)) / (SEVIYE_ARTIS - 1);
+/** En ucuz basamaktaki bütün ilanları toplar; para yetmezse yettiği kadarını. */
+export function basamakTopla(s, id) {
+  const f = alinacak(s, id);
+  if (f === null) return { adet: 0, tutar: 0 };
+  let n = 0;
+  while (enUcuzuAl(s, id, f)) n++;
+  if (n && !P.ilanlar(s.pazar, id).some((i) => i.f === f && i.s !== P.BEN)) s.sayac.topla++;
+  return { adet: n, tutar: n * f, f };
 }
-export function azamiSeviye(s, i) {
-  const ilk = seviyeBedeli(s, i, 1);
-  return Math.max(1, Math.floor(Math.log(1 + (s.para * (SEVIYE_ARTIS - 1)) / ilk) / Math.log(SEVIYE_ARTIS)));
+export function ilanlarim(s) {
+  const o = [];
+  for (const k of KARTLAR) for (const x of s.pazar.ilan[k.id]) if (x.s === P.BEN) o.push({ id: k.id, f: x.f, n: x.n });
+  return o.sort((a, b) => b.n - a.n);
 }
-export function yukselt(s, i, n = 1) {
-  const u = s.urun[i];
-  if (!u.sv) n = 1;
-  if (!u.sv && i > 0 && !s.urun[i - 1].sv) return false;
-  const b = seviyeBedeli(s, i, n);
-  if (s.para < b) return false;
-  s.para -= b;
-  u.sv += n;
-  s.enUrun = Math.max(s.enUrun, i);
-  return true;
+export function ilanKoy(s, id, fiyat) {
+  fiyat = P.yuvarla(fiyat);
+  if (!Number.isFinite(fiyat) || fiyat > 1e9 || ilanlarim(s).length >= ILAN_YERI || !eksilt(s, id)) return null;
+  s.sayac.ilan++;
+  return P.ilanEkle(s.pazar, id, fiyat, P.BEN, 0);
 }
-export const cirakBedeli = (i) => URUNLER[i].maliyet * 30;
-export function cirakTut(s, i) {
-  if (s.urun[i].cirak || !s.urun[i].sv || s.para < cirakBedeli(i)) return false;
-  s.para -= cirakBedeli(i);
-  return (s.urun[i].cirak = true);
-}
-export const depoBedeli = (s, i) => URUNLER[i].maliyet * 15 * 4 ** s.urun[i].depo;
-export function depoBuyut(s, i) {
-  const b = depoBedeli(s, i);
-  if (!s.urun[i].sv || s.para < b) return false;
-  s.para -= b;
-  s.urun[i].depo++;
+export function ilanCek(s, id, n) {
+  if (!P.ilanSil(s.pazar, id, n)) return false;
+  s.kulup[id] = adet(s, id) + 1;
   return true;
 }
 
-// ---- Paketler ----
-export const paketBedeli = (s, tip) => PAKETLER[tip].fiyat * PAKETLER[tip].artis ** s.alim[tip];
-export function paketAl(s, tip) {
-  const b = paketBedeli(s, tip);
-  if (s.para < b) return false;
-  s.para -= b;
-  s.alim[tip]++;
+// ---------- Tezgâhlar ----------
+export const calisabilir = (yer, id) => KART[id].meslek === yer || KART[id].meslek === CARSI;
+export const kartGeliri = (k) => 0.12 * deger(k) ** 0.62; // ₺/dk
+/** Aynı memleketten her arkadaş +%10 */
+export const kimya = (kadro, yer) => kadro.filter((id, i) => id && i !== yer && KART[id].memleket === KART[kadro[yer]].memleket).length * 0.1;
+export const yerGeliri = (kadro, yer) => (kadro[yer] ? kartGeliri(KART[kadro[yer]]) * (1 + kimya(kadro, yer)) : 0);
+export const gelir = (s, kadro = s.kadro) => kadro.reduce((t, _, i) => t + yerGeliri(kadro, i), 0);
+export function yerlestir(s, yer, id) {
+  if (id && (!calisabilir(yer, id) || !eksilt(s, id))) return false;
+  if (s.kadro[yer]) s.kulup[s.kadro[yer]] = adet(s, s.kadro[yer]) + 1;
+  s.kadro[yer] = id;
+  return true;
+}
+/** Eldeki kartlarla geliri en yüksek dizilimi arar. */
+export function enIyiDizilim(s) {
+  const el = { ...s.kulup };
+  for (const id of s.kadro) if (id) el[id] = (el[id] ?? 0) + 1;
+  const yeni = Array(8).fill(null);
+  // y yerine en çok kazandıran kartı koyar
+  const doldur = (y, uygun) => {
+    if (yeni[y]) el[yeni[y]]++;
+    let en = yeni[y], enG = en ? gelir(s, yeni) : 0;
+    for (const id in el) {
+      if (!el[id] || !uygun(KART[id])) continue;
+      yeni[y] = id;
+      const g = gelir(s, yeni);
+      if (g > enG + 1e-9) { enG = g; en = id; }
+    }
+    yeni[y] = en;
+    if (en) el[en]--;
+  };
+  for (let tur = 0; tur < 3; tur++) for (let y = 0; y < 8; y++) doldur(y, (k) => k.meslek === y);
+  // Çarşı esnafı her yere uyar: her birini toplamı en çok artıran yere koy
+  const carsi = Object.keys(el).filter((id) => KART[id].meslek === CARSI).sort((a, b) => KART[b].guc - KART[a].guc);
+  for (const id of carsi)
+    while (el[id]) {
+      let en = -1, enG = gelir(s, yeni);
+      for (let y = 0; y < 8; y++) {
+        const eski = yeni[y];
+        yeni[y] = id;
+        const g = gelir(s, yeni);
+        if (g > enG + 1e-9) { enG = g; en = y; }
+        yeni[y] = eski;
+      }
+      if (en < 0) break;
+      if (yeni[en]) el[yeni[en]]++;
+      yeni[en] = id;
+      el[id]--;
+    }
+  if (gelir(s, yeni) <= gelir(s) + 1e-9) return false;
+  for (let y = 0; y < 8; y++) yerlestir(s, y, null);
+  yeni.forEach((id, y) => id && yerlestir(s, y, id));
+  return true;
+}
+
+// ---------- KKG ----------
+export const sureli = (s) => sureliKkg(s.kkg.simdi);
+export const siradaki = (s) => sureliKkg(s.kkg.sonra);
+export const kkgBul = (s, id) => (id === "sureli" ? sureli(s) : SABIT_KKG.find((k) => k.id === id));
+export const kkgAnahtar = (s, id) => (id === "sureli" ? `sureli:${s.kkg.simdi}:${Math.round(s.kkg.bas ?? 0)}` : id);
+const uyar = (r, k) => (r.tip === "rutbe" ? k.rutbe === r.x : r.tip === "meslek" ? k.meslek === r.x : r.tip === "memleket" ? k.memleket === r.x : true);
+const ortGuc = (kkg) => kkg.kural.find((r) => r.tip === "guc")?.min ?? 0;
+
+/** Süreli KKG'yi yapan botların aradığı kartlar */
+let istekAnahtar = "", istekListe = [];
+function istek(s) {
+  const a = String(s.kkg.simdi);
+  if (a !== istekAnahtar) {
+    const k = sureli(s), g = ortGuc(k);
+    istekAnahtar = a;
+    istekListe = KARTLAR.filter((x) => k.kural.every((r) => uyar(r, x)) && Math.abs(x.guc - g) <= 9);
+  }
+  return istekListe;
+}
+
+/** Kuralların durumu: [{ metin, simdi, hedef, tamam }] */
+export function kkgDurum(kkg, idler) {
+  const ks = idler.filter(Boolean).map((id) => KART[id]);
+  const o = kkg.kural.map((r) => {
+    if (r.tip === "rutbe") return { metin: `Hepsi ${RUTBELER[r.x].toLocaleLowerCase("tr")}`, simdi: ks.filter((k) => k.rutbe === r.x).length, hedef: kkg.n };
+    if (r.tip === "meslek") return { metin: `En az ${r.min} ${MESLEKLER[r.x].toLocaleLowerCase("tr")} esnafı`, simdi: ks.filter((k) => k.meslek === r.x).length, hedef: r.min };
+    if (r.tip === "memleket") return { metin: `En az ${r.min} ${MEMLEKETLER[r.x]} esnafı`, simdi: ks.filter((k) => k.memleket === r.x).length, hedef: r.min };
+    if (r.tip === "cesit") return { metin: `En az ${r.min} farklı meslek`, simdi: new Set(ks.map((k) => k.meslek)).size, hedef: r.min };
+    return { metin: `Ortalama güç en az ${r.min}`, simdi: ks.length ? Math.floor(ks.reduce((t, k) => t + k.guc, 0) / ks.length) : 0, hedef: r.min };
+  });
+  o.unshift({ metin: `${kkg.n} kart`, simdi: ks.length, hedef: kkg.n });
+  return o.map((x) => ({ ...x, tamam: x.simdi >= x.hedef }));
+}
+export const kkgTamam = (kkg, idler) => kkgDurum(kkg, idler).every((d) => d.tamam);
+
+/** Boş bir yere konabilecek, kadroyu tamamlanabilir tutan kart mı? */
+export function yereUyar(kkg, idler, id, esneklik = 4) {
+  const ks = idler.filter(Boolean).map((x) => KART[x]), k = KART[id], bos = kkg.n - ks.length;
+  for (const r of kkg.kural) {
+    if (r.tip === "rutbe" && k.rutbe !== r.x) return false;
+    if (r.tip === "guc") {
+      // Kalan yerlerin ortalaması; son yerlere gelindikçe kesinleşir
+      if (k.guc < Math.ceil((r.min * kkg.n - ks.reduce((t, x) => t + x.guc, 0)) / bos) - (bos > 1 ? esneklik : 0)) return false;
+    }
+    if (r.tip === "meslek" || r.tip === "memleket") { const eksik = r.min - ks.filter((x) => uyar(r, x)).length; if (eksik >= bos && !uyar(r, k)) return false; }
+    if (r.tip === "cesit") { const v = new Set(ks.map((x) => x.meslek)); if (r.min - v.size >= bos && v.has(k.meslek)) return false; }
+  }
+  return true;
+}
+/** Kulüpteki boştaki kartlarla KKG'yi en ucuza doldurmayı dener. Olmuyorsa null. */
+export function kkgDoldur(s, kkg, rnd = Math.random) {
+  const havuz = [];
+  for (const id in s.kulup) for (let i = 0; i < Math.min(s.kulup[id], kkg.n); i++) havuz.push({ id, m: tahmini(s, id) * (i === s.kulup[id] - 1 ? 1.2 : 1) });
+  havuz.sort((a, b) => a.m - b.m);
+  let en = null, enM = Infinity;
+  for (let d = 0; d < 60; d++) {
+    const sec = [], kul = new Set();
+    let m = 0;
+    while (sec.length < kkg.n) {
+      const i = havuz.findIndex((h, j) => !kul.has(j) && (d === 0 || rnd() < 0.75) && yereUyar(kkg, sec, h.id, d % 6));
+      if (i < 0) break;
+      kul.add(i); sec.push(havuz[i].id); m += havuz[i].m;
+    }
+    if (!kkgTamam(kkg, sec)) continue;
+    // Tek tek daha ucuz karta değişmeyi dene
+    const yer = [...kul];
+    for (let j = 0; j < kkg.n; j++)
+      for (let i = 0; i < havuz.length && havuz[i].m < havuz[yer[j]].m; i++) {
+        if (yer.includes(i)) continue;
+        const dene = sec.with(j, havuz[i].id);
+        if (kkgTamam(kkg, dene)) { m += havuz[i].m - havuz[yer[j]].m; sec[j] = havuz[i].id; yer[j] = i; break; }
+      }
+    if (m < enM) { en = sec; enM = m; }
+  }
+  return en;
+}
+export function kkgVer(s, id, idler) {
+  const kkg = kkgBul(s, id);
+  if (!kkg || !kkgTamam(kkg, idler) || idler.length !== kkg.n || (id === "sureli" && s.kkg.hak < 1)) return null;
+  const say = {};
+  for (const x of idler) say[x] = (say[x] ?? 0) + 1;
+  for (const x in say) if (adet(s, x) < say[x]) return null;
+  idler.forEach((x) => eksilt(s, x));
+  s.paket[kkg.odul]++;
+  s.sayac.kkg++;
+  if (id === "sureli") { s.kkg.hak--; s.sayac.sureli++; }
+  return kkg.odul;
+}
+
+// ---------- Paketler ----------
+export function paketSatinAl(s, tip) {
+  const f = PAKETLER[tip].fiyat;
+  if (!f || s.para < f) return false;
+  s.para -= f;
   s.paket[tip]++;
   return true;
 }
@@ -229,172 +241,109 @@ export function bedavaAl(s) {
   s.paket.kese++;
   return true;
 }
-export const bedavaSure = (s) => BEDAVA_SN * Math.max(0.5, 1 - etki(s, "bedava"));
-
-/** Paketi açar, kartları albüme işler. Dönen sıra gösterim sırasıdır: en değerlisi sonda. */
+/** Dönen kartlar gösterim sırasında: en güçlüsü sonda. */
 export function paketAc(s, tip, rnd = Math.random) {
   if (!(s.paket[tip] > 0)) return null;
   s.paket[tip]--;
   s.sayac.paket++;
-  const P = PAKETLER[tip];
-  const cekilen = Array.from({ length: P.kart }, () => {
+  return Array.from({ length: PAKETLER[tip].kart }, () => {
     let r = rnd(), n = 0;
-    while (n < 3 && r >= P.oran[n]) r -= P.oran[n++];
-    return n;
-  }).sort((a, b) => a - b);
-  cekilen[P.kart - 1] = Math.max(cekilen[P.kart - 1], P.garanti);
-  return cekilen.map((n) => {
-    // Ürün kartları yalnızca açılmış tezgâhlardan ve bir sonrakinden gelir.
-    const havuz = KARTLAR.filter((k) => k.nadir === n && (k.urun === undefined || k.urun <= s.enUrun + 1));
-    const kart = havuz[Math.floor(rnd() * havuz.length)];
-    const e = s.kart[kart.id];
-    if (!e) {
-      s.kart[kart.id] = { sv: 1, kopya: 0 };
-      return { id: kart.id, yeni: true, sv: 1, kopya: 0, atladi: false, iade: 0 };
-    }
-    if (e.sv >= KART_TAVAN) {
-      const iade = gelirTahmini(s) * 60 * (n + 1);
-      s.para += iade;
-      return { id: kart.id, yeni: false, sv: e.sv, kopya: 0, atladi: false, iade };
-    }
-    e.kopya++;
-    const atladi = e.kopya >= kopyaGerek(e.sv);
-    if (atladi) { e.kopya -= kopyaGerek(e.sv); e.sv++; }
-    return { id: kart.id, yeni: false, sv: e.sv, kopya: e.kopya, atladi, iade: 0 };
-  });
+    while (n < 3 && r >= PAKETLER[tip].oran[n]) r -= PAKETLER[tip].oran[n++];
+    const h = KARTLAR.filter((k) => k.rutbe === n);
+    let x = rnd() * h.reduce((t, k) => t + k.bolluk, 0);
+    return (h.find((k) => (x -= k.bolluk) < 0) ?? h[0]).id;
+  }).sort((a, b) => KART[a].guc - KART[b].guc).map((id) => ({ id, yeni: ver(s, id) }));
 }
 
-// ---- Taşınma ----
-/** Taşınmak için bu pazarda kazanılması gereken toplam; her taşınmada büyür. */
-export const tasinmaEsigi = (s) => TASINMA_TABAN * 12 ** s.tasinma;
-export const tasinmaItibari = (s) => {
-  const o = s.donem / tasinmaEsigi(s);
-  return o < 1 ? 0 : Math.floor(10 * (1 + s.tasinma) * o ** 0.3);
-};
-export function tasin(s) {
-  const k = tasinmaItibari(s);
-  if (k < 1) return 0;
-  const y = yeniOyun(s.t);
-  for (const a of ["urun", "gecmis", "alim", "haber", "haberKalan"]) s[a] = y[a];
-  s.para = 0;
-  s.donem = 0;
-  s.itibar += k;
-  s.tasinma++;
-  return k;
-}
-
-// ---- Görevler ----
-const sv = (i, n) => ({ metin: `${URUNLER[i].ad} tezgâhını ${n}. seviyeye çıkar`, hedef: n, ilerleme: (s) => s.urun[i].sv });
-const ac = (i) => ({ metin: `${URUNLER[i].ad} tezgâhını aç`, hedef: 1, ilerleme: (s) => Math.min(1, s.urun[i].sv) });
-export const GOREVLER = [
-  { metin: "İlk domateslerini sat", hedef: 1, ilerleme: (s) => s.sayac.satis, odul: "kese" },
-  { ...sv(0, 5), odul: "kese" },
-  { metin: "Bir paket aç", hedef: 1, ilerleme: (s) => s.sayac.paket, odul: "kese" },
-  { ...sv(0, 10), odul: "kese" },
-  { ...ac(1), odul: "kese" },
-  { metin: "Bir çırak tut", hedef: 1, ilerleme: (s) => s.urun.filter((u) => u.cirak).length, odul: "koli" },
-  { metin: "Haberi çıkan bir maldan 3 kez sat", hedef: 3, ilerleme: (s) => s.sayac.haberSatis, odul: "kese" },
-  { ...ac(2), odul: "koli" },
-  { metin: "Ucuzken mal al: 3 alım yap", hedef: 3, ilerleme: (s) => s.sayac.alis, odul: "kese" },
-  { ...sv(1, 25), odul: "koli" },
-  { metin: "Albümde 12 farklı kart topla", hedef: 12, ilerleme: (s) => Object.keys(s.kart).length, odul: "koli" },
-  { ...ac(3), odul: "koli" },
-  { ...sv(2, 25), odul: "koli" },
-  { ...ac(4), odul: "sandik" },
-  { metin: "15 paket aç", hedef: 15, ilerleme: (s) => s.sayac.paket, odul: "koli" },
-  { ...ac(5), odul: "sandik" },
-  { metin: "Yeni bir pazara taşın", hedef: 1, ilerleme: (s) => s.tasinma, odul: "sandik" },
-  { metin: "Albümde 24 farklı kart topla", hedef: 24, ilerleme: (s) => Object.keys(s.kart).length, odul: "sandik" },
-  { ...ac(6), odul: "sandik" },
-  { ...ac(7), odul: "sandik" },
-  { metin: `Bütün kartları topla`, hedef: KARTLAR.length, ilerleme: (s) => Object.keys(s.kart).length, odul: "sandik" },
-];
-export function gorevAl(s) {
+// ---------- Görevler ----------
+export function gorevDurum(s) {
   const g = GOREVLER[s.gorev];
-  if (!g || g.ilerleme(s) < g.hedef) return null;
+  if (!g) return null;
+  const n = g.say === "kadro" ? s.kadro.filter(Boolean).length : g.say === "cesit" ? s.bulunan.length : g.say === "efsane" ? s.bulunan.filter((id) => KART[id].rutbe === 3).length : s.sayac[g.say];
+  return { ...g, simdi: Math.min(n, g.hedef), tamam: n >= g.hedef };
+}
+export function gorevAl(s) {
+  const g = gorevDurum(s);
+  if (!g?.tamam) return null;
   s.gorev++;
   s.paket[g.odul]++;
   return g.odul;
 }
 
-// ---- Zaman ----
-export const GECMIS = 60;
-const gauss = (rnd) => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
-
-export function adim(s, dt, rnd = Math.random) {
-  let yeniHaber = null;
-  s.haberKalan -= dt;
-  if (s.haberKalan <= 0) {
-    const acik = s.urun.flatMap((u, i) => (u.sv ? [i] : []));
-    const i = acik[Math.floor(rnd() * acik.length)];
-    const [metin, yon] = HABER[URUNLER[i].id][Math.floor(rnd() * 3)];
-    const u = s.urun[i];
-    u.hedef = yon > 0 ? 0.6 + 0.4 * rnd() : -(0.5 + 0.3 * rnd()) * Math.max(0.3, 1 - etki(s, "zabita"));
-    u.kalan = u.haber = 60 + 30 * rnd();
-    s.haberKalan = 80 + 70 * rnd();
-    s.haber = yeniHaber = { urun: i, metin, yon };
+// ---------- Zaman ----------
+/** pazarDt: pazarın yürüyeceği süre (uzun yokluklarda dt'den kısa olabilir) */
+export function adim(s, dt, rnd = Math.random, pazarDt = dt) {
+  const olay = P.pazarAdim(s.pazar, pazarDt, istek(s), rnd);
+  for (const o of olay) {
+    s.para += eleKazanc(s, o);
+    s.sayac.satis++;
   }
-  const kE = Math.exp(-dt / EGILIM_TAU), kB = Math.exp(-dt / BASKI_TAU);
-  for (let i = 0; i < s.urun.length; i++) {
-    const u = s.urun[i];
-    if (!u.sv) continue;
-    u.kalan -= dt;
-    u.haber = Math.max(0, u.haber - dt);
-    if (u.kalan <= 0) {
-      u.hedef = Math.max(-0.6, Math.min(0.6, gauss(rnd) * 0.28));
-      u.kalan = 25 + 55 * rnd();
-    }
-    u.egilim = u.hedef + (u.egilim - u.hedef) * kE + gauss(rnd) * 0.012 * Math.sqrt(Math.min(dt, 10));
-    u.baski *= kB;
-    const sinir = depoSiniri(s, i), hiz = uretimHizi(s, i);
-    if (u.stok < sinir) u.stok = Math.min(sinir, u.stok + hiz * dt);
-    if (u.cirak && oranFiyat(s, i) >= u.esik) {
-      const q = Math.min(u.stok, hiz * 4 * dt), n = s.sayac.satis, h = s.sayac.haberSatis;
-      sat(s, i, q);
-      s.sayac.satis = n; // çırağın satışları görev sayacına girmez
-      s.sayac.haberSatis = h;
-    }
+  const g = (gelir(s) * dt) / 60;
+  s.para += g;
+  s.kazanc += g;
+  if (s.bedava < BEDAVA_TAVAN && (s.bedavaKalan -= dt) <= 0) { s.bedava++; s.bedavaKalan += BEDAVA_SN; }
+  if ((s.kkg.kalan -= dt) <= 0) {
+    s.kkg = { simdi: s.kkg.sonra, sonra: kkgUret(rnd, Math.log10(1 + gelir(s)) - 0.5), kalan: Math.max(1, s.kkg.kalan + KKG_SURE), hak: KKG_HAK, bas: s.pazar.t };
+    olay.push({ tip: "kkg" });
   }
-  if (s.haber && !s.urun[s.haber.urun].haber) s.haber = null;
-  if (s.bedava < BEDAVA_TAVAN) {
-    s.bedavaKalan -= dt;
-    while (s.bedavaKalan <= 0 && s.bedava < BEDAVA_TAVAN) { s.bedava++; s.bedavaKalan += bedavaSure(s); }
-  } else s.bedavaKalan = bedavaSure(s);
-  return yeniHaber;
+  return olay;
 }
-
-export function gecmiseYaz(s) {
-  s.urun.forEach((u, i) => {
-    if (!u.sv) return;
-    s.gecmis[i].push(+oranFiyat(s, i).toFixed(3));
-    if (s.gecmis[i].length > GECMIS) s.gecmis[i].shift();
-  });
+function eleKazanc(s, o) {
+  const e = P.eleGecen(o.f);
+  s.kazanc += e;
+  s.defter.unshift({ id: o.id, f: o.f, t: Math.round(s.pazar.t) });
+  s.defter.length = Math.min(30, s.defter.length);
+  return e;
 }
-
-export const geceSiniri = (s) => (8 + etki(s, "gece")) * 3600;
-/** Oyun kapalıyken geçen süreyi aynı kurallarla, kaba adımlarla oynatır. */
+/** Oyun kapalıyken: tezgâhlar 8 saate kadar kazanır, pazar en çok 90 dakikalık alışveriş yapar. */
 export function yetis(s, simdi, rnd = Math.random) {
   const gecen = Math.max(0, (simdi - s.t) / 1000);
   s.t = Math.max(s.t, simdi);
-  const sure = Math.min(gecen, geceSiniri(s));
-  const once = s.para, bedava = s.bedava;
-  const n = Math.min(2400, Math.ceil(sure));
-  for (let k = 0; k < n; k++) {
-    adim(s, sure / n, rnd);
-    if (n - k <= GECMIS) gecmiseYaz(s);
-  }
-  return { gecen, sure, kazanc: s.para - once, bedava: s.bedava - bedava };
+  const sure = Math.min(gecen, GECE_SN), pz = Math.min(sure, 5400), n = Math.ceil(pz / 10);
+  const once = s.para, bedava = s.bedava, satis = [];
+  for (let i = 0; i < n; i++) for (const o of adim(s, sure / n, rnd, pz / n)) if (o.tip === "satildi") satis.push(o);
+  const satisTutar = satis.reduce((t, o) => t + P.eleGecen(o.f), 0);
+  return { gecen, sure, satis, satisTutar, tezgah: s.para - once - satisTutar, bedava: s.bedava - bedava };
 }
 
-// ---- Yazım ----
-const EK = [[1e24, " sp"], [1e21, " sk"], [1e18, " kn"], [1e15, " kt"], [1e12, " tn"], [1e9, " mr"], [1e6, " mn"], [1e3, " bin"]];
+// ---------- Kayıt ----------
+/** kisa: grafik geçmişi olmadan (buluta giden kayıt) */
+export function kayitYaz(s, kisa) {
+  const p = s.pazar, ilan = {};
+  for (const id in p.ilan) ilan[id] = p.ilan[id].map((x) => [x.f, x.s, Math.round(x.b), x.n]);
+  const kis = (o, h) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, +v.toFixed(h)]));
+  return JSON.stringify({ ...s, pazar: { ...p, ilan, ...(kisa && { gecmis: {} }), ort: kis(p.ort, 1), heves: kis(p.heves, 3) } });
+}
+export function kayitOku(metin) {
+  let o;
+  try { o = typeof metin === "string" ? JSON.parse(metin) : metin; } catch { return null; }
+  if (o?.v !== 2 || !o.pazar?.ilan) return null;
+  const s = yeniOyun(+o.t || Date.now()), sayi = (x, y) => (Number.isFinite(x) && x >= 0 ? x : y);
+  for (const k of ["nesil", "hamle", "para", "kazanc", "bedava", "bedavaKalan", "gorev"]) s[k] = sayi(o[k], s[k]);
+  for (const g of ["paket", "sayac"]) for (const k in s[g]) s[g][k] = sayi(o[g]?.[k], g === "paket" ? 0 : s[g][k]);
+  for (const id in o.kulup ?? {}) if (KART[id] && o.kulup[id] > 0) s.kulup[id] = o.kulup[id] | 0;
+  s.bulunan = (o.bulunan ?? []).filter((id) => KART[id]);
+  s.kadro = s.kadro.map((_, i) => (KART[o.kadro?.[i]] && calisabilir(i, o.kadro[i]) ? o.kadro[i] : null));
+  if (Array.isArray(o.kkg?.simdi) && Array.isArray(o.kkg?.sonra)) s.kkg = o.kkg;
+  s.defter = (o.defter ?? []).filter((d) => KART[d?.id]);
+  s.ses = o.ses !== false;
+  const p = s.pazar, q = o.pazar;
+  p.t = sayi(q.t, p.t); p.no = sayi(q.no, p.no); p.yaz = sayi(q.yaz, p.yaz);
+  for (const k of KARTLAR) {
+    if (!Array.isArray(q.ilan[k.id])) { for (const x of p.ilan[k.id]) x.b = p.t + 300; continue; }
+    p.ilan[k.id] = q.ilan[k.id].map(([f, sa, b, n]) => ({ f, s: sa, b, n })).filter((x) => x.f > 0);
+    p.ort[k.id] = sayi(q.ort?.[k.id], p.ort[k.id]) || 1;
+    p.heves[k.id] = Number.isFinite(q.heves?.[k.id]) ? q.heves[k.id] : 0;
+    p.satis[k.id] = q.satis?.[k.id] ?? [];
+    p.gecmis[k.id] = q.gecmis?.[k.id] ?? [];
+  }
+  return s;
+}
+
+// ---------- Yazım ----------
 export function yaz(n) {
-  if (n < 0) return "-" + yaz(-n);
-  const bicim = (x) => {
-    const k = x < 10 ? 100 : x < 100 ? 10 : 1;
-    return (Math.floor(x * k + 1e-9) / k).toString().replace(".", ",");
-  };
-  if (n >= 1e27) return n.toExponential(2).replace(".", ",").replace("e+", "e");
-  for (const [b, e] of EK) if (n >= b) return bicim(n / b) + e;
-  return n < 10 ? bicim(n) : String(Math.floor(n + 1e-9));
+  n = Math.floor(n + 1e-9);
+  if (n < 1e6) return String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+  const [b, ek] = n < 1e9 ? [1e6, " mn"] : [1e9, " mr"], x = n / b, k = x < 10 ? 100 : x < 100 ? 10 : 1;
+  return (Math.floor(x * k) / k).toString().replace(".", ",") + ek;
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Serbest Pazar</title>
-<meta name="claude:search" content="Türkçe, telefonda oynanan bir idle (boşta kazanma) pazar oyunu. Oyuncu tezgâh açar, arz ve talebe göre oynayan fiyatları izleyip ucuza alır pahalıya satar, çırak tutar ve paketlerden esnaf kartları açar. Mavi branda, kırmızı beyaz tente, sarı fiyat etiketleri ve çizilmiş esnaf portreleriyle semt pazarı görünümündedir. Idle tycoon, market simulator, card pack opening game.">
+<meta name="claude:search" content="Türkçe, telefonda oynanan bir kart toplama ve ticaret oyunu. Fiyatları satıcıların koyduğu ilanlar belirler: en ucuz ilanlar alınınca fiyat yükselir. Oyuncu paket açar, esnaf kartlarını pazarda alıp satar, KKG'lere (kadro kurma görevi) kart verip yeni paket kazanır, tezgâhlarında çalıştırıp boştayken gelir elde eder. Mavi branda, kırmızı beyaz tente ve çizilmiş esnaf portreleri. Transfer market, SBC, idle, card pack opening game.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1650b8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@500;700;800&display=swap">
@@ -15,13 +15,13 @@
     <div class="tente"></div>
     <div class="kasa">
       <div>
-        <h1 id="semt">Köy pazarı</h1>
+        <h1>Serbest Pazar</h1>
         <p id="para" class="el">0 ₺</p>
-        <p id="gelir"></p>
       </div>
+      <p id="gelir"></p>
       <button id="ayarac" class="yuvarlak" data-is="ayar" aria-label="Ayarlar"></button>
     </div>
-    <p id="haber" role="status"></p>
+    <button id="haber" data-is="sekme:kkg"></button>
   </header>
   <main id="ana" tabindex="-1"></main>
   <nav id="gezin" aria-label="Bölümler"></nav>

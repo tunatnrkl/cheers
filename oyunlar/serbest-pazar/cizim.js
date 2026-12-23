@@ -1,4 +1,4 @@
-// Bütün çizimler: tezgâh kasaları, esnaf portreleri, paketler, simgeler. Hepsi SVG metni döndürür.
+// Bütün çizimler: ürün kasaları, esnaf portreleri, paketler, simgeler. Hepsi SVG metni döndürür.
 // Işık hep sol üstten gelir: taban renk, sağ altta gölge düzlemi, sol üstte parlak kenar.
 
 const g = (x, y, o, r, ic, cls = "") => `<g class="${cls}" transform="translate(${x} ${y}) rotate(${r}) scale(${o})">${ic}</g>`;
@@ -26,7 +26,7 @@ const DIZ = {
 };
 
 const tahta = (y) => `<rect x="8" y="${y}" width="124" height="15" rx="2" fill="#d99b55"/><path d="M8 ${y + 11}h124v2q0 2-2 2H10q-2 0-2-2Z" fill="#b1743a"/><path d="M8 ${y + 2}q0-2 2-2h120q2 0 2 2v1H8Z" fill="#f0bf82"/>`;
-/** Tezgâh çizimi; class="mal" olan parçalar stok doldukça görünür. */
+/** Tezgâhın kasası */
 export function kasa(id) {
   let ic;
   if (id === "baharat")
@@ -40,7 +40,10 @@ export function kasa(id) {
   const onu = id === "baharat" || id === "hali" ? "" : `${tahta(80)}${tahta(98)}<g fill="#b1743a"><rect x="13" y="78" width="10" height="38"/><rect x="117" y="78" width="10" height="38"/></g><g fill="#e6b06c"><rect x="13" y="78" width="3" height="38"/><rect x="117" y="78" width="3" height="38"/></g>`;
   return `<svg viewBox="0 0 140 126" aria-hidden="true"><ellipse cx="72" cy="119" rx="66" ry="6" fill="#0b2a63" opacity=".18"/>${ic}${onu}</svg>`;
 }
+const TENTE = `<path d="M-26-22H26V-8Q22 2 17.500 2T9-8Q5 2 0 2T-9-8Q-13 2-17.500 2T-26-8Z" fill="#d42a24"/><path d="M-9-22H9V-8Q5 2 0 2T-9-8Z" fill="#fff"/><path d="M-21 2V26H21V2" fill="none" stroke="#14213d" stroke-width="5"/><path d="M-21 14H21" stroke="#14213d" stroke-width="5"/>`;
+/** Meslek simgesi */
 export const kucuk = (id) =>
+  id === "carsi" ? `<svg viewBox="-32 -30 64 64" aria-hidden="true">${TENTE}</svg>` :
   TEK[id] ? `<svg viewBox="-32 -28 64 56" aria-hidden="true">${g(0, 0, id === "zeytin" ? 2.200 : id === "karpuz" || id === "peynir" || id === "balik" ? 0.95 : 1.300, 0, TEK[id])}</svg>`
   : `<svg viewBox="-32 -34 64 86" aria-hidden="true">${id === "baharat" ? cuval("#d8451f", "#a72c12") : g(0, 10, .85, 8, top("#a81f2d", "#f1d9a6", "#1c3f7a"))}</svg>`;
 
@@ -86,8 +89,8 @@ function kedi() {
   return `<path d="M22 130Q20 88 60 86 100 88 98 130Z" fill="#8d95a3"/><path d="M60 96Q46 100 46 130H74Q74 100 60 96Z" fill="#f2f3f5"/><path d="M27 34 33 12 50 25H70L87 12 93 34Q100 60 86 74 74 84 60 84T34 74Q20 60 27 34Z" fill="#9aa2b0"/><path d="M93 34Q100 60 86 74 74 84 60 84 84 72 80 26L87 12Z" fill="#78808f"/><path d="M32 30 35 19 44 27ZM88 30 85 19 76 27Z" fill="#f0a9a9"/><path d="M52 24 54 38M60 23V39M68 24 66 38" stroke="#5d6573" stroke-width="4" stroke-linecap="round"/><path d="M36 52Q44 42 52 52 44 60 36 52ZM68 52Q76 42 84 52 76 60 68 52Z" fill="#ffe05a"/><ellipse cx="44" cy="52" rx="2.200" ry="5" fill="#16202e"/><ellipse cx="76" cy="52" rx="2.200" ry="5" fill="#16202e"/><path d="M48 68Q60 56 72 68 66 80 60 78 54 80 48 68Z" fill="#f2f3f5"/><path d="M55 62H65L60 68Z" fill="#d9707a"/><path d="M60 68V72M60 72Q54 77 50 73M60 72Q66 77 70 73M22 62 42 66M22 72 42 70M98 62 78 66M98 72 78 70" stroke="#3c4450" stroke-width="1.800" fill="none" stroke-linecap="round"/><path d="M34 90Q60 104 86 90L84 98Q60 112 36 98Z" fill="#e2382c"/><circle cx="60" cy="106" r="6" fill="#ffd91a"/>`;
 }
 
-export function portre(id, urun) {
-  const alan = ALAN[urun] ?? { muhtar: "#e3c6f2", kabzimal: "#ffd98a", kedi: "#ffc9b8" }[id] ?? "#c5d9f7";
+export function portre(id, urun, efsane) {
+  const alan = efsane ? "#ffd91a" : ALAN[urun] ?? { muhtar: "#e3c6f2", kabzimal: "#ffd98a", kedi: "#ffc9b8" }[id] ?? "#c5d9f7";
   let ic;
   if (id === "kedi") ic = kedi();
   else {
@@ -127,13 +130,16 @@ export function portre(id, urun) {
 ${agiz}${by}<path d="M58 54Q54 65 58 67 62 69 65 65" fill="${golge}" /><path d="M54 64Q60 71 66 64" fill="none" stroke="${golge}" stroke-width="3" stroke-linecap="round"/>${on}
 ${gozluk ? `<g fill="#fff" fill-opacity=".25" stroke="#22283a" stroke-width="2.500"><circle cx="48" cy="55" r="9"/><circle cx="72" cy="55" r="9"/><path d="M57 54Q60 51 63 54"/></g>` : ""}`;
   }
-  return `<svg viewBox="0 0 120 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="120" height="130" fill="${alan}"/><path d="M0 0H120V60Q60 20 0 74Z" fill="#fff" opacity=".35"/>${ic}</svg>`;
+  return `<svg viewBox="0 0 120 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="120" height="130" fill="${alan}"/>${efsane ? `<path d="M60 60-20-10V20ZM60 60 0-20H30ZM60 60 50-20H75ZM60 60 100-20 130 0ZM60 60 140 20V50ZM60 60 140 80V110ZM60 60-20 50V80ZM60 60-20 110V150Z" fill="#ff9d1f"/>` : `<path d="M0 0H120V60Q60 20 0 74Z" fill="#fff" opacity=".35"/>`}${ic}</svg>`;
 }
 
 // ---- Paketler ----
 const PR = {
   kese: { a: "#d9a05b", b: "#b97d3a", c: "#f0c48a", s: "#e0332c", y: "#fff" },
   koli: { a: "#2f7be0", b: "#1b57b0", c: "#74adf7", s: "#ffd91a", y: "#14213d" },
+  kalfa: { a: "#8b9bb3", b: "#64748e", c: "#c3cede", s: "#1650b8", y: "#fff" },
+  usta: { a: "#e6b422", b: "#bd8b0c", c: "#ffe07a", s: "#14213d", y: "#ffd91a" },
+  efsane: { a: "#2a1036", b: "#180720", c: "#6b2f86", s: "#ffd91a", y: "#7a0f18" },
   sandik: { a: "#c4242b", b: "#8f1420", c: "#f0605c", s: "#ffd91a", y: "#7a0f18" },
 };
 export function paket(tip, ad) {
@@ -142,9 +148,10 @@ export function paket(tip, ad) {
   const govde = `M10 12${dis([4, 12])}V208${[...Array(14)].map((_, i) => `L${145 - i * 10} 216L${140 - i * 10} 208`).join("")}Z`;
   const susler = tip === "kese" ? `<g transform="translate(80 160)">${g(-26, 6, .8, -12, TEK.domates)}${g(24, 8, .8, 10, TEK.limon)}${g(0, -2, .9, 4, TEK.domates)}</g>`
     : tip === "koli" ? `<g transform="translate(80 160)">${g(-24, 4, .7, -8, TEK.karpuz)}${g(26, 6, .75, 6, TEK.peynir)}</g>`
-    : `<g transform="translate(80 162)">${g(-4, 0, 1.100, -8, TEK.balik)}</g>`;
+    : tip === "sandik" ? `<g transform="translate(80 162)">${g(-4, 0, 1.100, -8, TEK.balik)}</g>`
+    : `<path d="M80 134 87 152 106 153 91 165 96 184 80 173 64 184 69 165 54 153 73 152Z" fill="${r.c}"/><path d="M80 134 87 152 106 153 91 165 96 184 80 173Z" fill="${r.s}"/>`;
   return `<svg viewBox="0 0 160 220" aria-hidden="true"><path d="${govde}" fill="${r.a}"/><path d="M118 12 150 12V208L104 208Q132 110 118 12Z" fill="${r.b}"/><path d="M18 34 30 34Q22 110 32 200L18 200Z" fill="${r.c}"/><path d="M10 12H150V30H10Z" fill="${r.b}"/><path d="M10 28H150V31H10Z" fill="${r.c}"/><path d="M10 194H150V208H10Z" fill="${r.b}"/><path d="M10 46H150" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/>
-<g transform="translate(80 98) rotate(-7)"><path d="M-54-26H54L48 0 54 26H-54L-48 0Z" fill="#000" opacity=".2" transform="translate(3 5)"/><path d="M-54-26H54L48 0 54 26H-54L-48 0Z" fill="${r.s}"/><text text-anchor="middle" y="13" font-size="${ad.length > 4 ? 34 : 40}" fill="${r.y}" class="el">${ad}</text></g>${susler}</svg>`;
+<g transform="translate(80 98) rotate(-7)"><path d="M-54-26H54L48 0 54 26H-54L-48 0Z" fill="#000" opacity=".2" transform="translate(3 5)"/><path d="M-54-26H54L48 0 54 26H-54L-48 0Z" fill="${r.s}"/><text text-anchor="middle" y="13" font-size="${ad.length > 5 ? 32 : ad.length > 4 ? 34 : 40}" fill="${r.y}" class="el">${ad}</text></g>${susler}</svg>`;
 }
 export const kartArkasi = `<svg viewBox="0 0 120 170" preserveAspectRatio="none" aria-hidden="true"><rect width="120" height="170" fill="#e0332c"/><g fill="#fff"><path d="M15 0h15v170H15ZM45 0h15v170H45ZM75 0h15v170H75ZM105 0h15v170h-15Z"/></g><circle cx="60" cy="85" r="34" fill="#0d3a8c"/><circle cx="60" cy="85" r="30" fill="#ffd91a"/><text x="60" y="102" text-anchor="middle" font-size="46" fill="#0d3a8c" class="el">SP</text></svg>`;
 
@@ -152,9 +159,14 @@ export const kartArkasi = `<svg viewBox="0 0 120 170" preserveAspectRatio="none"
 const sim = (d) => `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const SIMGE = {
   pazar: sim(`<path d="M4 11 6 4H22L24 11A3.300 3.300 0 0 1 17.300 11 3.300 3.300 0 0 1 10.700 11 3.300 3.300 0 0 1 4 11ZM6 14V24H22V14M6 19H22"/>`),
+  kulup: sim(`<rect x="4" y="7" width="12" height="17" rx="2"/><path d="M11 4 21 5.500A2 2 0 0 1 22.600 7.800L20.500 22M7.500 19H12.500"/><circle cx="10" cy="13" r="2.200"/>`),
+  kkg: sim(`<path d="M4 5H11V12H4ZM17 5H24V12H17ZM4 17H11V24H4ZM16.500 20.500 19.500 23.500 25 17"/>`),
   paket: sim(`<path d="M7 4H21V24H7ZM7 9H21M11 14 17 13V18L11 19Z"/>`),
-  album: sim(`<rect x="4" y="7" width="12" height="17" rx="2"/><path d="M11 4 21 5.500A2 2 0 0 1 22.600 7.800L20.500 22M7.500 19H12.500"/><circle cx="10" cy="13" r="2.200"/>`),
-  tasin: sim(`<path d="M3 7H16V20H3ZM16 12H21L25 16V20H16Z"/><circle cx="8" cy="21" r="2.500" fill="currentColor"/><circle cx="20" cy="21" r="2.500" fill="currentColor"/>`),
+  tezgah: sim(`<path d="M3 13H25V18H3ZM3 18H25V23H3ZM6 13V23M22 13V23"/><circle cx="10" cy="8.500" r="3.500"/><circle cx="18" cy="8.500" r="3.500"/>`),
   ayar: sim(`<path d="M4 8H15M21 8H24M4 20H7M13 20H24"/><circle cx="18" cy="8" r="3"/><circle cx="10" cy="20" r="3"/>`),
   kapat: sim(`<path d="M7 7 21 21M21 7 7 21"/>`),
+  geri: sim(`<path d="M17 5 8 14 17 23"/>`),
+  tamam: sim(`<path d="M5 15 11 21 23 8"/>`),
+  yok: sim(`<circle cx="14" cy="14" r="8"/>`),
+  arti: sim(`<path d="M14 5V23M5 14H23"/>`),
 };
