@@ -29,7 +29,7 @@ h1 { font-size: 17px; color: #d6fffb; }
 #seviye b { width: 42px; height: 42px; border-radius: 50%; background: var(--gece); color: var(--pirinc); display: grid; place-items: center; font-size: 24px; }
 .yuvarlak { width: 44px; height: 44px; border-radius: 50%; background: var(--ahsap-koyu); color: #fff; display: grid; place-items: center; flex: none; }
 .yuvarlak svg { width: 24px; }
-main { overflow-y: auto; overscroll-behavior: contain; padding: 14px 12px 28px; }
+main { overflow: hidden auto; overscroll-behavior: contain; padding: 14px 12px 28px; }
 main > div { max-width: 736px; margin-inline: auto; } main > div:not(:empty) ~ div:not(:empty) { margin-top: 14px; }
 main h2 { color: #fff; font-size: 27px; }
 .acik { color: #ecdcf1; font-size: 16px; margin-block: 8px 12px; } .acik b { color: #fff; } .dip { margin-top: 14px; }
@@ -200,3 +200,4 @@ button.parca { padding: 8px 6px 4px; } button.parca svg { width: 78%; margin: au
 .sirala, .rutbeler { list-style: none; padding: 5px; background: #fff; border-radius: 12px; } .sirala li, .rutbeler li { display: flex; align-items: center; gap: 11px; padding: 8px 10px; border-radius: 9px; } .sirala span, .rutbeler span { flex: 1; } .sirala strong, .rutbeler strong { display: block; font-weight: 800; line-height: 1.1; } .sirala small, .rutbeler small { font-size: 14px; color: var(--gri); display: block; line-height: 1.2; } .sirala b { font-weight: 800; white-space: nowrap; } .no { min-width: 28px; font: 400 21px/1 Rakkas, serif !important; } .sirala .ben, .rutbeler .simdi { background: var(--pirinc); } .sirala .ben small, .rutbeler .simdi small { color: var(--gece); } .rutbeler { padding: 0; } .rutbeler > li > b { font: 400 22px/1 Rakkas, serif; min-width: 20px; } .rutbeler .gecti { opacity: .55; }
 .adkoy { background: #fff; border-radius: 12px; padding: 13px; } .adkoy label { font-weight: 800; } .adkoy div { display: flex; gap: 8px; margin-block: 8px; } .adkoy input { background: var(--kagit2); -webkit-user-select: text; user-select: text; height: 48px; } .adkoy small { color: var(--gri); font-size: 15px; }
 #acilis .n1 { --n: #b5e6e0; }
+@media (max-width: 350px) { .kelepir { flex-wrap: wrap; } .kelepir p { flex-basis: 60%; } .kelepir .dg { width: 100%; } .sr .al { min-width: 0; padding-left: 5px; } .sr .ana { gap: 6px; } }
