@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ham Hum</title>
+<meta name="claude:search" content="Türkçe bilmeceli kelime oyunu. Oyuncu bir canavarın ağzındaki diş harflerle iki küçük bilmeceyi çözer, sonra bir kelimeyi ötekine yutturur: DİZ, EN'i yutar, DENİZ olur. Süreli av, günlük beş bilmece ve süresiz mod var. Renkli, çizgi film havasında; kelime bulmaca, harf oyunu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--skin:#1fbfae;--skin2:#159a8c;--mouth:#5c0b33;--mouth2:#430624;--tongue:#ff6d93;--tongue2:#e94f7a;--tooth:#fff6e2;--tooth2:#e6d3ae;--ink:#34051d;--gold:#ffc928}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--skin);color:var(--ink);font:500 16px/1.4 Grandstander,"Trebuchet MS",sans-serif;overflow:hidden;transition:background .6s;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,p,ul{margin:0;padding:0}
+
+#app{height:100vh;height:100dvh;max-width:720px;margin:auto;display:flex;flex-direction:column;padding:8px 10px 10px;gap:8px}
+
+/* yüz */
+#face{position:relative;display:flex;align-items:center;justify-content:space-between;flex:none;height:92px;padding:0 4px}
+.eye{position:relative;width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:inset 0 -7px 0 #dfe7ea,0 0 0 6px var(--skin2);overflow:hidden;flex:none;transition:box-shadow .6s,transform .2s}
+.eye i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--ink);transition:transform .12s,width .2s,height .2s,margin .2s}
+.eye i::after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;left:7px;top:7px}
+.eye b{position:absolute;inset:-6px -6px auto;height:0;background:var(--skin2);transition:height .1s,background .6s}
+.blink .eye b{height:110%}
+.sad .eye b{height:38%}
+.happy .eye{transform:scale(1.08)}.happy .eye i{width:54px;height:54px;margin:-27px}
+.scared .eye i{width:20px;height:20px;margin:-10px}
+#hud{flex:1;text-align:center;padding:0 10px}
+#score{font-weight:900;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+#score.bump{animation:bump .3s}
+@keyframes bump{40%{transform:scale(1.3)}}
+#sub{font-size:14px;font-weight:700;min-height:20px}
+#bar{height:12px;border-radius:9px;background:#0002;overflow:hidden;margin-top:3px}
+#bar i{display:block;height:100%;width:100%;background:var(--ink);border-radius:9px;transform-origin:left}
+#bar.low i{background:#d6093f}
+#pips{display:flex;justify-content:center;gap:5px;margin-top:4px;font-size:13px;font-weight:900}
+#pips span{padding:1px 9px 0;border-radius:9px;background:#0001;color:#34051daa}
+#pips .on{background:var(--ink);color:var(--gold)}
+
+/* ağız */
+#mouth{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 38%,var(--mouth2),var(--mouth) 75%);border-radius:44px 44px 60px 60px;box-shadow:0 0 0 7px var(--skin2);overflow:hidden;color:var(--tooth);transition:box-shadow .6s}
+.jaw{position:absolute;left:0;right:0;height:calc(50% + 14px);z-index:5;pointer-events:none;transition:transform .2s cubic-bezier(.6,0,.9,.6)}
+.jaw::before{content:"";position:absolute;inset:0;background:var(--skin);transition:background .6s}
+.jaw div{position:absolute;left:0;right:0;display:flex;padding:0 6px;gap:2px}
+.jaw u{flex:1;height:30px;background:var(--tooth);box-shadow:inset 0 -5px 0 var(--tooth2)}
+.up{top:0;transform:translateY(calc(-100% + 24px))}.up::before{bottom:28px}.up div{bottom:0}.up u{border-radius:0 0 45% 45%}
+.dn{bottom:0;transform:translateY(105%)}.dn::before{top:28px}.dn div{top:0}.dn u{border-radius:45% 45% 0 0;box-shadow:none}
+.shut .jaw{transform:none}
+.open .jaw{transition-timing-function:cubic-bezier(.2,1.3,.5,1);transition-duration:.32s}
+#shout{position:absolute;z-index:6;inset:0;display:grid;place-content:center;text-align:center;font-weight:900;line-height:1;color:var(--ink);pointer-events:none;opacity:0;transform:scale(.3) rotate(-9deg)}
+#shout.on{animation:shout .85s cubic-bezier(.2,1.6,.4,1) both}
+#shout b{font-size:clamp(58px,17vw,118px);color:var(--gold);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;padding:8px 14px}
+#shout small{font-size:22px;font-weight:900;color:var(--tooth);background:var(--ink);border-radius:14px;padding:7px 14px 4px;justify-self:center}
+@keyframes shout{0%{opacity:0;transform:scale(.3) rotate(-14deg)}25%,75%{opacity:1;transform:scale(1) rotate(-5deg)}100%{opacity:0;transform:scale(1.25) rotate(-3deg)}}
+.view{position:absolute;inset:0;padding:42px 20px 20px;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+
+/* oyun */
+#play{padding:38px 14px 12px;gap:8px;overflow:hidden}
+#clue{flex:1;display:grid;place-content:center;text-align:center;font-weight:700;font-size:clamp(21px,4.5vh,42px);line-height:1.15;text-wrap:balance;padding:0 6px;min-height:58px}
+.gold #clue{color:var(--gold)}
+#goldtag{font-size:15px;color:var(--ink);background:var(--gold);border-radius:12px;padding:4px 12px 2px;justify-self:center;margin-bottom:8px;font-weight:900}
+#parts{display:grid;gap:7px}
+.part{display:flex;align-items:center;gap:12px;background:#ffffff17;border-radius:20px;padding:8px 14px;min-height:54px}
+.part p{flex:1;font-size:16px;line-height:1.22}
+.part span{display:flex;gap:3px;flex:none}
+.part s{text-decoration:none;display:grid;place-items:center;width:23px;height:29px;border-radius:7px 7px 9px 9px;background:#0005;font-weight:900;font-size:17px;padding-top:3px;color:#ffffffa8}
+.part.long s{width:17px;font-size:14px;height:25px}
+.part.done{background:var(--tooth);color:var(--ink)}
+.part.done s{background:var(--ink);color:var(--tooth)}
+.part.prey.done s{background:var(--tongue);color:var(--ink)}
+.part.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.05) rotate(-1deg)}}
+#tongue{position:relative;background:var(--tongue);border-radius:46% 46% 26px 26px/40px 40px 26px 26px;box-shadow:inset 0 -9px 0 var(--tongue2);padding:16px 12px 18px;min-height:86px;display:flex;align-items:center;justify-content:center;color:var(--ink);width:100%}
+#tongue::before{content:"";position:absolute;left:50%;top:14px;bottom:20px;width:3px;margin-left:-1px;border-radius:3px;background:var(--tongue2)}
+#tongue.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-10px)}45%{transform:translateX(9px)}70%{transform:translateX(-6px)}}
+#word{position:relative;display:flex;gap:4px;align-items:center;justify-content:center;width:100%}
+.slot{width:min(46px,calc((100% - 36px)/var(--n)));height:50px;border-radius:12px;background:#0002;display:grid;place-items:center;font-weight:900;font-size:27px;padding:5px 0 0}
+.slot.full{background:var(--tooth);box-shadow:inset 0 -5px 0 var(--tooth2);animation:drop .16s}
+.slot.in{background:var(--gold);box-shadow:inset 0 -5px 0 #d79a00;animation:gulp .5s cubic-bezier(.3,1.7,.5,1) both}
+.slot.wave{animation:wave .45s .45s}
+@keyframes drop{0%{transform:translateY(24px) scale(.7)}}
+@keyframes gulp{0%{transform:translateY(90px) scale(.2) rotate(40deg);width:0;margin:0 -2px}}
+@keyframes wave{40%{transform:translateY(-10px) scale(1.08)}}
+.gap{width:46px;height:54px;border-radius:14px;padding:0;display:grid;place-items:center;border:3px dashed var(--ink);animation:gape .8s infinite alternate}
+.gap::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.gap:hover{background:var(--gold)}.gap:disabled{animation:none;opacity:.25;cursor:default}
+@keyframes gape{to{transform:scaleX(1.12)}}
+.tight .gap{width:34px}.tight .slot{width:30px;font-size:20px}
+.xt .gap{width:44px;margin:0 -9px;border:0;background:none}.xt .slot{width:calc((100% - 20px)/var(--n) - 6px);font-size:17px}
+#msg{text-align:center;font-weight:700;font-size:16px;min-height:22px;color:var(--gold)}
+#teeth{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:68px;align-content:flex-end}
+.tooth{width:min(66px,calc((100% - 6px*(var(--c) - 1))/var(--c)));height:66px;border-radius:42% 42% 12px 12px/34% 34% 12px 12px;background:var(--tooth);color:var(--ink);box-shadow:inset 0 -8px 0 var(--tooth2),0 5px 0 #d9446e;font-weight:900;font-size:31px;padding:6px 0 0;transition:transform .08s}
+.two .tooth{height:54px;font-size:26px}#teeth.two{width:100%;max-width:calc(var(--c)*76px);align-self:center}
+.tooth:active{transform:translateY(5px) scale(.95)}
+.tooth.off{visibility:hidden}
+.gold .tooth{background:var(--gold);box-shadow:inset 0 -8px 0 #dda000,0 5px 0 #d9446e}
+.morsel{display:flex;gap:4px;padding:8px 14px 5px;border-radius:18px;background:var(--gold);color:var(--ink);font-weight:900;font-size:32px;align-self:center;animation:hop .55s infinite alternate ease-out}
+@keyframes hop{to{transform:translateY(-9px) rotate(2deg)}}
+#acts{display:flex;gap:8px;flex:none}
+#acts button{flex:1;min-height:46px;border-radius:18px;background:var(--skin2);font-weight:700;padding:4px 6px 0;line-height:1.1;transition:background .6s}
+#acts button:active{transform:translateY(2px)}#acts .icon{flex:0 0 52px}
+
+/* diğer ekranlar */
+.btn{display:block;width:100%;min-height:54px;border-radius:22px;background:#ffffff1f;font-weight:700;font-size:18px;padding:9px 18px 5px;text-align:left;line-height:1.2}
+.btn small{display:block;font-size:14px;font-weight:500;opacity:.85}
+.btn.main{background:var(--gold);color:var(--ink);box-shadow:inset 0 -7px 0 #dda000;font-size:28px;font-weight:900;text-align:center;padding:14px 18px 15px}
+.btn.main small{font-weight:700;opacity:1}
+.btn:active{transform:translateY(2px)}
+.stack{display:grid;gap:9px;margin-top:auto}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.row .btn{text-align:center;font-size:16px;padding-inline:8px}
+#menu{padding-top:0;gap:14px}
+#title{display:flex;gap:4px;justify-content:center;margin:0 -8px;flex:none}
+#title span{flex:1;max-width:98px;height:clamp(92px,19vh,150px);background:var(--tooth);color:var(--ink);box-shadow:inset 0 -9px 0 var(--tooth2);border-radius:0 0 46% 46%/0 0 38% 38%;display:grid;place-items:end center;padding-bottom:22px;font-weight:900;font-size:clamp(42px,12vw,74px);line-height:1}
+#title span:nth-child(4){margin-left:14px}
+#menu.view{z-index:0}
+.menu .up{transform:translateY(-101%)}.shut.menu .up{transform:none}
+#demo{flex:1;min-height:92px;display:grid;place-content:center;text-align:center;gap:8px;font-size:17px}
+#demo div{display:flex;justify-content:center;gap:5px}
+#demo i{font-style:normal;font-weight:900;font-size:32px;width:46px;height:52px;display:grid;place-items:center;padding-top:6px;border-radius:12px;background:var(--tooth);color:var(--ink)}
+#demo .e{background:var(--gold);animation:eat 3.6s infinite}
+@keyframes eat{0%,12%{width:0;margin-inline:-2.5px;transform:translateY(-70px) scale(.3);opacity:0}22%{width:0;margin-inline:-2.5px;transform:translateY(-52px) scale(.8);opacity:1}34%,92%{width:46px;margin:0;transform:none;opacity:1}100%{width:0;margin-inline:-2.5px;opacity:0}}
+h2{font-weight:900;font-size:34px;line-height:1.05}
+#over{gap:12px}#over .big{font-size:74px;font-weight:900;line-height:.9;color:var(--gold)}
+#rank{background:#ffffff17;border-radius:20px;padding:11px 16px}
+#rank div{height:14px;border-radius:9px;background:#0006;overflow:hidden;margin:4px 0}
+#rank i{display:block;height:100%;width:0;border-radius:9px;background:var(--gold);transition:width 1.1s .3s cubic-bezier(.2,.8,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.chips li{background:var(--tooth);color:var(--ink);border-radius:12px;padding:6px 10px 3px;font-weight:900;font-size:16px}
+.chips em{font-style:normal;background:var(--tongue);border-radius:5px;padding:3px 2px 0;margin:0 1px}
+.chips .no{background:#ffffff14;color:#ffffff80}.chips .miss{background:#ffffff26;color:var(--tooth)}
+.note{font-size:15px;opacity:.9}
+#how p,#belly p{font-size:17px;max-width:60ch}#how{gap:12px}#belly{gap:12px}
+#how b{color:var(--gold)}
+#toast{position:fixed;left:50%;top:104px;z-index:9;transform:translate(-50%,-160px);background:var(--ink);color:var(--gold);font-weight:900;font-size:19px;border-radius:20px;padding:13px 20px 9px;text-align:center;transition:transform .4s cubic-bezier(.2,1.4,.4,1);max-width:92vw;pointer-events:none;visibility:hidden}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+.crumb{position:fixed;z-index:8;pointer-events:none;border-radius:4px}
+.plus{position:fixed;z-index:8;pointer-events:none;font-weight:900;font-size:24px;color:var(--gold);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+@media(max-height:640px){#face{height:66px}.eye{width:60px;height:60px}.eye i{width:28px;height:28px;margin:-14px}#score{font-size:26px}#play{gap:5px}#tongue{min-height:70px;padding:10px 12px 14px}.tooth{height:54px}#teeth{min-height:56px}.two .tooth{height:44px}.part{min-height:44px;padding-block:4px}#pips{margin-top:2px}#demo{min-height:0}#demo p{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}#shout.on{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="face">
+    <div class="eye"><i></i><b></b></div>
+    <div id="hud">
+      <div id="score">0</div>
+      <div id="sub"></div>
+      <div id="bar" role="progressbar" aria-label="Kalan süre"><i></i></div>
+      <div id="pips" aria-hidden="true"><span>Ham</span><span>Hum</span><span>Şaralop</span></div>
+    </div>
+    <div class="eye"><i></i><b></b></div>
+  </header>
+  <main id="mouth" class="open menu">
+    <section id="menu" class="view">
+      <h1 id="title" aria-label="Ham Hum"><span>H</span><span>A</span><span>M</span><span>H</span><span>U</span><span>M</span></h1>
+      <div id="demo" aria-label="KAP, İT'i yutar, KİTAP olur"><div aria-hidden="true"><i>K</i><i class="e">İ</i><i class="e">T</i><i>A</i><i>P</i></div><p>Kelimeler birbirini yutar. Sen yedirirsin.</p></div>
+      <div class="stack">
+        <button class="btn main" id="b-av">Karnım aç<small id="t-av"></small></button>
+        <button class="btn" id="b-gun">Günün menüsü<small id="t-gun"></small></button>
+        <button class="btn" id="b-keyif">Keyfine göre<small>Süre yok, acele yok</small></button>
+        <div class="row"><button class="btn" id="b-mide">Midem</button><button class="btn" id="b-how">Nasıl oynanır?</button></div>
+      </div>
+    </section>
+
+    <section id="play" class="view" hidden>
+      <div id="clue"><span id="goldtag" hidden>Altın lokma, 3 kat puan</span><span id="cluet"></span></div>
+      <div id="parts">
+        <div class="part hunter"><span></span><p></p></div>
+        <div class="part prey"><span></span><p></p></div>
+      </div>
+      <div id="msg" role="status" aria-live="polite"></div>
+      <div id="tongue"><div id="word"></div></div>
+      <div id="teeth"></div>
+    </section>
+
+    <section id="over" class="view" hidden></section>
+    <section id="belly" class="view" hidden></section>
+    <section id="how" class="view" hidden>
+      <h2>Nasıl oynanır?</h2>
+      <p>Her turda üç bilmece var ve hepsinin harfleri aynı dişlerde. Üstteki <b>büyük kelimeyi</b>, alttakiler onu oluşturan <b>iki küçük kelimeyi</b> sorar.</p>
+      <p>Küçükleri istediğin sırayla yaz. Doğruysa kendiliğinden yerine oturur. Biri çıkınca geriye yalnız ötekinin harfleri kalır.</p>
+      <p>Sonra yutma vakti: ilk kelimenin <b>neresinden açılacağını</b> seç. DİZ araya EN'i alırsa DENİZ olur.</p>
+      <p>Büyük kelimeyi hemen bildiysen doğrudan yaz: <b>tek lokma</b>, 2 kat puan.</p>
+      <p>Art arda üç temiz lokma <b>ham, hum, şaralop</b> eder: ek süre ve ek puan. İpucu seriyi büyütmez, yanlış ısırık ve pas seriyi bozar.</p>
+      <p class="note">Klavyeyle de oynanır: harfler, silmek için Backspace, ısırmak için 1, 2, 3.</p>
+      <div class="stack"><button class="btn main" data-menu>Anladım</button></div>
+    </section>
+
+    <section id="pause" class="view" hidden style="justify-content:center;gap:12px;text-align:center">
+      <h2>Ağzı kapalı</h2><p>Süre durdu. Bilmece de saklandı.</p>
+      <button class="btn main" id="b-devam">Devam et</button>
+      <button class="btn" id="b-bitir" style="text-align:center">Bitir</button>
+    </section>
+
+    <div class="jaw up"><div></div></div><div class="jaw dn"><div></div></div>
+    <div id="shout" aria-hidden="true"></div>
+  </main>
+  <nav id="acts">
+    <button id="a-sil">Geri al</button><button id="a-ipucu">İpucu</button><button id="a-pas">Pas</button>
+    <button id="a-dur" class="icon" aria-label="Duraklat"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1h5v18H2zM11 1h5v18h-5z" fill="currentColor"/></svg></button>
+    <button id="a-ses" class="icon" aria-label="Ses"><svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8v6h4l5 5V3L6 8z" fill="currentColor"/><path id="sw" d="M15 7q3 4 0 8M18.5 4q6 7 0 14"/><path id="sx" d="M16 8l6 6M22 8l-6 6"/></svg></button>
+  </nav>
+</div>
+<div id="toast" role="status"></div>
+<script src="veri.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
