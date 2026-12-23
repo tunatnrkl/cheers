@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "scripts": { "test": "node --test", "denge": "node denge.mjs", "baslat": "python3 -m http.server 8123" } }

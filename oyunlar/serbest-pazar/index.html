@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Serbest Pazar</title>
+<meta name="claude:search" content="Türkçe, telefonda oynanan bir idle (boşta kazanma) pazar oyunu. Oyuncu tezgâh açar, arz ve talebe göre oynayan fiyatları izleyip ucuza alır pahalıya satar, çırak tutar ve paketlerden esnaf kartları açar. Mavi branda, kırmızı beyaz tente, sarı fiyat etiketleri ve çizilmiş esnaf portreleriyle semt pazarı görünümündedir. Idle tycoon, market simulator, card pack opening game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1650b8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="oyun">
+  <header>
+    <div class="tente"></div>
+    <div class="kasa">
+      <div>
+        <h1 id="semt">Köy pazarı</h1>
+        <p id="para" class="el">0 ₺</p>
+        <p id="gelir"></p>
+      </div>
+      <button id="ayarac" class="yuvarlak" data-is="ayar" aria-label="Ayarlar"></button>
+    </div>
+    <p id="haber" role="status"></p>
+  </header>
+  <main id="ana" tabindex="-1"></main>
+  <nav id="gezin" aria-label="Bölümler"></nav>
+</div>
+<dialog id="levha"></dialog>
+<dialog id="acilis"></dialog>
+<div id="tost" role="status" aria-live="polite"></div>
+<noscript>Bu oyun için JavaScript gerekiyor.</noscript>
+<script type="module" src="oyun.js"></script>
+</body>
+</html>
