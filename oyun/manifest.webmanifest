@@ -1,0 +1,16 @@
+{
+  "name": "Dopamin Pompası",
+  "short_name": "Pompa",
+  "description": "Basılı tut, balonu şişir, bırak, zincirleme patlat. İnternetsiz çalışır.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#22bfd0",
+  "theme_color": "#22bfd0",
+  "icons": [
+    { "src": "simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
