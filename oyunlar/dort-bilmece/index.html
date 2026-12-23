@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Dört bilmece oyunu</title>
+<meta name="claude:search" content="Dört kısa Türkçe bilmece ve kelime oyunu tek sayfada. Kim Yazdı: eşyaların grup sohbetinde mesajı yazanı bul. Limona Yanaştı: manşetteki tek harflik hatayı düzelt. Burnunun Dibinde: cevabı cümlenin içinde parmakla bul. Çifte Kavrulmuş: aynı kelimeyi anlatan iki ipucunu eşleştir. Her oyun ayrı canlı renkte.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17142b;--lila:#cbb8ff;--limon:#ffe23a;--mavi:#1b45d8;--mercan:#ff6a5c;--ok:#12b76a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);background:var(--limon);font:500 17px/1.35 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+mark{background:var(--limon);color:var(--ink);border-radius:5px;padding:0 1px}
+
+/* kapak */
+#hub{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:repeat(4,1fr)}
+.band{text-align:left;padding:18px 20px 16px;display:grid;align-content:center;gap:7px;transition:filter .15s;min-height:158px}
+.band:hover{filter:brightness(1.05)}.band:active{filter:brightness(.94)}
+.band:focus-visible{outline-offset:-6px;outline-width:5px}
+.band h2{font-weight:900;font-size:clamp(29px,8vw,46px);line-height:1;letter-spacing:-.02em}
+.band p{font-size:16px;max-width:44ch}
+.band .demo{font-size:clamp(17px,4.6vw,22px);font-weight:700;line-height:1.25}
+.band small{font-size:14px;font-weight:700;opacity:.8}
+.b-kim{background:var(--lila)}.b-limon{background:var(--limon)}.b-burun{background:var(--mavi);color:#fff}.b-cift{background:var(--mercan)}
+.b-kim .demo span{display:inline-block;background:#fff;border-radius:5px 18px 18px 18px;padding:9px 14px;font-size:.92em;font-weight:500}
+.b-limon .demo{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(20px,5.8vw,30px)}
+.b-limon .demo s{text-decoration:none;background:#e5202b;color:#fff;padding:0 2px}
+.b-cift .demo span{display:inline-block;background:#fff;border-radius:12px;padding:7px 12px;font-size:.86em;margin:0 4px 4px 0}
+@media(min-width:820px){#hub{grid-template:1fr 1fr/1fr 1fr}.band{padding:5vmin 5vmin;gap:16px}.band h2{font-size:clamp(40px,4.6vw,68px)}.band p{font-size:19px}.band .demo{font-size:clamp(20px,2vw,28px)}.b-limon .demo{font-size:clamp(28px,3vw,44px)}}
+
+/* oyun kabuğu */
+#oyun{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+#oyun>*{width:100%;max-width:720px;margin-inline:auto}
+#ust{display:flex;align-items:center;gap:8px;padding:10px 12px 6px;flex:none}
+#ust .ik{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#0001;flex:none}
+.koyu #ust .ik{background:#fff2}
+#ust .orta{flex:1;text-align:center;line-height:1.05}
+#skor{font-weight:900;font-size:34px;font-variant-numeric:tabular-nums;display:block}
+#alt{font-size:14px;font-weight:700}
+#sure{height:12px;border-radius:9px;background:#0002;overflow:hidden;margin:0 auto;width:calc(100% - 32px)!important;flex:none}
+#sure i{display:block;height:100%;background:var(--ink);transform-origin:left;border-radius:9px}
+#sure.az i{background:#e5202b}
+#kural{text-align:center;font-weight:700;font-size:16px;padding:8px 18px 4px;flex:none}
+#sahne{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.koyu{color:#fff}.koyu button:focus-visible{outline-color:#fff}
+.bump{animation:bump .28s}@keyframes bump{45%{transform:scale(1.28)}}
+.salla{animation:salla .34s}@keyframes salla{20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}
+@keyframes gir{0%{opacity:0;transform:translateY(16px) scale(.96)}}
+@keyframes zip{0%{transform:scale(.3)}55%{transform:scale(1.15)}}
+
+/* kim yazdı */
+#akis{flex:1;overflow-y:auto;padding:10px 14px 14px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+#akis>:first-child{margin-top:auto}
+.msj{display:grid;grid-template-columns:44px minmax(0,1fr);gap:9px;max-width:94%;animation:gir .25s}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:19px;background:var(--ink);color:#fff}
+.bal{background:#fff;border-radius:5px 20px 20px 20px;padding:10px 15px 11px;justify-self:start;line-height:1.32}
+.bal b{display:block;font-size:14px;font-weight:700}
+.yeni .bal{font-size:clamp(19px,5.2vw,23px);padding:13px 17px 14px}
+.yeni .av{animation:zip .3s}
+.kucuk{margin-left:53px;max-width:80%;grid-template-columns:30px minmax(0,1fr)}.kucuk .av{width:30px;height:30px;font-size:14px}.kucuk .bal{font-size:15px;padding:6px 12px 7px;background:#ffffffa8}
+.nokta{display:flex;gap:5px;padding:7px 2px}.nokta i{width:9px;height:9px;border-radius:50%;background:#17142b66;animation:nok .6s infinite alternate}.nokta i:nth-child(2){animation-delay:.2s}.nokta i:nth-child(3){animation-delay:.4s}
+@keyframes nok{to{transform:translateY(-5px)}}
+#uyeler{flex:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 10px 16px;background:#fff6}
+#uyeler button{min-height:46px;border-radius:23px;background:#fff;padding:4px 16px 4px 5px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+#uyeler i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff}
+#uyeler button:active{transform:scale(.95)}
+#uyeler button:disabled{opacity:.3}
+
+/* limona yanaştı */
+#mans{flex:1;display:grid;place-content:center;padding:10px 16px}
+#mans p{font-family:Anton,Impact,sans-serif;font-size:clamp(39px,11.5vw,78px);line-height:1.12;display:flex;flex-wrap:wrap;gap:.02em .2em;animation:gir .22s}
+#mans button{border-radius:8px;padding:0 .05em;min-height:46px;transition:background .1s}
+#mans button:hover{background:#0001}
+#mans .kotu{background:#e5202b;color:#fff}
+#mans .iyi{background:var(--ink);color:var(--limon);animation:zip .3s}
+#mans .iyi u{text-decoration:none;color:#fff}
+#mans .bos{display:inline-block;width:.55em;height:.8em;border:4px dashed #fff;border-radius:6px;vertical-align:-.04em}
+#harf{flex:none;min-height:122px;padding:10px 14px 26px;display:flex;gap:10px;justify-content:center;align-items:center}
+#harf button{flex:1;max-width:128px;height:84px;border-radius:20px;background:var(--ink);color:var(--limon);font:400 48px/1 Anton,Impact,sans-serif;animation:zip .22s;box-shadow:0 6px 0 #0004}
+#harf button:active{transform:translateY(5px);box-shadow:none}
+#harf button:disabled{opacity:.25;animation:none}
+
+/* burnunun dibinde */
+#cumle{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px clamp(12px,4vw,24px);padding:10px 12px;touch-action:none;user-select:none;-webkit-user-select:none}
+#cumle span{display:flex;animation:gir .25s}
+#cumle button{width:clamp(27px,8vw,46px);height:clamp(46px,12.5vw,66px);font-weight:900;font-size:clamp(29px,8.4vw,50px);line-height:1;touch-action:none;transition:opacity .25s,transform .25s;color:#fff}
+#cumle em{font-style:normal;font-weight:900;font-size:clamp(29px,8.4vw,50px);align-self:center;opacity:.55;width:.32em}
+#cumle .sec{background:var(--limon);color:var(--ink)}
+#cumle .bas{border-radius:12px 0 0 12px}#cumle .son{border-radius:0 12px 12px 0}#cumle .bas.son{border-radius:12px}
+#cumle .ipu{box-shadow:inset 0 -6px 0 var(--limon)}
+#cumle.oldu button:not(.sec),#cumle.oldu em{opacity:.16}
+#cumle.oldu .sec{transform:translateY(-7px)}
+#yuva{flex:none;display:flex;justify-content:center;gap:6px;padding:6px 12px;min-height:66px}
+#yuva i{font-style:normal;width:min(46px,10vw);height:54px;border-radius:12px;border:3px solid #fff6;display:grid;place-items:center;font-weight:900;font-size:27px}
+#yuva .d{background:var(--limon);color:var(--ink);border-color:var(--limon);animation:zip .3s}
+#dug{flex:none;display:flex;gap:10px;justify-content:center;padding:12px 16px 24px}
+#dug button{min-height:50px;border-radius:25px;background:#fff2;padding:0 24px;font-weight:700}
+
+/* çifte kavrulmuş */
+#tahta{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:10px;padding:10px 14px 18px;max-height:820px;margin-block:auto!important}
+#tahta button{background:#fff;border-radius:18px;font-weight:700;font-size:clamp(16px,4.5vw,23px);line-height:1.18;padding:8px 10px;box-shadow:0 6px 0 #a92e24;animation:gir .22s;text-wrap:balance;min-height:56px;overflow-wrap:anywhere;hyphens:manual}
+#tahta button:active{transform:translateY(4px);box-shadow:0 2px 0 #a92e24}
+#tahta .sec{background:var(--ink);color:#fff;transform:rotate(-1.5deg) scale(1.02)}
+#tahta .tut{background:var(--limon);font-size:clamp(28px,9vw,48px);font-weight:900;animation:zip .3s;box-shadow:none}
+#tahta .git{opacity:0;transform:scale(.5);transition:.25s;box-shadow:none;pointer-events:none}
+
+/* sonuç */
+#son{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 22px 26px}
+#son h2{font-weight:900;font-size:36px;line-height:1.05;letter-spacing:-.02em}
+#son .dev{font-weight:900;font-size:clamp(84px,27vw,150px);line-height:.9;letter-spacing:-.04em}
+#son .ana{min-height:64px;border-radius:32px;background:var(--ink);color:#fff;font-weight:900;font-size:23px;margin-top:10px}
+.koyu #son .ana{background:var(--limon);color:var(--ink)}
+#son .iki{min-height:52px;border-radius:26px;background:#0001;font-weight:700}.koyu #son .iki{background:#fff2}
+#son .liste{display:flex;flex-wrap:wrap;gap:8px}#son .liste button{min-height:44px;padding:0 15px;border-radius:22px;background:#fff8;font-weight:700;font-size:15px}#son .liste .bitti{background:var(--ink);color:#fff}
+.yil{display:flex;gap:6px}.yil svg{width:62px;height:62px;animation:zip .4s both}.yil .y1{animation-delay:.2s}.yil .y2{animation-delay:.4s}
+
+.kir{position:fixed;z-index:9;pointer-events:none;border-radius:3px}
+.arti{position:fixed;z-index:9;pointer-events:none;font-weight:900;font-size:30px;color:var(--ink);background:#fff;border-radius:16px;padding:2px 13px}
+@media(max-height:620px){#mans p{font-size:clamp(30px,8.5vw,54px)}#harf{min-height:92px;padding-bottom:14px}#harf button{height:66px;font-size:38px}#uyeler{padding-block:8px;gap:6px}#uyeler button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main id="hub" aria-label="Dört bilmece oyunu">
+  <button class="band b-kim" data-git="kim"><h2>Kim Yazdı?</h2><div class="demo"><span>Gece üçte kapımı açıp bakıyor, hiçbir şey almadan gidiyor. Yine.</span></div><p>Eşyaların grup sohbeti. Mesajı yazanı bul.</p><small></small></button>
+  <button class="band b-limon" data-git="limon"><h2>Limona Yanaştı</h2><div class="demo">KAPTAN GEMİYİ LİM<s>O</s>NA YANAŞTIRDI</div><p>Manşette tek harf yanlış. Bul, düzelt.</p><small></small></button>
+  <button class="band b-burun" data-git="burun"><h2>Burnunun Dibinde</h2><div class="demo">Kolunday<mark>sa at</mark>ar durur.</div><p>Cevap cümlenin içinde saklı. Parmağınla çiz.</p><small></small></button>
+  <button class="band b-cift" data-git="cift"><h2>Çifte Kavrulmuş</h2><div class="demo"><span>Aynada görürsün</span><span>99'dan sonra gelir</span></div><p>İkisi de YÜZ. Aynı kelimenin iki ipucunu eşleştir.</p><small></small></button>
+</main>
+<div id="oyun" hidden>
+  <header id="ust">
+    <button class="ik" id="geri" aria-label="Oyunlara dön"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 6 11l8 8"/></svg></button>
+    <div class="orta"><span id="skor">0</span><span id="alt"></span></div>
+    <button class="ik" id="ses" aria-label="Ses"><svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8v6h4l5 5V3L6 8z" fill="currentColor"/><path id="s1" d="M15 7q3 4 0 8M18.5 4q6 7 0 14"/><path id="s0" d="M16 8l6 6M22 8l-6 6"/></svg></button>
+  </header>
+  <div id="sure" role="progressbar" aria-label="Kalan süre"><i></i></div>
+  <h1 id="kural"></h1>
+  <div id="sahne"></div>
+</div>
+<div id="duyuru" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script src="veri.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
