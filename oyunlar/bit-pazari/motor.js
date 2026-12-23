@@ -1,16 +1,18 @@
-// Oyuncunun kuralları: ticaret, öğrenme, fabrikalar, siparişler, sandıklar, rütbe, kayıt. Ekrandan bağımsız.
+// Oyuncunun kuralları: ticaret, fabrikalar, siparişler, sandıklar, rütbe, kayıt. Ekrandan bağımsız.
 // Para yalnızca satıştan gelir: hiçbir şey durduğu yerde para üretmez.
-import { MALLAR, MAL, URUNLER, ANTIKALAR, RUTBE, RUTBE_KAR, FAB, kurFiyat, SANDIKLAR, SANDIK_SIRA, MUSTERILER, DERS } from "./veri.js";
+import { MALLAR, MAL, URUNLER, RUTBE, RUTBE_KAR, FAB, kurFiyat, SANDIK_SIRA, MUSTERILER, DERS } from "./veri.js";
 import * as P from "./pazar.js";
 
 export const GECE_SN = 8 * 3600, YOKKEN = 0.2; // oyuncu yokken çarşı da fabrika da beşte bir hızla işler
-export const ILAN_SINIR = 20, DEPO_SINIR = 40, OGREN = 3;
+export const ILAN_SINIR = 20, DEPO_SINIR = 40;
+/** Bu kadar siparişte bir sandık */
+export const SIPARIS_SANDIK = 3;
 
 export function yeniOyun(simdi = Date.now(), rnd = Math.random) {
   const s = {
     v: 4, nesil: 0, hamle: 0, t: simdi, bas: simdi, ad: "", para: 100, kar: 0, rutbe: 0, ders: 0,
-    depo: {}, maliyet: {}, bilgi: {}, fab: {}, sergi: {}, sandik: { karton: 0, ahsap: 0, demir: 0, hazine: 0 },
-    siparis: [], sonKim: -1, sayac: { alis: 0, ilan: 0, satis: 0, ogren: 0, fabrika: 0, uretim: 0, siparis: 0, sandik: 0, borc: 0 },
+    depo: {}, maliyet: {}, fab: {}, sandik: { karton: 0, ahsap: 0, demir: 0, hazine: 0 },
+    siparis: [], sonKim: -1, sayac: { alis: 0, ilan: 0, satis: 0, fabrika: 0, uretim: 0, siparis: 0, sandik: 0, borc: 0 },
     defter: [], gun: "", ses: true, pazar: P.yeniPazar(rnd),
   };
   for (let i = 0; i < 90; i++) P.pazarAdim(s.pazar, 10, rnd); // pazar oyuncudan önce de vardı
@@ -79,32 +81,25 @@ function sattin(s, id, gelir, m) {
 export function rutbeBak(s) {
   if (s.rutbe + 1 >= RUTBE.length || s.kar < RUTBE_KAR[s.rutbe + 1]) return null;
   s.rutbe++;
-  const sandik = SANDIK_SIRA.findLast((t) => SANDIKLAR[t].bolum <= s.rutbe);
+  const sandik = sandikTuru(s);
   s.sandik[sandik]++;
   return { rutbe: s.rutbe, sandik, mallar: URUNLER.filter((m) => m.bolum === s.rutbe) };
 }
 
-// ---------- Öğrenme ve fabrika ----------
-export function ogren(s, id) {
-  const m = MAL[id];
-  if (m.tip !== "urun" || s.bilgi[id] || !acik(s, m) || adet(s, id) < OGREN) return false;
-  for (let i = 0; i < OGREN; i++) al1(s, id);
-  s.bilgi[id] = 1; s.sayac.ogren++;
-  return true;
-}
+// ---------- Fabrika ----------
 export function fabrikaFiyat(s, id) {
   const sv = (s.fab[id]?.sv ?? 0) + 1;
   return FAB[sv] ? P.yuvarla(kurFiyat(MAL[id]) * FAB[sv].x) : null;
 }
 export function fabrikaYap(s, id) {
   const f = fabrikaFiyat(s, id);
-  if (!s.bilgi[id] || f === null || s.para < f) return false;
+  if (MAL[id].tip !== "urun" || !acik(s, MAL[id]) || f === null || s.para < f) return false;
   s.para -= f;
   if (s.fab[id]) s.fab[id].sv++; else { s.fab[id] = { sv: 1, i: 0, m: null }; s.sayac.fabrika++; }
   return true;
 }
 /** Dakikada kaç tane */
-export const uretimHizi = (s, id, sv = s.fab[id]?.sv ?? 1) => MAL[id].hiz * 0.4 * FAB[sv].hiz * (1 + 0.02 * Object.keys(s.sergi).length);
+export const uretimHizi = (s, id, sv = s.fab[id]?.sv ?? 1) => MAL[id].hiz * 0.4 * FAB[sv].hiz;
 export const birimMaliyet = (s, id) => Object.entries(MAL[id].tarif).reduce((t, [h, n]) => t + n * tahmini(s, h), 0);
 /** Kaç tanelik malzeme var */
 export const malzemeYeter = (s, id) => Math.min(...Object.entries(MAL[id].tarif).map(([h, n]) => Math.floor(adet(s, h) / n)));
@@ -134,7 +129,11 @@ function fabrikaAdim(s, id, dt) {
   for (let g = 0; g < 200; g++) {
     if (!f.m) {
       if (adet(s, id) >= DEPO_SINIR) { f.dur = "depo"; return; }
-      if (malzemeYeter(s, id) < 1 && f.sv >= 2) malzemeAl(s, id, 1, 1.4);
+      if (malzemeYeter(s, id) < 1 && f.sv >= 2) {
+        // Kendi alan fabrika zararına üretmez, fiyatların düzelmesini bekler
+        if (birimMaliyet(s, id) > P.eleGecen(tahmini(s, id))) { f.dur = "zarar"; return; }
+        malzemeAl(s, id, 1, 1.4);
+      }
       if (malzemeYeter(s, id) < 1) { f.dur = "malzeme"; return; }
       let m = 0;
       for (const [h, n] of Object.entries(MAL[id].tarif)) for (let i = 0; i < n; i++) m += al1(s, h);
@@ -165,41 +164,29 @@ export function siparisVer(s, i) {
   for (let j = 0; j < x.n; j++) kar += sattin(s, x.id, x.f, al1(s, x.id));
   s.sayac.siparis++;
   s.siparis[i] = { bekle: 60 };
-  return { ...x, kar };
+  const sandik = s.sayac.siparis % SIPARIS_SANDIK ? null : sandikTuru(s);
+  if (sandik) s.sandik[sandik]++;
+  return { ...x, kar, sandik };
 }
 export function siparisGec(s, i) { s.siparis[i] = { bekle: 90 }; }
 
-// ---------- Sandık ve antika ----------
-const havuz = (t) => URUNLER.filter((m) => m.bolum === SANDIKLAR[t].bolum || m.bolum === SANDIKLAR[t].bolum - 1);
-const antikaHavuz = (t) => ANTIKALAR.filter((m) => m.bolum === SANDIKLAR[t].bolum);
-const ort = (L) => L.reduce((x, m) => x + m.deger, 0) / L.length;
-export const sandikDegeri = (t) => 3 * ((1 - SANDIKLAR[t].antika) * ort(havuz(t)) + SANDIKLAR[t].antika * ort(antikaHavuz(t)));
-/** Sandık ortalamada içindekinden pahalıdır: ticaretin yerini tutmaz, antika kovalamak içindir */
-export const sandikFiyati = (t) => P.yuvarla(sandikDegeri(t) * 1.2);
-export function sandikAl(s, t) {
-  const f = sandikFiyati(t);
-  if (SANDIKLAR[t].bolum > s.rutbe || s.para < f) return false;
-  s.para -= f; s.kar -= f; s.sandik[t]++;
-  return true;
-}
+// ---------- Sandık ----------
+export const sandikTuru = (s) => SANDIK_SIRA[s.rutbe >> 1];
+/** Her parçanın bir üst rütbenin malı olma şansı */
+export const BUYUK = 0.08;
 export function sandikAc(s, t, rnd = Math.random) {
   if (!(s.sandik[t] > 0)) return null;
   s.sandik[t]--; s.sayac.sandik++;
   return [0, 1, 2].map(() => {
-    const L = rnd() < SANDIKLAR[t].antika ? antikaHavuz(t) : havuz(t);
-    return L[Math.floor(rnd() * L.length)];
-  }).sort((a, b) => a.deger - b.deger).map((m) => { const yeni = m.tip === "antika" && !s.sergi[m.id] && !adet(s, m.id); koy(s, m.id, 0); return { id: m.id, yeni }; });
-}
-export function sergile(s, id) {
-  if (MAL[id].tip !== "antika" || s.sergi[id] || al1(s, id) === null) return false;
-  s.sergi[id] = 1;
-  return true;
+    const buyuk = s.rutbe + 1 < RUTBE.length && rnd() < BUYUK, L = URUNLER.filter((m) => m.bolum === s.rutbe + buyuk);
+    return { id: L[Math.floor(rnd() * L.length)].id, buyuk };
+  }).sort((a, b) => MAL[a.id].deger - MAL[b.id].deger).map((x) => { koy(s, x.id, 0); return x; });
 }
 export const gunAnahtari = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 export function gunlukAl(s, bugun = gunAnahtari()) {
   if (s.rutbe < 1 || s.gun === bugun) return null;
   s.gun = bugun;
-  const t = SANDIK_SIRA.findLast((x) => SANDIKLAR[x].bolum <= s.rutbe);
+  const t = sandikTuru(s);
   s.sandik[t]++;
   return t;
 }
@@ -209,7 +196,6 @@ export function servet(s) {
   let t = s.para;
   for (const id in s.depo) t += s.pazar.ort[id] * s.depo[id];
   for (const m of MALLAR) t += benimIlan(s, m.id).length * s.pazar.ort[m.id];
-  for (const id in s.sergi) t += s.pazar.ort[id];
   for (const id in s.fab) for (let i = 1; i <= s.fab[id].sv; i++) t += kurFiyat(MAL[id]) * FAB[i].x * 0.5;
   return Math.round(t);
 }
@@ -239,7 +225,7 @@ export function adim(s, dt, rnd = Math.random) {
   if (s.ders === 0 && s.sayac.alis < 4) dersHazirla(s);
   const olay = P.pazarAdim(s.pazar, dt, rnd);
   // Derste ilk müşteriler gecikmez, yeter ki fiyat makul olsun
-  if ((s.ders === 2 || s.ders === 6) && !olay.length && rnd() < dt / 4) {
+  if ((s.ders === 2 || s.ders === 5) && !olay.length && rnd() < dt / 4) {
     const x = benimIlan(s, "cay")[0];
     if (x && x.f <= MAL.cay.deger * 1.5) { P.ilanSil(s.pazar, "cay", x.n); olay.push({ tip: "satildi", id: "cay", f: x.f, m: x.m }); }
   }
@@ -267,6 +253,7 @@ export function yetis(s, simdi, rnd = Math.random) {
 }
 
 // ---------- Kayıt ----------
+const ESKI_ANTIKA = { misket: 400, kaset: 650, samdan: 1000, plak: 1500, kalem: 5e3, gaz: 8e3, radyo: 12e3, robot: 18e3, film: 4e4, ud: 6e4, durbun: 9e4, guguk: 14e4, vitray: 5e5, projektor: 8e5, anahtar: 12e5, sikke: 2e6 };
 export function kayitYaz(s, kisa) {
   const p = s.pazar, ilan = {}, kis = (o, h) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, +v.toFixed(h)]));
   for (const id in p.ilan) ilan[id] = p.ilan[id].map((x) => [x.f, x.s, Math.round(x.b), x.n, ...(x.m === undefined ? [] : [+x.m.toFixed(2)])]);
@@ -283,9 +270,11 @@ export function kayitOku(metin) {
   s.ad = typeof o.ad === "string" ? o.ad.slice(0, 20) : "";
   for (const g of ["sandik", "sayac"]) for (const k in s[g]) s[g][k] = sayi(o[g]?.[k], 0);
   for (const id in o.depo ?? {}) if (MAL[id] && o.depo[id] > 0) { s.depo[id] = o.depo[id] | 0; s.maliyet[id] = sayi(o.maliyet?.[id], 0); }
-  for (const id in o.bilgi ?? {}) if (MAL[id]?.tip === "urun") s.bilgi[id] = 1;
-  for (const id in o.sergi ?? {}) if (MAL[id]?.tip === "antika") s.sergi[id] = 1;
-  for (const id in o.fab ?? {}) if (s.bilgi[id] && FAB[o.fab[id]?.sv]) s.fab[id] = { sv: o.fab[id].sv, i: Math.min(1, sayi(o.fab[id].i, 0)), m: o.fab[id].m > 0 ? o.fab[id].m : null };
+  if (o.bilgi) { // antikalı ve sökmeli sürümün kaydı: antikaların parası verilir, dersin silinen adımı atlanır
+    for (const k of [o.sergi ?? {}, o.depo ?? {}]) for (const id in k) if (ESKI_ANTIKA[id]) s.para += ESKI_ANTIKA[id] * (sayi(k[id], 0) | 0);
+    if (s.ders > 3) s.ders--;
+  }
+  for (const id in o.fab ?? {}) if (MAL[id]?.tip === "urun" && FAB[o.fab[id]?.sv]) s.fab[id] = { sv: o.fab[id].sv, i: Math.min(1, sayi(o.fab[id].i, 0)), m: o.fab[id].m > 0 ? o.fab[id].m : null };
   s.siparis = (o.siparis ?? []).slice(0, siparisYeri(s)).map((x) => (MAL[x?.id]?.tip === "urun" && MUSTERILER[x.kim] && x.n > 0 && x.f > 0 && x.kalan > 0 ? x : { bekle: sayi(x?.bekle, 5) }));
   s.gun = typeof o.gun === "string" ? o.gun : "";
   s.defter = (o.defter ?? []).filter((d) => MAL[d?.id]);

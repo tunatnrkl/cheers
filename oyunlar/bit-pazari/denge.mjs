@@ -8,7 +8,6 @@ const tohumlu = (t) => () => ((t = (t * 1664525 + 1013904223) >>> 0) / 2 ** 32);
   for (let i = 0; i < 400; i++) { P.pazarAdim(s.pazar, 10, r); for (const m of MALLAR) (T[m.id] ??= []).push((P.enUcuz(s.pazar, m.id) ?? NaN) / m.deger); }
   console.log("en ucuz ilan / değer:", MALLAR.map((m) => { const L = T[m.id].filter((x) => x); return `${m.id} ${(L.reduce((a, b) => a + b, 0) / L.length).toFixed(2)}(${s.pazar.ilan[m.id].length})`; }).join(" "));
   console.log("kurulum:", URUNLER.map((m) => `${m.id} ${M.yaz(m.deger)}₺→${M.yaz(kurFiyat(m))}₺`).join(" "));
-  console.log("sandık:", SANDIK_SIRA.map((t) => `${t} ${M.yaz(M.sandikFiyati(t))}`).join(" "));
 }
 function oyna(ad, { fabrika, ticaret, ara = 15 }) {
   const r = tohumlu(7), s = M.yeniOyun(0, r), iz = [];
@@ -17,11 +16,12 @@ function oyna(ad, { fabrika, ticaret, ara = 15 }) {
     if (t % ara) continue;
     s.siparis.forEach((x, i) => x.id && M.siparisVer(s, i));
     if (s.ders === 0) M.basamakTopla(s, "cay");
+    for (const k of SANDIK_SIRA) while (M.sandikAc(s, k, r));
     const U = URUNLER.filter((m) => M.acik(s, m));
     if (ticaret) for (const m of U) { const f = M.alinacak(s, m.id); if (f && f < s.pazar.ort[m.id] * 0.75) M.satinAl(s, m.id, f); }
     if (fabrika) {
-      const h = [...U].reverse().find((m) => !s.fab[m.id] && m.bolum >= s.rutbe - 1 && kurFiyat(m) + 3 * m.deger * !s.bilgi[m.id] < s.para * 0.85);
-      if (h) { while (!s.bilgi[h.id] && M.adet(s, h.id) < 3 && M.satinAl(s, h.id)); M.ogren(s, h.id); M.fabrikaYap(s, h.id); }
+      const h = [...U].reverse().find((m) => !s.fab[m.id] && m.bolum >= s.rutbe - 1 && kurFiyat(m) < s.para * 0.85);
+      if (h) M.fabrikaYap(s, h.id);
       for (const id in s.fab) {
         if (s.fab[id].sv < 2) M.malzemeAl(s, id, 6);
         const f = M.fabrikaFiyat(s, id);
@@ -38,5 +38,5 @@ oyna("Yalnız al sat", { ticaret: true });
 oyna("Fabrikacı", { fabrika: true });
 oyna("Fabrika + al sat", { fabrika: true, ticaret: true });
 oyna("Arada bakan", { fabrika: true, ara: 120 });
-const g = M.yeniOyun(0); g.bilgi.cay = 1; g.fab.cay = { sv: 3, i: 0, m: null }; const b = performance.now(), y = M.yetis(g, 8 * 3600e3);
+const g = M.yeniOyun(0); g.fab.cay = { sv: 3, i: 0, m: null }; const b = performance.now(), y = M.yetis(g, 8 * 3600e3);
 console.log("\n8 saat yokluk", (performance.now() - b).toFixed(0), "ms", JSON.stringify(y), "kayıt KB", (M.kayitYaz(g).length / 1024).toFixed(0));

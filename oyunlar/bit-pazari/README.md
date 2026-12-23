@@ -4,15 +4,15 @@ Telefonda oynanan, Türkçe bir ticaret ve fabrika oyunu. Cheers sitesinden bağ
 
 ## Mantık
 
-Ucuza al, pahalıya sat, malı söküp öğren, fabrikasını kur, ürettiğini insanlara sat.
+Ucuza al, pahalıya sat, fabrikasını kur, ürettiğini insanlara sat.
 
 - **Serbest pazar:** hiçbir malın yazılı fiyatı yoktur; "fiyat" o an duran en ucuz ilandır. 5 ₺'den 4 ilan alınınca sıradaki 6 ₺ ise fiyat 6 ₺ olur. Çok mal konursa fiyat düşer. Satıştan %5 pay kesilir.
 - **Para yalnızca satıştan gelir.** Hiçbir şey durduğu yerde para üretmez.
-- **Öğrenme ve fabrika:** 3 tane sökülen malın tarifi öğrenilir. Fabrika malzeme ister; 2. seviyede malzemesini kendi alır, 3. seviyede malını kendi satar, sonra hızlanır.
-- **Siparişler:** müşteriler pazarın üstünde fiyata toplu mal ister.
+- **Fabrika:** malzeme ister; 2. seviyede malzemesini kendi alır (zararına üretmez), 3. seviyede malını kendi satar, sonra hızlanır.
+- **Siparişler:** müşteriler pazarın üstünde fiyata toplu mal ister; üç siparişte bir sandık gelir.
 - **Rütbe:** toplam kârla gelir, her rütbe üç yeni mal açar (8 rütbe, 24 mal, 9 malzeme).
-- **Sandık:** ortalamada zarar ettirir, antika çıkarabilir. Vitrine konan her antika fabrikaları %2 hızlandırır.
-- **İlk ders:** 7 adım; ekranlar adım adım açılır, dokunulacak yer parlar.
+- **Sandık:** satılmaz; rütbe, sipariş ve gün ödülüdür. Tozu parmakla silinir, her parça %8 şansla bir üst rütbenin malıdır.
+- **İlk ders:** 6 adım; ekranlar adım adım açılır, dokunulacak yer parlar.
 - **Sen yokken:** işler en çok 8 saat, beşte bir hızla sürer.
 
 ## Sıralama ve öteki oyuncular
