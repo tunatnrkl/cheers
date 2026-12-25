@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@source not "../../oyun"; /* bağımsız oyun; site CSS'ine sınıf sızdırmasın */
 
 /* ───────── Cheers tasarım değişkenleri ─────────
    Varsayılan tema koyu (masa yeşili-siyah). Açık tema isteğe bağlı: bira altlığı kâğıdı.
