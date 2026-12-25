@@ -4,13 +4,21 @@ Tek dosyalık, internetsiz bir zincirleme patlatma oyunu. Cheers öğrenme yolun
 
 **Oynanış:** Basılı tut, balon şişer; bırak, patlar ve çevredeki topları zincirleme uçurur. Göstergenin sarı bölgesinde bırakmak "tam basınç" verir. Deniz kestanesi şişen balonu deler; coşku sırasında ise toplanır.
 
-| Tür | Kural |
-|---|---|
-| Sonsuz | Hava tüpü boşalınca biter, zincirler havayı doldurur. Her seviyede pompaya üç parçadan biri eklenir |
-| 60 saniye | Her oyunda rastgele dört parça, bir dakika, sınırsız hava |
-| Tek atış | Her aşamada tek balon ve tutturulacak bir hedef, üç can |
+| Tür | Kural | Elenme |
+|---|---|---|
+| Eleme | Her turun bir puan barajı var; geçince pompaya üç parçadan biri eklenir | Hava bitmeden baraj geçilmezse |
+| 60 saniye | Her oyunda rastgele dört parça, bir dakika, sınırsız hava | Yok, süre dolunca biter |
+| Tek atış | Her aşamada tek balon ve tutturulacak bir hedef | Üç can bitince |
 
-**Tekdüzeliği kıranlar:** Dokuz olay havuzun kuralını birkaç saniyeliğine değiştirir (akıntı, karanlık, buz, dev top, kestane göçü...); hepsi görülmeden aynısı tekrar gelmez. Her dört seviyede bir ahtapot gelir, yenilince suyun rengi değişir ve ganimet verir. İki uygun parça bir araya gelince beş gizli birleşimden biri kart olarak çıkar.
+**Eleme kuralları**
+
+- Baraj ilk turda 4.000 puandır, her turda yaklaşık 1,6 katına çıkar (`ARTIS_A`, `ARTIS_B`). Tur uzadıkça hava daha hızlı kaçar (`sizinti`).
+- Hava bittiğinde barajın en az %70'i tamamsa bir kez "son balon" verilir: zaman yavaşlar, tek balon beş kat puan yazar.
+- Her beş turda bir baraj yerine canavar vardır: 5. turda ahtapot, 10. turda köpek balığı, sonra sırayla.
+- Puan çarpanı zincirle ve üst üste tam basınçla büyür, coşkuda ikiye katlanır (`carpan`).
+- Altın toplar kart ekranında kartları değiştirmeye yarar.
+
+**Yol:** Oyuna yedi parça ve üç olayla başlanır. Kalan parçalar, olaylar, toplar ve takımlar toplam patlatılan topa göre oyunlar arasında birer birer açılır (`YOL`). İki uygun parça bir araya gelince beş gizli birleşimden biri kart olarak çıkar.
 
 **Açmak için:** `index.html` dosyasını tarayıcıda aç. Klavyede ok tuşları ya da WASD ile nişan alınır, boşlukla şişirilir, Esc duraklatır.
 

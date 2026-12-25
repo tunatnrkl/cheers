@@ -1,6 +1,6 @@
 // Oyunu ilk açılışta cihaza kaydeder; sonra internet olmadan da açılır.
 // Oyun değişince SURUM artırılır, eski kopya silinir.
-const SURUM = "sisir-patlat-1";
+const SURUM = "sisir-patlat-2";
 const DOSYALAR = ["./", "manifest.webmanifest", "simge-180.png", "simge-192.png", "simge-512.png"];
 
 self.addEventListener("install", (e) => {
