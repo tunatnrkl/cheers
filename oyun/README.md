@@ -7,16 +7,22 @@ Tek dosyalık, internetsiz bir zincirleme patlatma oyunu. Cheers öğrenme yolun
 | Tür | Kural | Elenme |
 |---|---|---|
 | Eleme | Her turun bir puan barajı var; geçince pompaya üç parçadan biri eklenir | Hava bitmeden baraj geçilmezse |
+| Bugün | Günün havuzu: tarihten üretilir, o gün herkese aynı kural, dört parça ve olay sırası gelir. Bir dakika, sınırsız deneme | Yok, günün en iyi puanı kalır |
 | 60 saniye | Her oyunda rastgele dört parça, bir dakika, sınırsız hava | Yok, süre dolunca biter |
 | Tek atış | Her aşamada tek balon ve tutturulacak bir hedef | Üç can bitince |
 
 **Eleme kuralları**
 
-- Baraj ilk turda 4.000 puandır, her turda yaklaşık 1,6 katına çıkar (`ARTIS_A`, `ARTIS_B`). Tur uzadıkça hava daha hızlı kaçar (`sizinti`).
+- Baraj ilk turda 4.500 puandır, her turda yaklaşık 1,7 katına çıkar (`ARTIS_A`, `ARTIS_B`). Tur uzadıkça hava daha hızlı kaçar (`sizinti`).
+- İlk iki oyunda hava daha yavaş kaçar. 3. tura ulaşmış oyuncuya kestaneler ve olaylar ilk turdan gelir.
 - Hava bittiğinde barajın en az %70'i tamamsa bir kez "son balon" verilir: zaman yavaşlar, tek balon beş kat puan yazar.
 - Her beş turda bir baraj yerine canavar vardır: 5. turda ahtapot, 10. turda köpek balığı, sonra sırayla.
 - Puan çarpanı zincirle ve üst üste tam basınçla büyür, coşkuda ikiye katlanır (`carpan`).
 - Altın toplar kart ekranında kartları değiştirmeye yarar.
+
+**Günün havuzu** (`gunKur`): İnternet gerekmez, tohum cihazın yerel tarihidir. Sekiz günlük kural sırayla döner. Kaçırılan gün için ceza, seri ya da hatırlatma yoktur; bu bilerek böyledir.
+
+**Parçalar:** Yalnızca etkisi havuzda görülen parçalar vardır (şimşek, yavru balon, kabarcık...). Yüzdeyle artan görünmez parça eklenmez.
 
 **Yol:** Oyuna yedi parça ve üç olayla başlanır. Kalan parçalar, olaylar, toplar ve takımlar toplam patlatılan topa göre oyunlar arasında birer birer açılır (`YOL`). İki uygun parça bir araya gelince beş gizli birleşimden biri kart olarak çıkar.
 
