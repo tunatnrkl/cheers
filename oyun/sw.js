@@ -1,6 +1,6 @@
 // Oyunu ilk açılışta cihaza kaydeder; sonra internet olmadan da açılır.
 // Oyun değişince SURUM artırılır, eski kopya silinir.
-const SURUM = "pompa-1";
+const SURUM = "sisir-patlat-1";
 const DOSYALAR = ["./", "manifest.webmanifest", "simge-180.png", "simge-192.png", "simge-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -11,7 +11,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((adlar) => Promise.all(adlar.filter((a) => a.startsWith("pompa-") && a !== SURUM).map((a) => caches.delete(a))))
+      .then((adlar) => Promise.all(adlar.filter((a) => a.startsWith("sisir-patlat-") && a !== SURUM).map((a) => caches.delete(a))))
       .then(() => self.clients.claim()),
   );
 });
