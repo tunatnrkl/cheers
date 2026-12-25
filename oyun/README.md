@@ -27,7 +27,10 @@ Tek dosyalık, internetsiz bir zincirleme patlatma oyunu. Cheers öğrenme yolun
 | Dosya | İçerik |
 |---|---|
 | `index.html` | Oyunun tamamı: çizim, ses, denge, arayüz. Görsel ve ses dosyası yok, hepsi çalışırken üretilir |
+| `yenilikler.html` | Oyuncuya güncelleme özeti, oyundan ayrı sayfa |
 | `sw.js`, `manifest.webmanifest`, `simge-*.png` | Ana ekrana kurulum ve internetsiz açılış |
+
+**Her güncellemeden sonra (kullanıcı isteği):** Yenilikler `yenilikler.html` dosyasının en üstüne yeni bir bölüm olarak eklenir ve "Şişir Patlat yenilikleri" sayfası güncellenir. Her madde ayrı bir konudur, başlığı öncekilerin hiçbirine benzemez ve başlığıyla birlikte en çok 13 kelimedir.
 
 Rekor, görevler ve ayarlar yalnızca cihazda (`localStorage`, `sisir-patlat:v1`) durur. Dış istek, reklam ve satın alma yoktur.
 
